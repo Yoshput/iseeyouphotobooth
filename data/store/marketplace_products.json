@@ -1,0 +1,2398 @@
+[
+  {
+    "id": "clarity-1",
+    "sku": "CF33013",
+    "name": "Luna Cat Eye CF33013",
+    "slug": "luna-cat-eye-cf33013",
+    "collectionId": "Clarity Series",
+    "collectionName": "Clarity Series",
+    "shape": "Cat-Eye",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 52,
+      "frameWidth": 125,
+      "lensHeight": 41
+    },
+    "colors": [
+      {
+        "name": "Clear Gray",
+        "hex": "#949DA5",
+        "image": "/katalog/Clarity Series/1-medium.webp"
+      },
+      {
+        "name": "Transparent Caramel",
+        "hex": "#C68B59",
+        "image": "/katalog/Clarity Series/4-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "promotionalPrice": 212500,
+    "coverImage": "/katalog/Clarity Series/1-medium.webp",
+    "images": [
+      "/katalog/Clarity Series/1-medium.webp",
+      "/katalog/Clarity Series/4-medium.webp"
+    ],
+    "lifestyleImages": [
+      "/katalog/Clarity Series/2-medium.webp"
+    ],
+    "specsImage": "/katalog/Clarity Series/3-medium.webp",
+    "description": "Definisi cateye frame yang effortless dengan material transparan ringan dan engsel metal kokoh presisi. Tersedia dalam dua pilihan warna: Clear Gray dan Transparent Caramel.",
+    "style": "Translucent Cat-Eye",
+    "glassesId": "cateye-frame",
+    "recommendedFor": [
+      "Round",
+      "Oval",
+      "Heart"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": true,
+    "isNewArrival": true,
+    "totalStock": 32,
+    "variants": [
+      {
+        "id": "var-clarity-1-1",
+        "productId": "clarity-1",
+        "colorName": "Clear Gray",
+        "colorHex": "#949DA5",
+        "variantSku": "CF33013-1",
+        "stock": 15,
+        "reservedStock": 0,
+        "image": "/katalog/Clarity Series/1-medium.webp",
+        "isActive": true
+      },
+      {
+        "id": "var-clarity-1-2",
+        "productId": "clarity-1",
+        "colorName": "Transparent Caramel",
+        "colorHex": "#C68B59",
+        "variantSku": "CF33013-2",
+        "stock": 17,
+        "reservedStock": 0,
+        "image": "/katalog/Clarity Series/4-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 1,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "ck81309",
+    "sku": "CK81309",
+    "name": "Clear Frame Acetate CK81309",
+    "slug": "clear-frame-acetate-ck81309",
+    "collectionId": "Clear Frame Series (Acetate)",
+    "collectionName": "Clear Frame Series (Acetate)",
+    "shape": "Square",
+    "material": "Acetate",
+    "dimensions": {
+      "lensWidth": 49,
+      "frameWidth": 118,
+      "lensHeight": 41,
+      "bridgeWidth": 20,
+      "templeLength": 150
+    },
+    "colors": [
+      {
+        "name": "Clear Grey",
+        "hex": "#7D838A",
+        "image": "/katalog/Clear Frame Series (Acetate)/18-medium.webp"
+      },
+      {
+        "name": "Peach",
+        "hex": "#D49A89",
+        "image": "/katalog/Clear Frame Series (Acetate)/19-medium.webp"
+      }
+    ],
+    "basePrice": 350000,
+    "promotionalPrice": 297500,
+    "coverImage": "/katalog/Clear Frame Series (Acetate)/18-medium.webp",
+    "images": [
+      "/katalog/Clear Frame Series (Acetate)/18-medium.webp",
+      "/katalog/Clear Frame Series (Acetate)/20-medium.webp",
+      "/katalog/Clear Frame Series (Acetate)/19-medium.webp"
+    ],
+    "lifestyleImages": [
+      "/katalog/Clear Frame Series (Acetate)/19-medium.webp"
+    ],
+    "specsImage": "/katalog/Clear Frame Series (Acetate)/20-medium.webp",
+    "description": "Frame transparan kekinian dengan material acetate yang siap menyempurnakan bentuk wajahmu.",
+    "style": "Translucent Square",
+    "recommendedFor": [
+      "Oval",
+      "Round",
+      "Heart"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": true,
+    "isNewArrival": true,
+    "totalStock": 38,
+    "variants": [
+      {
+        "id": "var-ck81309-1",
+        "productId": "ck81309",
+        "colorName": "Clear Grey",
+        "colorHex": "#7D838A",
+        "variantSku": "CK81309-1",
+        "stock": 18,
+        "reservedStock": 0,
+        "image": "/katalog/Clear Frame Series (Acetate)/18-medium.webp",
+        "isActive": true
+      },
+      {
+        "id": "var-ck81309-2",
+        "productId": "ck81309",
+        "colorName": "Peach",
+        "colorHex": "#D49A89",
+        "variantSku": "CK81309-2",
+        "stock": 20,
+        "reservedStock": 0,
+        "image": "/katalog/Clear Frame Series (Acetate)/19-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 2,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "ck1011",
+    "sku": "CK1011",
+    "name": "Clear Frame Modern CK1011",
+    "slug": "clear-frame-modern-ck1011",
+    "collectionId": "Clear Frame Series",
+    "collectionName": "Clear Frame Series",
+    "shape": "Square",
+    "material": "Acetate",
+    "dimensions": {
+      "lensWidth": 45,
+      "frameWidth": 114,
+      "lensHeight": 41,
+      "bridgeWidth": 26,
+      "templeLength": 150
+    },
+    "colors": [
+      {
+        "name": "Clear Grey",
+        "hex": "#B0B5BA",
+        "image": "/katalog/Clear Frame Series/21-medium.webp"
+      },
+      {
+        "name": "Peach",
+        "hex": "#D9A595",
+        "image": "/katalog/Clear Frame Series/22-medium.webp"
+      }
+    ],
+    "basePrice": 350000,
+    "promotionalPrice": 297500,
+    "coverImage": "/katalog/Clear Frame Series/21-medium.webp",
+    "images": [
+      "/katalog/Clear Frame Series/21-medium.webp",
+      "/katalog/Clear Frame Series/24-medium.webp",
+      "/katalog/Clear Frame Series/22-medium.webp",
+      "/katalog/Clear Frame Series/23-medium.webp"
+    ],
+    "lifestyleImages": [
+      "/katalog/Clear Frame Series/22-medium.webp",
+      "/katalog/Clear Frame Series/23-medium.webp"
+    ],
+    "specsImage": "/katalog/Clear Frame Series/24-medium.webp",
+    "description": "Clear acetate edition buat kamu yang suka tampilan clean dengan sentuhan modern. Frame bening bukan berarti penampilan harus biasa.",
+    "style": "Clear Acetate",
+    "recommendedFor": [
+      "Oval",
+      "Round",
+      "Diamond"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": true,
+    "isNewArrival": true,
+    "totalStock": 44,
+    "variants": [
+      {
+        "id": "var-ck1011-1",
+        "productId": "ck1011",
+        "colorName": "Clear Grey",
+        "colorHex": "#B0B5BA",
+        "variantSku": "CK1011-1",
+        "stock": 21,
+        "reservedStock": 0,
+        "image": "/katalog/Clear Frame Series/21-medium.webp",
+        "isActive": true
+      },
+      {
+        "id": "var-ck1011-2",
+        "productId": "ck1011",
+        "colorName": "Peach",
+        "colorHex": "#D9A595",
+        "variantSku": "CK1011-2",
+        "stock": 23,
+        "reservedStock": 0,
+        "image": "/katalog/Clear Frame Series/22-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 3,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "ck2127",
+    "sku": "CK2127",
+    "name": "Frame Kotak CK2127",
+    "slug": "frame-kotak-ck2127",
+    "collectionId": "Acetate Square Series",
+    "collectionName": "Acetate Square Series",
+    "shape": "Square",
+    "material": "Acetate",
+    "dimensions": {
+      "lensWidth": 50,
+      "frameWidth": 125,
+      "lensHeight": 44,
+      "bridgeWidth": 18,
+      "templeLength": 150
+    },
+    "colors": [
+      {
+        "name": "Hitam",
+        "hex": "#1B1C1E",
+        "image": "/katalog/Plastik Kotak/10-medium.webp"
+      },
+      {
+        "name": "Clear Grey",
+        "hex": "#8C9298",
+        "image": "/katalog/Plastik Kotak/13-medium.webp"
+      },
+      {
+        "name": "Peach Transparan",
+        "hex": "#D59A8F",
+        "image": "/katalog/Plastik Kotak/11-medium.webp"
+      }
+    ],
+    "basePrice": 350000,
+    "promotionalPrice": 297500,
+    "coverImage": "/katalog/Plastik Kotak/10-medium.webp",
+    "images": [
+      "/katalog/Plastik Kotak/10-medium.webp",
+      "/katalog/Plastik Kotak/13-medium.webp",
+      "/katalog/Plastik Kotak/11-medium.webp",
+      "/katalog/Plastik Kotak/12-medium.webp"
+    ],
+    "lifestyleImages": [
+      "/katalog/Plastik Kotak/12-medium.webp"
+    ],
+    "specsImage": "/katalog/Plastik Kotak/13-medium.webp",
+    "description": "Frame acetate kekinian dengan engsel solid. Desain kotak yang aesthetic buat OOTD hijab atau casual.",
+    "style": "Square Acetate",
+    "recommendedFor": [
+      "Round",
+      "Oval",
+      "Heart"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": true,
+    "isNewArrival": true,
+    "totalStock": 63,
+    "variants": [
+      {
+        "id": "var-ck2127-1",
+        "productId": "ck2127",
+        "colorName": "Hitam",
+        "colorHex": "#1B1C1E",
+        "variantSku": "CK2127-1",
+        "stock": 24,
+        "reservedStock": 0,
+        "image": "/katalog/Plastik Kotak/10-medium.webp",
+        "isActive": true
+      },
+      {
+        "id": "var-ck2127-2",
+        "productId": "ck2127",
+        "colorName": "Clear Grey",
+        "colorHex": "#8C9298",
+        "variantSku": "CK2127-2",
+        "stock": 26,
+        "reservedStock": 0,
+        "image": "/katalog/Plastik Kotak/13-medium.webp",
+        "isActive": true
+      },
+      {
+        "id": "var-ck2127-3",
+        "productId": "ck2127",
+        "colorName": "Peach Transparan",
+        "colorHex": "#D59A8F",
+        "variantSku": "CK2127-3",
+        "stock": 13,
+        "reservedStock": 0,
+        "image": "/katalog/Plastik Kotak/11-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 4,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "ck2501",
+    "sku": "CK2501",
+    "name": "Square Browline CK2501",
+    "slug": "square-browline-ck2501",
+    "collectionId": "The Daily Essential",
+    "collectionName": "The Daily Essential",
+    "shape": "Browline",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 54,
+      "frameWidth": 127,
+      "lensHeight": 42,
+      "bridgeWidth": 19,
+      "templeLength": 145
+    },
+    "colors": [
+      {
+        "name": "Hitam Glossy",
+        "hex": "#181818",
+        "image": "/katalog/The Daily Essesintial/1-medium.webp"
+      },
+      {
+        "name": "Clear Grey",
+        "hex": "#7E848B",
+        "image": "/katalog/The Daily Essesintial/4-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Daily Essesintial/1-medium.webp",
+    "images": [
+      "/katalog/The Daily Essesintial/1-medium.webp",
+      "/katalog/The Daily Essesintial/4-medium.webp",
+      "/katalog/The Daily Essesintial/2-medium.webp",
+      "/katalog/The Daily Essesintial/3-medium.webp"
+    ],
+    "lifestyleImages": [
+      "/katalog/The Daily Essesintial/3-medium.webp"
+    ],
+    "specsImage": "/katalog/The Daily Essesintial/4-medium.webp",
+    "description": "Clean look, zero effort. Ngedongkrak daily fit kamu tanpa perlu try hard.",
+    "style": "Square Browline",
+    "recommendedFor": [
+      "Round",
+      "Oval",
+      "Heart"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": true,
+    "totalStock": 26,
+    "variants": [
+      {
+        "id": "var-ck2501-1",
+        "productId": "ck2501",
+        "colorName": "Hitam Glossy",
+        "colorHex": "#181818",
+        "variantSku": "CK2501-1",
+        "stock": 12,
+        "reservedStock": 0,
+        "image": "/katalog/The Daily Essesintial/1-medium.webp",
+        "isActive": true
+      },
+      {
+        "id": "var-ck2501-2",
+        "productId": "ck2501",
+        "colorName": "Clear Grey",
+        "colorHex": "#7E848B",
+        "variantSku": "CK2501-2",
+        "stock": 14,
+        "reservedStock": 0,
+        "image": "/katalog/The Daily Essesintial/4-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 5,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "celni-1",
+    "sku": "CELNI",
+    "name": "CELNI Oval Sunglasses",
+    "slug": "celni-oval-sunglasses",
+    "collectionId": "CELNI Edition",
+    "collectionName": "CELNI Edition",
+    "shape": "Oval",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 54,
+      "frameWidth": 128,
+      "lensHeight": 39,
+      "bridgeWidth": 23,
+      "templeLength": 150
+    },
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#181818",
+        "image": "/katalog/CELNI/1-medium.webp"
+      },
+      {
+        "name": "Amber",
+        "hex": "#9E6534",
+        "image": "/katalog/CELNI/3-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/CELNI/1-medium.webp",
+    "images": [
+      "/katalog/CELNI/1-medium.webp",
+      "/katalog/CELNI/3-medium.webp",
+      "/katalog/CELNI/2-medium.webp",
+      "/katalog/CELNI/4-medium.webp"
+    ],
+    "lifestyleImages": [
+      "/katalog/CELNI/2-medium.webp"
+    ],
+    "specsImage": "/katalog/CELNI/3-medium.webp",
+    "description": "Less is more, but make it bold. Kacamata hitam siluet oval dengan aksen bintang elegan pada engsel.",
+    "style": "Oval Sunglasses",
+    "recommendedFor": [
+      "Square",
+      "Heart",
+      "Diamond"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": true,
+    "totalStock": 32,
+    "variants": [
+      {
+        "id": "var-celni-1-1",
+        "productId": "celni-1",
+        "colorName": "Black",
+        "colorHex": "#181818",
+        "variantSku": "CELNI-1",
+        "stock": 15,
+        "reservedStock": 0,
+        "image": "/katalog/CELNI/1-medium.webp",
+        "isActive": true
+      },
+      {
+        "id": "var-celni-1-2",
+        "productId": "celni-1",
+        "colorName": "Amber",
+        "colorHex": "#9E6534",
+        "variantSku": "CELNI-2",
+        "stock": 17,
+        "reservedStock": 0,
+        "image": "/katalog/CELNI/3-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 6,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "ci5003",
+    "sku": "CI5003",
+    "name": "Bold Frame CI5003",
+    "slug": "bold-frame-ci5003",
+    "collectionId": "CI5003 Sun Series",
+    "collectionName": "CI5003 Sun Series",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 54,
+      "frameWidth": 127,
+      "lensHeight": 49,
+      "bridgeWidth": 12,
+      "templeLength": 150
+    },
+    "colors": [
+      {
+        "name": "Hitam",
+        "hex": "#181818",
+        "image": "/katalog/Sun - Glasses 51003/1-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/Sun - Glasses 51003/1-medium.webp",
+    "images": [
+      "/katalog/Sun - Glasses 51003/1-medium.webp",
+      "/katalog/Sun - Glasses 51003/4-medium.webp",
+      "/katalog/Sun - Glasses 51003/2-medium.webp",
+      "/katalog/Sun - Glasses 51003/3-medium.webp"
+    ],
+    "lifestyleImages": [
+      "/katalog/Sun - Glasses 51003/2-medium.webp"
+    ],
+    "specsImage": "/katalog/Sun - Glasses 51003/4-medium.webp",
+    "description": "Bold frame, zero drama. Auto level-up look kamu dengan aksen presisi di sudut bingkai.",
+    "style": "Square Sunglasses",
+    "recommendedFor": [
+      "Round",
+      "Oval",
+      "Heart"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 18,
+    "variants": [
+      {
+        "id": "var-ci5003-1",
+        "productId": "ci5003",
+        "colorName": "Hitam",
+        "colorHex": "#181818",
+        "variantSku": "CI5003-1",
+        "stock": 18,
+        "reservedStock": 0,
+        "image": "/katalog/Sun - Glasses 51003/1-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 7,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "ci5033",
+    "sku": "CI5033",
+    "name": "Cat Eye Sun CI5033",
+    "slug": "cat-eye-sun-ci5033",
+    "collectionId": "CI5033 Sun Series",
+    "collectionName": "CI5033 Sun Series",
+    "shape": "Cat-Eye",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 55,
+      "frameWidth": 148,
+      "lensHeight": 50,
+      "bridgeWidth": 14,
+      "templeLength": 145
+    },
+    "colors": [
+      {
+        "name": "Hitam",
+        "hex": "#181818",
+        "image": "/katalog/Sun Glasses/15-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/Sun Glasses/15-medium.webp",
+    "images": [
+      "/katalog/Sun Glasses/15-medium.webp",
+      "/katalog/Sun Glasses/17-medium.webp",
+      "/katalog/Sun Glasses/16-medium.webp"
+    ],
+    "lifestyleImages": [
+      "/katalog/Sun Glasses/16-medium.webp"
+    ],
+    "specsImage": "/katalog/Sun Glasses/17-medium.webp",
+    "description": "Simpel tapi stand out. Cocok untuk hangout atau driving dengan 100% UV Protection.",
+    "style": "Cat-Eye Sunglasses",
+    "recommendedFor": [
+      "Heart",
+      "Oval",
+      "Round"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 21,
+    "variants": [
+      {
+        "id": "var-ci5033-1",
+        "productId": "ci5033",
+        "colorName": "Hitam",
+        "colorHex": "#181818",
+        "variantSku": "CI5033-1",
+        "stock": 21,
+        "reservedStock": 0,
+        "image": "/katalog/Sun Glasses/15-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 8,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "cateye-1",
+    "sku": "SKU-CATEYE-1",
+    "name": "Cat Eye Signature - Gloss Black",
+    "slug": "cat-eye-signature-gloss-black",
+    "collectionId": "Cat Eye Edition",
+    "collectionName": "Cat Eye Edition",
+    "shape": "Cat-Eye",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 52,
+      "frameWidth": 135,
+      "lensHeight": 45,
+      "bridgeWidth": 16,
+      "templeLength": 141
+    },
+    "colors": [
+      {
+        "name": "Hitam Glossy",
+        "hex": "#181818",
+        "image": "/katalog/Cat Eye Edition/1.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/Cat Eye Edition/1.webp",
+    "images": [
+      "/katalog/Cat Eye Edition/1.webp"
+    ],
+    "lifestyleImages": [],
+    "specsImage": "/katalog/Cat Eye Edition/Product Specs.webp",
+    "description": "Frame cat-eye elegan dengan sudut tegas dan finishing gloss premium.",
+    "style": "Cat-Eye",
+    "glassesId": "cateye-frame",
+    "recommendedFor": [
+      "Heart",
+      "Oval",
+      "Round"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 24,
+    "variants": [
+      {
+        "id": "var-cateye-1-1",
+        "productId": "cateye-1",
+        "colorName": "Hitam Glossy",
+        "colorHex": "#181818",
+        "variantSku": "SKU-CATEYE-1-1",
+        "stock": 24,
+        "reservedStock": 0,
+        "image": "/katalog/Cat Eye Edition/1.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 9,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "cateye-2",
+    "sku": "SKU-CATEYE-2",
+    "name": "Cat Eye Velvet - Nude Peach",
+    "slug": "cat-eye-velvet-nude-peach",
+    "collectionId": "Cat Eye Edition",
+    "collectionName": "Cat Eye Edition",
+    "shape": "Cat-Eye",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 52,
+      "frameWidth": 135,
+      "lensHeight": 45,
+      "bridgeWidth": 16,
+      "templeLength": 141
+    },
+    "colors": [
+      {
+        "name": "Nude Peach",
+        "hex": "#E8B8A6",
+        "image": "/katalog/Cat Eye Edition/2.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/Cat Eye Edition/2.webp",
+    "images": [
+      "/katalog/Cat Eye Edition/2.webp"
+    ],
+    "lifestyleImages": [],
+    "specsImage": "/katalog/Cat Eye Edition/Product Specs.webp",
+    "description": "Warna peach elegan dengan sudut lengkung yang mempermanis garis wajah.",
+    "style": "Cat-Eye",
+    "glassesId": "cateye-frame",
+    "recommendedFor": [
+      "Heart",
+      "Oval",
+      "Diamond"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 12,
+    "variants": [
+      {
+        "id": "var-cateye-2-1",
+        "productId": "cateye-2",
+        "colorName": "Nude Peach",
+        "colorHex": "#E8B8A6",
+        "variantSku": "SKU-CATEYE-2-1",
+        "stock": 12,
+        "reservedStock": 0,
+        "image": "/katalog/Cat Eye Edition/2.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 10,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "new-1",
+    "sku": "SKU-NEW-1",
+    "name": "Aero Cat Eye - Gloss Black",
+    "slug": "aero-cat-eye-gloss-black",
+    "collectionId": "New Collection",
+    "collectionName": "New Collection",
+    "shape": "Cat-Eye",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 55,
+      "frameWidth": 139,
+      "lensHeight": 48,
+      "bridgeWidth": 19,
+      "templeLength": 139
+    },
+    "colors": [
+      {
+        "name": "Hitam Gloss",
+        "hex": "#181818",
+        "image": "/katalog/New Collection/1.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/New Collection/1.webp",
+    "images": [
+      "/katalog/New Collection/1.webp"
+    ],
+    "lifestyleImages": [],
+    "specsImage": "/katalog/New Collection/Product Specs.webp",
+    "description": "Desain cat-eye modern dengan siluet ramping dan sudut halus, cocok untuk aktivitas harian.",
+    "style": "Cat-Eye",
+    "glassesId": "cateye-frame",
+    "recommendedFor": [
+      "Round",
+      "Oval",
+      "Diamond"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 15,
+    "variants": [
+      {
+        "id": "var-new-1-1",
+        "productId": "new-1",
+        "colorName": "Hitam Gloss",
+        "colorHex": "#181818",
+        "variantSku": "SKU-NEW-1-1",
+        "stock": 15,
+        "reservedStock": 0,
+        "image": "/katalog/New Collection/1.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 11,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "new-2",
+    "sku": "SKU-NEW-2",
+    "name": "Aero Cat Eye - Nude Peach",
+    "slug": "aero-cat-eye-nude-peach",
+    "collectionId": "New Collection",
+    "collectionName": "New Collection",
+    "shape": "Cat-Eye",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 55,
+      "frameWidth": 139,
+      "lensHeight": 48,
+      "bridgeWidth": 19,
+      "templeLength": 139
+    },
+    "colors": [
+      {
+        "name": "Nude Peach",
+        "hex": "#E8B8A6",
+        "image": "/katalog/New Collection/2.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/New Collection/2.webp",
+    "images": [
+      "/katalog/New Collection/2.webp"
+    ],
+    "lifestyleImages": [],
+    "specsImage": "/katalog/New Collection/Product Specs.webp",
+    "description": "Frame cat-eye transparan peach yang lembut dan ringan, memberikan kesan feminin modern.",
+    "style": "Cat-Eye",
+    "glassesId": "cateye-frame",
+    "recommendedFor": [
+      "Square",
+      "Heart",
+      "Diamond"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 18,
+    "variants": [
+      {
+        "id": "var-new-2-1",
+        "productId": "new-2",
+        "colorName": "Nude Peach",
+        "colorHex": "#E8B8A6",
+        "variantSku": "SKU-NEW-2-1",
+        "stock": 18,
+        "reservedStock": 0,
+        "image": "/katalog/New Collection/2.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 12,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "titanium-1",
+    "sku": "SKU-TITANIUM-1",
+    "name": "Titanium Pure - Matte Steel",
+    "slug": "titanium-pure-matte-steel",
+    "collectionId": "Titanium Edition",
+    "collectionName": "Titanium Edition",
+    "shape": "Oval",
+    "material": "Titanium",
+    "dimensions": {
+      "lensWidth": 55,
+      "frameWidth": 125,
+      "lensHeight": 47,
+      "bridgeWidth": 17,
+      "templeLength": 145
+    },
+    "colors": [
+      {
+        "name": "Hitam Steel",
+        "hex": "#181818",
+        "image": "/katalog/Titanium Edition/1.webp"
+      }
+    ],
+    "basePrice": 450000,
+    "coverImage": "/katalog/Titanium Edition/1.webp",
+    "images": [
+      "/katalog/Titanium Edition/1.webp"
+    ],
+    "lifestyleImages": [],
+    "specsImage": "/katalog/Titanium Edition/Product Specs.webp",
+    "description": "Frame titanium murni dengan bobot ultra ringan dan ketahanan luar biasa.",
+    "style": "Titanium",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Oval",
+      "Square",
+      "Heart"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 21,
+    "variants": [
+      {
+        "id": "var-titanium-1-1",
+        "productId": "titanium-1",
+        "colorName": "Hitam Steel",
+        "colorHex": "#181818",
+        "variantSku": "SKU-TITANIUM-1-1",
+        "stock": 21,
+        "reservedStock": 0,
+        "image": "/katalog/Titanium Edition/1.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 13,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "titanium-2",
+    "sku": "SKU-TITANIUM-2",
+    "name": "Titanium Air - Rose Gold",
+    "slug": "titanium-air-rose-gold",
+    "collectionId": "Titanium Edition",
+    "collectionName": "Titanium Edition",
+    "shape": "Oval",
+    "material": "Titanium",
+    "dimensions": {
+      "lensWidth": 55,
+      "frameWidth": 125,
+      "lensHeight": 47,
+      "bridgeWidth": 17,
+      "templeLength": 145
+    },
+    "colors": [
+      {
+        "name": "Rose Gold",
+        "hex": "#E2B5A0",
+        "image": "/katalog/Titanium Edition/2.webp"
+      }
+    ],
+    "basePrice": 450000,
+    "coverImage": "/katalog/Titanium Edition/2.webp",
+    "images": [
+      "/katalog/Titanium Edition/2.webp"
+    ],
+    "lifestyleImages": [],
+    "specsImage": "/katalog/Titanium Edition/Product Specs.webp",
+    "description": "Gaya profesional yang tipis, presisi, dan sangat nyaman dipakai seharian.",
+    "style": "Titanium",
+    "glassesId": "oval-frame",
+    "recommendedFor": [
+      "Oval",
+      "Round",
+      "Diamond"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 24,
+    "variants": [
+      {
+        "id": "var-titanium-2-1",
+        "productId": "titanium-2",
+        "colorName": "Rose Gold",
+        "colorHex": "#E2B5A0",
+        "variantSku": "SKU-TITANIUM-2-1",
+        "stock": 24,
+        "reservedStock": 0,
+        "image": "/katalog/Titanium Edition/2.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 14,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "metro-1",
+    "sku": "SKU-METRO-1",
+    "name": "Metro Deek Urban - Black Acetate",
+    "slug": "metro-deek-urban-black-acetate",
+    "collectionId": "Metro Deek",
+    "collectionName": "Metro Deek",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Hitam",
+        "hex": "#181818",
+        "image": "/katalog/Metro Deek/Feed 1.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/Metro Deek/Feed 1.webp",
+    "images": [
+      "/katalog/Metro Deek/Feed 1.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Frame tebal bergaya urban dengan siluet modern untuk penampilan bold.",
+    "style": "Urban Square",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Oval",
+      "Round",
+      "Heart"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 12,
+    "variants": [
+      {
+        "id": "var-metro-1-1",
+        "productId": "metro-1",
+        "colorName": "Hitam",
+        "colorHex": "#181818",
+        "variantSku": "SKU-METRO-1-1",
+        "stock": 12,
+        "reservedStock": 0,
+        "image": "/katalog/Metro Deek/Feed 1.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 15,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "metro-2",
+    "sku": "SKU-METRO-2",
+    "name": "Metro Deek Minimalist - Crystal Clear",
+    "slug": "metro-deek-minimalist-crystal-clear",
+    "collectionId": "Metro Deek",
+    "collectionName": "Metro Deek",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Crystal Clear",
+        "hex": "#D6DADF",
+        "image": "/katalog/Metro Deek/Feed 2.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/Metro Deek/Feed 2.webp",
+    "images": [
+      "/katalog/Metro Deek/Feed 2.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Frame transparan bening dengan detail engsel yang kokoh dan estetik.",
+    "style": "Transparan",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Round",
+      "Oval",
+      "Square"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 15,
+    "variants": [
+      {
+        "id": "var-metro-2-1",
+        "productId": "metro-2",
+        "colorName": "Crystal Clear",
+        "colorHex": "#D6DADF",
+        "variantSku": "SKU-METRO-2-1",
+        "stock": 15,
+        "reservedStock": 0,
+        "image": "/katalog/Metro Deek/Feed 2.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 16,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "metro-3",
+    "sku": "SKU-METRO-3",
+    "name": "Metro Deek Executive - Deep Brown",
+    "slug": "metro-deek-executive-deep-brown",
+    "collectionId": "Metro Deek",
+    "collectionName": "Metro Deek",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Deep Brown",
+        "hex": "#4A3222",
+        "image": "/katalog/Metro Deek/Feed 3.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/Metro Deek/Feed 3.webp",
+    "images": [
+      "/katalog/Metro Deek/Feed 3.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Sentuhan nuansa warna cokelat hangat untuk gaya profesional sehari-hari.",
+    "style": "Classic Square",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Oval",
+      "Square",
+      "Oblong"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 18,
+    "variants": [
+      {
+        "id": "var-metro-3-1",
+        "productId": "metro-3",
+        "colorName": "Deep Brown",
+        "colorHex": "#4A3222",
+        "variantSku": "SKU-METRO-3-1",
+        "stock": 18,
+        "reservedStock": 0,
+        "image": "/katalog/Metro Deek/Feed 3.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 17,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "luxury-1",
+    "sku": "BP30367",
+    "name": "Quiet Luxury BP30367 - Subtle Gold Rim",
+    "slug": "quiet-luxury-bp30367-subtle-gold-rim",
+    "collectionId": "Quiet Luxury",
+    "collectionName": "Quiet Luxury",
+    "shape": "Oval",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 49,
+      "frameWidth": 139,
+      "lensHeight": 47,
+      "bridgeWidth": 15,
+      "templeLength": 140
+    },
+    "colors": [
+      {
+        "name": "Tortoise Light",
+        "hex": "#8B5436",
+        "image": "/katalog/Quiet Luxury/CATALOG NEW-01.webp"
+      },
+      {
+        "name": "Grey",
+        "hex": "#665F64",
+        "image": "/katalog/Quiet Luxury/Detail Spec.webp"
+      },
+      {
+        "name": "Tortoise Dark",
+        "hex": "#693B22",
+        "image": "/katalog/Quiet Luxury/CATALOG NEW-02.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/Quiet Luxury/CATALOG NEW-01.webp",
+    "images": [
+      "/katalog/Quiet Luxury/CATALOG NEW-01.webp",
+      "/katalog/Quiet Luxury/CATALOG NEW-02.webp"
+    ],
+    "lifestyleImages": [],
+    "specsImage": "/katalog/Quiet Luxury/Detail Spec.webp",
+    "description": "Keanggunan minimalis dengan aksen tortoise halus yang sangat berkelas.",
+    "style": "Luxury Oval",
+    "glassesId": "oval-frame",
+    "recommendedFor": [
+      "Square",
+      "Oval",
+      "Heart"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 69,
+    "variants": [
+      {
+        "id": "var-luxury-1-1",
+        "productId": "luxury-1",
+        "colorName": "Tortoise Light",
+        "colorHex": "#8B5436",
+        "variantSku": "BP30367-1",
+        "stock": 21,
+        "reservedStock": 0,
+        "image": "/katalog/Quiet Luxury/CATALOG NEW-01.webp",
+        "isActive": true
+      },
+      {
+        "id": "var-luxury-1-2",
+        "productId": "luxury-1",
+        "colorName": "Grey",
+        "colorHex": "#665F64",
+        "variantSku": "BP30367-2",
+        "stock": 23,
+        "reservedStock": 0,
+        "image": "/katalog/Quiet Luxury/Detail Spec.webp",
+        "isActive": true
+      },
+      {
+        "id": "var-luxury-1-3",
+        "productId": "luxury-1",
+        "colorName": "Tortoise Dark",
+        "colorHex": "#693B22",
+        "variantSku": "BP30367-3",
+        "stock": 25,
+        "reservedStock": 0,
+        "image": "/katalog/Quiet Luxury/CATALOG NEW-02.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 18,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "luxury-2",
+    "sku": "BP30367",
+    "name": "Quiet Luxury BP30367 - Dark Amber",
+    "slug": "quiet-luxury-bp30367-dark-amber",
+    "collectionId": "Quiet Luxury",
+    "collectionName": "Quiet Luxury",
+    "shape": "Oval",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 49,
+      "frameWidth": 139,
+      "lensHeight": 47,
+      "bridgeWidth": 15,
+      "templeLength": 140
+    },
+    "colors": [
+      {
+        "name": "Tortoise Dark",
+        "hex": "#693B22",
+        "image": "/katalog/Quiet Luxury/CATALOG NEW-02.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/Quiet Luxury/CATALOG NEW-02.webp",
+    "images": [
+      "/katalog/Quiet Luxury/CATALOG NEW-02.webp"
+    ],
+    "lifestyleImages": [],
+    "specsImage": "/katalog/Quiet Luxury/Detail Spec.webp",
+    "description": "Finishing tortoise amber pekat untuk kenyamanan dan keanggunan ekstra.",
+    "style": "Luxury Oval",
+    "glassesId": "round-frame",
+    "recommendedFor": [
+      "Square",
+      "Oblong",
+      "Diamond"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 24,
+    "variants": [
+      {
+        "id": "var-luxury-2-1",
+        "productId": "luxury-2",
+        "colorName": "Tortoise Dark",
+        "colorHex": "#693B22",
+        "variantSku": "BP30367-1",
+        "stock": 24,
+        "reservedStock": 0,
+        "image": "/katalog/Quiet Luxury/CATALOG NEW-02.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 19,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "elegance-1",
+    "sku": "SKU-ELEGANCE-1",
+    "name": "Shades Of Elegance Alpha - Clear Grey",
+    "slug": "shades-of-elegance-alpha-clear-grey",
+    "collectionId": "Shades Of Elegance",
+    "collectionName": "Shades Of Elegance",
+    "shape": "Round",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 49,
+      "frameWidth": 120,
+      "lensHeight": 49,
+      "bridgeWidth": 20,
+      "templeLength": 150
+    },
+    "colors": [
+      {
+        "name": "Clear Grey Tint",
+        "hex": "#8F9397",
+        "image": "/katalog/Shades Of Elegance/1.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/Shades Of Elegance/1.webp",
+    "images": [
+      "/katalog/Shades Of Elegance/1.webp",
+      "/katalog/Shades Of Elegance/2.webp"
+    ],
+    "lifestyleImages": [],
+    "specsImage": "/katalog/Shades Of Elegance/Product Specs.webp",
+    "description": "Frame anggun dengan lengkungan halus, menonjolkan fitur estetis wajah.",
+    "style": "Cat-Eye Elegance",
+    "glassesId": "cateye-frame",
+    "recommendedFor": [
+      "Heart",
+      "Oval",
+      "Round"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 12,
+    "variants": [
+      {
+        "id": "var-elegance-1-1",
+        "productId": "elegance-1",
+        "colorName": "Clear Grey Tint",
+        "colorHex": "#8F9397",
+        "variantSku": "SKU-ELEGANCE-1-1",
+        "stock": 12,
+        "reservedStock": 0,
+        "image": "/katalog/Shades Of Elegance/1.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 20,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "elegance-2",
+    "sku": "SKU-ELEGANCE-2",
+    "name": "Shades Of Elegance Beta - Smoke Grey",
+    "slug": "shades-of-elegance-beta-smoke-grey",
+    "collectionId": "Shades Of Elegance",
+    "collectionName": "Shades Of Elegance",
+    "shape": "Round",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 49,
+      "frameWidth": 120,
+      "lensHeight": 49,
+      "bridgeWidth": 20,
+      "templeLength": 150
+    },
+    "colors": [
+      {
+        "name": "Smoke Grey",
+        "hex": "#6B7075",
+        "image": "/katalog/Shades Of Elegance/2.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/Shades Of Elegance/2.webp",
+    "images": [
+      "/katalog/Shades Of Elegance/2.webp"
+    ],
+    "lifestyleImages": [],
+    "specsImage": "/katalog/Shades Of Elegance/Product Specs.webp",
+    "description": "Kombinasi warna kristal gelap dengan kilau mewah yang menonjolkan percaya diri.",
+    "style": "Soft Square",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Round",
+      "Oval",
+      "Diamond"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 15,
+    "variants": [
+      {
+        "id": "var-elegance-2-1",
+        "productId": "elegance-2",
+        "colorName": "Smoke Grey",
+        "colorHex": "#6B7075",
+        "variantSku": "SKU-ELEGANCE-2-1",
+        "stock": 15,
+        "reservedStock": 0,
+        "image": "/katalog/Shades Of Elegance/2.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 21,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "shades-1",
+    "sku": "SKU-SHADES-1",
+    "name": "Shades Edition Classic - Dark Smoke",
+    "slug": "shades-edition-classic-dark-smoke",
+    "collectionId": "Shades Edition",
+    "collectionName": "Shades Edition",
+    "shape": "Cat-Eye",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 55,
+      "frameWidth": 126,
+      "lensHeight": 49,
+      "bridgeWidth": 19,
+      "templeLength": 150
+    },
+    "colors": [
+      {
+        "name": "Dark Smoke",
+        "hex": "#181818",
+        "image": "/katalog/Shades Edition/1.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/Shades Edition/1.webp",
+    "images": [
+      "/katalog/Shades Edition/1.webp",
+      "/katalog/Shades Edition/3.webp"
+    ],
+    "lifestyleImages": [],
+    "specsImage": "/katalog/Shades Edition/Product Specs.webp",
+    "description": "Kacamata hitam gaya klasik dengan lensa dark smoke anti-glare dan proteksi UV400 maksimal.",
+    "style": "Sunglasses Square",
+    "glassesId": "sunglasses-black",
+    "recommendedFor": [
+      "Oval",
+      "Round",
+      "Heart"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 18,
+    "variants": [
+      {
+        "id": "var-shades-1-1",
+        "productId": "shades-1",
+        "colorName": "Dark Smoke",
+        "colorHex": "#181818",
+        "variantSku": "SKU-SHADES-1-1",
+        "stock": 18,
+        "reservedStock": 0,
+        "image": "/katalog/Shades Edition/1.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 22,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "shades-2",
+    "sku": "SKU-SHADES-2",
+    "name": "Shades Edition Modern - Amber Gold",
+    "slug": "shades-edition-modern-amber-gold",
+    "collectionId": "Shades Edition",
+    "collectionName": "Shades Edition",
+    "shape": "Cat-Eye",
+    "material": "High Quality Composite Acetate",
+    "dimensions": {
+      "lensWidth": 55,
+      "frameWidth": 126,
+      "lensHeight": 49,
+      "bridgeWidth": 19,
+      "templeLength": 150
+    },
+    "colors": [
+      {
+        "name": "Amber Gold",
+        "hex": "#B87538",
+        "image": "/katalog/Shades Edition/3.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/Shades Edition/3.webp",
+    "images": [
+      "/katalog/Shades Edition/3.webp"
+    ],
+    "lifestyleImages": [],
+    "specsImage": "/katalog/Shades Edition/Product Specs.webp",
+    "description": "Siluet modern dengan aksen warna amber gold yang elegan untuk penampilan outdoor stylish.",
+    "style": "Sunglasses Aviator",
+    "glassesId": "sunglasses-square-metal",
+    "recommendedFor": [
+      "Square",
+      "Oval",
+      "Diamond"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 21,
+    "variants": [
+      {
+        "id": "var-shades-2-1",
+        "productId": "shades-2",
+        "colorName": "Amber Gold",
+        "colorHex": "#B87538",
+        "variantSku": "SKU-SHADES-2-1",
+        "stock": 21,
+        "reservedStock": 0,
+        "image": "/katalog/Shades Edition/3.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 23,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "feline-1",
+    "sku": "SKU-FELINE-1",
+    "name": "The Feline Silhouette 01 - Onyx Black",
+    "slug": "the-feline-silhouette-01-onyx-black",
+    "collectionId": "The Feline Silhouette",
+    "collectionName": "The Feline Silhouette",
+    "shape": "Cat-Eye",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Onyx Black",
+        "hex": "#181818",
+        "image": "/katalog/The Feline Silhouette/5-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Feline Silhouette/5-thumb.webp",
+    "images": [
+      "/katalog/The Feline Silhouette/5-medium.webp",
+      "/katalog/The Feline Silhouette/5.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Siluet cat-eye bold dengan warna hitam pekat elegan yang memikat dan penuh percaya diri.",
+    "style": "Cat-Eye Luxury",
+    "glassesId": "cateye-frame",
+    "recommendedFor": [
+      "Heart",
+      "Oval",
+      "Round"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 24,
+    "variants": [
+      {
+        "id": "var-feline-1-1",
+        "productId": "feline-1",
+        "colorName": "Onyx Black",
+        "colorHex": "#181818",
+        "variantSku": "SKU-FELINE-1-1",
+        "stock": 24,
+        "reservedStock": 0,
+        "image": "/katalog/The Feline Silhouette/5-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 24,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "feline-2",
+    "sku": "SKU-FELINE-2",
+    "name": "The Feline Silhouette 02 - Tortoise Luxe",
+    "slug": "the-feline-silhouette-02-tortoise-luxe",
+    "collectionId": "The Feline Silhouette",
+    "collectionName": "The Feline Silhouette",
+    "shape": "Cat-Eye",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Tortoise Luxe",
+        "hex": "#7A4B2A",
+        "image": "/katalog/The Feline Silhouette/6-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Feline Silhouette/6-thumb.webp",
+    "images": [
+      "/katalog/The Feline Silhouette/6-medium.webp",
+      "/katalog/The Feline Silhouette/6.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Aksen motif tortoise hangat berpadu dengan sudut cat-eye yang tajam dan dinamis.",
+    "style": "Cat-Eye Statement",
+    "glassesId": "cateye-frame",
+    "recommendedFor": [
+      "Oval",
+      "Diamond",
+      "Heart"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 12,
+    "variants": [
+      {
+        "id": "var-feline-2-1",
+        "productId": "feline-2",
+        "colorName": "Tortoise Luxe",
+        "colorHex": "#7A4B2A",
+        "variantSku": "SKU-FELINE-2-1",
+        "stock": 12,
+        "reservedStock": 0,
+        "image": "/katalog/The Feline Silhouette/6-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 25,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "feline-3",
+    "sku": "SKU-FELINE-3",
+    "name": "The Feline Silhouette 03 - Crimson Haze",
+    "slug": "the-feline-silhouette-03-crimson-haze",
+    "collectionId": "The Feline Silhouette",
+    "collectionName": "The Feline Silhouette",
+    "shape": "Cat-Eye",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Crimson Haze",
+        "hex": "#8B2B38",
+        "image": "/katalog/The Feline Silhouette/7-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Feline Silhouette/7-thumb.webp",
+    "images": [
+      "/katalog/The Feline Silhouette/7-medium.webp",
+      "/katalog/The Feline Silhouette/7.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Nuansa crimson modern dengan kilau mewah yang memberikan sentuhan visual mempesona.",
+    "style": "Cat-Eye Modern",
+    "glassesId": "cateye-frame",
+    "recommendedFor": [
+      "Round",
+      "Oval",
+      "Heart"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 15,
+    "variants": [
+      {
+        "id": "var-feline-3-1",
+        "productId": "feline-3",
+        "colorName": "Crimson Haze",
+        "colorHex": "#8B2B38",
+        "variantSku": "SKU-FELINE-3-1",
+        "stock": 15,
+        "reservedStock": 0,
+        "image": "/katalog/The Feline Silhouette/7-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 26,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "feline-4",
+    "sku": "SKU-FELINE-4",
+    "name": "The Feline Silhouette 04 - Amber Glow",
+    "slug": "the-feline-silhouette-04-amber-glow",
+    "collectionId": "The Feline Silhouette",
+    "collectionName": "The Feline Silhouette",
+    "shape": "Cat-Eye",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Amber Glow",
+        "hex": "#B87538",
+        "image": "/katalog/The Feline Silhouette/8-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Feline Silhouette/8-thumb.webp",
+    "images": [
+      "/katalog/The Feline Silhouette/8-medium.webp",
+      "/katalog/The Feline Silhouette/8.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Gradasi amber natural yang ringan, harmonis, dan sangat anggun untuk pemakaian harian.",
+    "style": "Cat-Eye Minimalist",
+    "glassesId": "cateye-frame",
+    "recommendedFor": [
+      "Heart",
+      "Diamond",
+      "Oval"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 18,
+    "variants": [
+      {
+        "id": "var-feline-4-1",
+        "productId": "feline-4",
+        "colorName": "Amber Glow",
+        "colorHex": "#B87538",
+        "variantSku": "SKU-FELINE-4-1",
+        "stock": 18,
+        "reservedStock": 0,
+        "image": "/katalog/The Feline Silhouette/8-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 27,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "lucid-1",
+    "sku": "SKU-LUCID-1",
+    "name": "The Lucid Vision 01 - Pure Crystal",
+    "slug": "the-lucid-vision-01-pure-crystal",
+    "collectionId": "The Lucid Vision",
+    "collectionName": "The Lucid Vision",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Pure Crystal",
+        "hex": "#E5E9EC",
+        "image": "/katalog/The Lucid Vision/14-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Lucid Vision/14-thumb.webp",
+    "images": [
+      "/katalog/The Lucid Vision/14-medium.webp",
+      "/katalog/The Lucid Vision/14.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Material transparan murni berkilau tinggi yang memberikan kesan wajah lebih cerah dan bersih.",
+    "style": "Transparent Clear",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Oval",
+      "Round",
+      "Square"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 21,
+    "variants": [
+      {
+        "id": "var-lucid-1-1",
+        "productId": "lucid-1",
+        "colorName": "Pure Crystal",
+        "colorHex": "#E5E9EC",
+        "variantSku": "SKU-LUCID-1-1",
+        "stock": 21,
+        "reservedStock": 0,
+        "image": "/katalog/The Lucid Vision/14-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 28,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "lucid-2",
+    "sku": "SKU-LUCID-2",
+    "name": "The Lucid Vision 02 - Smoked Glass",
+    "slug": "the-lucid-vision-02-smoked-glass",
+    "collectionId": "The Lucid Vision",
+    "collectionName": "The Lucid Vision",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Smoked Glass",
+        "hex": "#8A9096",
+        "image": "/katalog/The Lucid Vision/15-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Lucid Vision/15-thumb.webp",
+    "images": [
+      "/katalog/The Lucid Vision/15-medium.webp",
+      "/katalog/The Lucid Vision/15.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Transparansi abu-abu halus dengan sentuhan industrial yang sophisticated.",
+    "style": "Smoked Crystal",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Square",
+      "Oblong",
+      "Diamond"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 24,
+    "variants": [
+      {
+        "id": "var-lucid-2-1",
+        "productId": "lucid-2",
+        "colorName": "Smoked Glass",
+        "colorHex": "#8A9096",
+        "variantSku": "SKU-LUCID-2-1",
+        "stock": 24,
+        "reservedStock": 0,
+        "image": "/katalog/The Lucid Vision/15-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 29,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "lucid-3",
+    "sku": "SKU-LUCID-3",
+    "name": "The Lucid Vision 03 - Champagne Hue",
+    "slug": "the-lucid-vision-03-champagne-hue",
+    "collectionId": "The Lucid Vision",
+    "collectionName": "The Lucid Vision",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Champagne Hue",
+        "hex": "#D4C4A8",
+        "image": "/katalog/The Lucid Vision/16-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Lucid Vision/16-thumb.webp",
+    "images": [
+      "/katalog/The Lucid Vision/16-medium.webp",
+      "/katalog/The Lucid Vision/16.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Nuansa champagne lembut dengan kejernihan optik premium untuk penampilan berkelas.",
+    "style": "Warm Crystal",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Oval",
+      "Heart",
+      "Diamond"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 12,
+    "variants": [
+      {
+        "id": "var-lucid-3-1",
+        "productId": "lucid-3",
+        "colorName": "Champagne Hue",
+        "colorHex": "#D4C4A8",
+        "variantSku": "SKU-LUCID-3-1",
+        "stock": 12,
+        "reservedStock": 0,
+        "image": "/katalog/The Lucid Vision/16-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 30,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "skena-1",
+    "sku": "SKU-SKENA-1",
+    "name": "The Skena Gaze 01 - Bold Noir",
+    "slug": "the-skena-gaze-01-bold-noir",
+    "collectionId": "The Skena Gaze",
+    "collectionName": "The Skena Gaze",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Bold Noir",
+        "hex": "#181818",
+        "image": "/katalog/The Skena Gaze/9-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Skena Gaze/9-thumb.webp",
+    "images": [
+      "/katalog/The Skena Gaze/9-medium.webp",
+      "/katalog/The Skena Gaze/9.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Siluet chunky persegi tebal bergaya skena modern yang langsung menarik perhatian.",
+    "style": "Chunky Square",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Round",
+      "Oval",
+      "Heart"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 15,
+    "variants": [
+      {
+        "id": "var-skena-1-1",
+        "productId": "skena-1",
+        "colorName": "Bold Noir",
+        "colorHex": "#181818",
+        "variantSku": "SKU-SKENA-1-1",
+        "stock": 15,
+        "reservedStock": 0,
+        "image": "/katalog/The Skena Gaze/9-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 31,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "skena-2",
+    "sku": "SKU-SKENA-2",
+    "name": "The Skena Gaze 02 - Forest Edge",
+    "slug": "the-skena-gaze-02-forest-edge",
+    "collectionId": "The Skena Gaze",
+    "collectionName": "The Skena Gaze",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Forest Edge",
+        "hex": "#2A3B2F",
+        "image": "/katalog/The Skena Gaze/10-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Skena Gaze/10-thumb.webp",
+    "images": [
+      "/katalog/The Skena Gaze/10-medium.webp",
+      "/katalog/The Skena Gaze/10.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Desain geometris tajam dengan warna hijau lumut gelap yang berkarakter kuat.",
+    "style": "Geometric Bold",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Oval",
+      "Square",
+      "Diamond"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 18,
+    "variants": [
+      {
+        "id": "var-skena-2-1",
+        "productId": "skena-2",
+        "colorName": "Forest Edge",
+        "colorHex": "#2A3B2F",
+        "variantSku": "SKU-SKENA-2-1",
+        "stock": 18,
+        "reservedStock": 0,
+        "image": "/katalog/The Skena Gaze/10-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 32,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "skena-3",
+    "sku": "SKU-SKENA-3",
+    "name": "The Skena Gaze 03 - Retro Havana",
+    "slug": "the-skena-gaze-03-retro-havana",
+    "collectionId": "The Skena Gaze",
+    "collectionName": "The Skena Gaze",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Retro Havana",
+        "hex": "#82502A",
+        "image": "/katalog/The Skena Gaze/11-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Skena Gaze/11-thumb.webp",
+    "images": [
+      "/katalog/The Skena Gaze/11-medium.webp",
+      "/katalog/The Skena Gaze/11.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Sentuhan retro havana vintage dengan bridge proporsional untuk kenyamanan optimal.",
+    "style": "Vintage Skena",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Square",
+      "Oblong",
+      "Oval"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 21,
+    "variants": [
+      {
+        "id": "var-skena-3-1",
+        "productId": "skena-3",
+        "colorName": "Retro Havana",
+        "colorHex": "#82502A",
+        "variantSku": "SKU-SKENA-3-1",
+        "stock": 21,
+        "reservedStock": 0,
+        "image": "/katalog/The Skena Gaze/11-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 33,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "skena-4",
+    "sku": "SKU-SKENA-4",
+    "name": "The Skena Gaze 04 - Modern Slate",
+    "slug": "the-skena-gaze-04-modern-slate",
+    "collectionId": "The Skena Gaze",
+    "collectionName": "The Skena Gaze",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Modern Slate",
+        "hex": "#63686E",
+        "image": "/katalog/The Skena Gaze/12-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Skena Gaze/12-thumb.webp",
+    "images": [
+      "/katalog/The Skena Gaze/12-medium.webp",
+      "/katalog/The Skena Gaze/12.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Garis arsitektural tegas dengan warna abu batu modern yang bersih dan berwibawa.",
+    "style": "Architectural Square",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Round",
+      "Diamond",
+      "Heart"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 24,
+    "variants": [
+      {
+        "id": "var-skena-4-1",
+        "productId": "skena-4",
+        "colorName": "Modern Slate",
+        "colorHex": "#63686E",
+        "variantSku": "SKU-SKENA-4-1",
+        "stock": 24,
+        "reservedStock": 0,
+        "image": "/katalog/The Skena Gaze/12-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 34,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "skena-5",
+    "sku": "SKU-SKENA-5",
+    "name": "The Skena Gaze 05 - Deep Amber",
+    "slug": "the-skena-gaze-05-deep-amber",
+    "collectionId": "The Skena Gaze",
+    "collectionName": "The Skena Gaze",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Deep Amber",
+        "hex": "#A86928",
+        "image": "/katalog/The Skena Gaze/13-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Skena Gaze/13-thumb.webp",
+    "images": [
+      "/katalog/The Skena Gaze/13-medium.webp",
+      "/katalog/The Skena Gaze/13.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Warna madu amber pekat dengan kilau mewah yang menonjol.",
+    "style": "Statement Acetate",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Oval",
+      "Heart",
+      "Square"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 12,
+    "variants": [
+      {
+        "id": "var-skena-5-1",
+        "productId": "skena-5",
+        "colorName": "Deep Amber",
+        "colorHex": "#A86928",
+        "variantSku": "SKU-SKENA-5-1",
+        "stock": 12,
+        "reservedStock": 0,
+        "image": "/katalog/The Skena Gaze/13-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 35,
+    "createdAt": "2026-10-20T19:26:19.345Z",
+    "updatedAt": "2026-10-20T19:26:19.345Z"
+  },
+  {
+    "id": "onyx-1",
+    "sku": "SKU-ONYX-1",
+    "name": "The Onyx Enigma 01 - Shadow Noir",
+    "slug": "the-onyx-enigma-01-shadow-noir",
+    "collectionId": "The Onyx Enigma",
+    "collectionName": "The Onyx Enigma",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Shadow Noir",
+        "hex": "#181818",
+        "image": "/katalog/The Onyx Enigma/21-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Onyx Enigma/21-thumb.webp",
+    "images": [
+      "/katalog/The Onyx Enigma/21-medium.webp",
+      "/katalog/The Onyx Enigma/21.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Desain hitam elegan dengan siluet tegas yang menonjolkan karakter kuat dan karismatik.",
+    "style": "Onyx Square",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Oval",
+      "Round",
+      "Diamond"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 15,
+    "variants": [
+      {
+        "id": "var-onyx-1-1",
+        "productId": "onyx-1",
+        "colorName": "Shadow Noir",
+        "colorHex": "#181818",
+        "variantSku": "SKU-ONYX-1-1",
+        "stock": 15,
+        "reservedStock": 0,
+        "image": "/katalog/The Onyx Enigma/21-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 36,
+    "createdAt": "2026-10-20T19:26:19.346Z",
+    "updatedAt": "2026-10-20T19:26:19.346Z"
+  },
+  {
+    "id": "onyx-2",
+    "sku": "SKU-ONYX-2",
+    "name": "The Onyx Enigma 02 - Obsidian Gloss",
+    "slug": "the-onyx-enigma-02-obsidian-gloss",
+    "collectionId": "The Onyx Enigma",
+    "collectionName": "The Onyx Enigma",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Obsidian Gloss",
+        "hex": "#181818",
+        "image": "/katalog/The Onyx Enigma/22-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Onyx Enigma/22-thumb.webp",
+    "images": [
+      "/katalog/The Onyx Enigma/22-medium.webp",
+      "/katalog/The Onyx Enigma/22.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Finishing hitam gloss premium dengan lengkungan sudut yang presisi dan mewah.",
+    "style": "Gloss Bold",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Round",
+      "Oval",
+      "Heart"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 18,
+    "variants": [
+      {
+        "id": "var-onyx-2-1",
+        "productId": "onyx-2",
+        "colorName": "Obsidian Gloss",
+        "colorHex": "#181818",
+        "variantSku": "SKU-ONYX-2-1",
+        "stock": 18,
+        "reservedStock": 0,
+        "image": "/katalog/The Onyx Enigma/22-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 37,
+    "createdAt": "2026-10-20T19:26:19.346Z",
+    "updatedAt": "2026-10-20T19:26:19.346Z"
+  },
+  {
+    "id": "onyx-3",
+    "sku": "SKU-ONYX-3",
+    "name": "The Onyx Enigma 03 - Dark Tortoise",
+    "slug": "the-onyx-enigma-03-dark-tortoise",
+    "collectionId": "The Onyx Enigma",
+    "collectionName": "The Onyx Enigma",
+    "shape": "Oval",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Dark Tortoise",
+        "hex": "#5C3D24",
+        "image": "/katalog/The Onyx Enigma/23-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Onyx Enigma/23-thumb.webp",
+    "images": [
+      "/katalog/The Onyx Enigma/23-medium.webp",
+      "/katalog/The Onyx Enigma/23.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Kombinasi motif gelap misterius dengan daya pikat estetika vintage modern.",
+    "style": "Modern Tortoise",
+    "glassesId": "oval-frame",
+    "recommendedFor": [
+      "Square",
+      "Oval",
+      "Diamond"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 21,
+    "variants": [
+      {
+        "id": "var-onyx-3-1",
+        "productId": "onyx-3",
+        "colorName": "Dark Tortoise",
+        "colorHex": "#5C3D24",
+        "variantSku": "SKU-ONYX-3-1",
+        "stock": 21,
+        "reservedStock": 0,
+        "image": "/katalog/The Onyx Enigma/23-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 38,
+    "createdAt": "2026-10-20T19:26:19.346Z",
+    "updatedAt": "2026-10-20T19:26:19.346Z"
+  },
+  {
+    "id": "onyx-4",
+    "sku": "SKU-ONYX-4",
+    "name": "The Onyx Enigma 04 - Midnight Slate",
+    "slug": "the-onyx-enigma-04-midnight-slate",
+    "collectionId": "The Onyx Enigma",
+    "collectionName": "The Onyx Enigma",
+    "shape": "Square",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Midnight Slate",
+        "hex": "#484E55",
+        "image": "/katalog/The Onyx Enigma/24-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Onyx Enigma/24-thumb.webp",
+    "images": [
+      "/katalog/The Onyx Enigma/24-medium.webp",
+      "/katalog/The Onyx Enigma/24.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Profil ramping yang ringan dan proporsional untuk tampilan rapi sehari-hari.",
+    "style": "Minimalist Slate",
+    "glassesId": "square-frame",
+    "recommendedFor": [
+      "Heart",
+      "Oval",
+      "Square"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 24,
+    "variants": [
+      {
+        "id": "var-onyx-4-1",
+        "productId": "onyx-4",
+        "colorName": "Midnight Slate",
+        "colorHex": "#484E55",
+        "variantSku": "SKU-ONYX-4-1",
+        "stock": 24,
+        "reservedStock": 0,
+        "image": "/katalog/The Onyx Enigma/24-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 39,
+    "createdAt": "2026-10-20T19:26:19.346Z",
+    "updatedAt": "2026-10-20T19:26:19.346Z"
+  },
+  {
+    "id": "onyx-5",
+    "sku": "SKU-ONYX-5",
+    "name": "The Onyx Enigma 05 - Eclipse Crystal",
+    "slug": "the-onyx-enigma-05-eclipse-crystal",
+    "collectionId": "The Onyx Enigma",
+    "collectionName": "The Onyx Enigma",
+    "shape": "Oval",
+    "material": "High Quality Composite Acetate",
+    "colors": [
+      {
+        "name": "Eclipse Crystal",
+        "hex": "#5B6168",
+        "image": "/katalog/The Onyx Enigma/25-medium.webp"
+      }
+    ],
+    "basePrice": 250000,
+    "coverImage": "/katalog/The Onyx Enigma/25-thumb.webp",
+    "images": [
+      "/katalog/The Onyx Enigma/25-medium.webp",
+      "/katalog/The Onyx Enigma/25.webp"
+    ],
+    "lifestyleImages": [],
+    "description": "Sentuhan transparansi abu gelap pekat dengan kilau eksklusif berkarakter.",
+    "style": "Dark Crystal",
+    "glassesId": "oval-frame",
+    "recommendedFor": [
+      "Round",
+      "Oval",
+      "Oblong"
+    ],
+    "isMarketplaceEligible": true,
+    "isFeatured": false,
+    "isNewArrival": false,
+    "totalStock": 12,
+    "variants": [
+      {
+        "id": "var-onyx-5-1",
+        "productId": "onyx-5",
+        "colorName": "Eclipse Crystal",
+        "colorHex": "#5B6168",
+        "variantSku": "SKU-ONYX-5-1",
+        "stock": 12,
+        "reservedStock": 0,
+        "image": "/katalog/The Onyx Enigma/25-medium.webp",
+        "isActive": true
+      }
+    ],
+    "sortOrder": 40,
+    "createdAt": "2026-10-20T19:26:19.346Z",
+    "updatedAt": "2026-10-20T19:26:19.346Z"
+  }
+]

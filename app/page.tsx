@@ -28,7 +28,7 @@ import BranchWhatsAppModal from "@/components/ui/BranchWhatsAppModal";
 import PromoSection from "@/components/landing/PromoSection";
 import FeaturedPromoPopup from "@/components/ui/FeaturedPromoPopup";
 import Link from "next/link";
-import { ScanFace, Glasses, Camera, QrCode, Eye } from "lucide-react";
+import { ScanFace, Glasses, Camera, QrCode, Eye, ShoppingBag, ArrowRight } from "lucide-react";
 import { CATALOG_COLLECTIONS } from "@/lib/catalog";
 import {
   BRANCHES,
@@ -227,6 +227,35 @@ export default function LandingPage() {
                 <span>ANTRI CEK MATA DAN KONSULTASI</span>
               </button>
 
+              {/* Dedicated Marketplace Highlight Card */}
+              <Link
+                href="/marketplace"
+                className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#124734] via-[#16563e] to-[#0f3d2c] p-4 sm:p-4.5 text-white shadow-lg shadow-[#124734]/20 hover:shadow-xl hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer border border-[#22c55e]/30"
+              >
+                <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                  <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-[#4ade80] shadow-sm group-hover:bg-[#22c55e] group-hover:text-[#124734] transition-all duration-300">
+                    <ShoppingBag className="h-5 w-5 sm:h-6 sm:w-6" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[13px] sm:text-sm font-black uppercase tracking-wider text-white">
+                        I See You Marketplace
+                      </span>
+                      <span className="rounded-full bg-[#22c55e] px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-[#124734] shadow-xs">
+                        Online
+                      </span>
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-emerald-100/90 font-medium leading-snug mt-0.5 line-clamp-1">
+                      Beli frame &amp; pasang lensa resep dokter tanpa ribet akun
+                    </p>
+                  </div>
+                </div>
+                <div className="shrink-0 flex items-center gap-1.5 rounded-full bg-[#22c55e] px-3.5 sm:px-4 py-2 text-xs font-black uppercase tracking-wider text-[#124734] group-hover:bg-white group-hover:text-[#124734] shadow-md transition-all">
+                  <span>Buka</span>
+                  <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </div>
+              </Link>
+
               {/* Supporting CTA below Antrian Cek Mata */}
               <div className="pt-2 flex flex-wrap items-center gap-2 text-xs">
                 <Link
@@ -332,6 +361,34 @@ export default function LandingPage() {
             </div>
           </div>
 
+        </div>
+      </section>
+
+      {/* ═══ MARKETPLACE HERO HIGHLIGHT BANNER ═══ */}
+      <section className="w-full bg-gradient-to-r from-[#124734] via-[#16563e] to-[#0d3325] text-white py-5 px-4 sm:px-8 border-y border-[#0d3325]/40 shadow-inner">
+        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 text-center sm:text-left">
+            <div className="hidden sm:flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-[#4ade80]">
+              <ShoppingBag className="h-5 w-5" />
+            </div>
+            <div>
+              <h3 className="text-sm sm:text-base font-black tracking-tight">
+                Ayo Buka I See You Marketplace Online!
+              </h3>
+              <p className="text-xs text-emerald-100/80 font-normal">
+                Belanja frame trendi, upload resep dokter, guest checkout instan tanpa ribet akun &amp; bayar via QRIS / BCA resmi.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/marketplace"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#22c55e] to-[#16a34a] px-5 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-lg shadow-[#22c55e]/25 hover:shadow-xl hover:scale-105 active:scale-95 transition-all border border-white/30"
+            >
+              <span>Buka Marketplace</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
 

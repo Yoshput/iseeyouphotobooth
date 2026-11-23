@@ -31,7 +31,7 @@ export interface AuditLog {
   userName?: string;
   userEmail: string;
   action: string; // "create", "update", "delete", "publish", "unpublish", "login_success", "login_failed", "seed", etc.
-  module: "frames" | "softlens" | "blog" | "media" | "settings" | "auth" | "users" | "promos";
+  module: "frames" | "softlens" | "blog" | "media" | "settings" | "auth" | "users" | "promos" | "marketplace";
   targetId?: string;
   details?: Record<string, any>;
   ipAddress?: string;

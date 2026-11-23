@@ -27,11 +27,13 @@ import {
   getPromos,
 } from "@/lib/db/repository";
 import { isPromoActive } from "@/lib/promo";
+import { getOverviewAnalytics } from "@/lib/analytics/store";
+import { Activity, BarChart3, Users, MousePointer } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardOverview() {
-  const [frames, softlens, blogPosts, mediaFiles, auditLogs, sponsorships, promos] = await Promise.all([
+  const [frames, softlens, blogPosts, mediaFiles, auditLogs, sponsorships, promos, overviewAnalytics] = await Promise.all([
     getFrames(),
     getSoftlens(),
     getBlogPosts(),
@@ -39,6 +41,7 @@ export default async function AdminDashboardOverview() {
     getAuditLogs({ limit: 10 }),
     getSponsorships(),
     getPromos(),
+    getOverviewAnalytics("7d"),
   ]);
 
   const totalSponsor = sponsorships.length;
@@ -313,6 +316,167 @@ export default async function AdminDashboardOverview() {
             <ArrowRight className="h-3.5 w-3.5 transform group-hover:translate-x-1 transition-transform" />
           </p>
         </Link>
+      </div>
+
+      {/* ═══ LIVE VISITOR ANALYTICS PREVIEW (Pusat Analisis Pengunjung) ═══ */}
+      <div className="rounded-3xl border border-isy-line bg-white p-5 sm:p-6 shadow-xs space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-isy-line pb-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-isy-mist text-isy-emerald border border-isy-line">
+              <BarChart3 className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="text-base sm:text-lg font-extrabold text-isy-emerald">
+                  Statistik Pengunjung &amp; Interaksi Website
+                </h3>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-bold text-emerald-800 border border-emerald-200">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping" />
+                  <span>{overviewAnalytics.activeVisitorsNow} Aktif</span>
+                </span>
+              </div>
+              <p className="text-xs text-isy-text-secondary mt-0.5">
+                First-party telemetry aman privasi • Tidak dicampur dengan audit log admin
+              </p>
+            </div>
+          </div>
+
+          <Link
+            href="/admin/analytics"
+            className="inline-flex items-center gap-2 rounded-xl bg-isy-emerald px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-isy-emerald-hover transition-all self-start sm:self-auto"
+          >
+            <span>Buka Modul Analytics Lengkap</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        {/* 4 Compact KPIs */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="rounded-2xl border border-isy-line bg-isy-mist/40 p-4">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-isy-text-secondary">
+              Active Visitors
+            </span>
+            <div className="mt-1 flex items-baseline gap-2">
+              <span className="text-2xl sm:text-3xl font-black text-isy-ink">
+                {overviewAnalytics.activeVisitorsNow}
+              </span>
+              <span className="text-[10px] font-bold text-emerald-600">Live 5 Min</span>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-isy-line bg-isy-mist/40 p-4">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-isy-text-secondary">
+              Visitors Today
+            </span>
+            <div className="mt-1 flex items-baseline gap-2">
+              <span className="text-2xl sm:text-3xl font-black text-isy-ink">
+                {overviewAnalytics.visitorsToday}
+              </span>
+              <span className="text-[10px] font-semibold text-isy-text-secondary">Sesi Unik</span>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-isy-line bg-isy-mist/40 p-4">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-isy-text-secondary">
+              Page Views Today
+            </span>
+            <div className="mt-1 flex items-baseline gap-2">
+              <span className="text-2xl sm:text-3xl font-black text-isy-ink">
+                {overviewAnalytics.pageviewsToday}
+              </span>
+              <span className="text-[10px] font-semibold text-isy-text-secondary">Halaman</span>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-isy-line bg-isy-mist/40 p-4">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-isy-text-secondary">
+              Clicks Today
+            </span>
+            <div className="mt-1 flex items-baseline gap-2">
+              <span className="text-2xl sm:text-3xl font-black text-isy-ink">
+                {overviewAnalytics.clicksToday}
+              </span>
+              <span className="text-[10px] font-semibold text-isy-text-secondary">Klik Elemen</span>
+            </div>
+          </div>
+        </div>
+
+        {/* 7-Day Traffic Mini Chart + 4 Summaries */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-1">
+          {/* Mini 7-Day Traffic SVG Bar Chart */}
+          <div className="rounded-2xl border border-isy-line/80 bg-white p-4 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-isy-ink">
+                Trafik 7 Hari Terakhir
+              </span>
+              <span className="text-[10px] font-bold text-isy-emerald">Views &amp; Visitors</span>
+            </div>
+
+            <div className="flex h-28 items-end justify-between gap-1.5 pt-4 pb-1">
+              {overviewAnalytics.sevenDaysTraffic.map((day, idx) => {
+                const max = Math.max(...overviewAnalytics.sevenDaysTraffic.map((d) => d.pageviews), 10);
+                const pct = Math.max(12, Math.round((day.pageviews / max) * 100));
+                return (
+                  <div key={idx} className="flex flex-1 flex-col items-center gap-1 group">
+                    <div
+                      style={{ height: `${pct}%` }}
+                      className="w-full rounded-t bg-isy-emerald group-hover:bg-isy-green-bright transition-colors"
+                      title={`${day.date}: ${day.pageviews} views, ${day.visitors} visitors`}
+                    />
+                    <span className="text-[9px] text-isy-text-secondary font-semibold">
+                      {day.date.slice(8)}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Top 3 Pages & Interactive Sessions Summary */}
+          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* Top 3 Popular Pages */}
+            <div className="rounded-2xl border border-isy-line/80 bg-isy-mist/30 p-4 space-y-2">
+              <div className="flex items-center justify-between text-xs font-bold text-isy-ink">
+                <span>Top 3 Halaman Populer</span>
+                <Link href="/admin/analytics/pages" className="text-isy-emerald hover:underline text-[11px]">
+                  Detail
+                </Link>
+              </div>
+              <div className="space-y-1.5">
+                {overviewAnalytics.topPagesSummary.map((p, idx) => (
+                  <div key={idx} className="flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 text-[11px] border border-isy-line/60">
+                    <span className="font-semibold text-isy-ink truncate max-w-[130px]">{p.name}</span>
+                    <span className="font-black text-isy-emerald shrink-0">{p.views} views</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Feature Usage Highlights */}
+            <div className="rounded-2xl border border-isy-line/80 bg-isy-mist/30 p-4 space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-bold text-isy-ink">
+                <span>Interaksi Fitur Unggulan</span>
+                <Link href="/admin/analytics" className="text-isy-emerald hover:underline text-[11px]">
+                  Semua
+                </Link>
+              </div>
+              <div className="space-y-1.5 text-xs">
+                <div className="flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 text-[11px] border border-isy-line/60">
+                  <span className="text-isy-text-secondary">AR Try-On Sessions</span>
+                  <span className="font-black text-isy-emerald">{overviewAnalytics.arSessionsSummary} Sesi</span>
+                </div>
+                <div className="flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 text-[11px] border border-isy-line/60">
+                  <span className="text-isy-text-secondary">Photobooth Sessions</span>
+                  <span className="font-black text-isy-emerald">{overviewAnalytics.photoboothSessionsSummary} Sesi</span>
+                </div>
+                <div className="flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 text-[11px] border border-isy-line/60">
+                  <span className="text-isy-text-secondary">Booking &amp; WA Leads</span>
+                  <span className="font-black text-isy-emerald">{overviewAnalytics.bookingInteractionsSummary} Aksi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Two Column Layout: Recent Content Updates & Audit Log */}

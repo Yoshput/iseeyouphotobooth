@@ -5,7 +5,7 @@ export const config = {
   matcher: [
     /*
      * Match all request paths except:
-     * 1. /api routes (handled directly)
+     * 1. /api routes (handled directly by API route handlers)
      * 2. /_next (Next.js internals, static files, image optimizer)
      * 3. Static files: favicon.ico, robots.txt, sitemap.xml, or files with extensions
      */
@@ -17,7 +17,7 @@ export const config = {
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // 1. Determine hostname (normalized without port)
+  // 1. Determine normalized hostname
   const hostHeader =
     req.headers.get("x-forwarded-host") ||
     req.headers.get("host") ||
@@ -30,24 +30,78 @@ export function middleware(req: NextRequest) {
     hostname.startsWith("promo.") ||
     hostname === "promo.localhost";
 
-  // 2. Handle Promo Subdomain
-  if (isPromoSubdomain) {
-    // A. Disallow admin on promo subdomain; safely redirect to main domain
-    if (pathname.startsWith("/admin")) {
-      const mainDomain =
-        hostname === "promo.optikiseeyou.com"
-          ? "https://optikiseeyou.com"
-          : `http://${hostname.replace(/^promo\./, "") || "localhost"}:3000`;
-      return NextResponse.redirect(new URL(pathname, mainDomain));
+  const isAdminSubdomain =
+    hostname === "admin.optikiseeyou.com" ||
+    hostname.startsWith("admin.") ||
+    hostname === "admin.localhost";
+
+  // 2. Handle Admin Subdomain (admin.optikiseeyou.com)
+  if (isAdminSubdomain) {
+    // Pass through internal Next.js assets
+    if (pathname.startsWith("/_next")) {
+      return NextResponse.next();
     }
 
-    // B. Pass through APIs and Next.js internals
+    const sessionToken = req.cookies.get("isy_admin_session")?.value;
+    const isLoginPath =
+      pathname === "/login" ||
+      pathname === "/admin/login" ||
+      pathname.startsWith("/admin/login/");
+
+    // Check Authentication
+    if (!isLoginPath && (!sessionToken || sessionToken.trim() === "")) {
+      const loginUrl = new URL(
+        pathname.startsWith("/admin") ? "/admin/login" : "/login",
+        req.url
+      );
+      loginUrl.searchParams.set("notice", "unauthorized");
+      const redirectRes = NextResponse.redirect(loginUrl);
+      redirectRes.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+      return redirectRes;
+    }
+
+    // Determine target rewrite for App Router /admin hierarchy
+    let res: NextResponse;
+
+    if (pathname === "/") {
+      // admin.optikiseeyou.com/ -> internal rewrite to /admin
+      res = NextResponse.rewrite(new URL("/admin", req.url));
+    } else if (pathname === "/login") {
+      // admin.optikiseeyou.com/login -> rewrite to /admin/login
+      res = NextResponse.rewrite(new URL("/admin/login", req.url));
+    } else if (!pathname.startsWith("/admin")) {
+      // admin.optikiseeyou.com/analytics -> rewrite to /admin/analytics
+      res = NextResponse.rewrite(new URL(`/admin${pathname}`, req.url));
+    } else {
+      res = NextResponse.next();
+    }
+
+    // Attach Hardened Security Headers to ALL Admin Subdomain Responses
+    res.headers.set("X-Frame-Options", "DENY");
+    res.headers.set("X-Content-Type-Options", "nosniff");
+    res.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
+    res.headers.set("Permissions-Policy", "camera=(self), microphone=(), geolocation=()");
+    return res;
+  }
+
+  // 3. Handle Promo Subdomain
+  if (isPromoSubdomain) {
+    // Disallow admin on promo subdomain; safely redirect to admin subdomain
+    if (pathname.startsWith("/admin")) {
+      const adminTarget =
+        hostname === "promo.optikiseeyou.com"
+          ? "https://admin.optikiseeyou.com"
+          : `http://${hostname.replace(/^promo\./, "admin.") || "admin.localhost"}:3000`;
+      return NextResponse.redirect(new URL(pathname, adminTarget));
+    }
+
+    // Pass through APIs and Next.js internals
     if (pathname.startsWith("/api") || pathname.startsWith("/_next")) {
       return NextResponse.next();
     }
 
-    // C. Clean URL normalization on promo subdomain:
-    // If accessing /promo or /promo/slug on subdomain, normalize to / or /slug
+    // Clean URL normalization on promo subdomain
     if (pathname === "/promo") {
       return NextResponse.redirect(new URL("/", req.url), 307);
     }
@@ -56,14 +110,11 @@ export function middleware(req: NextRequest) {
       return NextResponse.redirect(new URL(`/${cleanSlug}`, req.url), 307);
     }
 
-    // D. Internal rewrites to Next.js /promo page handler
-    // promo.optikiseeyou.com/ -> rewrite to /promo
+    // Internal rewrites to Next.js /promo page handler
     if (pathname === "/") {
       return NextResponse.rewrite(new URL("/promo", req.url));
     }
 
-    // Rewrite /slug to /promo/slug (e.g. /promo-lensa-antifog-blueray, /promo-hari-guru, /undian-akhir-tahun)
-    // Ensure we don't rewrite if pathname is already /promo or begins with /promo/
     if (pathname !== "/promo" && !pathname.startsWith("/promo/")) {
       return NextResponse.rewrite(new URL(`/promo${pathname}`, req.url));
     }
@@ -71,7 +122,7 @@ export function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  // 3. Handle Main Domain: Redirect promo visits to the dedicated promo subdomain
+  // 4. Handle Main Domain: Redirect promo visits to dedicated promo subdomain
   if (!isPromoSubdomain && (pathname === "/promo" || pathname.startsWith("/promo/"))) {
     const isMainProduction =
       hostname === "optikiseeyou.com" ||
@@ -86,8 +137,18 @@ export function middleware(req: NextRequest) {
     }
   }
 
-  // 4. Handle Main Domain: Admin Route Protection
+  // 5. Handle Main Domain: Admin Route Handling
   if (pathname.startsWith("/admin")) {
+    const isMainProduction =
+      hostname === "optikiseeyou.com" ||
+      hostname === "www.optikiseeyou.com";
+
+    // If explicit subdomain enforcement is enabled in production, redirect /admin to admin.optikiseeyou.com
+    if (isMainProduction && process.env.ENFORCE_ADMIN_SUBDOMAIN === "true") {
+      const targetPath = pathname.replace(/^\/admin/, "") || "/";
+      return NextResponse.redirect(new URL(targetPath, "https://admin.optikiseeyou.com"), 307);
+    }
+
     // Allow login route
     if (pathname === "/admin/login" || pathname.startsWith("/admin/login/")) {
       return NextResponse.next();
@@ -107,6 +168,7 @@ export function middleware(req: NextRequest) {
     response.headers.set("X-Frame-Options", "DENY");
     response.headers.set("X-Content-Type-Options", "nosniff");
     response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
     return response;
   }
 

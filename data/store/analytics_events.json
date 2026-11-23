@@ -1,0 +1,23 @@
+[
+  {
+    "eventId": "test_ev_1795458938619",
+    "sessionId": "test_ses_1795458938619",
+    "visitorId": "test_vis_1795458938619",
+    "eventName": "page_view",
+    "pagePath": "/katalog",
+    "occurredAt": "2026-11-23T18:35:38.619Z"
+  },
+  {
+    "eventId": "test_click_1795458938621",
+    "sessionId": "test_ses_1795458938619",
+    "visitorId": "test_vis_1795458938619",
+    "eventName": "click",
+    "pagePath": "/try-on",
+    "elementId": "hero-cta-tryon",
+    "elementText": "Coba Sekarang",
+    "occurredAt": "2026-11-23T18:35:38.621Z",
+    "metadata": {
+      "device": "mobile"
+    }
+  }
+]

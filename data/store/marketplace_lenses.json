@@ -1,0 +1,107 @@
+[
+  {
+    "id": "lens-frame-only",
+    "name": "Frame Saja (Tanpa Lensa Tambahan)",
+    "type": "frame_only",
+    "description": "Kacamata dikirim dengan lensa dummy bawaan pabrik. Cocok jika Anda ingin memasang lensa sendiri di cabang.",
+    "price": 0,
+    "features": [
+      "Lensa dummy proteksi display",
+      "Lapisan anti gores standar",
+      "Siap pasang lensa di lab optik"
+    ],
+    "badge": "Paling Hemat",
+    "isActive": true,
+    "sortOrder": 1
+  },
+  {
+    "id": "lens-single-vision-crmc",
+    "name": "Lensa Single Vision Standar (CRMC)",
+    "type": "single_vision",
+    "description": "Lensa mika optik dengan lapisan anti radiasi elektromagnetik (EMI) dan perlindungan sinar UV standar.",
+    "price": 150000,
+    "features": [
+      "Untuk Minus, Plus, atau Silinder",
+      "Lapisan Anti Pantul (Multi-Coating)",
+      "Tahan Gores & Licin"
+    ],
+    "badge": "Favorit",
+    "isActive": true,
+    "sortOrder": 2
+  },
+  {
+    "id": "lens-blueray-protection",
+    "name": "Lensa Blueray Protection (Anti Radiasi Layar)",
+    "type": "blueray",
+    "description": "Lensa spesialis penyaring sinar biru (Blue Light Filter) berbahaya dari layar gadget, laptop, dan TV. Mata tidak mudah lelah.",
+    "price": 250000,
+    "features": [
+      "Filter Radiasi Sinar Biru 420nm",
+      "Mengurangi Mata Lelah & Kering",
+      "Lapisan Super Hidrofobik"
+    ],
+    "badge": "Rekomendasi Kerja",
+    "isActive": true,
+    "sortOrder": 3
+  },
+  {
+    "id": "lens-photochromic-transition",
+    "name": "Lensa Photochromic Transition",
+    "type": "photochromic",
+    "description": "Lensa adaptif yang otomatis berubah warna menjadi gelap saat terpapar sinar matahari UV di luar ruangan, dan kembali bening di dalam ruangan.",
+    "price": 300000,
+    "features": [
+      "Transisi Cepat Bening ke Gelap",
+      "100% Proteksi UV400",
+      "Solusi 2-in-1 Kacamata & Sunglasses"
+    ],
+    "badge": "Outdoor",
+    "isActive": true,
+    "sortOrder": 4
+  },
+  {
+    "id": "lens-bluechromic-2in1",
+    "name": "Lensa Bluechromic Ultimate (Blueray + Photochromic)",
+    "type": "blueray",
+    "description": "Kombinasi terlengkap: Perlindungan penuh radiasi sinar biru gadget sekaligus transisi otomatis gelap saat kena sinar matahari.",
+    "price": 450000,
+    "features": [
+      "Proteksi Ganda Blueray + UV400",
+      "Transisi Cepat & Gelap Pekat",
+      "Anti Radiasi Komputer & Panas Terik"
+    ],
+    "badge": "Best Seller",
+    "isActive": true,
+    "sortOrder": 5
+  },
+  {
+    "id": "lens-antifog-blueray",
+    "name": "Lensa Antifog Blueray (Bebas Embun)",
+    "type": "antifog",
+    "description": "Lapisan mutakhir anti kabur dan anti embun saat minum kopi panas atau memakai masker, dilengkapi proteksi Blueray.",
+    "price": 400000,
+    "features": [
+      "Bebas Embun Seketika",
+      "Filter Sinar Biru Monitor",
+      "Mudah Dibersihkan Tanpa Lap Khusus"
+    ],
+    "badge": "Promo Spesial",
+    "isActive": true,
+    "sortOrder": 6
+  },
+  {
+    "id": "lens-progressive",
+    "name": "Lensa Progresif / 2 Fokus (Jauh & Dekat)",
+    "type": "bifocal_progressive",
+    "description": "Lensa multifokal tanpa batas garis nyata, memberikan penglihatan jernih untuk jarak jauh, menengah, dan baca dekat.",
+    "price": 550000,
+    "features": [
+      "Tanpa Batas Garis Loncat",
+      "Koreksi Jauh & Baca Dekat (Presbiopia)",
+      "Penglihatan Alami & Nyaman"
+    ],
+    "badge": "Kenyamanan Total",
+    "isActive": true,
+    "sortOrder": 7
+  }
+]

@@ -2,37 +2,11 @@
  * lib/telemetry.ts
  *
  * Client-side Telemetry Dispatcher for Optik I See You.
- * Sends user actions to both the local /api/track endpoint (which writes to Cloudflare R2 per month)
- * and directly to iseeyou-marketing-intelligence.vercel.app for real-time dashboard updates.
+ * Connects directly to first-party collector (/api/analytics/collect),
+ * local R2 storage (/api/track), and IMI (iseeyou-marketing-intelligence.vercel.app).
  */
 
-function getVisitorId(): string {
-  if (typeof window === "undefined") return "server";
-  try {
-    let vid = localStorage.getItem("isy_vid");
-    if (!vid) {
-      vid = `usr-${Date.now()}-${Math.random().toString(36).substring(2, 8)}`;
-      localStorage.setItem("isy_vid", vid);
-    }
-    return vid;
-  } catch {
-    return "anon";
-  }
-}
-
-function getSessionId(): string {
-  if (typeof window === "undefined") return "server";
-  try {
-    let sid = sessionStorage.getItem("isy_sid");
-    if (!sid) {
-      sid = `ses-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
-      sessionStorage.setItem("isy_sid", sid);
-    }
-    return sid;
-  } catch {
-    return "anon";
-  }
-}
+import { sendAnalyticsEvent, getOrCreateVisitorId, getOrCreateSessionId } from "@/lib/analytics/tracker";
 
 function detectChannel(): string {
   if (typeof window === "undefined") return "direct";
@@ -56,96 +30,152 @@ export async function trackAntrianBooking(data: {
   bookingDate?: string;
   bookingTime?: string;
 }): Promise<void> {
-  const payload = {
-    type: "antrian_booking",
-    sessionId: getSessionId(),
-    visitorId: getVisitorId(),
-    channel: detectChannel(),
-    ...data,
-  };
+  const visitorId = getOrCreateVisitorId();
+  const { sessionId } = getOrCreateSessionId();
 
+  // 1. Dispatch first-party analytics event
+  await sendAnalyticsEvent({
+    eventName: "antrian_booking",
+    pagePath: typeof window !== "undefined" ? window.location.pathname : "/cabang",
+    elementId: "form-antrian-submit",
+    metadata: {
+      branch: data.branch,
+      customerName: data.customerName,
+      bookingDate: data.bookingDate,
+      bookingTime: data.bookingTime,
+    },
+  });
+
+  // 2. Dispatch to /api/track (Cloudflare R2 partition)
   try {
-    // 1. Post to local photobooth API (which saves to Cloudflare R2 antrian/YYYY-MM/)
     fetch("/api/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      keepalive: true,
-    }).catch(() => {});
-
-    // 2. Direct ping to IMI for instant dashboard update
-    fetch("https://iseeyou-marketing-intelligence.vercel.app/api/track-event", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        eventType: "antrian_booking",
-        branch: data.branch,
-        sourceUrl: typeof window !== "undefined" ? window.location.href : "https://optikiseeyou.com",
-        device: "mobile",
-        customerName: data.customerName,
+        type: "antrian_booking",
+        sessionId,
+        visitorId,
+        channel: detectChannel(),
+        ...data,
       }),
       keepalive: true,
     }).catch(() => {});
-  } catch {
-    // Graceful fallback
-  }
+  } catch {}
 }
 
 /**
  * Track Virtual Try-On frame trial or session start
  */
-export async function trackTryOn(frameName?: string, faceShape?: string): Promise<void> {
-  const payload = {
-    type: "tryon_session",
-    sessionId: getSessionId(),
-    visitorId: getVisitorId(),
-    channel: detectChannel(),
-    frameName: frameName || "Model Standar",
-    faceShape: faceShape || "normal",
-  };
+export async function trackTryOn(frameId?: string, frameName?: string, faceShape?: string): Promise<void> {
+  const visitorId = getOrCreateVisitorId();
+  const { sessionId } = getOrCreateSessionId();
 
+  // 1. Dispatch first-party analytics event
+  await sendAnalyticsEvent({
+    eventName: "tryon_frame_selected",
+    pagePath: "/try-on",
+    elementId: `frame-${frameId || "selected"}`,
+    metadata: {
+      frameId,
+      frameName: frameName || "Model Standar",
+      faceShape: faceShape || "normal",
+    },
+  });
+
+  // 2. Dispatch to /api/track
   try {
     fetch("/api/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        type: "tryon_session",
+        sessionId,
+        visitorId,
+        channel: detectChannel(),
+        frameId,
+        frameName: frameName || "Model Standar",
+        faceShape: faceShape || "normal",
+      }),
       keepalive: true,
     }).catch(() => {});
-  } catch {
-    // Graceful fallback
-  }
+  } catch {}
+}
+
+/**
+ * Track specific AR Try-On funnel stages
+ */
+export async function trackArStage(
+  stage:
+    | "start"
+    | "camera_granted"
+    | "camera_denied"
+    | "camera_ready"
+    | "frame_selected"
+    | "completed"
+    | "failed"
+    | "inquiry",
+  metadata?: Record<string, unknown>
+): Promise<void> {
+  const eventName = `tryon_${stage}`;
+  await sendAnalyticsEvent({
+    eventName,
+    pagePath: "/try-on",
+    metadata,
+  });
 }
 
 /**
  * Track photo download or social share
  */
 export async function trackPhotoShare(photoId?: string): Promise<void> {
-  const payload = {
-    type: "photo_share",
-    sessionId: getSessionId(),
-    visitorId: getVisitorId(),
-    photoId,
-  };
+  const visitorId = getOrCreateVisitorId();
+  const { sessionId } = getOrCreateSessionId();
 
+  // 1. First-party event
+  await sendAnalyticsEvent({
+    eventName: "photo_download",
+    pagePath: "/photobooth",
+    elementId: "btn-download-photo",
+    metadata: { photoId },
+  });
+
+  // 2. Telemetry to /api/track
   try {
     fetch("/api/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      keepalive: true,
-    }).catch(() => {});
-
-    fetch("https://iseeyou-marketing-intelligence.vercel.app/api/track-event", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        eventType: "photobooth_share",
-        sourceUrl: typeof window !== "undefined" ? window.location.href : "https://optikiseeyou.com",
-        device: "mobile",
+        type: "photo_share",
+        sessionId,
+        visitorId,
+        photoId,
       }),
       keepalive: true,
     }).catch(() => {});
-  } catch {
-    // Graceful fallback
-  }
+  } catch {}
+}
+
+/**
+ * Track specific Photobooth funnel stages
+ */
+export async function trackPhotoboothStage(
+  stage:
+    | "start"
+    | "camera_ready"
+    | "capture"
+    | "composite_ready"
+    | "upload_completed"
+    | "qr_generated"
+    | "download"
+    | "print"
+    | "completed"
+    | "failed",
+  metadata?: Record<string, unknown>
+): Promise<void> {
+  const eventName = `photo_${stage}`;
+  await sendAnalyticsEvent({
+    eventName,
+    pagePath: "/photobooth",
+    metadata,
+  });
 }

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .brand-deep { fill: #124734; }
+      .brand-bright { fill: #2FA84F; }
+      .text-dark { fill: #183C30; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+      .text-sub { fill: #626C65; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+      .border-box { stroke: #E3E7DF; stroke-width: 2; fill: #FFFFFF; }
+    </style>
+  </defs>
+
+  <!-- Background Card -->
+  <rect width="600" height="800" rx="24" fill="#FAF6EC"/>
+  <rect x="20" y="20" width="560" height="760" rx="20" class="border-box"/>
+
+  <!-- Top Banner: QRIS Header -->
+  <g transform="translate(40, 45)">
+    <!-- QRIS Text Logo -->
+    <text x="260" y="45" text-anchor="middle" font-size="34" font-weight="900" letter-spacing="4" fill="#C5221F" font-family="'Plus Jakarta Sans', Arial, sans-serif">QRIS</text>
+    <text x="260" y="70" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="2" fill="#5F6368" font-family="'Plus Jakarta Sans', sans-serif">STANDAR PEMBAYARAN NASIONAL</text>
+  </g>
+
+  <!-- Merchant Info Container -->
+  <rect x="50" y="140" width="500" height="85" rx="14" fill="#F3F8F4" stroke="#E3E7DF" stroke-width="1.5"/>
+  <text x="300" y="175" text-anchor="middle" class="text-dark" font-size="20" font-weight="800" letter-spacing="0.5">OPTIK I SEE YOU</text>
+  <text x="300" y="200" text-anchor="middle" class="text-sub" font-size="12" font-weight="600">NMID : ID1020261123001 | A01</text>
+  <text x="300" y="215" text-anchor="middle" class="brand-bright" font-size="10.5" font-weight="700">PURWOKERTO • PURBALINGGA • WONOSOBO • CILACAP</text>
+
+  <!-- QR Code Frame -->
+  <rect x="100" y="245" width="400" height="400" rx="16" fill="#FFFFFF" stroke="#124734" stroke-width="3"/>
+
+  <!-- QR Code Simulation Matrix -->
+  <!-- Top-Left Finder Pattern -->
+  <rect x="130" y="275" width="80" height="80" rx="10" fill="#124734"/>
+  <rect x="145" y="290" width="50" height="50" rx="6" fill="#FFFFFF"/>
+  <rect x="157" y="302" width="26" height="26" rx="3" fill="#124734"/>
+
+  <!-- Top-Right Finder Pattern -->
+  <rect x="390" y="275" width="80" height="80" rx="10" fill="#124734"/>
+  <rect x="405" y="290" width="50" height="50" rx="6" fill="#FFFFFF"/>
+  <rect x="417" y="302" width="26" height="26" rx="3" fill="#124734"/>
+
+  <!-- Bottom-Left Finder Pattern -->
+  <rect x="130" y="535" width="80" height="80" rx="10" fill="#124734"/>
+  <rect x="145" y="550" width="50" height="50" rx="6" fill="#FFFFFF"/>
+  <rect x="157" y="562" width="26" height="26" rx="3" fill="#124734"/>
+
+  <!-- Simulated QR Data Blocks -->
+  <g fill="#183C30">
+    <!-- Row Patterns -->
+    <rect x="235" y="275" width="16" height="16" rx="3"/>
+    <rect x="270" y="275" width="30" height="16" rx="3"/>
+    <rect x="320" y="275" width="16" height="30" rx="3"/>
+    <rect x="350" y="275" width="20" height="16" rx="3"/>
+
+    <rect x="235" y="310" width="40" height="16" rx="3"/>
+    <rect x="290" y="310" width="16" height="16" rx="3"/>
+    <rect x="350" y="310" width="16" height="30" rx="3"/>
+
+    <rect x="130" y="380" width="30" height="16" rx="3"/>
+    <rect x="180" y="380" width="16" height="30" rx="3"/>
+    <rect x="220" y="360" width="20" height="20" rx="3"/>
+    <rect x="260" y="360" width="40" height="16" rx="3"/>
+    <rect x="320" y="360" width="16" height="16" rx="3"/>
+    <rect x="380" y="370" width="30" height="16" rx="3"/>
+    <rect x="430" y="380" width="40" height="16" rx="3"/>
+
+    <rect x="130" y="430" width="16" height="40" rx="3"/>
+    <rect x="170" y="440" width="30" height="16" rx="3"/>
+    <rect x="380" y="420" width="20" height="40" rx="3"/>
+    <rect x="430" y="430" width="20" height="20" rx="3"/>
+
+    <rect x="235" y="450" width="16" height="30" rx="3"/>
+    <rect x="270" y="460" width="30" height="16" rx="3"/>
+    <rect x="320" y="450" width="40" height="16" rx="3"/>
+    <rect x="350" y="490" width="20" height="20" rx="3"/>
+
+    <rect x="235" y="535" width="30" height="16" rx="3"/>
+    <rect x="280" y="535" width="16" height="30" rx="3"/>
+    <rect x="320" y="550" width="30" height="16" rx="3"/>
+    <rect x="380" y="535" width="16" height="16" rx="3"/>
+    <rect x="420" y="535" width="40" height="16" rx="3"/>
+
+    <rect x="235" y="585" width="40" height="16" rx="3"/>
+    <rect x="300" y="585" width="16" height="30" rx="3"/>
+    <rect x="340" y="585" width="30" height="16" rx="3"/>
+    <rect x="400" y="575" width="16" height="30" rx="3"/>
+    <rect x="440" y="585" width="30" height="16" rx="3"/>
+  </g>
+
+  <!-- Center QR Brand Badge -->
+  <circle cx="300" cy="445" r="34" fill="#FFFFFF" stroke="#124734" stroke-width="3"/>
+  <circle cx="300" cy="445" r="28" fill="#124734"/>
+  <text x="300" y="442" text-anchor="middle" font-size="9" font-weight="700" fill="#86EFAC" font-family="'Plus Jakarta Sans', sans-serif">OPTIK</text>
+  <text x="300" y="455" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif">I SEE YOU</text>
+
+  <!-- Bottom Instructions -->
+  <text x="300" y="675" text-anchor="middle" class="text-dark" font-size="14" font-weight="800">
+    SATU QRIS UNTUK SEMUA PEMBAYARAN
+  </text>
+  <text x="300" y="698" text-anchor="middle" class="text-sub" font-size="11.5" font-weight="500">
+    M-Banking BCA, Mandiri, BRI, BNI • GoPay, OVO, Dana, ShopeePay
+  </text>
+
+  <!-- Security Footer Badge -->
+  <g transform="translate(160, 720)">
+    <rect width="280" height="32" rx="16" fill="#F3F8F4" stroke="#E3E7DF"/>
+    <circle cx="20" cy="16" r="6" fill="#2FA84F"/>
+    <text x="145" y="21" text-anchor="middle" class="brand-deep" font-size="11" font-weight="700">Verifikasi Resmi Bank Indonesia &amp; ASPI</text>
+  </g>
+</svg>

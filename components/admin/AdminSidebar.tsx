@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import {
   LayoutDashboard,
+  BarChart3,
   Glasses,
   Eye,
   BookOpen,
@@ -17,6 +18,10 @@ import {
   ExternalLink,
   X,
   Megaphone,
+  ShoppingBag,
+  Boxes,
+  Layers,
+  Sliders,
 } from "lucide-react";
 
 interface AdminSidebarProps {
@@ -32,9 +37,45 @@ export default function AdminSidebar({
 }: AdminSidebarProps) {
   const pathname = usePathname();
 
+  // Marketplace Navigation Group
+  const marketplaceNavigation = [
+    {
+      name: "Overview Marketplace",
+      href: "/admin/marketplace",
+      icon: ShoppingBag,
+      exact: true,
+      tourId: "sidebar-marketplace-overview",
+    },
+    {
+      name: "Produk & Varian",
+      href: "/admin/marketplace/produk",
+      icon: Layers,
+      tourId: "sidebar-marketplace-products",
+    },
+    {
+      name: "Inventori & Stok",
+      href: "/admin/marketplace/inventori",
+      icon: Boxes,
+      tourId: "sidebar-marketplace-inventory",
+    },
+    {
+      name: "Paket Lensa Resep",
+      href: "/admin/marketplace/lensa",
+      icon: Eye,
+      tourId: "sidebar-marketplace-lenses",
+    },
+    {
+      name: "Pengaturan Toko",
+      href: "/admin/marketplace/pengaturan",
+      icon: Sliders,
+      tourId: "sidebar-marketplace-settings",
+    },
+  ];
+
+  // Core CMS Navigation Group
   const navigation = [
     {
-      name: "Dashboard",
+      name: "Dashboard CMS",
       href: "/admin",
       icon: LayoutDashboard,
       exact: true,
@@ -158,43 +199,95 @@ export default function AdminSidebar({
         </div>
 
         {/* Navigation Items */}
-        <div className="flex-1 overflow-y-auto px-4 py-5 admin-scrollbar">
-          <div className="mb-3 px-3 text-[11px] font-bold uppercase tracking-wider text-isy-text-secondary/70">
-            Navigasi Utama
-          </div>
-          <nav className="space-y-1">
-            {navigation.map((item) => {
-              const active = isActive(item);
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  data-tour={item.tourId}
-                  onClick={() => {
-                    if (window.innerWidth < 1024) onClose();
-                  }}
-                  className={`group flex items-center gap-3.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
-                    active
-                      ? "bg-isy-emerald text-white shadow-xs"
-                      : "text-isy-text-primary hover:bg-isy-mist hover:text-isy-emerald"
-                  }`}
-                >
-                  <Icon
-                    className={`h-5 w-5 transition-transform duration-200 ${
-                      active ? "text-white scale-105" : "text-isy-text-secondary group-hover:text-isy-emerald group-hover:scale-105"
+        <div className="flex-1 overflow-y-auto px-4 py-5 admin-scrollbar space-y-6">
+          {/* Marketplace Group */}
+          <div>
+            <div className="mb-2 px-3 flex items-center justify-between">
+              <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-isy-emerald">
+                I See You Marketplace
+              </span>
+              <span className="rounded bg-emerald-100 px-1.5 py-0.2 text-[9px] font-extrabold text-emerald-800">
+                Toko
+              </span>
+            </div>
+            <nav className="space-y-1">
+              {marketplaceNavigation.map((item) => {
+                const active = isActive(item);
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    data-tour={item.tourId}
+                    onClick={() => {
+                      if (window.innerWidth < 1024) onClose();
+                    }}
+                    className={`group flex items-center gap-3.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
+                      active
+                        ? "bg-isy-emerald text-white shadow-xs"
+                        : "text-isy-text-primary hover:bg-isy-mist hover:text-isy-emerald"
                     }`}
-                  />
-                  <span className="truncate">{item.name}</span>
-                  {active && (
-                    <span className="ml-auto flex h-2 w-2 items-center justify-center">
-                      <span className="h-1.5 w-1.5 rounded-full bg-isy-green-bright shadow-[0_0_8px_#2FA84F]" />
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
+                  >
+                    <Icon
+                      className={`h-4.5 w-4.5 shrink-0 transition-transform duration-200 ${
+                        active
+                          ? "text-white scale-105"
+                          : "text-isy-text-secondary group-hover:text-isy-emerald group-hover:scale-105"
+                      }`}
+                    />
+                    <span className="truncate">{item.name}</span>
+                    {active && (
+                      <span className="ml-auto flex h-2 w-2 items-center justify-center">
+                        <span className="h-1.5 w-1.5 rounded-full bg-isy-green-bright shadow-[0_0_8px_#2FA84F]" />
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Core CMS Group */}
+          <div className="border-t border-isy-line/80 pt-4">
+            <div className="mb-2 px-3 text-[10.5px] font-bold uppercase tracking-wider text-isy-text-secondary/70">
+              Konten &amp; CMS Utama
+            </div>
+            <nav className="space-y-1">
+              {navigation.map((item) => {
+                const active = isActive(item);
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    data-tour={item.tourId}
+                    onClick={() => {
+                      if (window.innerWidth < 1024) onClose();
+                    }}
+                    className={`group flex items-center gap-3.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all ${
+                      active
+                        ? "bg-isy-emerald text-white shadow-xs"
+                        : "text-isy-text-primary hover:bg-isy-mist hover:text-isy-emerald"
+                    }`}
+                  >
+                    <Icon
+                      className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                        active
+                          ? "text-white scale-105"
+                          : "text-isy-text-secondary group-hover:text-isy-emerald group-hover:scale-105"
+                      }`}
+                    />
+                    <span className="truncate">{item.name}</span>
+                    {active && (
+                      <span className="ml-auto flex h-2 w-2 items-center justify-center">
+                        <span className="h-1.5 w-1.5 rounded-full bg-isy-green-bright shadow-[0_0_8px_#2FA84F]" />
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
         </div>
 
         {/* Footer Shortcut to Public Site */}

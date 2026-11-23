@@ -1,0 +1,16 @@
+[
+  {
+    "sessionId": "test_ses_1795458938619",
+    "visitorId": "test_vis_1795458938619",
+    "startedAt": "2026-11-23T18:35:38.620Z",
+    "lastHeartbeatAt": "2026-11-23T18:35:38.620Z",
+    "activeSeconds": 30,
+    "durationSeconds": 30,
+    "pageviewsCount": 1,
+    "entryPage": "/katalog",
+    "exitPage": "/katalog",
+    "trafficSource": "direct",
+    "deviceType": "mobile",
+    "isBounce": true
+  }
+]

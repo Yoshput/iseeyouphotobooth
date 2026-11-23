@@ -1,200 +1,442 @@
-# Project: I See You AR Photobooth
+# IMPORTANT: MERGE WITH THE EXISTING REPOSITORY AGENT FILE
 
-## Context
-Web photobooth dengan AR try-on kacamata untuk Optik I See You Purwokerto.
-Target selesai akhir Agustus 2026. Client-side only, no backend AI server.
+This document contains the Marketplace-specific operating rules. The
+repository already has an `AGENT.md` with Photobooth/AR-specific
+architecture and device constraints. **Do not blindly overwrite that
+existing file.** Merge these Marketplace rules into the existing root
+`AGENT.md`, preserving all existing Photobooth, AR, MediaPipe,
+`videoCover.ts`, and kiosk-specific instructions. Keep `PRD.md` as the
+Marketplace product source of truth.
 
-## ARAHAN DESAIN — FINAL, JANGAN DEVIASI
-Tema: **putih/krem minimalist + hijau**, BUKAN dark/neon. Ada iterasi
-sebelumnya di Stitch yang keluar tema gelap — itu supersede, dibatalkan.
-Source of truth lengkap ada di `design.md` (baca dulu sebelum sentuh UI):
-- Background gradasi lembut putih → `isy-mist`, subtle, tetap terasa "putih bersih"
-- Warna brand: `isy-green-deep` (#1B4332, dari logo asli) untuk teks/judul,
-  `isy-green-bright` (#2FA84F) untuk CTA/badge/aksen
-- Logo asli ada di `public/brand-logo-green.png` — pakai ini, jangan generate logo baru
-- Signature element: ring hijau solid (bukan gradasi) di sekitar wajah saat
-  terdeteksi — lihat §4 design.md kenapa ring gradasi dibuang
+------------------------------------------------------------------------
 
-## Status
-Scaffold sudah ada dan berjalan: FaceTracker + GlassesRenderer +
-useFaceTracking (1 wajah, 1 kacamata, kalibrasi manual), sudah responsif
-(tablet/laptop/HP). Tema warna baru saja diganti ke light theme — cek
-`tailwind.config.ts` dan `app/photobooth/page.tsx` sudah diupdate, tapi
-masih scaffold kasar, BUKAN hasil final UI. Yang belum: UI final sesuai
-design.md secara detail, mode berdua/berempat belum di-test di device
-fisik, capture/share flow, frame overlay, GSAP transitions, ring
-scan-indicator hijau (§4 design.md) belum diimplementasi.
+# AGENT.md
 
-## Device Target
-Device utama: **tablet Samsung**, kiosk-style di event (portrait, di
-tripod/stand). Laptop Windows & HP itu skenario sekunder. Prioritas QA:
-tablet dulu, baru laptop & HP.
+# I SEE YOU MARKETPLACE --- IMPLEMENTATION RULES FOR CODING AGENTS
 
-Implementasi responsive:
-- `useElementSize` (ResizeObserver) — viewport & canvas Three.js mengikuti
-  ukuran container beneran.
-- `lib/videoCover.ts` — WAJIB dipahami sebelum ubah logic positioning.
-  Video kamera (native resolution beda-beda per device) ditampilkan pakai
-  `object-cover`; semua landmark position dikoreksi lewat cover-transform
-  ini supaya kacamata tetap nempel akurat lintas device. Jangan
-  dihapus/dilewati.
-- `app/photobooth/page.tsx` — full-bleed di tablet & HP, card ter-center
-  dengan aspect ratio tetap di layar lebar (laptop).
-- Viewport di-lock zoom (`layout.tsx`) karena ini kiosk, bukan web biasa.
+This file is the operational instruction set for Antigravity and other
+coding agents working in this repository.
 
-## Stack
-- Next.js 15 App Router + TypeScript
-- @mediapipe/tasks-vision (Face Landmarker, GPU delegate, VIDEO mode)
-- Three.js untuk render overlay kacamata (orthographic camera, plane per wajah)
-- GSAP untuk animasi UI
-- Tailwind untuk styling (token warna sudah di `tailwind.config.ts`, ikuti itu — jangan hardcode hex baru di komponen)
+**Source of truth:** Read `PRD.md` before implementing Marketplace work.
+The PRD defines approved business scope and acceptance criteria. This
+file defines how the coding agent must work.
 
-## Struktur folder
-/app
-  /photobooth        -> halaman utama kamera + AR
-/components
-  /ar                 -> FaceTracker.tsx, GlassesRenderer.tsx (arsitekturnya sudah final, jangan rombak tanpa alasan kuat)
-  /ui                 -> ModeSelector, Countdown, FrameOverlay, ShutterButton (BELUM ADA — next task)
-/lib
-  /mediapipe.ts, /landmarks.ts, /videoCover.ts -> logic computer vision, sudah final
-/public
-  /brand-logo-green.png -> logo resmi, pakai ini
-  /glasses/           -> aset PNG transparan + manifest.json
-  /frames/            -> aset bingkai — BELUM ADA ISINYA
+## 1. Project Context
 
-## Coding rules
-- Semua computer vision logic dipisah dari komponen UI React (pola
-  useFaceTracking + GlassesRenderer.updateFromResult sudah final)
-- JANGAN setState per-frame di komponen React
-- Kalibrasi fitWidthRatio manual per asset kacamata, dicatat di manifest.json
-- Mobile-first tapi tablet-first secara device priority (lihat Device Target)
-- Semua warna dari token Tailwind di `tailwind.config.ts`, bukan hex inline
+Repository: https://github.com/Yoshput/iseeyouphotobooth
 
-## Jangan lakukan
-- Jangan pakai tema gelap/neon — sudah final dibatalkan, lihat §ARAHAN DESAIN
-- Jangan pakai ring gradasi pink-oranye-ungu di mana pun
-- Jangan kirim frame video ke server manapun (privasi wajah, semua proses lokal)
-- Jangan pakai library face-tracking berbayar (Banuba dkk) — MediaPipe cukup
-- Jangan reset arsitektur FaceTracker/GlassesRenderer/videoCover yang sudah ada
+Public website: https://optikiseeyou.com
 
-## UPDATE — Review Pass (Agustus 2026)
+Preferred admin hostname: https://admin.optikiseeyou.com
 
-### Bug diperbaiki
-- **AR kacamata meleset dari wajah**: root cause bukan di math posisi (itu
-  udah benar), tapi di ASSET: PNG kacamata cuma di-crop longgar (banyak
-  padding transparan, tidak konsisten antar file) DAN kode pakai aspect
-  ratio hardcode `0.42` yang nggak cocok sama satupun asset asli (asli
-  ~0.33-0.37). Sudah diperbaiki:
-  1. Semua PNG di `public/glasses/` di-crop ketat ke bounding box konten
-     (sudah dijalankan di project ini, lihat commit history / cek ukuran file)
-  2. `GlassesRenderer.tsx` sekarang BACA aspect ratio asli dari texture yang
-     ke-load, bukan angka hardcode — kalau ke depannya ada asset baru masuk
-     dengan proporsi beda, otomatis menyesuaikan, TIDAK PERLU ubah kode lagi
-  3. `fitWidthRatio` di `manifest.json` dikalibrasi ulang ke ~1.4-1.5
-     (sebelumnya 1.6-2.0, kegedean)
-  - **PENTING**: kalau nambah asset kacamata baru, WAJIB crop rapat ke tepi
-    konten (hilangkan padding transparan berlebih) sebelum dipakai — kalau
-    tidak, kalibrasi `fitWidthRatio` jadi nggak konsisten lagi.
+The existing project contains an Optik I See You website with CMS, frame
+catalog, softlens catalog, AR Try-On, Photobooth, blog/content,
+promotions, media, and related modules.
 
-### Flow baru: 2 mode setelah "Mulai"
-- `/start` — halaman pilih mode baru (AR Try-On vs Photobooth Biasa)
-- `/photobooth?ai=1` → mode AR penuh (existing flow)
-- `/photobooth?ai=0` → mode tanpa AR sama sekali: glasses overlay, AI
-  toggle, badge rekomendasi, dan strip pilihan kacamata semua disembunyikan
-  (lihat state `arEnabled` di `app/photobooth/page.tsx`) — HANYA countdown +
-  layout + capture yang tampil.
+Marketplace is an additive feature. Do not rebuild the website from
+scratch.
 
-### Landing page (app/page.tsx)
-- Semua emoji dihapus dari seluruh project (bukan cuma landing) untuk
-  tampilan lebih simple/elegant
-- Section badge trust ("Gratis & No Login" dll) dihapus
-- CTA sekarang ke `/start`, bukan langsung `/photobooth`
-- Section baru: **4 Cabang** — carousel auto-slide 3 detik, swipeable,
-  title-only per slide (nama + kota), klik → modal detail (alamat lengkap,
-  jam, embed peta, tombol "Buka Rute" ke Google Maps). Komponennya di
-  `components/ui/BranchCarousel.tsx`, data di `lib/branches.ts`
-  (koordinat 4 cabang sudah diisi dari data toko).
+## 2. Fixed Business Decisions
 
-### Rekomendasi 10+ frame berbasis bentuk wajah
-- `lib/faceShape.ts` sekarang punya 6 kategori (Oval, Round, Square, Heart,
-  Diamond, Oblong — standar industri optik) dan fungsi baru
-  `rankGlassesForShape(shape, catalog, topN)` yang me-ranking SEMUA item
-  katalog (bukan cuma 1 rekomendasi fixed seperti sebelumnya).
-- **BELUM di-wire ke UI** — fungsinya sudah siap pakai, tapi katalog masih
-  cuma 5 model kacamata (+ "Tanpa Kacamata"). Fungsi ranking ini nggak ada
-  cap keras di angka manapun; begitu katalog diisi 10+ model kacamata asli
-  dengan tag `recommendedFor` yang benar, tinggal panggil
-  `rankGlassesForShape(faceResult.shape, manifest, 12)` buat dapat daftar
-  urut 12 rekomendasi teratas, lalu render sebagai list/carousel di panel
-  hasil scan. Ini next task, bukan sudah selesai.
+These decisions are final unless the owner explicitly changes them:
 
-### CS WhatsApp setelah try-on
-- Tombol "Tanya Stok ke CS" muncul di layar hasil foto KALAU mode AR aktif
-  dan ada kacamata yang dicoba. Nomor & template pesan ada di
-  `lib/branches.ts` (`csWhatsappUrl`) — satu sumber, jangan hardcode nomor
-  WA di komponen manapun.
+-   Payment: static QRIS.
+-   Payment verification: manual by authorized CS.
+-   Shipping: hybrid, manual first and API-ready.
+-   Customer account: guest checkout, no mandatory customer
+    registration.
+-   Product scope: eyeglasses frames and frames with prescription
+    lenses.
+-   Softlens: preserve existing website and CMS functionality; exclude
+    from Marketplace checkout in release 1.
+-   Marketplace CS WhatsApp initial value: `+62 821-4601-328`.
+-   Admin hostname target: `admin.optikiseeyou.com`, subject to
+    DNS/hosting audit.
 
+Do not implement dynamic QRIS, payment gateway, mandatory customer
+login, or softlens checkout unless the owner explicitly approves a scope
+change.
 
-### YANG MASIH PERLU DARI TOKO (nggak bisa saya buatkan)
-- Foto depan & dalam toko untuk 4 cabang (taruh di `public/branches/<id>-depan.jpg`
-  dan `<id>-dalam.jpg`, lalu sambungkan ke placeholder di `BranchCarousel.tsx`)
-- 10+ PNG kacamata asli (transparan, crop rapat) kalau mau fitur rekomendasi
-  bentuk wajah benar-benar terasa "banyak pilihan" — sistemnya sudah siap,
-  tinggal asetnya
-- Konfirmasi source foto katalog (`public/catalog-glasses.jpg`) itu placeholder
-  atau final
+## 3. Mandatory Pre-Work
 
----
+Before changing files: 1. Read this `AGENT.md`. 2. Read `PRD.md`. 3.
+Read existing `design.md`. 4. Read README and package scripts. 5.
+Inspect current branch and working tree. 6. Inspect relevant app routes
+and components. 7. Inspect Supabase migrations and live schema only
+through authorized access. 8. Inspect existing CMS authentication and
+role model. 9. Inspect existing frame catalog and media library. 10.
+Inspect `middleware.ts`, every admin Server Action, Route Handler, API
+endpoint, and storage policy. 11. Identify dependencies and regression
+risks. 12. Write a short implementation plan.
 
-## UPDATE — Revisi Alur Finalisasi Foto (14 Agustus 2026)
+Do not overwrite user changes or discard uncommitted work.
 
-**Scope:** Mode Photobooth Biasa (`?mode=photobooth`, `arEnabled=false`) saja. Mode AR Try-On tidak diubah sama sekali.
-**File diubah:** HANYA `app/photobooth/page.tsx`
+Do not make production database or DNS changes without explicit
+approval.
 
-### 1. Retake / Konfirmasi Setelah Tiap Foto (Termasuk Foto Terakhir)
+## 4. Existing Design Rules
 
-**Sebelum:** Foto terakhir begitu selesai langsung lompat ke compositing (setTimeout 400ms). Nol kesempatan review/retake. Overlay "between" hanya menampilkan teks progress dan tombol "Lanjut →" tanpa preview foto.
+Follow the current brand design source: - White: `#FFFFFF` - Mist:
+`#F3F8F4` - Deep green: `#1B4332` - Bright green: `#2FA84F` - Ink:
+`#16241C` - Line: `#E3ECE6`
 
-**Sesudah:**
-- `handleCountdownComplete` — branch foto terakhir (else) sekarang juga `setPhase("between")`, bukan langsung compositing.
-- `handleNextPhoto` — sekarang cek `photos.filter(Boolean).length >= layout.numPhotos`:
-  - Semua slot terisi → `setPhase("compositing")`
-  - Belum → `setPhase("countdown")`
-- Overlay `"between"` baru: **overlay penuh** (bukan hanya action bar bawah) — menampilkan preview foto yang baru diambil (`photos[currentSlot - 1]`) dengan badge nomor foto, tombol **Retake** (wired ke `handleRetakeSingleSlot(justTakenIdx)`) dan CTA **"Lanjut →"** / **"Selesai, Lanjut →"** (beda teks sesuai kondisi semua slot terisi).
-- Ikon retake per-slot di Preview Strip kanan tetap dipertahankan (jalur retake foto-foto sebelumnya).
+Use official logo assets from the repository. Do not generate a
+replacement logo.
 
-### 2. Pisahkan Kustomisasi dari Hasil Akhir + Fix QR Refresh
+Keep the light, clean, premium optical identity. Do not introduce
+dark/neon UI or excessive gradients.
 
-**Sebelum:** Setelah compositing, langsung masuk `"result"`. Semua ada di satu layar: chip Filter + Tema Frame + QR + Simpan + Cetak. Tiap tap chip → `compositeUrl` baru → useEffect upload terpicu → Cloudinary upload ulang + QR re-generate. Screenshot: "Mengunggah Foto…" muncul berkali-kali.
+Use existing Tailwind design tokens. Do not add random hardcoded colors
+to components.
 
-**Sesudah:**
-- Tambah `"customize"` ke `BoothPhase` union type.
-- Jalur non-AR compositing → `setPhase("customize")` (bukan langsung `"result"`).
-- **Layar Kustomisasi** (`phase === "customize"`): chip Filter Warna + chip Tema Frame + preview gambar/GIF. TANPA QR/Simpan/Cetak/Bagikan. Tombol baru **"Lanjut, Lihat Hasil →"** → `setPhase("result")`.
-- **Layar Hasil Akhir** (`phase === "result"`): preview gambar/GIF + QRBox + Simpan + Cetak + Bagikan + tombol **"Ubah Frame / Filter"** → kembali ke `setPhase("customize")`. Chip Filter/Tema Frame **tidak ada** di layar ini (harus lewat Ubah Frame/Filter dulu).
-- `useEffect` upload tidak diubah strukturnya — guard `phase !== "result"` otomatis memblokir upload saat kustomisasi.
-- **Skip-upload optimization:** `lastUploadedCompositeRef` (useRef) menyimpan `compositeUrl` terakhir yang sukses di-upload. `doUpload()` skip jika `compositeUrl === lastUploadedCompositeRef.current && uploadPhase === "done"` — cegah double upload saat bolak-balik Hasil ↔ Kustomisasi tanpa ganti apapun.
-- `doUpload` diubah ke `useCallback` (dependency: `phase, compositeUrl, gifUrl, uploadPhase`).
-- Animasi fade-in GSAP baris 420: `phase === "result"` → `phase === "result" || phase === "customize"`.
+Read `design.md` before UI changes.
 
-### TypeScript
-- Build: `tsc --noEmit` exit 0, zero errors.
+## 5. Preserve Existing Modules
 
----
+Never break or remove: - Main public website. - Existing frame
+catalog. - Existing softlens catalog. - AR Try-On. - Photobooth. - Blog
+and articles. - Promotions/campaigns. - Media Library. - Global content
+settings. - Sponsor proposal workflow. - Existing user/audit
+functionality.
 
-## UPDATE — Rilis Try-On 3D Asli (Agustus 2026)
+Prefer additive changes.
 
-**Scope:** Mode AR Try-On 3D (`components/ar/Glasses3DRenderer.tsx`, `lib/glasses3DGeometry.ts`).
-**Prinsip:** ADDITIVE ONLY. File 2D existing (`GlassesRenderer.tsx`, `landmarks.ts`, `videoCover.ts`, `mediapipe.ts`) tidak diubah logikanya sama sekali (nol regresi).
+The existing AR/Photobooth architecture has device-specific behavior. Do
+not alter FaceTracker, GlassesRenderer, `lib/videoCover.ts`, MediaPipe
+processing, or camera viewport behavior as part of Marketplace work
+unless a separate approved task requires it.
 
-### 1. Komponen & Fitur Baru
-- `components/ar/Glasses3DRenderer.tsx`: Renderer 3D dengan Three.js `PerspectiveCamera`, GLTF loader, dan dekomposisi matriks `facialTransformationMatrixes` MediaPipe (posisi, rotasi quaternion via `slerp`, dan skala fisik).
-- `lib/glasses3DGeometry.ts`: Generator geometri 3D kacamata prosedural instan dengan dimensi optik nyata (`frameWidthMm`, `bridgeMm`, `templeMm`), engsel logam, tangkai kacamata 3D ke belakang telinga, dan lensa optik fisik reflektif.
-- `components/ar/FaceTracker.tsx`: Menerima prop `renderMode: "2d" | "3d"` dan meneruskan konfigurasi 3D ke `Glasses3DRenderer`.
-- `app/photobooth/page.tsx`:
-  - Toggle chip **"Mode 3D"** di panel kontrol AR (muncul pada model yang memiliki konfigurasi `model3D`).
-  - Badge **"3D"** pada thumbnail kacamata di selector strip.
-  - Auto-fallback mulus ke 2D saat memilih model tanpa `model3D`.
-- `public/glasses/manifest.json`: Field opsional `model3D` ditambahkan untuk model hero (`square-frame`, `oval-pastel`, `round-frame`, `cateye-pastel`, `cateye-frame`, `clubmaster-frame`, `sunglasses-black`).
+Do not apply Photobooth's kiosk viewport zoom lock globally. Normal
+website and Marketplace pages must retain browser zoom and accessibility
+behavior.
 
+## 6. Responsive Quality Is Mandatory
 
+Marketplace customer experience is mobile-first. Admin must also be
+fully usable on mobile, tablet, laptop, and desktop.
+
+Required: - No horizontal overflow at supported widths. - No clipped
+buttons, fields, tables, or dialogs. - Touch targets should be
+comfortable, preferably at least 44×44 CSS px. - Do not rely on
+hover-only controls. - Forms must work with mobile keyboards. - Sticky
+controls must respect iOS safe areas. - Use `dvh`/`svh` appropriately
+with fallbacks. - File upload and preview must work on iOS Safari and
+Android. - Tables should transform into cards or a deliberate responsive
+layout on narrow screens. - Admin sidebar should become a drawer/compact
+navigation on phones. - Tablet layout should use adaptive navigation and
+columns. - Desktop should retain a professional sidebar/topbar and
+readable content width. - Preserve browser zoom on ordinary pages.
+
+Test at representative widths: 320--360, 375--390, 414--430, 600--768,
+820--1024, 1280, 1440+.
+
+Test real devices, not only DevTools: - iPhone Safari. - Android
+Chrome. - Samsung Internet. - iPad Safari. - Android tablet. - macOS
+Safari/Chrome. - Windows Chrome/Edge.
+
+A feature is not complete if it only works at desktop width.
+
+## 7. Admin Hostname and Security
+
+Target hostname: `admin.optikiseeyou.com`
+
+A subdomain is not sufficient security by itself.
+
+Before implementing hostname migration: - Confirm hosting provider. -
+Confirm DNS provider. - Confirm whether Cloudflare proxy/Access is
+available. - Confirm current deployment domains and environment
+variables. - Confirm Supabase auth redirect URLs and cookie behavior. -
+Document rollback.
+
+If Cloudflare Access is available and compatible: - Configure the admin
+hostname as a protected self-hosted application. - Allow only approved
+owner/staff identities or approved IdP groups. - Require MFA where
+supported. - Set appropriate session duration. - Keep app-level
+authentication and authorization.
+
+If Cloudflare Access is not available: - Implement equivalent
+application-level controls. - Do not assume Cloudflare is configured.
+
+### 7.1 Existing middleware finding to audit
+
+The public repository's current `middleware.ts` visibly checks whether
+`isy_admin_session` exists and is non-empty for `/admin` access. The
+visible middleware code does not itself prove token validity or role
+authorization. API routes are excluded from the general middleware
+matcher and must be protected inside their own handlers.
+
+This is an audit finding, not a conclusion that no other server-side
+validation exists.
+
+Mandatory: - Trace the complete login/session implementation. - Verify
+cookie/session cryptographically or through the trusted auth provider. -
+Validate user status and admin role server-side. - Enforce MFA assurance
+for privileged users. - Protect every Server Action and Route Handler
+independently. - Protect every API route independently. - Enforce
+Supabase RLS. - Protect private storage. - Do not rely on cookie
+presence, hidden UI, obscure URLs, or `robots.txt`.
+
+### 7.2 Authentication requirements
+
+-   No public admin registration.
+-   Admin accounts are provisioned by Super Admin.
+-   Unique account per staff member. No shared admin credentials.
+-   MFA required for Super Admin and Marketplace CS.
+-   Prefer TOTP authenticator MFA where supported.
+-   Enforce MFA on server/API/database, not only on login UI.
+-   Secure account recovery.
+-   Generic login errors.
+-   Rate limit login and recovery.
+-   Revoke sessions after account deactivation or role change.
+-   Reauthenticate for sensitive actions.
+-   Use secure, HttpOnly, appropriately SameSite cookies.
+-   Never store privileged tokens in localStorage.
+
+### 7.3 Authorization requirements
+
+Use deny-by-default and least privilege.
+
+Centralize checks in a server-only Data Access Layer or equivalent.
+
+Every sensitive operation must verify: - Valid session. - Active user. -
+Required role/permission. - Required MFA assurance. - Resource
+ownership/scope where relevant.
+
+UI visibility is not authorization.
+
+Marketplace CS must not manage Super Admin accounts, global security,
+QRIS configuration, or shipping secrets unless explicitly authorized.
+
+### 7.4 Data and API protection
+
+-   RLS on all relevant Supabase tables.
+-   Service role key server-only.
+-   Server-side price, stock, discount, and shipping validation.
+-   Private prescription/payment-proof buckets.
+-   Short-lived signed URLs.
+-   Rate limits for login, order tracking, and sensitive operations.
+-   Idempotent order creation and shipping webhooks.
+-   Audit log for privileged actions.
+-   No sensitive information in client logs or analytics.
+
+## 8. Marketplace Architecture Rules
+
+### 8.1 Product catalog
+
+Audit the existing frame catalog first.
+
+Reuse the existing source of truth if safe. Do not create duplicate
+frame records or IDs unnecessarily.
+
+Marketplace release 1: - Frames. - Frame-only. - Frame + prescription
+lens.
+
+Softlens remains outside Marketplace checkout but its existing module
+must continue working.
+
+### 8.2 Guest cart and checkout
+
+-   No customer registration/login.
+-   Cart can use localStorage for non-sensitive cart state only.
+-   Do not store prescriptions, addresses, payment evidence, or
+    sensitive data in localStorage.
+-   Server recalculates all prices and totals.
+-   Server validates stock and variants.
+-   Prevent duplicate order creation.
+-   Use a secure tracking token. Order code alone must not expose
+    private order data.
+
+### 8.3 Prescription
+
+-   Manual OD/OS fields: SPH, CYL, AXIS, optional ADD.
+-   PD supported according to business workflow.
+-   Upload JPG/JPEG/PNG/PDF.
+-   Private storage.
+-   Strict access control.
+-   No automatic medical interpretation.
+-   Do not log prescription values.
+-   Frame-only orders do not require prescription.
+-   Frame + lens orders require manual entry or uploaded prescription
+    before submission.
+
+### 8.4 Static QRIS
+
+-   Use the official store QRIS image.
+-   Do not create fake QRIS.
+-   Static QRIS requires customer to enter the displayed amount
+    manually.
+-   CS verifies the actual merchant/bank transaction.
+-   Screenshot alone does not prove settlement.
+-   Customer cannot mark payment as paid.
+-   Only authorized CS/Super Admin can change payment status.
+
+### 8.5 Shipping hybrid
+
+Manual shipping is the initial production mode.
+
+Create a provider abstraction so API integration can be added without
+rewriting checkout.
+
+Manual mode must work when API mode is disabled or unavailable.
+
+Do not hardcode a shipping provider or credentials.
+
+Do not claim API tracking is live before end-to-end tests.
+
+## 9. Admin UI Integration
+
+Preserve the current CMS shell and modules.
+
+Add a Marketplace navigation group: - Overview. - Products. -
+Categories. - Lens Options. - Inventory. - Orders. - Payments. -
+Shipments. - Frame Requests. - Customers. - Promotions. - Settings.
+
+Use existing product/media/user/audit systems where possible after
+audit.
+
+Admin dashboard numbers must use real database queries. Never ship
+hardcoded demo values as production metrics.
+
+On phones, use a drawer/compact navigation and card-based order lists.
+On desktop, retain the sidebar/topbar pattern.
+
+## 10. Database and Migration Rules
+
+Logical entities may include: - Products or existing frame catalog
+extension. - Categories. - Variants. - Inventory. - Lens options. -
+Orders. - Order items. - Customer/address snapshots. - Prescriptions. -
+Payments. - Shipments. - Frame requests. - Promotions. - Status logs. -
+Admin permissions if not already present. - Marketplace settings.
+
+These are logical requirements, not an instruction to blindly create
+every table.
+
+Before migration: - Inspect existing schema. - Check naming
+conventions. - Check duplicate entities. - Define foreign keys and
+constraints. - Define RLS. - Define indexes. - Define rollback. - Test
+on non-production environment first.
+
+Never run destructive production migrations without explicit approval
+and backup verification.
+
+## 11. Code Quality and Project Conventions
+
+-   Keep TypeScript types explicit.
+-   Use shared validation schemas.
+-   Separate server and client responsibilities.
+-   Keep secrets server-only.
+-   Avoid unnecessary dependencies.
+-   Reuse existing components.
+-   Follow current folder and naming conventions.
+-   Keep business logic out of presentational components.
+-   Use accessible semantic HTML.
+-   Avoid excessive client-side state.
+-   Do not put React state updates in high-frequency AR frame loops.
+-   Do not change unrelated modules.
+
+## 12. Required Implementation Workflow
+
+Work in phases.
+
+### Phase 0 --- Audit only
+
+-   Inspect repository, design, CMS, auth, middleware, API, Supabase,
+    DNS, hosting, and current responsive behavior.
+-   Produce findings and implementation plan.
+-   Do not change source code before approval.
+
+### Phase 1 --- Responsive storefront
+
+-   Marketplace navigation, homepage, catalog, filters, detail pages.
+-   Test mobile and desktop.
+
+### Phase 2 --- Admin catalog
+
+-   Product CRUD, variants, stock, lens options.
+-   Integrate existing frame source safely.
+
+### Phase 3 --- Cart and guest checkout
+
+-   Guest cart, address, shipping, lens choice, prescription.
+-   Server-side order creation.
+
+### Phase 4 --- Static QRIS
+
+-   QRIS settings, payment page, WhatsApp confirmation, manual
+    verification.
+
+### Phase 5 --- Shipping manual
+
+-   Courier, fee, service, tracking number, tracking page.
+
+### Phase 6 --- Admin operations
+
+-   Dashboard, orders, customers, frame requests, status history.
+
+### Phase 7 --- Admin security and hostname
+
+-   Dedicated hostname.
+-   Optional Cloudflare Access.
+-   MFA.
+-   Server-side auth/authorization.
+-   RLS and storage policies.
+-   API protection.
+-   Audit and session revocation.
+
+### Phase 8 --- Shipping API
+
+-   Only after provider selection and credentials.
+-   Manual fallback remains.
+
+### Phase 9 --- QA and launch
+
+-   Responsive real-device tests.
+-   Security tests.
+-   Regression tests.
+-   Privacy policy.
+-   Documentation.
+-   Rollback plan.
+
+## 13. Required Tests for Every Phase
+
+Run the repository's actual scripts after inspecting `package.json`. Do
+not assume a lint command exists or works.
+
+At minimum: - TypeScript check. - Lint if configured. - Production
+build. - Relevant unit/integration tests. - Manual browser tests. -
+Mobile/tablet tests. - Regression tests for affected existing modules.
+
+Report: - Files changed. - Database migrations. - Tests executed. - Test
+results. - Known limitations. - Remaining business inputs.
+
+Never claim a test passed if it was not run.
+
+## 14. Required Documentation
+
+Maintain: - `PRD.md` - `AGENT.md` - `docs/MARKETPLACE-ARCHITECTURE.md` -
+`docs/MARKETPLACE-DATABASE.md` - `docs/MARKETPLACE-SECURITY.md` -
+`docs/MARKETPLACE-RESPONSIVE-QA.md` -
+`docs/MARKETPLACE-ADMIN-GUIDE.md` - `docs/MARKETPLACE-SHIPPING.md` -
+`docs/MARKETPLACE-TESTING.md` - `docs/MARKETPLACE-DEPLOYMENT.md`
+
+Update this `AGENT.md` when the owner approves a permanent architecture
+or workflow change.
+
+## 15. Stop Conditions
+
+Stop and ask for owner approval before: - Replacing the existing CMS
+authentication system. - Changing production DNS. - Enabling Cloudflare
+Access in production. - Changing production Supabase policies. - Running
+destructive migrations. - Changing QRIS merchant data. - Activating a
+shipping provider. - Changing official product prices or stock. -
+Deleting or restructuring existing catalog records. - Removing existing
+website functionality.
+
+## 16. First Instruction
+
+Start with Phase 0 only.
+
+Audit the repository and production architecture as far as authorized
+access permits. Return a clear report and implementation plan. Do not
+edit code, database, DNS, or production configuration until the owner
+approves the audit and plan.

@@ -5,6 +5,8 @@ import PWAInstallPrompt from "@/components/ui/PWAInstallPrompt";
 import PWASplashScreen from "@/components/pwa/PWASplashScreen";
 import CookieConsentBanner from "@/components/ui/CookieConsentBanner";
 import TopProgressBar from "@/components/ui/TopProgressBar";
+import MarketplaceCartDrawer from "@/components/marketplace/MarketplaceCartDrawer";
+import AnalyticsTracker from "@/components/analytics/AnalyticsTracker";
 import "./globals.css";
 
 /**
@@ -478,6 +480,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         {/* Global Privacy & Cookie Consent Banner */}
         <CookieConsentBanner />
+
+        {/* Global Marketplace Shopping Cart Slide-Over */}
+        <MarketplaceCartDrawer />
+
+        {/* First-Party Privacy-Safe Telemetry & Heartbeat */}
+        <AnalyticsTracker />
       </body>
     </html>
   );

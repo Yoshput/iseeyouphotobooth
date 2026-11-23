@@ -31,9 +31,13 @@ export async function POST(req: Request) {
       message: "Logout berhasil.",
     });
 
+    const hostHeader = req.headers.get("host") || "";
+    const isOptikDomain = hostHeader.includes("optikiseeyou.com");
+    const domainAttribute = isOptikDomain ? "; Domain=.optikiseeyou.com" : "";
+
     response.headers.append(
       "Set-Cookie",
-      `${SESSION_COOKIE_NAME}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`
+      `${SESSION_COOKIE_NAME}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax${domainAttribute}`
     );
 
     return response;
