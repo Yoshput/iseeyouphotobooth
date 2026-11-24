@@ -190,12 +190,13 @@ export default function LandingPage() {
                 <span>MULAI TRY-ON / PHOTOBOOTH</span>
               </button>
 
-              {/* Second CTA: MARKETPLACE (Clean & Centered) */}
+              {/* Second CTA: MARKETPLACE ONLINE (with clean icon on the left) */}
               <Link
                 href="/marketplace"
-                className="w-full flex items-center justify-center rounded-2xl border-2 border-[#104735]/25 bg-white/95 backdrop-blur-md py-4 px-6 text-[13px] sm:text-[13.5px] font-black uppercase tracking-[0.12em] text-[#104735] shadow-md shadow-black/5 transition-all duration-200 hover:border-[#104735] hover:bg-[#FAF8F3] hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                className="w-full flex items-center justify-center gap-2.5 rounded-2xl border-2 border-[#104735]/25 bg-white/95 backdrop-blur-md py-4 px-6 text-[13px] sm:text-[13.5px] font-black uppercase tracking-[0.12em] text-[#104735] shadow-md shadow-black/5 transition-all duration-200 hover:border-[#104735] hover:bg-[#FAF8F3] hover:scale-[1.02] active:scale-[0.98] cursor-pointer group"
               >
-                <span>MARKETPLACE</span>
+                <ShoppingBag className="h-4.5 w-4.5 text-[#167B48] group-hover:scale-110 transition-transform shrink-0" />
+                <span>MARKETPLACE ONLINE</span>
               </Link>
 
               {/* Third CTA: Antri Cek Mata & Konsultasi */}

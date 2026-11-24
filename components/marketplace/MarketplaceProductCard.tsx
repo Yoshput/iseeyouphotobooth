@@ -82,35 +82,25 @@ export default function MarketplaceProductCard({
           href={`/marketplace/product/${product.slug}`}
           className="relative block aspect-[4/5] w-full overflow-hidden bg-[#F7F4EC] border-b border-[#E6E3D9]"
         >
-          {/* Discount / New Badge */}
-          <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1.5">
+          {/* Discount / Shape Badges (Clean, no overlap) */}
+          <div className="absolute top-2 left-2 z-10 flex flex-wrap items-center gap-1 max-w-[85%]">
             {hasDiscount && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#C23A3A] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
+              <span className="inline-flex items-center rounded-full bg-[#C23A3A] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-white shadow-xs">
                 Hemat {discountPercent}%
               </span>
             )}
             {product.isNewArrival && !hasDiscount && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#104735] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
-                <Sparkles className="h-3 w-3 text-[#167B48]" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#104735] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-white shadow-xs">
+                <Sparkles className="h-2.5 w-2.5 text-[#167B48]" />
                 Baru
               </span>
             )}
             {product.shape && (
-              <span className="inline-flex items-center rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-0.5 text-[10px] font-semibold text-[#104735] border border-[#E6E3D9] shadow-2xs">
+              <span className="inline-flex items-center rounded-full bg-white/95 backdrop-blur-xs px-2 py-0.5 text-[9.5px] font-semibold text-[#104735] border border-[#E6E3D9] shadow-2xs">
                 {product.shape}
               </span>
             )}
           </div>
-
-          {/* AR Try-On Tag if glassesId exists */}
-          {product.glassesId && (
-            <div className="absolute top-2.5 right-2.5 z-10">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-0.5 text-[10px] font-bold text-[#104735] border border-[#167B48]/30 shadow-2xs">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#167B48] animate-pulse" />
-                AR Ready
-              </span>
-            </div>
-          )}
 
           {/* Main Image */}
           <Image
@@ -210,14 +200,14 @@ export default function MarketplaceProductCard({
             type="button"
             disabled={isOutOfStock}
             onClick={handleQuickAdd}
-            className={`flex items-center justify-center gap-1 sm:gap-1.5 rounded-full px-2 py-2 text-[10.5px] sm:text-xs font-bold transition-all active:scale-95 touch-manipulation min-h-[36px] sm:min-h-[38px] whitespace-nowrap ${
+            className={`flex items-center justify-center gap-1 rounded-full px-1.5 sm:px-2 py-2 text-[10px] sm:text-xs font-bold transition-all active:scale-95 touch-manipulation min-h-[36px] sm:min-h-[38px] whitespace-nowrap ${
               isOutOfStock
                 ? "bg-stone-200 text-stone-400 cursor-not-allowed"
                 : "bg-[#104735] text-white hover:bg-[#167B48] shadow-xs hover:shadow-md"
             }`}
           >
-            <ShoppingBag className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate">+ Keranjang</span>
+            <ShoppingBag className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
+            <span>Keranjang</span>
           </button>
         </div>
       </div>

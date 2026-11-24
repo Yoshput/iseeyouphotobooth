@@ -9,14 +9,18 @@ import {
   AlertTriangle,
   CreditCard,
   ShieldCheck,
+  ClipboardCheck,
+  Clock,
+  ArrowRight,
 } from "lucide-react";
 import {
   getMarketplaceProducts,
   getInventoryLedger,
   getAllLensOptions,
   getMarketplaceSettings,
+  getMarketplaceOrders,
 } from "@/lib/marketplace/repository";
-import { MarketplaceProduct, MarketplaceVariant } from "@/lib/marketplace/types";
+import { MarketplaceProduct, MarketplaceVariant, MarketplaceOrder } from "@/lib/marketplace/types";
 
 export const dynamic = "force-dynamic";
 
@@ -25,12 +29,16 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminMarketplaceOverviewPage() {
-  const [{ products }, ledger, lenses, settings] = await Promise.all([
+  const [{ products }, ledger, lenses, settings, orders] = await Promise.all([
     getMarketplaceProducts(),
     getInventoryLedger(),
     getAllLensOptions(),
     getMarketplaceSettings(),
+    getMarketplaceOrders(),
   ]);
+
+  const pendingOrders = orders.filter((o) => o.orderStatus === "WAITING_PAYMENT");
+  const processingOrders = orders.filter((o) => o.orderStatus === "PROCESSING" || o.orderStatus === "PAID");
 
   const activeProducts = products.filter((p: MarketplaceProduct) => p.isMarketplaceEligible);
   const totalStock = products.reduce(
@@ -72,8 +80,61 @@ export default async function AdminMarketplaceOverviewPage() {
         </div>
       </div>
 
+      {/* Pending Orders Alert Banner if any */}
+      {pendingOrders.length > 0 && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50/90 p-4 sm:p-5 shadow-xs">
+          <div className="flex items-start gap-3">
+            <div className="rounded-xl bg-amber-200/80 p-2 text-amber-900 shrink-0">
+              <Clock className="h-5 w-5 animate-spin" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-amber-950">
+                Ada {pendingOrders.length} Pesanan Masuk Membutuhkan Konfirmasi / ACC CS!
+              </h3>
+              <p className="text-xs text-amber-900/80 mt-0.5">
+                Segera periksa bukti pembayaran atau konfirmasi via WhatsApp pembeli agar kacamata dapat segera diproses di lab lensa.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/admin/marketplace/pesanan"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#104735] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#167B48] transition shadow-xs shrink-0"
+          >
+            <span>Verifikasi Pesanan ({pendingOrders.length})</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      )}
+
       {/* Metrics Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {/* Orders Card */}
+        <Link
+          href="/admin/marketplace/pesanan"
+          className="group bg-white p-5 rounded-2xl border border-stone-200 shadow-sm hover:border-[#104735] transition block"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+              Pesanan Masuk
+            </span>
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center group-hover:scale-105 transition">
+              <ClipboardCheck className="w-5 h-5" />
+            </div>
+          </div>
+          <p className="text-3xl font-extrabold text-stone-900 mt-3">
+            {orders.length}
+          </p>
+          <p className="text-xs text-stone-600 mt-1">
+            {pendingOrders.length > 0 ? (
+              <span className="text-amber-700 font-bold">
+                ● {pendingOrders.length} perlu ACC / verifikasi
+              </span>
+            ) : (
+              <span className="text-emerald-700 font-semibold">Semua pesanan terproses</span>
+            )}
+          </p>
+        </Link>
+
         <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">
@@ -160,7 +221,28 @@ export default async function AdminMarketplaceOverviewPage() {
         <h2 className="text-lg font-bold text-stone-900 mb-4">
           Modul Marketplace
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+          <Link
+            href="/admin/marketplace/pesanan"
+            className="group block p-5 bg-gradient-to-br from-emerald-50/40 via-white to-white rounded-2xl border-2 border-emerald-500/30 shadow-xs hover:border-[#104735] hover:shadow-md transition"
+          >
+            <div className="flex items-center justify-between">
+              <div className="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center group-hover:scale-105 transition">
+                <ClipboardCheck className="w-5 h-5" />
+              </div>
+              {pendingOrders.length > 0 && (
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-black text-amber-900 border border-amber-300">
+                  {pendingOrders.length} Perlu ACC
+                </span>
+              )}
+            </div>
+            <h3 className="text-sm sm:text-base font-bold text-stone-900 mt-3 group-hover:text-emerald-800 transition">
+              Pesanan &amp; Verifikasi CS
+            </h3>
+            <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+              Pantau pesanan masuk, verifikasi &amp; ACC bukti transfer pembeli via WhatsApp, dan input nomor resi kurir.
+            </p>
+          </Link>
           <Link
             href="/admin/marketplace/produk"
             className="group block p-6 bg-white rounded-2xl border border-stone-200 shadow-sm hover:border-emerald-500 hover:shadow-md transition"

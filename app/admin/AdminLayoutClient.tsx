@@ -23,8 +23,25 @@ export default function AdminLayoutClient({
   const pathname = usePathname();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const [currentUser, setCurrentUser] = useState<SafeAdminUser | null>(initialUser);
   const [checkingAuth, setCheckingAuth] = useState(!initialUser);
+
+  const handleToggleSidebar = () => {
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      setSidebarOpen((prev) => !prev);
+    } else {
+      setDesktopSidebarOpen((prev) => !prev);
+    }
+  };
+
+  const handleCloseSidebar = () => {
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      setSidebarOpen(false);
+    } else {
+      setDesktopSidebarOpen(false);
+    }
+  };
 
   // If on login page, render children directly
   const isAuthPage = pathname === "/admin/login";
@@ -105,17 +122,18 @@ export default function AdminLayoutClient({
       >
         <AdminEntryLoader />
         <div className="flex h-screen w-full overflow-hidden bg-isy-ivory font-sans selection:bg-isy-green-bright selection:text-white">
-          {/* Sidebar — Fixed left panel on desktop with its own smooth scroll */}
+          {/* Sidebar — Fixed left panel on desktop with collapsible support */}
           <AdminSidebar
             isOpen={sidebarOpen}
-            onClose={() => setSidebarOpen(false)}
+            desktopOpen={desktopSidebarOpen}
+            onClose={handleCloseSidebar}
             userRole={currentUser?.role}
           />
 
           {/* Main Content Area — Fixed header + Independent smooth scrolling content area */}
           <div className="flex flex-1 flex-col h-full min-w-0 overflow-hidden">
             <AdminHeader
-              onMenuClick={() => setSidebarOpen(true)}
+              onMenuClick={handleToggleSidebar}
               user={
                 currentUser
                   ? {

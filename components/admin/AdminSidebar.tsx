@@ -19,6 +19,7 @@ import {
   X,
   Megaphone,
   ShoppingBag,
+  ClipboardCheck,
   Boxes,
   Layers,
   Sliders,
@@ -26,12 +27,14 @@ import {
 
 interface AdminSidebarProps {
   isOpen: boolean;
+  desktopOpen?: boolean;
   onClose: () => void;
   userRole?: string;
 }
 
 export default function AdminSidebar({
   isOpen,
+  desktopOpen = true,
   onClose,
   userRole,
 }: AdminSidebarProps) {
@@ -45,6 +48,13 @@ export default function AdminSidebar({
       icon: ShoppingBag,
       exact: true,
       tourId: "sidebar-marketplace-overview",
+    },
+    {
+      name: "Pesanan & Verifikasi CS",
+      href: "/admin/marketplace/pesanan",
+      icon: ClipboardCheck,
+      tourId: "sidebar-marketplace-orders",
+      badge: "CS",
     },
     {
       name: "Produk & Varian",
@@ -170,8 +180,10 @@ export default function AdminSidebar({
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-isy-line bg-white transition-transform duration-300 ease-in-out lg:static lg:h-full lg:shrink-0 lg:translate-x-0 ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-isy-line bg-white transition-all duration-300 ease-in-out lg:static lg:h-full lg:shrink-0 ${
+          isOpen ? "w-72 translate-x-0" : "-translate-x-full lg:translate-x-0"
+        } ${
+          desktopOpen ? "lg:w-72 lg:opacity-100" : "lg:w-0 lg:overflow-hidden lg:border-r-0 lg:opacity-0"
         }`}
       >
         {/* Brand Header */}
@@ -190,9 +202,11 @@ export default function AdminSidebar({
             </span>
           </Link>
           <button
+            type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-isy-text-secondary hover:bg-isy-mist lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center touch-manipulation"
+            className="rounded-xl p-2 text-isy-text-secondary hover:bg-isy-mist hover:text-isy-emerald min-h-[40px] min-w-[40px] flex items-center justify-center touch-manipulation transition-colors"
             aria-label="Tutup sidebar"
+            title="Tutup / Sembunyikan Sidebar"
           >
             <X className="h-5 w-5" />
           </button>

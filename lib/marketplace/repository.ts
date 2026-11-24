@@ -727,3 +727,114 @@ export async function deleteLensOption(
 
   return true;
 }
+
+// =============================================================================
+// ADMIN ORDER MANAGEMENT & CS VERIFICATION
+// =============================================================================
+
+export async function verifyMarketplacePayment(
+  orderId: string,
+  actor?: ActorInfo,
+  notes?: string
+): Promise<MarketplaceOrder> {
+  const orders = await getMarketplaceOrders();
+  const idx = orders.findIndex((o) => o.id === orderId || o.orderCode === orderId);
+  if (idx < 0) throw new Error("Pesanan tidak ditemukan");
+
+  const order = orders[idx];
+  order.paymentStatus = "PAID";
+  // Transition to PROCESSING (Diproses Lab Lensa)
+  order.orderStatus = "PROCESSING";
+  order.adminNotes = notes || (order.adminNotes ? `${order.adminNotes} | Pembayaran di-ACC oleh CS (${actor?.userName || actor?.userEmail || "Admin CS"})` : `Pembayaran di-ACC oleh CS (${actor?.userName || actor?.userEmail || "Admin CS"})`);
+  order.updatedAt = new Date().toISOString();
+
+  orders[idx] = order;
+  await writeStore("marketplace_orders", orders);
+
+  if (actor) {
+    await addAuditLog({
+      userId: actor.userId,
+      userName: actor.userName,
+      userEmail: actor.userEmail,
+      action: "verify_payment",
+      module: "marketplace",
+      targetId: order.orderCode,
+      ipAddress: actor.ipAddress,
+      userAgent: actor.userAgent,
+      details: {
+        orderCode: order.orderCode,
+        customerName: order.customer.fullName,
+        grandTotal: order.grandTotal,
+        paymentMethod: order.paymentMethod,
+        notes,
+      },
+    });
+  }
+
+  return order;
+}
+
+export async function updateMarketplaceOrderStatus(
+  orderId: string,
+  newStatus: MarketplaceOrder["orderStatus"],
+  extra?: {
+    trackingNumber?: string;
+    courierName?: string;
+    adminNotes?: string;
+    cancellationReason?: string;
+  },
+  actor?: ActorInfo
+): Promise<MarketplaceOrder> {
+  const orders = await getMarketplaceOrders();
+  const idx = orders.findIndex((o) => o.id === orderId || o.orderCode === orderId);
+  if (idx < 0) throw new Error("Pesanan tidak ditemukan");
+
+  const order = orders[idx];
+  const oldStatus = order.orderStatus;
+  order.orderStatus = newStatus;
+  order.updatedAt = new Date().toISOString();
+
+  if (extra?.trackingNumber) {
+    order.trackingNumber = extra.trackingNumber;
+    order.shippedAt = new Date().toISOString();
+  }
+  if (extra?.courierName) {
+    order.courierName = extra.courierName;
+  }
+  if (extra?.adminNotes) {
+    order.adminNotes = extra.adminNotes;
+  }
+  if (extra?.cancellationReason) {
+    order.cancellationReason = extra.cancellationReason;
+    order.cancelledAt = new Date().toISOString();
+  }
+  if (newStatus === "COMPLETED") {
+    order.deliveredAt = new Date().toISOString();
+  }
+
+  orders[idx] = order;
+  await writeStore("marketplace_orders", orders);
+
+  if (actor) {
+    await addAuditLog({
+      userId: actor.userId,
+      userName: actor.userName,
+      userEmail: actor.userEmail,
+      action: "update_order_status",
+      module: "marketplace",
+      targetId: order.orderCode,
+      ipAddress: actor.ipAddress,
+      userAgent: actor.userAgent,
+      details: {
+        orderCode: order.orderCode,
+        customerName: order.customer.fullName,
+        oldStatus,
+        newStatus,
+        trackingNumber: extra?.trackingNumber,
+        notes: extra?.adminNotes,
+      },
+    });
+  }
+
+  return order;
+}

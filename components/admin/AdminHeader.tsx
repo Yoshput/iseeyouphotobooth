@@ -36,12 +36,14 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
   return (
     <>
       <header className="sticky top-0 z-30 flex h-16 sm:h-20 w-full shrink-0 items-center justify-between border-b border-isy-line bg-white/95 px-3 sm:px-8 backdrop-blur-md">
-        {/* Left: Mobile Toggle & Welcome */}
+        {/* Left: Hamburger Toggle & Welcome */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
+            type="button"
             onClick={onMenuClick}
-            className="rounded-xl border border-isy-line p-2 text-isy-emerald hover:bg-isy-mist lg:hidden shrink-0 touch-manipulation min-h-[40px] min-w-[40px] flex items-center justify-center"
-            aria-label="Buka navigasi"
+            className="rounded-xl border border-isy-line p-2 text-isy-emerald hover:bg-isy-mist shrink-0 touch-manipulation min-h-[40px] min-w-[40px] flex items-center justify-center transition-all active:scale-95 cursor-pointer shadow-2xs"
+            aria-label="Toggle menu sidebar"
+            title="Buka / Tutup Sidebar"
           >
             <Menu className="h-5 w-5" />
           </button>
