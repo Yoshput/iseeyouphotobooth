@@ -475,13 +475,28 @@ export default function MarketplaceCheckoutClient({
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Submit Final Order
+  // Submit Final Order (Only callable on Step 3 after full validation)
   const handleFinalSubmit = async () => {
     setErrorMsg("");
+
+    // Ensure Step 1 is valid
     const step1Err = validateStep1();
     if (step1Err) {
       setErrorMsg(step1Err);
       setCurrentStep(1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    // Ensure Step 2 has been completed if user tries to jump
+    if (currentStep === 1) {
+      setCurrentStep(2);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (currentStep === 2) {
+      handleProceedToPayment();
       return;
     }
 
@@ -1579,14 +1594,48 @@ export default function MarketplaceCheckoutClient({
                 <span>Lihat detail pesanan</span>
               </button>
 
-              <button
-                type="button"
-                disabled={isSubmitting}
-                onClick={handleFinalSubmit}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-black hover:bg-stone-800 text-white py-3.5 text-xs font-bold shadow-md transition-all active:scale-[0.99] disabled:opacity-60 cursor-pointer"
-              >
-                {isSubmitting ? "Sedang Memproses..." : "Buat Pesanan"}
-              </button>
+              {/* Step Action Button: Progresses logically through Step 1 -> Step 2 -> Step 3 */}
+              {currentStep === 1 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const err = validateStep1();
+                    if (err) {
+                      setErrorMsg(err);
+                    } else {
+                      setErrorMsg("");
+                      setCurrentStep(2);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                  }}
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-black hover:bg-stone-800 text-white py-3.5 text-xs font-bold shadow-md transition-all active:scale-[0.99] cursor-pointer"
+                >
+                  <span>Lanjut: Konfigurasi Lensa &amp; Resep</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              )}
+
+              {currentStep === 2 && (
+                <button
+                  type="button"
+                  onClick={handleProceedToPayment}
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-black hover:bg-stone-800 text-white py-3.5 text-xs font-bold shadow-md transition-all active:scale-[0.99] cursor-pointer"
+                >
+                  <span>Lanjut: Pilihan Pembayaran</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              )}
+
+              {currentStep === 3 && (
+                <button
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={handleFinalSubmit}
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-black hover:bg-stone-800 text-white py-3.5 text-xs font-bold shadow-md transition-all active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+                >
+                  {isSubmitting ? "Sedang Memproses..." : "Buat Pesanan & Bayar"}
+                </button>
+              )}
 
               <button
                 type="button"
