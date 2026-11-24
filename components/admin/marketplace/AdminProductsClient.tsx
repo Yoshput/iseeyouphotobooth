@@ -216,60 +216,93 @@ export default function AdminProductsClient({
   };
 
   return (
-    <div className="space-y-6">
-      {/* Header Info */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-black text-isy-emerald">
-            Manajemen Produk &amp; Varian Marketplace
-          </h1>
-          <p className="text-xs text-isy-text-secondary mt-0.5">
-            Atur status jual frame kacamata, harga dasar, diskon promo, dan stok varian di toko online.
-          </p>
+    <div className="space-y-5 max-w-7xl mx-auto pb-16">
+      {/* ═══ STICKY CONTROL PANE (Title, Metrics, Search & Filter) ═══ */}
+      <div className="sticky top-0 z-20 bg-isy-ivory/95 backdrop-blur-md pt-1 pb-4 -mx-2 px-2 sm:-mx-4 sm:px-4 border-b border-stone-200/80 space-y-4">
+        {/* Header Info */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-stone-900">
+              Manajemen Produk &amp; Varian Marketplace
+            </h1>
+            <p className="text-xs sm:text-sm text-stone-600 mt-0.5">
+              Atur status jual frame kacamata, harga dasar, diskon promo, dan stok varian di toko online.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleOpenCreate}
+            className="flex items-center justify-center gap-2 rounded-xl bg-[#104735] px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#167B48] transition-all active:scale-95 touch-manipulation self-start sm:self-auto min-h-[40px] cursor-pointer"
+          >
+            <Plus className="h-4 w-4" />
+            <span>+ Tambah Produk Baru</span>
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={handleOpenCreate}
-          className="flex items-center justify-center gap-2 rounded-xl bg-isy-emerald px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-isy-emerald-hover transition-all active:scale-95 touch-manipulation self-start sm:self-auto min-h-[42px]"
-        >
-          <Plus className="h-4 w-4" />
-          <span>+ Tambah Produk Baru</span>
-        </button>
-      </div>
+        {/* Metric Cards */}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="rounded-2xl border border-isy-line bg-white p-3.5 sm:p-4 shadow-2xs">
+            <span className="text-[11px] font-bold uppercase text-stone-500 block">Total Produk</span>
+            <span className="text-lg sm:text-2xl font-black text-isy-emerald mt-1 block font-mono">
+              {totalProducts}
+            </span>
+            <span className="text-[10.5px] text-stone-400">Model terdaftar</span>
+          </div>
 
-      {/* Metric Cards */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-2xl border border-isy-line bg-white p-4 shadow-2xs">
-          <span className="text-[11px] font-bold uppercase text-stone-500 block">Total Produk</span>
-          <span className="text-xl sm:text-2xl font-black text-isy-emerald mt-1 block font-mono">
-            {totalProducts}
-          </span>
-          <span className="text-[10.5px] text-stone-400">Model terdaftar</span>
+          <div className="rounded-2xl border border-isy-line bg-white p-3.5 sm:p-4 shadow-2xs">
+            <span className="text-[11px] font-bold uppercase text-stone-500 block">Aktif di Toko</span>
+            <span className="text-lg sm:text-2xl font-black text-isy-green-bright mt-1 block font-mono">
+              {activeProducts}
+            </span>
+            <span className="text-[10.5px] text-stone-400">Bisa di-checkout</span>
+          </div>
+
+          <div className="rounded-2xl border border-isy-line bg-white p-3.5 sm:p-4 shadow-2xs">
+            <span className="text-[11px] font-bold uppercase text-stone-500 block">Total Varian Warna</span>
+            <span className="text-lg sm:text-2xl font-black text-blue-600 mt-1 block font-mono">
+              {totalVariants}
+            </span>
+            <span className="text-[10.5px] text-stone-400">Pilihan warna ready</span>
+          </div>
+
+          <div className="rounded-2xl border border-isy-line bg-white p-3.5 sm:p-4 shadow-2xs">
+            <span className="text-[11px] font-bold uppercase text-stone-500 block">Stok Menipis</span>
+            <span className="text-lg sm:text-2xl font-black text-amber-600 mt-1 block font-mono">
+              {lowStockProducts}
+            </span>
+            <span className="text-[10.5px] text-stone-400">&lt; 5 pcs</span>
+          </div>
         </div>
 
-        <div className="rounded-2xl border border-isy-line bg-white p-4 shadow-2xs">
-          <span className="text-[11px] font-bold uppercase text-stone-500 block">Aktif di Toko</span>
-          <span className="text-xl sm:text-2xl font-black text-isy-green-bright mt-1 block font-mono">
-            {activeProducts}
-          </span>
-          <span className="text-[10.5px] text-stone-400">Bisa di-checkout</span>
-        </div>
+        {/* Toolbar Filter & Search */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-3 shadow-2xs">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Cari nama kacamata, SKU..."
+              className="w-full rounded-xl border border-stone-200 bg-[#FAF7F0] py-2 pl-9 pr-3 text-xs text-isy-ink focus:outline-hidden focus:ring-1 focus:ring-[#104735]"
+            />
+          </div>
 
-        <div className="rounded-2xl border border-isy-line bg-white p-4 shadow-2xs">
-          <span className="text-[11px] font-bold uppercase text-stone-500 block">Total Varian Warna</span>
-          <span className="text-xl sm:text-2xl font-black text-blue-600 mt-1 block font-mono">
-            {totalVariants}
-          </span>
-          <span className="text-[10.5px] text-stone-400">Pilihan warna ready</span>
-        </div>
-
-        <div className="rounded-2xl border border-isy-line bg-white p-4 shadow-2xs">
-          <span className="text-[11px] font-bold uppercase text-stone-500 block">Stok Menipis</span>
-          <span className="text-xl sm:text-2xl font-black text-amber-600 mt-1 block font-mono">
-            {lowStockProducts}
-          </span>
-          <span className="text-[10.5px] text-stone-400">&lt; 5 pcs</span>
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-stone-500 font-medium">Bentuk:</span>
+            <select
+              value={selectedShape}
+              onChange={(e) => setSelectedShape(e.target.value)}
+              className="rounded-xl border border-stone-200 bg-[#FAF7F0] px-3 py-2 text-xs font-bold text-[#104735] focus:outline-hidden focus:ring-1 focus:ring-[#104735] cursor-pointer"
+            >
+              <option value="all">Semua Bentuk</option>
+              <option value="Cat-Eye">Cat-Eye</option>
+              <option value="Square">Square</option>
+              <option value="Round">Round</option>
+              <option value="Oval">Oval</option>
+              <option value="Browline">Browline</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -280,36 +313,6 @@ export default function AdminProductsClient({
           <span>{successMsg}</span>
         </div>
       )}
-
-      {/* Toolbar Filter & Search */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-2xl border border-isy-line bg-white p-3.5 shadow-2xs">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cari nama kacamata, SKU..."
-            className="w-full rounded-xl border border-isy-line bg-[#FAF7F0] py-2 pl-9 pr-3 text-xs text-isy-ink focus:outline-none focus:ring-1 focus:ring-isy-emerald"
-          />
-        </div>
-
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-stone-500 font-medium">Bentuk:</span>
-          <select
-            value={selectedShape}
-            onChange={(e) => setSelectedShape(e.target.value)}
-            className="rounded-xl border border-isy-line bg-[#FAF7F0] px-3 py-2 text-xs font-bold text-isy-emerald focus:outline-none focus:ring-1 focus:ring-isy-emerald"
-          >
-            <option value="all">Semua Bentuk</option>
-            <option value="Cat-Eye">Cat-Eye</option>
-            <option value="Square">Square</option>
-            <option value="Round">Round</option>
-            <option value="Oval">Oval</option>
-            <option value="Browline">Browline</option>
-          </select>
-        </div>
-      </div>
 
       {/* Products Table (Desktop) / Cards (Mobile) */}
       <div className="rounded-2xl border border-isy-line bg-white shadow-xs overflow-hidden">

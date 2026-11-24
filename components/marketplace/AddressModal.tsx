@@ -298,19 +298,33 @@ export default function AddressModal({
     onClose();
   };
 
+  // Lock body scroll and prevent touch bounce when modal is open
+  useEffect(() => {
+    if (isOpen) {
+      const origOverflow = document.body.style.overflow;
+      const origTouchAction = document.body.style.touchAction;
+      document.body.style.overflow = "hidden";
+      document.body.style.touchAction = "none";
+      return () => {
+        document.body.style.overflow = origOverflow;
+        document.body.style.touchAction = origTouchAction;
+      };
+    }
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200 overflow-x-hidden overflow-y-auto overscroll-contain touch-pan-y">
       <div
-        className="relative w-full max-w-lg max-h-[92vh] flex flex-col rounded-3xl bg-white shadow-2xl border border-stone-200 overflow-hidden"
+        className="relative w-full max-w-lg max-h-[92vh] flex flex-col rounded-3xl bg-white shadow-2xl border border-stone-200 overflow-hidden touch-pan-y"
         role="dialog"
         aria-modal="true"
       >
         {/* Header matching Screenshot 1 */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-stone-100">
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 sm:py-5 border-b border-stone-100 shrink-0">
           <div>
-            <h3 className="text-lg font-bold text-stone-900">
+            <h3 className="text-base sm:text-lg font-bold text-stone-900">
               {initialData ? "Edit Alamat" : "Alamat Baru"}
             </h3>
             <p className="text-xs text-stone-500 mt-0.5">
@@ -320,14 +334,14 @@ export default function AddressModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
+            className="p-1.5 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Scrollable Form Body */}
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto overflow-x-hidden p-5 sm:p-6 space-y-4 admin-scrollbar">
           {errorMsg && (
             <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-700">
               {errorMsg}
@@ -339,13 +353,13 @@ export default function AddressModal({
             <label className="block text-xs font-semibold text-stone-700 mb-1.5">
               Label Alamat
             </label>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {["Rumah", "Kantor", "Kos", "Toko"].map((item) => (
                 <button
                   key={item}
                   type="button"
                   onClick={() => setLabel(item)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all active:scale-95 touch-manipulation cursor-pointer ${
                     label === item
                       ? "bg-[#104735] text-white shadow-xs"
                       : "bg-stone-100 text-stone-600 hover:bg-stone-200"
@@ -359,7 +373,7 @@ export default function AddressModal({
                 placeholder="Lainnya..."
                 value={["Rumah", "Kantor", "Kos", "Toko"].includes(label) ? "" : label}
                 onChange={(e) => setLabel(e.target.value)}
-                className="flex-1 rounded-xl border border-stone-200 px-3 py-1.5 text-xs text-stone-800 focus:outline-none focus:border-[#104735]"
+                className="w-24 sm:w-28 rounded-xl border border-stone-200 px-3 py-1.5 text-xs text-stone-800 focus:outline-hidden focus:border-[#104735]"
               />
             </div>
           </div>

@@ -134,92 +134,92 @@ export default function AdminInventoryClient({
   };
 
   return (
-    <div className="space-y-6">
-      {/* Title */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-black text-isy-emerald">
-            Inventori &amp; Stok Kacamata
-          </h1>
-          <p className="text-xs text-isy-text-secondary mt-0.5">
-            Pantau ketersediaan stok fisik per varian warna kacamata dan riwayat mutasi audit ledger.
-          </p>
+    <div className="space-y-5 max-w-7xl mx-auto pb-16">
+      {/* ═══ STICKY CONTROL PANE (Title, Tab Switcher, Metrics, Search & Filter) ═══ */}
+      <div className="sticky top-0 z-20 bg-isy-ivory/95 backdrop-blur-md pt-1 pb-4 -mx-2 px-2 sm:-mx-4 sm:px-4 border-b border-stone-200/80 space-y-4">
+        {/* Title */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-stone-900">
+              Inventori &amp; Stok Kacamata
+            </h1>
+            <p className="text-xs sm:text-sm text-stone-600 mt-0.5">
+              Pantau ketersediaan stok fisik per varian warna kacamata dan riwayat mutasi audit ledger.
+            </p>
+          </div>
+
+          {/* Tab Switcher */}
+          <div className="flex items-center gap-1 rounded-xl bg-isy-mist p-1 border border-isy-line self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={() => setActiveTab("stock")}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                activeTab === "stock"
+                  ? "bg-white text-isy-emerald shadow-2xs"
+                  : "text-stone-500 hover:text-isy-ink"
+              }`}
+            >
+              Stok Fisik ({inventory.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("ledger")}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                activeTab === "ledger"
+                  ? "bg-white text-isy-emerald shadow-2xs"
+                  : "text-stone-500 hover:text-isy-ink"
+              }`}
+            >
+              Audit Mutasi ({ledger.length})
+            </button>
+          </div>
         </div>
 
-        {/* Tab Switcher */}
-        <div className="flex items-center gap-1 rounded-xl bg-isy-mist p-1 border border-isy-line self-start sm:self-auto">
-          <button
-            type="button"
-            onClick={() => setActiveTab("stock")}
-            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
-              activeTab === "stock"
-                ? "bg-white text-isy-emerald shadow-2xs"
-                : "text-stone-500 hover:text-isy-ink"
-            }`}
-          >
-            Stok Fisik ({inventory.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("ledger")}
-            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
-              activeTab === "ledger"
-                ? "bg-white text-isy-emerald shadow-2xs"
-                : "text-stone-500 hover:text-isy-ink"
-            }`}
-          >
-            Audit Mutasi ({ledger.length})
-          </button>
-        </div>
-      </div>
+        {/* Metrics Cards */}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="rounded-2xl border border-isy-line bg-white p-3.5 sm:p-4 shadow-2xs">
+            <span className="text-[11px] font-bold uppercase text-stone-500 block">Total Unit Stok</span>
+            <span className="text-lg sm:text-2xl font-black text-isy-emerald mt-1 block font-mono">
+              {totalStockUnits} pcs
+            </span>
+            <span className="text-[10.5px] text-stone-400">Siap kirim</span>
+          </div>
 
-      {/* Metrics Cards */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-2xl border border-isy-line bg-white p-4 shadow-2xs">
-          <span className="text-[11px] font-bold uppercase text-stone-500 block">Total Unit Stok</span>
-          <span className="text-xl sm:text-2xl font-black text-isy-emerald mt-1 block font-mono">
-            {totalStockUnits} pcs
-          </span>
-          <span className="text-[10.5px] text-stone-400">Siap kirim</span>
+          <div className="rounded-2xl border border-isy-line bg-white p-3.5 sm:p-4 shadow-2xs">
+            <span className="text-[11px] font-bold uppercase text-stone-500 block">Total Varian</span>
+            <span className="text-lg sm:text-2xl font-black text-blue-600 mt-1 block font-mono">
+              {totalVariants}
+            </span>
+            <span className="text-[10.5px] text-stone-400">SKU Varian warna</span>
+          </div>
+
+          <div className="rounded-2xl border border-isy-line bg-white p-3.5 sm:p-4 shadow-2xs">
+            <span className="text-[11px] font-bold uppercase text-stone-500 block">Stok Menipis</span>
+            <span className="text-lg sm:text-2xl font-black text-amber-600 mt-1 block font-mono">
+              {lowStockCount}
+            </span>
+            <span className="text-[10.5px] text-stone-400">1 - 9 pcs tersisa</span>
+          </div>
+
+          <div className="rounded-2xl border border-isy-line bg-white p-3.5 sm:p-4 shadow-2xs">
+            <span className="text-[11px] font-bold uppercase text-stone-500 block">Stok Habis</span>
+            <span className="text-lg sm:text-2xl font-black text-red-600 mt-1 block font-mono">
+              {outOfStockCount}
+            </span>
+            <span className="text-[10.5px] text-stone-400">Perlu restock segera</span>
+          </div>
         </div>
 
-        <div className="rounded-2xl border border-isy-line bg-white p-4 shadow-2xs">
-          <span className="text-[11px] font-bold uppercase text-stone-500 block">Total Varian</span>
-          <span className="text-xl sm:text-2xl font-black text-blue-600 mt-1 block font-mono">
-            {totalVariants}
-          </span>
-          <span className="text-[10.5px] text-stone-400">SKU Varian warna</span>
-        </div>
+        {feedbackMsg && (
+          <div className="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs font-bold text-emerald-800">
+            <Check className="h-4 w-4 text-isy-green-bright" />
+            <span>{feedbackMsg}</span>
+          </div>
+        )}
 
-        <div className="rounded-2xl border border-isy-line bg-white p-4 shadow-2xs">
-          <span className="text-[11px] font-bold uppercase text-stone-500 block">Stok Menipis</span>
-          <span className="text-xl sm:text-2xl font-black text-amber-600 mt-1 block font-mono">
-            {lowStockCount}
-          </span>
-          <span className="text-[10.5px] text-stone-400">1 - 9 pcs tersisa</span>
-        </div>
-
-        <div className="rounded-2xl border border-isy-line bg-white p-4 shadow-2xs">
-          <span className="text-[11px] font-bold uppercase text-stone-500 block">Stok Habis</span>
-          <span className="text-xl sm:text-2xl font-black text-red-600 mt-1 block font-mono">
-            {outOfStockCount}
-          </span>
-          <span className="text-[10.5px] text-stone-400">Perlu restock segera</span>
-        </div>
-      </div>
-
-      {feedbackMsg && (
-        <div className="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs font-bold text-emerald-800">
-          <Check className="h-4 w-4 text-isy-green-bright" />
-          <span>{feedbackMsg}</span>
-        </div>
-      )}
-
-      {/* Main Tab Content */}
-      {activeTab === "stock" ? (
-        <div className="space-y-4">
-          {/* Toolbar */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-2xl border border-isy-line bg-white p-3.5 shadow-2xs">
+        {/* Toolbar Filter & Search for Stock Tab */}
+        {activeTab === "stock" && (
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-3 shadow-2xs">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
               <input
@@ -227,7 +227,7 @@ export default function AdminInventoryClient({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari kacamata, SKU varian, warna..."
-                className="w-full rounded-xl border border-isy-line bg-[#FAF7F0] py-2 pl-9 pr-3 text-xs text-isy-ink focus:outline-none focus:ring-1 focus:ring-isy-emerald"
+                className="w-full rounded-xl border border-stone-200 bg-[#FAF7F0] py-2 pl-9 pr-3 text-xs text-stone-800 focus:outline-hidden focus:ring-1 focus:ring-isy-emerald"
               />
             </div>
 
@@ -236,7 +236,7 @@ export default function AdminInventoryClient({
               <select
                 value={stockFilter}
                 onChange={(e) => setStockFilter(e.target.value as any)}
-                className="rounded-xl border border-isy-line bg-[#FAF7F0] px-3 py-2 text-xs font-bold text-isy-emerald focus:outline-none focus:ring-1 focus:ring-isy-emerald cursor-pointer"
+                className="rounded-xl border border-stone-200 bg-[#FAF7F0] px-3 py-2 text-xs font-bold text-isy-emerald focus:outline-hidden focus:ring-1 focus:ring-isy-emerald cursor-pointer"
               >
                 <option value="all">Semua Stok</option>
                 <option value="low">Menipis (&lt; 10 pcs)</option>
@@ -244,6 +244,12 @@ export default function AdminInventoryClient({
               </select>
             </div>
           </div>
+        )}
+      </div>
+
+      {/* Main Tab Content (Scrolls independently below sticky controls) */}
+      {activeTab === "stock" ? (
+        <div className="space-y-4">
 
           {/* Table / Cards */}
           <div className="rounded-2xl border border-isy-line bg-white shadow-xs overflow-hidden">
