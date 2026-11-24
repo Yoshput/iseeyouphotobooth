@@ -327,7 +327,7 @@ export default function AdminOrdersClient({
       )}
 
       {/* ═══ STICKY TOP CONTROL BAR (Title, Tabs, Search) ═══ */}
-      <div className="sticky top-0 z-20 bg-isy-ivory/95 backdrop-blur-md pt-1 pb-4 -mx-2 px-2 sm:-mx-4 sm:px-4 border-b border-stone-200/80 space-y-3.5">
+      <div className="sticky top-0 z-20 bg-isy-ivory pt-4 sm:pt-6 pb-4 -mx-3.5 sm:-mx-6 lg:-mx-8 px-3.5 sm:px-6 lg:px-8 border-b border-stone-200/80 shadow-2xs space-y-3.5">
         {/* Title Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -565,17 +565,17 @@ export default function AdminOrdersClient({
                       )}
                     </div>
 
-                    {/* Action Buttons */}
-                    <div className="flex items-center gap-2 w-full sm:w-auto flex-wrap">
+                    {/* Action Buttons: Responsive Grid on Mobile, Flex on Desktop */}
+                    <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto pt-1 sm:pt-0">
                       {/* ACC Button */}
                       {isWaitingPayment && (
                         <button
                           type="button"
                           onClick={() => setOrderToVerify(order)}
-                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-[#104735] px-3.5 py-2 text-xs font-bold text-white hover:opacity-90 transition shadow-xs cursor-pointer active:scale-95 touch-manipulation"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-[#104735] px-3 py-2.5 text-xs font-bold text-white hover:opacity-90 transition shadow-xs cursor-pointer active:scale-95 touch-manipulation"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" />
-                          <span>ACC Pembayaran</span>
+                          <span>ACC Bayar</span>
                         </button>
                       )}
 
@@ -585,17 +585,17 @@ export default function AdminOrdersClient({
                           <button
                             type="button"
                             onClick={() => handleContactLab(order)}
-                            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-2.5 py-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation"
                             title="Tanyakan status pengerjaan faset kacamata ke Lab Lensa"
                           >
                             <MessageSquare className="h-3.5 w-3.5 text-emerald-700" />
-                            <span>Tanya Lab Lensa</span>
+                            <span>Tanya Lab</span>
                           </button>
 
                           <button
                             type="button"
                             onClick={() => handleOpenShipModal(order)}
-                            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-blue-700 transition shadow-xs cursor-pointer active:scale-95 touch-manipulation"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-2.5 py-2.5 text-xs font-bold text-white hover:bg-blue-700 transition shadow-xs cursor-pointer active:scale-95 touch-manipulation"
                           >
                             <Truck className="h-3.5 w-3.5" />
                             <span>Input Resi</span>
@@ -607,7 +607,9 @@ export default function AdminOrdersClient({
                       <button
                         type="button"
                         onClick={() => setSelectedOrder(order)}
-                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-xs font-bold text-stone-800 hover:bg-stone-100 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation"
+                        className={`${
+                          isProcessing ? "col-span-2 sm:col-span-1" : ""
+                        } inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 text-xs font-bold text-stone-800 hover:bg-stone-100 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation`}
                       >
                         <Eye className="h-3.5 w-3.5 text-stone-500" />
                         <span>Detail</span>

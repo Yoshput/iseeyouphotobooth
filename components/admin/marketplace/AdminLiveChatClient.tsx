@@ -11,12 +11,12 @@ import {
   User,
   ShoppingBag,
   RefreshCw,
-  Sparkles,
   Phone,
   Clock,
   ExternalLink,
   Volume2,
   VolumeX,
+  ArrowLeft,
 } from "lucide-react";
 import { ChatSession, ChatMessage } from "@/lib/marketplace/chatTypes";
 
@@ -85,11 +85,6 @@ export default function AdminLiveChatClient() {
           playAdminNotificationChime();
         }
         lastUnreadRef.current = data.unreadCount || 0;
-
-        // Auto select first session if none selected
-        if (!activeSessionId && data.sessions.length > 0) {
-          setActiveSessionId(data.sessions[0].id);
-        }
       }
     } catch (err) {
       console.error("Failed to load chat sessions:", err);
@@ -185,7 +180,7 @@ export default function AdminLiveChatClient() {
   ];
 
   return (
-    <div className="space-y-4 max-w-7xl mx-auto pb-10">
+    <div className="space-y-4 max-w-7xl mx-auto pb-10 pt-4 sm:pt-6">
       {/* ═══ Top Control Bar ═══ */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-stone-200 shadow-2xs">
         <div>
@@ -198,7 +193,7 @@ export default function AdminLiveChatClient() {
             )}
           </h1>
           <p className="text-xs sm:text-sm text-stone-600 mt-0.5">
-            Komunikasi interaktif waktu nyata (*real-time*) langsung dengan pembeli di website.
+            Layanan pesan langsung real-time dengan pengunjung dan pembeli toko online.
           </p>
         </div>
 
@@ -228,10 +223,14 @@ export default function AdminLiveChatClient() {
         </div>
       </div>
 
-      {/* ═══ Live Chat Main Console Layout (2 Columns) ═══ */}
+      {/* ═══ Live Chat Main Console Layout (Tokopedia Mobile Master-Detail + Desktop Side-by-Side) ═══ */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 h-[75vh] min-h-[550px] max-h-[800px]">
-        {/* Left Column: Chat Sessions List (4 cols) */}
-        <div className="lg:col-span-4 flex flex-col rounded-3xl bg-white border border-stone-200 shadow-2xs overflow-hidden">
+        {/* Left Column: Chat Sessions List (Visible on desktop, or on mobile when NO session is active) */}
+        <div
+          className={`${
+            activeSessionId ? "hidden lg:flex" : "flex"
+          } lg:col-span-4 flex-col rounded-3xl bg-white border border-stone-200 shadow-2xs overflow-hidden h-full`}
+        >
           {/* Search Bar */}
           <div className="p-3.5 border-b border-stone-100 bg-[#FAF7F0]/60">
             <div className="relative">
@@ -275,7 +274,7 @@ export default function AdminLiveChatClient() {
                         {session.customerName.substring(0, 2).toUpperCase()}
                       </div>
                       {hasUnread && (
-                        <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-black text-white">
+                        <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-black text-white animate-bounce">
                           {session.unreadByCs}
                         </span>
                       )}
@@ -311,26 +310,41 @@ export default function AdminLiveChatClient() {
           </div>
         </div>
 
-        {/* Right Column: Active Conversation (8 cols) */}
-        <div className="lg:col-span-8 flex flex-col rounded-3xl bg-white border border-stone-200 shadow-2xs overflow-hidden">
+        {/* Right Column: Active Conversation Room (Visible on desktop, or on mobile when session IS active) */}
+        <div
+          className={`${
+            activeSessionId ? "flex" : "hidden lg:flex"
+          } lg:col-span-8 flex-col rounded-3xl bg-white border border-stone-200 shadow-2xs overflow-hidden h-full`}
+        >
           {activeSession ? (
             <>
-              {/* Conversation Header */}
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-stone-200 bg-[#FAF7F0]/40 shrink-0">
+              {/* Conversation Header with Mobile Back Button */}
+              <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-stone-200 bg-[#FAF7F0]/40 shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full bg-[#104735] text-white flex items-center justify-center font-bold text-sm">
+                  {/* Back button on mobile to return to Chat List */}
+                  <button
+                    type="button"
+                    onClick={() => setActiveSessionId("")}
+                    className="lg:hidden p-2 -ml-1 rounded-xl text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition cursor-pointer active:scale-95 touch-manipulation"
+                    aria-label="Kembali ke daftar pesan pembeli"
+                    title="Kembali ke daftar pembeli"
+                  >
+                    <ArrowLeft className="h-5 w-5" />
+                  </button>
+
+                  <div className="h-10 w-10 rounded-full bg-[#104735] text-white flex items-center justify-center font-bold text-sm shrink-0">
                     {activeSession.customerName.substring(0, 2).toUpperCase()}
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2">
                       <span>{activeSession.customerName}</span>
-                      <span className="text-[10px] font-mono text-stone-400 bg-stone-100 px-1.5 py-0.2 rounded">
+                      <span className="text-[10px] font-mono text-stone-400 bg-stone-100 px-1.5 py-0.2 rounded hidden sm:inline">
                         ID: {activeSession.id}
                       </span>
                     </h3>
-                    <p className="text-[11px] text-stone-500 flex items-center gap-1.5 mt-0.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                      <span>Sedang Aktif di Toko: {activeSession.currentPage || "/marketplace"}</span>
+                    <p className="text-[11px] text-stone-500 flex items-center gap-1.5 mt-0.5 truncate max-w-[200px] sm:max-w-none">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
+                      <span className="truncate">Sedang di Toko: {activeSession.currentPage || "/marketplace"}</span>
                     </p>
                   </div>
                 </div>

@@ -218,7 +218,7 @@ export default function AdminProductsClient({
   return (
     <div className="space-y-5 max-w-7xl mx-auto pb-16">
       {/* ═══ STICKY CONTROL PANE (Title, Metrics, Search & Filter) ═══ */}
-      <div className="sticky top-0 z-20 bg-isy-ivory/95 backdrop-blur-md pt-1 pb-4 -mx-2 px-2 sm:-mx-4 sm:px-4 border-b border-stone-200/80 space-y-4">
+      <div className="sticky top-0 z-20 bg-isy-ivory pt-4 sm:pt-6 pb-4 -mx-3.5 sm:-mx-6 lg:-mx-8 px-3.5 sm:px-6 lg:px-8 border-b border-stone-200/80 shadow-2xs space-y-4">
         {/* Header Info */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>

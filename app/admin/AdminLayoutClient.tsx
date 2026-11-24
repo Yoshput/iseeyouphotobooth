@@ -145,7 +145,7 @@ export default function AdminLayoutClient({
               }
             />
 
-            <main className="flex-1 flex flex-col min-h-0 overflow-y-auto p-3.5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto relative admin-scrollbar focus:outline-hidden">
+            <main className="flex-1 flex flex-col min-h-0 overflow-y-auto px-3.5 sm:px-6 lg:px-8 pb-8 pt-0 max-w-7xl w-full mx-auto relative admin-scrollbar focus:outline-hidden">
               <AdminPageReveal key={pathname}>
                 {children}
               </AdminPageReveal>

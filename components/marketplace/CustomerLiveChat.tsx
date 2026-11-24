@@ -231,24 +231,36 @@ export default function CustomerLiveChat({ currentProduct }: CustomerLiveChatPro
       {/* Floating Chat Trigger Button (Shopee style, bottom-right) */}
       {!isOpen && (
         <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
-          {/* Helpful callout tooltip */}
-          <div className="hidden sm:flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 shadow-xl border border-stone-200/80 animate-in fade-in slide-in-from-right-3">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Chat CS Optik Langsung</span>
+          {/* Helpful callout tooltip (Tokopedia style) */}
+          <div className="hidden sm:flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2 text-xs font-bold text-stone-800 shadow-xl border border-stone-200/80 animate-in fade-in slide-in-from-right-3">
+            {unreadCount > 0 ? (
+              <>
+                <span className="flex h-2.5 w-2.5 rounded-full bg-rose-500 animate-ping" />
+                <span className="text-rose-700 font-extrabold">{unreadCount} Pesan Baru dari CS!</span>
+              </>
+            ) : (
+              <>
+                <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>Chat CS Optik Langsung</span>
+              </>
+            )}
           </div>
 
           <button
             type="button"
             onClick={handleOpenChat}
-            className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#104735] text-white shadow-2xl hover:bg-[#167B48] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer touch-manipulation focus:outline-hidden"
+            className={`group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#104735] text-white shadow-2xl hover:bg-[#167B48] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer touch-manipulation focus:outline-hidden ${
+              unreadCount > 0 ? "ring-4 ring-emerald-300/60 animate-pulse" : ""
+            }`}
             aria-label="Buka Live Chat CS"
           >
             <MessageCircle className="h-6 w-6 transition-transform group-hover:scale-110" />
             
-            {/* Unread Badge */}
+            {/* Tokopedia-Style Animated Unread Badge */}
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-5.5 min-w-[22px] items-center justify-center rounded-full bg-rose-600 px-1.5 text-[11px] font-black text-white shadow-md animate-bounce">
-                {unreadCount > 9 ? "9+" : unreadCount}
+              <span className="absolute -top-1.5 -right-1.5 flex h-6 min-w-[24px] items-center justify-center rounded-full bg-rose-600 px-1.5 text-[11px] font-black text-white shadow-lg animate-bounce ring-2 ring-white">
+                <span className="absolute inset-0 rounded-full bg-rose-400 opacity-60 animate-ping" />
+                <span className="relative z-10">{unreadCount > 9 ? "9+" : unreadCount}</span>
               </span>
             )}
           </button>
