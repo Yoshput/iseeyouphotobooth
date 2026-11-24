@@ -73,29 +73,29 @@ export default function MarketplaceProductCard({
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-isy-line bg-white shadow-xs transition-all duration-300 hover:border-isy-emerald/30 hover:shadow-lg"
+      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E6E3D9] bg-white shadow-2xs transition-all duration-300 hover:border-[#104735]/40 hover:shadow-lg"
     >
       <div>
         {/* Product Image Canvas (4:5 Aspect Ratio) */}
         <Link
           href={`/marketplace/product/${product.slug}`}
-          className="relative block aspect-[4/5] w-full overflow-hidden bg-[#FAF7F0] border-b border-isy-line/60"
+          className="relative block aspect-[4/5] w-full overflow-hidden bg-[#F7F4EC] border-b border-[#E6E3D9]"
         >
           {/* Discount / New Badge */}
           <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1.5">
             {hasDiscount && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-red-600 px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wide text-white shadow-xs">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#C23A3A] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
                 Hemat {discountPercent}%
               </span>
             )}
             {product.isNewArrival && !hasDiscount && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-isy-emerald px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
-                <Sparkles className="h-3 w-3 text-isy-green-bright" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#104735] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
+                <Sparkles className="h-3 w-3 text-[#167B48]" />
                 Baru
               </span>
             )}
             {product.shape && (
-              <span className="inline-flex items-center rounded-md bg-white/95 backdrop-blur-xs px-2 py-0.5 text-[10px] font-semibold text-isy-emerald border border-isy-line/80 shadow-2xs">
+              <span className="inline-flex items-center rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-0.5 text-[10px] font-semibold text-[#104735] border border-[#E6E3D9] shadow-2xs">
                 {product.shape}
               </span>
             )}
@@ -104,8 +104,8 @@ export default function MarketplaceProductCard({
           {/* AR Try-On Tag if glassesId exists */}
           {product.glassesId && (
             <div className="absolute top-2.5 right-2.5 z-10">
-              <span className="inline-flex items-center gap-1 rounded-full bg-isy-mist/95 backdrop-blur-xs px-2 py-0.5 text-[9.5px] font-bold text-isy-emerald border border-isy-line shadow-2xs">
-                <span className="h-1.5 w-1.5 rounded-full bg-isy-green-bright animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-0.5 text-[10px] font-bold text-[#104735] border border-[#167B48]/30 shadow-2xs">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#167B48] animate-pulse" />
                 AR Ready
               </span>
             </div>
@@ -117,14 +117,14 @@ export default function MarketplaceProductCard({
             alt={product.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-contain p-3 sm:p-4 transition-transform duration-500 ease-out group-hover:scale-105"
+            className="object-contain p-4 sm:p-5 transition-transform duration-500 ease-out group-hover:scale-105"
             loading="lazy"
           />
 
           {/* Out of Stock Overlay */}
           {isOutOfStock && (
-            <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/45 backdrop-blur-[2px]">
-              <span className="rounded-lg bg-white/95 px-3 py-1.5 text-xs font-black uppercase tracking-wider text-red-600 shadow-md">
+            <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/40 backdrop-blur-[2px]">
+              <span className="rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#C23A3A] shadow-md">
                 Stok Habis
               </span>
             </div>
@@ -132,31 +132,31 @@ export default function MarketplaceProductCard({
         </Link>
 
         {/* Content Info */}
-        <div className="p-3.5 sm:p-4.5">
+        <div className="p-4 sm:p-4.5">
           {/* SKU & Collection */}
-          <div className="flex items-center justify-between text-[11px] text-isy-text-secondary mb-1">
-            <span className="font-mono tracking-tight font-semibold">{product.sku}</span>
+          <div className="flex items-center justify-between text-[11px] text-[#68746D] mb-1">
+            <span className="font-mono tracking-tight font-semibold text-[#68746D]">{product.sku}</span>
             {product.collectionName && (
-              <span className="truncate max-w-[120px] text-[10px] text-stone-500 font-medium">
+              <span className="truncate max-w-[120px] text-[10px] text-[#68746D]/80 font-medium">
                 {product.collectionName}
               </span>
             )}
           </div>
 
           {/* Title */}
-          <Link href={`/marketplace/product/${product.slug}`} className="block group-hover:text-isy-emerald">
-            <h3 className="text-xs sm:text-sm font-bold text-isy-ink line-clamp-1 transition-colors leading-snug">
+          <Link href={`/marketplace/product/${product.slug}`} className="block group-hover:text-[#104735]">
+            <h3 className="text-xs sm:text-sm font-bold text-[#263B32] line-clamp-1 transition-colors leading-snug">
               {product.name}
             </h3>
           </Link>
 
           {/* Price */}
           <div className="mt-1.5 flex items-baseline gap-2 flex-wrap">
-            <span className="text-sm sm:text-base font-extrabold text-isy-emerald">
+            <span className="text-sm sm:text-base font-extrabold text-[#104735]">
               Rp {currentPrice.toLocaleString("id-ID")}
             </span>
             {hasDiscount && (
-              <span className="text-[11px] sm:text-xs text-stone-400 line-through">
+              <span className="text-[11px] sm:text-xs text-[#68746D]/70 line-through">
                 Rp {product.basePrice.toLocaleString("id-ID")}
               </span>
             )}
@@ -164,7 +164,7 @@ export default function MarketplaceProductCard({
 
           {/* Color Swatches */}
           {variants.length > 0 && (
-            <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto py-0.5 no-scrollbar">
+            <div className="mt-3 flex items-center gap-1.5 overflow-x-auto py-0.5 no-scrollbar">
               {variants.map((v, i) => {
                 const isActive = i === selectedVariantIdx;
                 return (
@@ -179,14 +179,14 @@ export default function MarketplaceProductCard({
                     }}
                     className={`relative h-4.5 w-4.5 shrink-0 rounded-full border transition-all ${
                       isActive
-                        ? "border-isy-emerald scale-110 ring-2 ring-isy-emerald/30"
-                        : "border-stone-300 hover:scale-105"
+                        ? "border-[#104735] scale-110 ring-2 ring-[#104735]/25"
+                        : "border-[#E6E3D9] hover:scale-105"
                     }`}
                     style={{ backgroundColor: v.colorHex || "#555" }}
                   />
                 );
               })}
-              <span className="text-[10px] text-stone-400 ml-1">
+              <span className="text-[10px] text-[#68746D] ml-1">
                 {variants.length} warna
               </span>
             </div>
@@ -195,11 +195,11 @@ export default function MarketplaceProductCard({
       </div>
 
       {/* Action Footer */}
-      <div className="p-3.5 sm:p-4.5 pt-0">
+      <div className="p-4 sm:p-4.5 pt-0">
         <div className="grid grid-cols-2 gap-2">
           <Link
             href={`/marketplace/product/${product.slug}`}
-            className="flex items-center justify-center gap-1 rounded-xl border border-isy-line bg-isy-mist/70 py-2 text-[11px] sm:text-xs font-bold text-isy-emerald hover:bg-isy-mist hover:border-isy-emerald/40 transition-all active:scale-95 touch-manipulation min-h-[38px]"
+            className="flex items-center justify-center gap-1.5 rounded-full border border-[#E6E3D9] bg-[#F7F4EC] py-2 text-[11px] sm:text-xs font-bold text-[#104735] hover:bg-white hover:border-[#104735] transition-all active:scale-95 touch-manipulation min-h-[38px]"
           >
             <Eye className="h-3.5 w-3.5" />
             <span>Detail</span>
@@ -209,10 +209,10 @@ export default function MarketplaceProductCard({
             type="button"
             disabled={isOutOfStock}
             onClick={handleQuickAdd}
-            className={`flex items-center justify-center gap-1 rounded-xl py-2 text-[11px] sm:text-xs font-bold transition-all active:scale-95 touch-manipulation min-h-[38px] ${
+            className={`flex items-center justify-center gap-1.5 rounded-full py-2 text-[11px] sm:text-xs font-bold transition-all active:scale-95 touch-manipulation min-h-[38px] ${
               isOutOfStock
                 ? "bg-stone-200 text-stone-400 cursor-not-allowed"
-                : "bg-isy-emerald text-white hover:bg-isy-emerald-hover shadow-xs hover:shadow-md"
+                : "bg-[#104735] text-white hover:bg-[#167B48] shadow-xs hover:shadow-md"
             }`}
           >
             <ShoppingBag className="h-3.5 w-3.5" />

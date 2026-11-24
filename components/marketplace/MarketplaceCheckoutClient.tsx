@@ -366,16 +366,16 @@ export default function MarketplaceCheckoutClient({
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-stone-100 text-stone-500">
           <ShoppingBag className="h-8 w-8" />
         </div>
-        <h1 className="mt-4 text-2xl font-black text-isy-ink">
+        <h1 className="mt-4 text-2xl font-black text-[#263B32]">
           Keranjang Belanja Masih Kosong
         </h1>
-        <p className="mt-2 text-sm text-isy-text-secondary leading-relaxed">
+        <p className="mt-2 text-sm text-[#68746D] leading-relaxed">
           Pilih koleksi frame kacamata dan paket lensa favoritmu di katalog sebelum melanjutkan checkout.
         </p>
         <div className="mt-6">
           <Link
             href="/marketplace/katalog"
-            className="inline-flex items-center gap-2 rounded-xl bg-isy-emerald px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-isy-emerald-hover transition-all"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#104735] px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-[#167B48] transition-all"
           >
             <span>Jelajahi Katalog Frame</span>
             <ArrowRight className="h-4 w-4" />
@@ -387,20 +387,26 @@ export default function MarketplaceCheckoutClient({
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
-      {/* Header - Clean Typography, NO Artificial Badge Pills */}
-      <div className="mb-8 border-b border-isy-line pb-6">
+      {/* Header - Editorial Luxury Eyewear Checkout */}
+      <div className="mb-8 border-b border-[#E6E3D9] pb-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-isy-ink">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#104735]/10 border border-[#104735]/20 mb-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#167B48]" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#104735]">
+                Optik I See You • Guest Checkout
+              </span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#104735]">
               Checkout Pesanan Kacamata
             </h1>
-            <p className="text-xs sm:text-sm text-isy-text-secondary mt-1">
+            <p className="text-xs sm:text-sm text-[#68746D] mt-1">
               Guest Checkout Cepat Tanpa Ribet Akun • Verifikasi CS Resmi via WhatsApp
             </p>
           </div>
           <Link
             href="/marketplace"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-isy-text-secondary hover:text-isy-emerald transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-[#68746D] hover:text-[#104735] transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Kembali Belanja</span>
@@ -414,20 +420,20 @@ export default function MarketplaceCheckoutClient({
             onClick={() => setCurrentStep(1)}
             className={`flex items-center gap-2 p-3 rounded-2xl border text-left transition-all ${
               currentStep === 1
-                ? "border-isy-emerald bg-isy-mist/50 ring-1 ring-isy-emerald"
-                : "border-isy-line bg-white hover:bg-stone-50"
+                ? "border-[#104735] bg-[#F7F4EC] ring-1 ring-[#104735]"
+                : "border-[#E6E3D9] bg-white hover:bg-[#F7F4EC]/50"
             }`}
           >
             <div
               className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-xl text-xs font-bold ${
-                currentStep === 1 ? "bg-isy-emerald text-white" : "bg-stone-100 text-stone-600"
+                currentStep === 1 ? "bg-[#104735] text-white" : "bg-[#F7F4EC] text-[#68746D]"
               }`}
             >
               1
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-bold text-isy-ink truncate">Alamat &amp; Kontak</p>
-              <p className="text-[10px] text-stone-500 truncate hidden sm:block">Alamat Pengiriman</p>
+              <p className="text-xs font-bold text-[#263B32] truncate">Alamat &amp; Kontak</p>
+              <p className="text-[10px] text-[#68746D] truncate hidden sm:block">Alamat Pengiriman</p>
             </div>
           </button>
 
@@ -444,20 +450,20 @@ export default function MarketplaceCheckoutClient({
             }}
             className={`flex items-center gap-2 p-3 rounded-2xl border text-left transition-all ${
               currentStep === 2
-                ? "border-isy-emerald bg-isy-mist/50 ring-1 ring-isy-emerald"
-                : "border-isy-line bg-white hover:bg-stone-50"
+                ? "border-[#104735] bg-[#F7F4EC] ring-1 ring-[#104735]"
+                : "border-[#E6E3D9] bg-white hover:bg-[#F7F4EC]/50"
             }`}
           >
             <div
               className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-xl text-xs font-bold ${
-                currentStep === 2 ? "bg-isy-emerald text-white" : "bg-stone-100 text-stone-600"
+                currentStep === 2 ? "bg-[#104735] text-white" : "bg-[#F7F4EC] text-[#68746D]"
               }`}
             >
               2
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-bold text-isy-ink truncate">Lensa &amp; Resep</p>
-              <p className="text-[10px] text-stone-500 truncate hidden sm:block">Upload/Input Resep</p>
+              <p className="text-xs font-bold text-[#263B32] truncate">Lensa &amp; Resep</p>
+              <p className="text-[10px] text-[#68746D] truncate hidden sm:block">Upload/Input Resep</p>
             </div>
           </button>
 
@@ -475,20 +481,20 @@ export default function MarketplaceCheckoutClient({
             }}
             className={`flex items-center gap-2 p-3 rounded-2xl border text-left transition-all ${
               currentStep === 3
-                ? "border-isy-emerald bg-isy-mist/50 ring-1 ring-isy-emerald"
-                : "border-isy-line bg-white hover:bg-stone-50"
+                ? "border-[#104735] bg-[#F7F4EC] ring-1 ring-[#104735]"
+                : "border-[#E6E3D9] bg-white hover:bg-[#F7F4EC]/50"
             }`}
           >
             <div
               className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-xl text-xs font-bold ${
-                currentStep === 3 ? "bg-isy-emerald text-white" : "bg-stone-100 text-stone-600"
+                currentStep === 3 ? "bg-[#104735] text-white" : "bg-[#F7F4EC] text-[#68746D]"
               }`}
             >
               3
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-bold text-isy-ink truncate">Metode Bayar</p>
-              <p className="text-[10px] text-stone-500 truncate hidden sm:block">QRIS &amp; Transfer BCA</p>
+              <p className="text-xs font-bold text-[#263B32] truncate">Metode Bayar</p>
+              <p className="text-[10px] text-[#68746D] truncate hidden sm:block">QRIS &amp; Transfer BCA</p>
             </div>
           </button>
         </div>
@@ -507,28 +513,28 @@ export default function MarketplaceCheckoutClient({
         <div className="lg:col-span-7 space-y-6">
           {/* STEP 1: ALAMAT & KONTAK PENGIRIMAN */}
           {currentStep === 1 && (
-            <div className="rounded-3xl border border-isy-line bg-white p-6 sm:p-8 shadow-sm space-y-6">
-              <div className="border-b border-isy-line pb-4">
-                <h2 className="text-lg font-bold text-isy-ink flex items-center gap-2">
-                  <MapPin className="h-5 w-5 text-isy-emerald" />
+            <div className="rounded-3xl border border-[#E6E3D9] bg-white p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="border-b border-[#E6E3D9] pb-4">
+                <h2 className="text-lg font-bold text-[#104735] flex items-center gap-2">
+                  <MapPin className="h-5 w-5 text-[#167B48]" />
                   <span>1. Data Pemesan &amp; Alamat Pengiriman</span>
                 </h2>
-                <p className="text-xs text-isy-text-secondary mt-1">
+                <p className="text-xs text-[#68746D] mt-1">
                   Pengiriman ke seluruh Indonesia dari pusat cabang Optik I See You.
                 </p>
               </div>
 
               {/* GPS Auto-Lokasi Presisi Button */}
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+              <div className="rounded-2xl border border-[#167B48]/30 bg-[#F7F4EC] p-4">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <Navigation className="h-4 w-4 text-emerald-700" />
-                      <span className="text-xs font-bold text-emerald-900">
+                      <Navigation className="h-4 w-4 text-[#104735]" />
+                      <span className="text-xs font-bold text-[#104735]">
                         Titik Lokasi Presisi (GPS Auto-Location)
                       </span>
                     </div>
-                    <p className="text-[11px] text-emerald-700 mt-0.5 leading-snug">
+                    <p className="text-[11px] text-[#68746D] mt-0.5 leading-snug">
                       Klik tombol untuk memunculkan izin lokasi di HP atau perangkatmu agar kurir dapat mengantar langsung ke titik koordinat yang presisi.
                     </p>
                   </div>
@@ -537,7 +543,7 @@ export default function MarketplaceCheckoutClient({
                     type="button"
                     onClick={handleRequestGpsLocation}
                     disabled={gpsLoading}
-                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 text-xs font-bold shadow-sm transition-all active:scale-95 shrink-0"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#104735] hover:bg-[#167B48] text-white px-5 py-2.5 text-xs font-bold shadow-xs transition-all active:scale-95 shrink-0 cursor-pointer"
                   >
                     <Navigation className="h-3.5 w-3.5" />
                     <span>{gpsLoading ? "Mencari Lokasi..." : "Aktifkan GPS Presisi"}</span>
@@ -545,16 +551,16 @@ export default function MarketplaceCheckoutClient({
                 </div>
 
                 {gpsSuccess && customer.latitude && customer.longitude && (
-                  <div className="mt-3 flex items-center justify-between rounded-xl bg-white border border-emerald-300 p-2.5 text-xs text-emerald-900">
+                  <div className="mt-3 flex items-center justify-between rounded-xl bg-white border border-[#167B48]/40 p-2.5 text-xs text-[#104735]">
                     <span className="flex items-center gap-1.5 font-mono">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="h-4 w-4 text-[#167B48] shrink-0" />
                       <span>Koordinat: {customer.latitude}, {customer.longitude}</span>
                     </span>
                     <a
                       href={customer.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#167B48] hover:underline"
                     >
                       <span>Buka Maps</span>
                       <ExternalLink className="h-3 w-3" />
@@ -572,7 +578,7 @@ export default function MarketplaceCheckoutClient({
               {/* Customer Info */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#263B32] mb-1.5">
                     Nama Pemesan <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -581,12 +587,12 @@ export default function MarketplaceCheckoutClient({
                     placeholder="Nama Lengkap Penerima"
                     value={customer.fullName}
                     onChange={(e) => setCustomer({ ...customer, fullName: e.target.value })}
-                    className="w-full rounded-xl border border-isy-line bg-stone-50/50 px-3.5 py-2.5 text-sm text-isy-ink focus:border-isy-emerald focus:bg-white focus:outline-none transition-all"
+                    className="w-full rounded-xl border border-[#E6E3D9] bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#263B32] focus:border-[#104735] focus:bg-white focus:outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#263B32] mb-1.5">
                     No. WhatsApp Aktif <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -595,13 +601,13 @@ export default function MarketplaceCheckoutClient({
                     placeholder="081234567890 (Untuk konfirmasi resi)"
                     value={customer.phone}
                     onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
-                    className="w-full rounded-xl border border-isy-line bg-stone-50/50 px-3.5 py-2.5 text-sm text-isy-ink focus:border-isy-emerald focus:bg-white focus:outline-none transition-all"
+                    className="w-full rounded-xl border border-[#E6E3D9] bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#263B32] focus:border-[#104735] focus:bg-white focus:outline-none transition-all"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#263B32] mb-1.5">
                   Email (Opsional)
                 </label>
                 <input
@@ -609,14 +615,14 @@ export default function MarketplaceCheckoutClient({
                   placeholder="Untuk salinan bukti transaksi digital"
                   value={customer.email}
                   onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
-                  className="w-full rounded-xl border border-isy-line bg-stone-50/50 px-3.5 py-2.5 text-sm text-isy-ink focus:border-isy-emerald focus:bg-white focus:outline-none transition-all"
+                  className="w-full rounded-xl border border-[#E6E3D9] bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#263B32] focus:border-[#104735] focus:bg-white focus:outline-none transition-all"
                 />
               </div>
 
               {/* Indonesia Regions Cascade */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#263B32] mb-1.5">
                     Provinsi <span className="text-rose-500">*</span>
                   </label>
                   <select
@@ -631,7 +637,7 @@ export default function MarketplaceCheckoutClient({
                         city: defaultCity,
                       });
                     }}
-                    className="w-full rounded-xl border border-isy-line bg-stone-50/50 px-3.5 py-2.5 text-sm text-isy-ink focus:border-isy-emerald focus:bg-white focus:outline-none transition-all"
+                    className="w-full rounded-xl border border-[#E6E3D9] bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#263B32] focus:border-[#104735] focus:bg-white focus:outline-none transition-all"
                   >
                     {INDONESIA_PROVINCES.map((prov) => (
                       <option key={prov.id} value={prov.name}>
@@ -642,13 +648,13 @@ export default function MarketplaceCheckoutClient({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#263B32] mb-1.5">
                     Kota / Kabupaten <span className="text-rose-500">*</span>
                   </label>
                   <select
                     value={customer.city}
                     onChange={(e) => setCustomer({ ...customer, city: e.target.value })}
-                    className="w-full rounded-xl border border-isy-line bg-stone-50/50 px-3.5 py-2.5 text-sm text-isy-ink focus:border-isy-emerald focus:bg-white focus:outline-none transition-all"
+                    className="w-full rounded-xl border border-[#E6E3D9] bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#263B32] focus:border-[#104735] focus:bg-white focus:outline-none transition-all"
                   >
                     {availableCities.map((city) => (
                       <option key={city} value={city}>
@@ -661,7 +667,7 @@ export default function MarketplaceCheckoutClient({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#263B32] mb-1.5">
                     Kecamatan <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -670,12 +676,12 @@ export default function MarketplaceCheckoutClient({
                     placeholder="Contoh: Purwokerto Timur"
                     value={customer.district}
                     onChange={(e) => setCustomer({ ...customer, district: e.target.value })}
-                    className="w-full rounded-xl border border-isy-line bg-stone-50/50 px-3.5 py-2.5 text-sm text-isy-ink focus:border-isy-emerald focus:bg-white focus:outline-none transition-all"
+                    className="w-full rounded-xl border border-[#E6E3D9] bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#263B32] focus:border-[#104735] focus:bg-white focus:outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#263B32] mb-1.5">
                     Kelurahan / Desa
                   </label>
                   <input
@@ -683,12 +689,12 @@ export default function MarketplaceCheckoutClient({
                     placeholder="Contoh: Kranji / Sokanegara"
                     value={customer.subdistrict}
                     onChange={(e) => setCustomer({ ...customer, subdistrict: e.target.value })}
-                    className="w-full rounded-xl border border-isy-line bg-stone-50/50 px-3.5 py-2.5 text-sm text-isy-ink focus:border-isy-emerald focus:bg-white focus:outline-none transition-all"
+                    className="w-full rounded-xl border border-[#E6E3D9] bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#263B32] focus:border-[#104735] focus:bg-white focus:outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#263B32] mb-1.5">
                     Kode Pos
                   </label>
                   <input
@@ -696,13 +702,13 @@ export default function MarketplaceCheckoutClient({
                     placeholder="53116"
                     value={customer.postalCode}
                     onChange={(e) => setCustomer({ ...customer, postalCode: e.target.value })}
-                    className="w-full rounded-xl border border-isy-line bg-stone-50/50 px-3.5 py-2.5 text-sm text-isy-ink focus:border-isy-emerald focus:bg-white focus:outline-none transition-all"
+                    className="w-full rounded-xl border border-[#E6E3D9] bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#263B32] focus:border-[#104735] focus:bg-white focus:outline-none transition-all"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#263B32] mb-1.5">
                   Alamat Lengkap &amp; Nomor Rumah <span className="text-rose-500">*</span>
                 </label>
                 <textarea
@@ -711,13 +717,13 @@ export default function MarketplaceCheckoutClient({
                   placeholder="Jl. Nama Jalan No. XX, RT/RW, Patokan depan minimarket..."
                   value={customer.fullAddress}
                   onChange={(e) => setCustomer({ ...customer, fullAddress: e.target.value })}
-                  className="w-full rounded-xl border border-isy-line bg-stone-50/50 px-3.5 py-2.5 text-sm text-isy-ink focus:border-isy-emerald focus:bg-white focus:outline-none transition-all"
+                  className="w-full rounded-xl border border-[#E6E3D9] bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#263B32] focus:border-[#104735] focus:bg-white focus:outline-none transition-all"
                 />
               </div>
 
               {/* Courier Selection */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#263B32] mb-2">
                   Pilihan Jasa Kurir Ekspedisi
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -726,8 +732,8 @@ export default function MarketplaceCheckoutClient({
                       key={c.id}
                       className={`flex items-center justify-between p-3.5 rounded-2xl border cursor-pointer transition-all ${
                         selectedCourier.id === c.id
-                          ? "border-isy-emerald bg-isy-mist/50 ring-1 ring-isy-emerald"
-                          : "border-isy-line bg-stone-50/50 hover:bg-stone-50"
+                          ? "border-[#104735] bg-[#F7F4EC] ring-1 ring-[#104735]"
+                          : "border-[#E6E3D9] bg-white hover:bg-[#F7F4EC]/40"
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
@@ -736,14 +742,14 @@ export default function MarketplaceCheckoutClient({
                           name="courier"
                           checked={selectedCourier.id === c.id}
                           onChange={() => setSelectedCourier(c)}
-                          className="text-isy-emerald focus:ring-isy-emerald"
+                          className="text-[#104735] focus:ring-[#104735]"
                         />
                         <div>
-                          <p className="text-xs font-bold text-isy-ink">{c.name}</p>
-                          <p className="text-[11px] text-stone-500">{c.service}</p>
+                          <p className="text-xs font-bold text-[#263B32]">{c.name}</p>
+                          <p className="text-[11px] text-[#68746D]">{c.service}</p>
                         </div>
                       </div>
-                      <span className="text-xs font-bold text-isy-emerald">
+                      <span className="text-xs font-bold text-[#104735]">
                         {subtotal >= FREE_SHIPPING_LIMIT ? "GRATIS" : `Rp ${c.fee.toLocaleString("id-ID")}`}
                       </span>
                     </label>
@@ -763,7 +769,7 @@ export default function MarketplaceCheckoutClient({
                       setCurrentStep(2);
                     }
                   }}
-                  className="inline-flex items-center gap-2 rounded-xl bg-isy-emerald hover:bg-isy-emerald-hover text-white px-6 py-3 text-sm font-bold shadow-md transition-all active:scale-95"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#104735] hover:bg-[#167B48] text-white px-7 py-3.5 text-sm font-bold shadow-md transition-all active:scale-95 cursor-pointer"
                 >
                   <span>Lanjut: Konfigurasi Lensa &amp; Resep</span>
                   <ArrowRight className="h-4 w-4" />
@@ -774,13 +780,13 @@ export default function MarketplaceCheckoutClient({
 
           {/* STEP 2: LENSA & RESEP DOKTER */}
           {currentStep === 2 && (
-            <div className="rounded-3xl border border-isy-line bg-white p-6 sm:p-8 shadow-sm space-y-6">
-              <div className="border-b border-isy-line pb-4">
-                <h2 className="text-lg font-bold text-isy-ink flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-isy-emerald" />
+            <div className="rounded-3xl border border-[#E6E3D9] bg-white p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="border-b border-[#E6E3D9] pb-4">
+                <h2 className="text-lg font-bold text-[#263B32] flex items-center gap-2">
+                  <FileText className="h-5 w-5 text-[#104735]" />
                   <span>2. Konfigurasi Paket Lensa &amp; Resep Dokter</span>
                 </h2>
-                <p className="text-xs text-isy-text-secondary mt-1">
+                <p className="text-xs text-[#68746D] mt-1">
                   Atur apakah ingin beli frame saja atau pasang lensa resep (minus, silinder, plus) untuk setiap kacamata.
                 </p>
               </div>
@@ -805,10 +811,10 @@ export default function MarketplaceCheckoutClient({
                   return (
                     <div
                       key={item.variantId}
-                      className="rounded-2xl border border-isy-line bg-stone-50/50 p-5 space-y-4"
+                      className="rounded-2xl border border-[#E6E3D9] bg-stone-50/50 p-5 space-y-4"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="relative h-14 w-14 rounded-xl overflow-hidden bg-white border border-isy-line shrink-0">
+                        <div className="relative h-14 w-14 rounded-xl overflow-hidden bg-white border border-[#E6E3D9] shrink-0">
                           {item.productImage ? (
                             <Image
                               src={item.productImage}
@@ -821,7 +827,7 @@ export default function MarketplaceCheckoutClient({
                           )}
                         </div>
                         <div>
-                          <h3 className="text-sm font-bold text-isy-ink">{item.productName}</h3>
+                          <h3 className="text-sm font-bold text-[#263B32]">{item.productName}</h3>
                           <p className="text-xs text-stone-500">
                             Warna: <strong className="text-stone-700">{item.variantColor}</strong> • Qty: {item.quantity}x
                           </p>
@@ -849,8 +855,8 @@ export default function MarketplaceCheckoutClient({
                             }}
                             className={`p-3 rounded-xl border text-xs font-bold text-center transition-all ${
                               !rx.lensOptionId
-                                ? "border-isy-emerald bg-white text-isy-emerald shadow-2xs ring-1 ring-isy-emerald"
-                                : "border-isy-line bg-white/50 text-stone-600 hover:bg-white"
+                                ? "border-isy-emerald bg-white text-[#104735] shadow-2xs ring-1 ring-[#104735]"
+                                : "border-[#E6E3D9] bg-white/50 text-stone-600 hover:bg-white"
                             }`}
                           >
                             Beli Frame Saja
@@ -874,8 +880,8 @@ export default function MarketplaceCheckoutClient({
                             }}
                             className={`p-3 rounded-xl border text-xs font-bold text-center transition-all ${
                               rx.lensOptionId
-                                ? "border-isy-emerald bg-white text-isy-emerald shadow-2xs ring-1 ring-isy-emerald"
-                                : "border-isy-line bg-white/50 text-stone-600 hover:bg-white"
+                                ? "border-isy-emerald bg-white text-[#104735] shadow-2xs ring-1 ring-[#104735]"
+                                : "border-[#E6E3D9] bg-white/50 text-stone-600 hover:bg-white"
                             }`}
                           >
                             + Pasang Lensa Resep
@@ -885,7 +891,7 @@ export default function MarketplaceCheckoutClient({
 
                       {/* If Lens Selected, Choose Lens Option */}
                       {rx.lensOptionId && (
-                        <div className="space-y-4 pt-2 border-t border-isy-line/60">
+                        <div className="space-y-4 pt-2 border-t border-[#E6E3D9]">
                           <div>
                             <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
                               Pilih Paket Lensa Resep
@@ -905,7 +911,7 @@ export default function MarketplaceCheckoutClient({
                                   updateLensOption(item.variantId, selected.id, selected.name, selected.price);
                                 }
                               }}
-                              className="w-full rounded-xl border border-isy-line bg-white px-3.5 py-2.5 text-sm text-isy-ink focus:border-isy-emerald focus:outline-none"
+                              className="w-full rounded-xl border border-[#E6E3D9] bg-white px-3.5 py-2.5 text-sm text-[#263B32] focus:border-[#104735] focus:outline-none"
                             >
                               {lensOptions.map((lens) => (
                                 <option key={lens.id} value={lens.id}>
@@ -934,8 +940,8 @@ export default function MarketplaceCheckoutClient({
                                 }}
                                 className={`p-3 rounded-xl border text-xs font-bold text-center transition-all ${
                                   rx.prescriptionType === "manual"
-                                    ? "border-isy-emerald bg-white text-isy-emerald ring-1 ring-isy-emerald"
-                                    : "border-isy-line bg-white/50 text-stone-600"
+                                    ? "border-isy-emerald bg-white text-[#104735] ring-1 ring-[#104735]"
+                                    : "border-[#E6E3D9] bg-white/50 text-stone-600"
                                 }`}
                               >
                                 Input Manual (OD / OS)
@@ -954,8 +960,8 @@ export default function MarketplaceCheckoutClient({
                                 }}
                                 className={`p-3 rounded-xl border text-xs font-bold text-center transition-all ${
                                   rx.prescriptionType === "upload"
-                                    ? "border-isy-emerald bg-white text-isy-emerald ring-1 ring-isy-emerald"
-                                    : "border-isy-line bg-white/50 text-stone-600"
+                                    ? "border-isy-emerald bg-white text-[#104735] ring-1 ring-[#104735]"
+                                    : "border-[#E6E3D9] bg-white/50 text-stone-600"
                                 }`}
                               >
                                 Upload Foto Resep Dokter
@@ -965,7 +971,7 @@ export default function MarketplaceCheckoutClient({
 
                           {/* Manual Input Form */}
                           {rx.prescriptionType === "manual" && (
-                            <div className="rounded-xl border border-isy-line bg-white p-4 space-y-3">
+                            <div className="rounded-xl border border-[#E6E3D9] bg-white p-4 space-y-3">
                               <p className="text-xs font-bold text-stone-700">
                                 Masukkan Ukuran Resep (OD = Mata Kanan, OS = Mata Kiri)
                               </p>
@@ -984,7 +990,7 @@ export default function MarketplaceCheckoutClient({
                                       }));
                                       updatePrescription(item.variantId, "manual", updated);
                                     }}
-                                    className="w-full rounded-lg border border-isy-line p-2 text-xs text-isy-ink"
+                                    className="w-full rounded-lg border border-[#E6E3D9] p-2 text-xs text-[#263B32]"
                                   />
                                 </div>
                                 <div>
@@ -1001,7 +1007,7 @@ export default function MarketplaceCheckoutClient({
                                       }));
                                       updatePrescription(item.variantId, "manual", updated);
                                     }}
-                                    className="w-full rounded-lg border border-isy-line p-2 text-xs text-isy-ink"
+                                    className="w-full rounded-lg border border-[#E6E3D9] p-2 text-xs text-[#263B32]"
                                   />
                                 </div>
                                 <div>
@@ -1018,7 +1024,7 @@ export default function MarketplaceCheckoutClient({
                                       }));
                                       updatePrescription(item.variantId, "manual", updated);
                                     }}
-                                    className="w-full rounded-lg border border-isy-line p-2 text-xs text-isy-ink"
+                                    className="w-full rounded-lg border border-[#E6E3D9] p-2 text-xs text-[#263B32]"
                                   />
                                 </div>
                               </div>
@@ -1038,7 +1044,7 @@ export default function MarketplaceCheckoutClient({
                                       }));
                                       updatePrescription(item.variantId, "manual", updated);
                                     }}
-                                    className="w-full rounded-lg border border-isy-line p-2 text-xs text-isy-ink"
+                                    className="w-full rounded-lg border border-[#E6E3D9] p-2 text-xs text-[#263B32]"
                                   />
                                 </div>
                                 <div>
@@ -1055,7 +1061,7 @@ export default function MarketplaceCheckoutClient({
                                       }));
                                       updatePrescription(item.variantId, "manual", updated);
                                     }}
-                                    className="w-full rounded-lg border border-isy-line p-2 text-xs text-isy-ink"
+                                    className="w-full rounded-lg border border-[#E6E3D9] p-2 text-xs text-[#263B32]"
                                   />
                                 </div>
                                 <div>
@@ -1072,7 +1078,7 @@ export default function MarketplaceCheckoutClient({
                                       }));
                                       updatePrescription(item.variantId, "manual", updated);
                                     }}
-                                    className="w-full rounded-lg border border-isy-line p-2 text-xs text-isy-ink"
+                                    className="w-full rounded-lg border border-[#E6E3D9] p-2 text-xs text-[#263B32]"
                                   />
                                 </div>
                               </div>
@@ -1081,7 +1087,7 @@ export default function MarketplaceCheckoutClient({
 
                           {/* File Upload Mode */}
                           {rx.prescriptionType === "upload" && (
-                            <div className="rounded-xl border border-isy-line bg-white p-4 space-y-3">
+                            <div className="rounded-xl border border-[#E6E3D9] bg-white p-4 space-y-3">
                               {rx.prescriptionFile ? (
                                 <div className="flex items-center justify-between rounded-xl bg-emerald-50 border border-emerald-200 p-3">
                                   <div className="flex items-center gap-2 text-xs font-semibold text-emerald-900">
@@ -1106,9 +1112,9 @@ export default function MarketplaceCheckoutClient({
                                   </button>
                                 </div>
                               ) : (
-                                <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-isy-line p-5 hover:bg-stone-50 cursor-pointer">
+                                <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#E6E3D9] p-5 hover:bg-stone-50 cursor-pointer">
                                   <Upload className="h-6 w-6 text-stone-400 mb-1.5" />
-                                  <span className="text-xs font-bold text-isy-ink">
+                                  <span className="text-xs font-bold text-[#263B32]">
                                     {rx.isUploadingFile ? "Mengunggah Resep..." : "Pilih Foto Resep Dokter / Refraksionis"}
                                   </span>
                                   <span className="text-[10px] text-stone-500 mt-0.5">
@@ -1143,7 +1149,7 @@ export default function MarketplaceCheckoutClient({
                 <button
                   type="button"
                   onClick={() => setCurrentStep(1)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-isy-line bg-white px-4 py-2.5 text-xs font-bold text-stone-600 hover:bg-stone-50 transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E3D9] bg-white px-4 py-2.5 text-xs font-bold text-stone-600 hover:bg-stone-50 transition-all"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   <span>Kembali ke Alamat</span>
@@ -1152,7 +1158,7 @@ export default function MarketplaceCheckoutClient({
                 <button
                   type="button"
                   onClick={() => setCurrentStep(3)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-isy-emerald hover:bg-isy-emerald-hover text-white px-6 py-3 text-sm font-bold shadow-md transition-all active:scale-95"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#104735] hover:bg-[#167B48] text-white px-6 py-3 text-sm font-bold shadow-md transition-all active:scale-95"
                 >
                   <span>Lanjut: Pilihan Pembayaran</span>
                   <ArrowRight className="h-4 w-4" />
@@ -1163,13 +1169,13 @@ export default function MarketplaceCheckoutClient({
 
           {/* STEP 3: METODE PEMBAYARAN */}
           {currentStep === 3 && (
-            <div className="rounded-3xl border border-isy-line bg-white p-6 sm:p-8 shadow-sm space-y-6">
-              <div className="border-b border-isy-line pb-4">
-                <h2 className="text-lg font-bold text-isy-ink flex items-center gap-2">
-                  <CreditCard className="h-5 w-5 text-isy-emerald" />
+            <div className="rounded-3xl border border-[#E6E3D9] bg-white p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="border-b border-[#E6E3D9] pb-4">
+                <h2 className="text-lg font-bold text-[#263B32] flex items-center gap-2">
+                  <CreditCard className="h-5 w-5 text-[#104735]" />
                   <span>3. Metode Pembayaran Resmi</span>
                 </h2>
-                <p className="text-xs text-isy-text-secondary mt-1">
+                <p className="text-xs text-[#68746D] mt-1">
                   Pilih cara pembayaran resmi Optik I See You. Pembayaran akan diverifikasi langsung oleh Admin CS.
                 </p>
               </div>
@@ -1179,8 +1185,8 @@ export default function MarketplaceCheckoutClient({
                 <label
                   className={`block p-4 rounded-2xl border cursor-pointer transition-all ${
                     paymentMethod === "QRIS"
-                      ? "border-isy-emerald bg-isy-mist/50 ring-1 ring-isy-emerald"
-                      : "border-isy-line bg-white hover:bg-stone-50"
+                      ? "border-isy-emerald bg-[#F7F4EC] ring-1 ring-[#104735]"
+                      : "border-[#E6E3D9] bg-white hover:bg-stone-50"
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -1190,11 +1196,11 @@ export default function MarketplaceCheckoutClient({
                         name="paymentMethod"
                         checked={paymentMethod === "QRIS"}
                         onChange={() => setPaymentMethod("QRIS")}
-                        className="text-isy-emerald focus:ring-isy-emerald"
+                        className="text-[#104735] focus:ring-[#104735]"
                       />
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-isy-ink">QRIS Statis Resmi</span>
+                          <span className="text-sm font-bold text-[#263B32]">QRIS Statis Resmi</span>
                           <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-800">
                             Instan &amp; Bebas Biaya
                           </span>
@@ -1212,8 +1218,8 @@ export default function MarketplaceCheckoutClient({
                 <label
                   className={`block p-4 rounded-2xl border cursor-pointer transition-all ${
                     paymentMethod === "BCA_TRANSFER"
-                      ? "border-isy-emerald bg-isy-mist/50 ring-1 ring-isy-emerald"
-                      : "border-isy-line bg-white hover:bg-stone-50"
+                      ? "border-isy-emerald bg-[#F7F4EC] ring-1 ring-[#104735]"
+                      : "border-[#E6E3D9] bg-white hover:bg-stone-50"
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -1223,11 +1229,11 @@ export default function MarketplaceCheckoutClient({
                         name="paymentMethod"
                         checked={paymentMethod === "BCA_TRANSFER"}
                         onChange={() => setPaymentMethod("BCA_TRANSFER")}
-                        className="text-isy-emerald focus:ring-isy-emerald"
+                        className="text-[#104735] focus:ring-[#104735]"
                       />
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-isy-ink">Transfer Bank BCA</span>
+                          <span className="text-sm font-bold text-[#263B32]">Transfer Bank BCA</span>
                           <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800">
                             Manual CS
                           </span>
@@ -1243,10 +1249,10 @@ export default function MarketplaceCheckoutClient({
               </div>
 
               {/* Optional Voucher Box in Step 3 */}
-              <div className="rounded-2xl border border-dashed border-isy-line bg-stone-50/50 p-4 space-y-2">
+              <div className="rounded-2xl border border-dashed border-[#E6E3D9] bg-stone-50/50 p-4 space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold text-stone-700">
                   <span className="flex items-center gap-1.5">
-                    <Tag className="h-4 w-4 text-isy-emerald" />
+                    <Tag className="h-4 w-4 text-[#104735]" />
                     <span>Kode Voucher Promo</span>
                   </span>
                   <span className="text-stone-400 font-normal text-[11px]">(Opsional)</span>
@@ -1260,7 +1266,7 @@ export default function MarketplaceCheckoutClient({
                       setVoucherCode(e.target.value.toUpperCase());
                       setVoucherError("");
                     }}
-                    className="flex-1 rounded-xl border border-isy-line bg-white px-3 py-2 text-xs font-mono uppercase text-isy-ink focus:border-isy-emerald focus:outline-none"
+                    className="flex-1 rounded-xl border border-[#E6E3D9] bg-white px-3 py-2 text-xs font-mono uppercase text-[#263B32] focus:border-[#104735] focus:outline-none"
                   />
                   <button
                     type="button"
@@ -1284,7 +1290,7 @@ export default function MarketplaceCheckoutClient({
                 <button
                   type="button"
                   onClick={() => setCurrentStep(2)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-isy-line bg-white px-4 py-2.5 text-xs font-bold text-stone-600 hover:bg-stone-50 transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E6E3D9] bg-white px-5 py-2.5 text-xs font-bold text-[#68746D] hover:text-[#104735] hover:border-[#104735] transition-all cursor-pointer"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   <span>Kembali ke Lensa</span>
@@ -1294,7 +1300,7 @@ export default function MarketplaceCheckoutClient({
                   type="button"
                   disabled={isSubmitting}
                   onClick={handleFinalSubmit}
-                  className="inline-flex items-center gap-2 rounded-xl bg-isy-emerald hover:bg-isy-emerald-hover text-white px-7 py-3.5 text-sm font-bold shadow-md transition-all active:scale-95 disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#104735] hover:bg-[#167B48] text-white px-8 py-3.5 text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-95 disabled:opacity-60 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <span>Sedang Membuat Pesanan...</span>
@@ -1312,8 +1318,8 @@ export default function MarketplaceCheckoutClient({
 
         {/* Right: Order Summary Sticky Card */}
         <div className="lg:col-span-5 sticky top-24">
-          <div className="rounded-3xl border border-isy-line bg-white p-6 shadow-sm space-y-4">
-            <h2 className="text-base font-bold text-isy-ink pb-3 border-b border-isy-line">
+          <div className="rounded-3xl border border-[#E6E3D9] bg-white p-6 shadow-sm space-y-4">
+            <h2 className="text-base font-bold text-[#104735] pb-3 border-b border-[#E6E3D9]">
               Ringkasan Pesanan ({items.length} item)
             </h2>
 
@@ -1327,17 +1333,17 @@ export default function MarketplaceCheckoutClient({
                 return (
                   <div key={item.variantId} className="flex items-center justify-between text-xs">
                     <div className="min-w-0 pr-2">
-                      <p className="font-bold text-isy-ink truncate">{item.productName}</p>
+                      <p className="font-bold text-[#263B32] truncate">{item.productName}</p>
                       <p className="text-[11px] text-stone-500">
                         {item.variantColor} • {item.quantity}x
                       </p>
                       {lensOption && (
-                        <p className="text-[10px] text-isy-emerald font-semibold">
+                        <p className="text-[10px] text-[#104735] font-semibold">
                           + {lensOption.name}
                         </p>
                       )}
                     </div>
-                    <span className="font-bold text-isy-ink shrink-0">
+                    <span className="font-bold text-[#263B32] shrink-0">
                       Rp {itemTotal.toLocaleString("id-ID")}
                     </span>
                   </div>
@@ -1345,10 +1351,10 @@ export default function MarketplaceCheckoutClient({
               })}
             </div>
 
-            <div className="border-t border-isy-line pt-3 space-y-2 text-xs">
+            <div className="border-t border-[#E6E3D9] pt-3 space-y-2 text-xs">
               <div className="flex items-center justify-between text-stone-600">
                 <span>Subtotal Produk</span>
-                <span className="font-semibold text-isy-ink">Rp {subtotal.toLocaleString("id-ID")}</span>
+                <span className="font-semibold text-[#263B32]">Rp {subtotal.toLocaleString("id-ID")}</span>
               </div>
 
               <div className="flex items-center justify-between text-stone-600">
@@ -1365,17 +1371,17 @@ export default function MarketplaceCheckoutClient({
                 </div>
               )}
 
-              <div className="flex items-baseline justify-between border-t border-isy-line pt-3">
-                <span className="text-sm font-bold text-isy-ink">Total Tagihan</span>
-                <span className="text-xl font-black text-isy-emerald">
+              <div className="flex items-baseline justify-between border-t border-[#E6E3D9] pt-3">
+                <span className="text-sm font-bold text-[#263B32]">Total Tagihan</span>
+                <span className="text-xl font-black text-[#104735]">
                   Rp {grandTotal.toLocaleString("id-ID")}
                 </span>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-stone-50 border border-isy-line p-3 text-[11px] text-stone-500 space-y-1">
+            <div className="rounded-2xl bg-stone-50 border border-[#E6E3D9] p-3 text-[11px] text-stone-500 space-y-1">
               <p className="flex items-center gap-1.5 font-semibold text-stone-700">
-                <ShieldCheck className="h-4 w-4 text-isy-emerald" />
+                <ShieldCheck className="h-4 w-4 text-[#104735]" />
                 <span>Jaminan Transaksi Resmi</span>
               </p>
               <p>

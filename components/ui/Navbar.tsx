@@ -4,6 +4,25 @@ import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  ShoppingBag,
+  Sparkles,
+  Menu,
+  X,
+  ChevronDown,
+  Glasses,
+  Eye,
+  Camera,
+  MapPin,
+  Tag,
+  BookOpen,
+  HelpCircle,
+  Truck,
+  Handshake,
+  MessageCircle,
+  Clock,
+  ArrowRight,
+} from "lucide-react";
 import { getPromoSubdomainUrl } from "@/lib/promo";
 import { useMarketplaceCart } from "@/hooks/useMarketplaceCart";
 
@@ -11,44 +30,70 @@ export default function Navbar() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
-  const [isQuizPlaying, setIsQuizPlaying] = useState(false);
-  const [isKatalogOpen, setIsKatalogOpen] = useState(false);
-  const [isMobileKatalogOpen, setIsMobileKatalogOpen] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [isKatalogDropdownOpen, setIsKatalogDropdownOpen] = useState(false);
+  const [isLainnyaDropdownOpen, setIsLainnyaDropdownOpen] = useState(false);
+  const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
+
+  const katalogDropdownRef = useRef<HTMLDivElement>(null);
+  const lainnyaDropdownRef = useRef<HTMLDivElement>(null);
   const lastScrollY = useRef(0);
 
   const { totalItems, openCart } = useMarketplaceCart();
 
-  // Close dropdown on click outside
+  // Close dropdowns on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setIsKatalogOpen(false);
+      const target = e.target as Node;
+      if (katalogDropdownRef.current && !katalogDropdownRef.current.contains(target)) {
+        setIsKatalogDropdownOpen(false);
+      }
+      if (lainnyaDropdownRef.current && !lainnyaDropdownRef.current.contains(target)) {
+        setIsLainnyaDropdownOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Close on route change
+  // Close dropdowns and mobile drawer on route change
   useEffect(() => {
-    setIsKatalogOpen(false);
-    setIsMobileKatalogOpen(false);
-    setIsMobileMenuOpen(false);
+    setIsKatalogDropdownOpen(false);
+    setIsLainnyaDropdownOpen(false);
+    setIsMobileDrawerOpen(false);
   }, [pathname]);
 
-  // Navbar hide / show on scroll
+  // Lock body scroll when mobile drawer is open
+  useEffect(() => {
+    if (isMobileDrawerOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileDrawerOpen]);
+
+  // Close mobile drawer on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsMobileDrawerOpen(false);
+        setIsKatalogDropdownOpen(false);
+        setIsLainnyaDropdownOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  // Navbar scroll behavior (hide down, show up)
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      if (currentScrollY > 40) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(currentScrollY > 20);
 
-      if (currentScrollY > lastScrollY.current && currentScrollY > 120) {
+      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
         // Scrolling down -> hide navbar
         setVisible(false);
       } else {
@@ -62,232 +107,182 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Listen for quiz playing event to hide mobile bottom bar
-  useEffect(() => {
-    const handleQuizState = (e: CustomEvent) => {
-      setIsQuizPlaying(Boolean(e.detail?.isPlaying));
-    };
-    window.addEventListener("isy:quiz-state" as any, handleQuizState);
-    return () => window.removeEventListener("isy:quiz-state" as any, handleQuizState);
-  }, []);
-
   const isKatalogActive = Boolean(
-    pathname?.startsWith("/katalog") ||
-    pathname?.startsWith("/softlens")
+    pathname?.startsWith("/katalog") || pathname?.startsWith("/softlens")
   );
-
   const isMarketplaceActive = Boolean(pathname?.startsWith("/marketplace"));
   const isPromoActive = Boolean(pathname?.startsWith("/promo"));
+  const isTryOnActive = Boolean(pathname?.startsWith("/try-on"));
 
   const katalogOptions = [
     {
-      href: "/marketplace",
-      title: "Marketplace Online",
-      desc: "Belanja frame & pasang lensa resep resmi",
-      badge: "Baru",
-      icon: (
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-          <path d="M3 6h18" />
-          <path d="M16 10a4 4 0 0 1-8 0" />
-        </svg>
-      ),
-    },
-    {
       href: "/katalog",
       title: "Katalog Frame Kacamata",
-      desc: "100+ Koleksi frame optik, titanium dan sunglasses",
-      badge: "Frame Optik",
-      icon: (
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="6" cy="14" r="4" />
-          <circle cx="18" cy="14" r="4" />
-          <path d="M10 14h4" />
-          <path d="M2 14l3-7h14l3 7" />
-        </svg>
-      ),
+      desc: "100+ Koleksi frame optik, titanium, dan sunglasses",
+      badge: "100+ Model",
+      icon: Glasses,
     },
     {
       href: "/softlens",
       title: "Katalog Softlens",
       desc: "Softlens warna natural, bening dan cairan Kemenkes RI",
       badge: "Kemenkes RI",
-      icon: (
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-          <circle cx="12" cy="12" r="3" />
-        </svg>
-      ),
+      icon: Eye,
+    },
+    {
+      href: "/marketplace",
+      title: "Marketplace Online",
+      desc: "Belanja frame & pasang lensa resep resmi tanpa ribet",
+      badge: "Online Shop",
+      icon: ShoppingBag,
     },
   ];
 
-  const desktopNavLinks = [
-    { href: "/marketplace", label: "Marketplace" },
-    { href: getPromoSubdomainUrl(), label: "Promo" },
-    { href: "/photobooth", label: "Photobooth" },
-    { href: "/cabang", label: "Cabang" },
-    { href: "/home-service", label: "Home Service" },
-    { href: "/sponsor", label: "Sponsor" },
-    { href: "/quiz", label: "Quiz Frame" },
-    { href: "/blog", label: "Blog" },
+  const secondaryServices = [
+    {
+      href: "/quiz",
+      title: "Quiz Rekomendasi Frame",
+      desc: "Analisis bentuk wajah untuk memilih frame paling cocok",
+      icon: HelpCircle,
+    },
+    {
+      href: "/home-service",
+      title: "Home Service Cek Mata",
+      desc: "Pemeriksaan mata profesional langsung di rumah Anda",
+      icon: Truck,
+    },
+    {
+      href: "/sponsor",
+      title: "Proposal Sponsor",
+      desc: "Kemitraan kegiatan dan sponsorship Optik I See You",
+      icon: Handshake,
+    },
   ];
 
   return (
     <>
-      {/* ═══ DESKTOP & TABLET TOP HEADER ═══ */}
+      {/* ═══ PRIMARY FIXED DESKTOP & MOBILE HEADER ═══ */}
       <header
-        className={`fixed top-0 inset-x-0 z-50 w-full transition-all duration-300 ease-in-out ${
+        className={`fixed top-0 inset-x-0 z-40 w-full transition-all duration-300 ease-in-out ${
           visible ? "translate-y-0" : "-translate-y-full"
         } ${
           scrolled
-            ? "bg-[#FAF6EC]/92 backdrop-blur-2xl border-b border-isy-line shadow-xs py-2.5"
-            : "bg-[#FAF6EC]/95 backdrop-blur-md border-b border-isy-line/70 py-3"
+            ? "bg-[#F7F4EC]/94 backdrop-blur-xl border-b border-[#E6E3D9] shadow-xs"
+            : "bg-[#F7F4EC]/90 backdrop-blur-md border-b border-[#E6E3D9]/60"
         }`}
         style={{
-          WebkitBackdropFilter: scrolled ? "blur(28px) saturate(180%)" : "blur(16px)",
-          backdropFilter: scrolled ? "blur(28px) saturate(180%)" : "blur(16px)",
+          WebkitBackdropFilter: "blur(20px)",
+          backdropFilter: "blur(20px)",
         }}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-3 sm:px-6">
-
-          {/* Left: Brand Logo + Slogan Lockup */}
-          <div className="flex items-center gap-2 lg:gap-4 shrink-0">
-            {/* Mobile-Only Home Return Button on /quiz */}
-            {pathname?.startsWith("/quiz") && (
-              <Link
-                href="/"
-                aria-label="Kembali ke Beranda"
-                title="Kembali ke Beranda"
-                className="flex md:hidden items-center gap-1 px-2.5 py-1 rounded-full bg-isy-green-deep/10 text-isy-green-deep text-[11px] font-black hover:bg-isy-green-deep/20 transition-all active:scale-95 shrink-0"
-              >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m15 18-6-6 6-6" />
-                </svg>
-                <span>Home</span>
-              </Link>
-            )}
-
-            <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+        <div className="mx-auto flex h-18 sm:h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          
+          {/* ── Left: Brand Identity ── */}
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/"
+              data-analytics-id="navbar-logo"
+              className="flex items-center gap-3 group shrink-0"
+              aria-label="Beranda Optik I See You"
+            >
               <Image
                 src="/logo.webp"
                 alt="Optik I See You"
                 width={130}
-                height={50}
-                className="h-7.5 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                height={42}
+                className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-102"
                 priority
               />
               <span
-                className="hidden 2xl:inline-block border-l border-isy-line/90 pl-3 text-[13px] tracking-[0.14em] text-isy-green-deep/80 font-medium italic select-none"
-                style={{ fontFamily: 'var(--font-playfair)' }}
+                className="hidden 2xl:inline-block border-l border-[#E6E3D9] pl-3 text-xs tracking-[0.14em] text-[#68746D] font-medium italic select-none"
+                style={{ fontFamily: "var(--font-playfair)" }}
               >
                 for every you
               </span>
             </Link>
           </div>
 
-          {/* Center: Desktop Navigation Bar (Only on large screens so it NEVER collides) */}
-          <nav aria-label="Navigasi Utama" className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 p-0.5 min-w-0">
-            {/* Home Icon Button */}
+          {/* ── Center: Clean Editorial Desktop Navigation (No collisions on 1024px - 1440px) ── */}
+          <nav
+            aria-label="Navigasi Utama"
+            className="hidden lg:flex items-center gap-1 xl:gap-2 min-w-0"
+          >
+            {/* Beranda */}
             <Link
               href="/"
-              aria-label="Beranda"
-              title="Beranda"
-              className={`rounded-full p-2 transition-all duration-200 flex items-center justify-center shrink-0 ${
+              data-analytics-id="nav-home"
+              className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
                 pathname === "/"
-                  ? "bg-isy-green-deep text-white shadow-xs"
-                  : "text-isy-green-deep/80 hover:bg-[#F2ECE0] hover:text-isy-green-deep hover:scale-105 active:scale-95"
+                  ? "bg-[#104735] text-white shadow-xs"
+                  : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
               }`}
             >
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                <polyline points="9 22 9 12 15 12 15 22" />
-              </svg>
+              Beranda
             </Link>
 
-            {/* Interactive Katalog Dropdown Button */}
+            {/* Katalog Dropdown */}
             <div
-              ref={dropdownRef}
+              ref={katalogDropdownRef}
               className="relative shrink-0"
-              onMouseEnter={() => setIsKatalogOpen(true)}
-              onMouseLeave={() => setIsKatalogOpen(false)}
+              onMouseEnter={() => setIsKatalogDropdownOpen(true)}
+              onMouseLeave={() => setIsKatalogDropdownOpen(false)}
             >
               <button
                 type="button"
-                onClick={() => setIsKatalogOpen((prev) => !prev)}
-                aria-expanded={isKatalogOpen}
+                onClick={() => setIsKatalogDropdownOpen((prev) => !prev)}
+                aria-expanded={isKatalogDropdownOpen}
                 aria-haspopup="true"
-                className={`relative flex items-center gap-1 rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all duration-200 cursor-pointer whitespace-nowrap ${
-                  isKatalogActive
-                    ? "bg-isy-green-deep text-white shadow-xs"
-                    : "text-isy-green-deep/80 hover:bg-[#F2ECE0] hover:text-isy-green-deep hover:scale-105 active:scale-95"
+                data-analytics-id="nav-katalog-dropdown"
+                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                  isKatalogActive || isKatalogDropdownOpen
+                    ? "bg-[#104735] text-white shadow-xs"
+                    : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
                 }`}
               >
                 <span>Katalog</span>
-                <svg
-                  width="11"
-                  height="11"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className={`transition-transform duration-200 ${isKatalogOpen ? "rotate-180" : ""}`}
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    isKatalogDropdownOpen ? "rotate-180" : ""
+                  }`}
+                />
               </button>
 
-              {/* Desktop Dropdown Popover */}
-              {isKatalogOpen && (
-                <div className="absolute left-0 top-full pt-2 z-50 w-72 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="overflow-hidden rounded-2xl border border-[#E3E7DF] bg-[#FAF8F3] p-2 shadow-xl ring-1 ring-black/5">
-                    <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#626C65]">
-                      Pilihan Katalog Produk
+              {/* Popover */}
+              {isKatalogDropdownOpen && (
+                <div className="absolute left-0 top-full pt-2 z-50 w-72 animate-in fade-in slide-in-from-top-1 duration-150">
+                  <div className="overflow-hidden rounded-2xl border border-[#E6E3D9] bg-[#FAF8F3] p-2 shadow-xl ring-1 ring-black/5">
+                    <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#68746D]">
+                      Pilihan Produk Resmi
                     </div>
                     <div className="space-y-1">
-                      {katalogOptions.map((opt) => {
-                        const isOptionActive = pathname?.startsWith(opt.href);
+                      {katalogOptions.map((item) => {
+                        const Icon = item.icon;
+                        const isSelected = pathname === item.href;
                         return (
                           <Link
-                            key={opt.href}
-                            href={opt.href}
-                            onClick={() => setIsKatalogOpen(false)}
-                            className={`flex items-start gap-3 rounded-xl p-2.5 transition-colors border group/item ${
-                              isOptionActive
-                                ? "bg-white border-[#124734]/30 shadow-2xs"
-                                : "hover:bg-white border-transparent hover:border-[#E3E7DF]"
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setIsKatalogDropdownOpen(false)}
+                            className={`flex items-start gap-3 rounded-xl p-2.5 transition-colors border ${
+                              isSelected
+                                ? "bg-white border-[#104735]/30 shadow-2xs"
+                                : "hover:bg-white border-transparent hover:border-[#E6E3D9]"
                             }`}
                           >
-                            <div
-                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
-                                isOptionActive
-                                  ? "bg-[#124734] text-white"
-                                  : "bg-[#124734]/10 text-[#124734] group-hover/item:bg-[#124734] group-hover/item:text-white"
-                              }`}
-                            >
-                              {opt.icon}
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#104735]/10 text-[#104735] mt-0.5">
+                              <Icon className="h-4 w-4" />
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between gap-1">
-                                <span className="text-xs font-bold text-[#183C30] group-hover/item:text-[#124734]">
-                                  {opt.title}
+                                <span className="text-xs font-bold text-[#263B32]">
+                                  {item.title}
                                 </span>
-                                <span className="text-[9.5px] font-semibold text-[#124734] bg-[#124734]/10 px-1.5 py-0.5 rounded">
-                                  {opt.badge}
+                                <span className="text-[9px] font-semibold text-[#104735] bg-[#104735]/10 px-1.5 py-0.2 rounded">
+                                  {item.badge}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-[#626C65] leading-snug mt-0.5 line-clamp-1">
-                                {opt.desc}
+                              <p className="text-[11px] text-[#68746D] leading-snug mt-0.5 line-clamp-1">
+                                {item.desc}
                               </p>
                             </div>
                           </Link>
@@ -299,432 +294,374 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* Other Navigation Links */}
-            {desktopNavLinks.map((link) => {
-              const isActive =
-                link.href.startsWith("/#")
-                  ? false
-                  : (pathname ?? "").startsWith(link.href.split("?")[0]);
+            {/* Marketplace */}
+            <Link
+              href="/marketplace"
+              data-analytics-id="nav-marketplace"
+              className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+                isMarketplaceActive
+                  ? "bg-[#104735] text-white shadow-xs"
+                  : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
+              }`}
+            >
+              Marketplace
+            </Link>
 
-              const isQuiz = link.href === "/quiz";
+            {/* Promo */}
+            <Link
+              href={getPromoSubdomainUrl()}
+              data-analytics-id="nav-promo"
+              className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+                isPromoActive
+                  ? "bg-[#104735] text-white shadow-xs"
+                  : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
+              }`}
+            >
+              Promo
+            </Link>
 
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`relative rounded-full px-2 lg:px-2.5 xl:px-3 py-1.5 text-[11.5px] xl:text-xs font-bold transition-all duration-200 shrink-0 whitespace-nowrap ${
-                    isActive
-                      ? "bg-isy-green-deep text-white shadow-xs"
-                      : "text-isy-green-deep/80 hover:bg-[#F2ECE0] hover:text-isy-green-deep hover:scale-105 active:scale-95"
-                  }`}
-                >
-                  {isQuiz && !isActive && (
-                    <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-isy-green-bright" />
-                  )}
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
+            {/* Photobooth */}
+            <Link
+              href="/photobooth"
+              data-analytics-id="nav-photobooth"
+              className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+                pathname?.startsWith("/photobooth")
+                  ? "bg-[#104735] text-white shadow-xs"
+                  : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
+              }`}
+            >
+              Photobooth
+            </Link>
 
-          {/* Right Group: Cart Trigger (if items exist) + Try On AR CTA */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Quick Cart Pill on Desktop if items in cart */}
-            {totalItems > 0 && (
+            {/* 4 Cabang */}
+            <Link
+              href="/cabang"
+              data-analytics-id="nav-cabang"
+              className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+                pathname?.startsWith("/cabang")
+                  ? "bg-[#104735] text-white shadow-xs"
+                  : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
+              }`}
+            >
+              4 Cabang
+            </Link>
+
+            {/* Blog */}
+            <Link
+              href="/blog"
+              data-analytics-id="nav-blog"
+              className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+                pathname?.startsWith("/blog")
+                  ? "bg-[#104735] text-white shadow-xs"
+                  : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
+              }`}
+            >
+              Blog
+            </Link>
+
+            {/* Layanan & Edukasi Dropdown (Prevents navbar collision with Quiz/Home Service) */}
+            <div
+              ref={lainnyaDropdownRef}
+              className="relative shrink-0"
+              onMouseEnter={() => setIsLainnyaDropdownOpen(true)}
+              onMouseLeave={() => setIsLainnyaDropdownOpen(false)}
+            >
               <button
                 type="button"
-                onClick={openCart}
-                aria-label={`Buka keranjang (${totalItems} item)`}
-                className="flex items-center gap-1.5 rounded-full bg-isy-emerald px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-isy-emerald-hover transition-all active:scale-95 cursor-pointer touch-manipulation"
+                onClick={() => setIsLainnyaDropdownOpen((prev) => !prev)}
+                aria-expanded={isLainnyaDropdownOpen}
+                aria-haspopup="true"
+                data-analytics-id="nav-more-dropdown"
+                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                  isLainnyaDropdownOpen
+                    ? "bg-[#104735] text-white shadow-xs"
+                    : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
+                }`}
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-                  <path d="M3 6h18" />
-                  <path d="M16 10a4 4 0 0 1-8 0" />
-                </svg>
-                <span className="hidden sm:inline">Keranjang</span>
-                <span className="flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-isy-green-bright px-1 text-[10px] font-black text-white">
+                <span>Lainnya</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    isLainnyaDropdownOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {/* Popover */}
+              {isLainnyaDropdownOpen && (
+                <div className="absolute right-0 top-full pt-2 z-50 w-64 animate-in fade-in slide-in-from-top-1 duration-150">
+                  <div className="overflow-hidden rounded-2xl border border-[#E6E3D9] bg-[#FAF8F3] p-2 shadow-xl ring-1 ring-black/5">
+                    <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#68746D]">
+                      Layanan Khusus &amp; Edukasi
+                    </div>
+                    <div className="space-y-1">
+                      {secondaryServices.map((item) => {
+                        const Icon = item.icon;
+                        const isSelected = pathname === item.href;
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setIsLainnyaDropdownOpen(false)}
+                            className={`flex items-start gap-3 rounded-xl p-2.5 transition-colors border ${
+                              isSelected
+                                ? "bg-white border-[#104735]/30 shadow-2xs"
+                                : "hover:bg-white border-transparent hover:border-[#E6E3D9]"
+                            }`}
+                          >
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#104735]/10 text-[#104735] mt-0.5">
+                              <Icon className="h-4 w-4" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <span className="text-xs font-bold text-[#263B32] block">
+                                {item.title}
+                              </span>
+                              <p className="text-[11px] text-[#68746D] leading-snug mt-0.5 line-clamp-1">
+                                {item.desc}
+                              </p>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </nav>
+
+          {/* ── Right: Shopping Cart & Try On AR CTA ── */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {/* Cart Trigger Button */}
+            <button
+              type="button"
+              onClick={openCart}
+              aria-label={`Buka Keranjang Belanja (${totalItems} item)`}
+              data-analytics-id="nav-cart-btn"
+              className="relative flex items-center justify-center h-10 w-10 sm:h-10 sm:w-auto sm:px-3 rounded-full border border-[#E6E3D9] bg-white text-[#104735] hover:bg-[#FAF8F3] hover:border-[#104735]/40 transition-all active:scale-95 cursor-pointer shadow-2xs"
+            >
+              <ShoppingBag className="h-4.5 w-4.5" />
+              <span className="hidden xl:inline text-xs font-bold ml-1.5">Keranjang</span>
+              {totalItems > 0 && (
+                <span className="absolute -top-1 -right-1 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-[#167B48] px-1 text-[10px] font-black text-white shadow-xs">
                   {totalItems}
                 </span>
-              </button>
-            )}
+              )}
+            </button>
 
-            {/* Try On AR Button */}
+            {/* Try On AR CTA Button (Desktop & Tablet) */}
             <Link
               href="/try-on"
-              className="group relative inline-flex items-center gap-1.5 sm:gap-2 overflow-hidden rounded-full bg-gradient-to-r from-isy-green-bright to-isy-green-deep px-3.5 sm:px-4.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-black uppercase tracking-wider text-white shadow-md shadow-isy-green-bright/20 transition-all hover:shadow-lg hover:scale-105 active:scale-95 shrink-0"
+              data-analytics-id="nav-cta-tryon"
+              className={`hidden sm:inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-black uppercase tracking-wider transition-all duration-200 active:scale-95 shadow-xs ${
+                isTryOnActive
+                  ? "bg-[#167B48] text-white ring-2 ring-[#167B48]/30"
+                  : "bg-[#104735] text-white hover:bg-[#0D3A2C] hover:shadow-md"
+              }`}
             >
-              <span className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity" />
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
+              <Sparkles className="h-3.5 w-3.5 text-emerald-300" />
               <span>Try On AR</span>
             </Link>
+
+            {/* Mobile Navigation Drawer Hamburger Button */}
+            <button
+              type="button"
+              onClick={() => setIsMobileDrawerOpen(true)}
+              aria-label="Buka menu navigasi"
+              aria-expanded={isMobileDrawerOpen}
+              className="flex lg:hidden items-center justify-center h-10 w-10 rounded-full border border-[#E6E3D9] bg-white text-[#104735] hover:bg-[#FAF8F3] transition-all active:scale-95 cursor-pointer shadow-2xs"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
           </div>
+
         </div>
       </header>
 
-      {/* ═══ MOBILE BOTTOM NAVIGATION DOCK (With Center Raised Liquid Glass Marketplace FAB) ═══ */}
-      {!isQuizPlaying && (
-        <div className="fixed bottom-0 inset-x-0 z-50 md:hidden">
-          {/* Glass Dock Background Bar */}
-          <div
-            className="relative border-t border-[#124734]/15 bg-[#FAF6EC]/94 backdrop-blur-2xl px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] shadow-[0_-8px_30px_rgba(18,71,52,0.08)]"
-            style={{
-              WebkitBackdropFilter: "blur(24px) saturate(180%)",
-              backdropFilter: "blur(24px) saturate(180%)",
-            }}
-          >
-            <div className="mx-auto max-w-md grid grid-cols-5 items-center text-center">
+      {/* Spacer to prevent page content from being obscured by fixed header */}
+      <div className="h-18 sm:h-20 w-full" aria-hidden="true" />
 
-              {/* Slot 1: Beranda */}
+      {/* ═══ POLISHED MOBILE NAVIGATION DRAWER ═══ */}
+      {isMobileDrawerOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          {/* Backdrop Blur */}
+          <div
+            className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-300"
+            onClick={() => setIsMobileDrawerOpen(false)}
+            aria-hidden="true"
+          />
+
+          {/* Drawer Slide-Over Container */}
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu Navigasi Mobile"
+            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col bg-[#FAF8F3] border-l border-[#E6E3D9] shadow-2xl animate-in slide-in-from-right duration-300"
+          >
+            {/* Drawer Header */}
+            <div className="flex h-18 items-center justify-between border-b border-[#E6E3D9] px-6 bg-white">
               <Link
                 href="/"
-                aria-label="Beranda"
-                className={`flex flex-col items-center justify-center py-1 transition-all ${
-                  pathname === "/" ? "text-[#124734]" : "text-[#626C65] hover:text-[#124734]"
-                }`}
+                onClick={() => setIsMobileDrawerOpen(false)}
+                className="flex items-center gap-2"
               >
-                <div className={`p-1 rounded-full transition-colors ${pathname === "/" ? "bg-[#124734]/10" : ""}`}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={pathname === "/" ? "2.5" : "2"} strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                    <polyline points="9 22 9 12 15 12 15 22" />
-                  </svg>
-                </div>
-                <span className={`text-[10px] font-bold mt-0.5 tracking-tight ${pathname === "/" ? "font-black text-[#124734]" : ""}`}>
-                  Beranda
-                </span>
+                <Image
+                  src="/logo.webp"
+                  alt="Optik I See You"
+                  width={110}
+                  height={35}
+                  className="h-7 w-auto object-contain"
+                />
               </Link>
-
-              {/* Slot 2: Katalog */}
               <button
                 type="button"
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  setIsMobileKatalogOpen((prev) => !prev);
-                }}
-                aria-expanded={isMobileKatalogOpen}
-                aria-label="Buka pilihan katalog"
-                className={`flex flex-col items-center justify-center py-1 transition-all cursor-pointer ${
-                  isKatalogActive || isMobileKatalogOpen ? "text-[#124734]" : "text-[#626C65] hover:text-[#124734]"
-                }`}
+                onClick={() => setIsMobileDrawerOpen(false)}
+                aria-label="Tutup menu navigasi"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F3F8F4] text-[#263B32] hover:bg-[#E6E3D9] transition-all cursor-pointer active:scale-95"
               >
-                <div className={`p-1 rounded-full transition-colors ${isKatalogActive || isMobileKatalogOpen ? "bg-[#124734]/10" : ""}`}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={isKatalogActive ? "2.5" : "2"} strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="6" cy="14" r="4" />
-                    <circle cx="18" cy="14" r="4" />
-                    <path d="M10 14h4" />
-                    <path d="M2 14l3-7h14l3 7" />
-                  </svg>
-                </div>
-                <span className={`text-[10px] font-bold mt-0.5 tracking-tight ${isKatalogActive || isMobileKatalogOpen ? "font-black text-[#124734]" : ""}`}>
-                  Katalog
-                </span>
+                <X className="h-5 w-5" />
               </button>
+            </div>
 
-              {/* Slot 3: CENTER RAISED LIQUID-GLASS MARKETPLACE BUTTON ("Timbul") */}
-              <div className="relative -top-5 flex flex-col items-center justify-center">
+            {/* Drawer Scrollable Content */}
+            <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6 admin-scrollbar">
+              {/* Quick Action Highlight Cards */}
+              <div className="grid grid-cols-2 gap-2.5">
                 <Link
-                  href="/marketplace"
-                  aria-label="I See You Marketplace"
-                  className={`group relative flex h-14 w-14 items-center justify-center rounded-full transition-all duration-300 hover:scale-105 active:scale-95 ${
-                    isMarketplaceActive ? "scale-105 ring-4 ring-[#16a34a]/30" : ""
-                  }`}
-                  style={{
-                    background: "linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #124734 100%)",
-                    boxShadow: "0 10px 25px -4px rgba(22, 163, 74, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.5), inset 0 -2px 4px rgba(0, 0, 0, 0.25)",
-                    border: "2px solid rgba(255, 255, 255, 0.85)",
-                  }}
+                  href="/try-on"
+                  onClick={() => setIsMobileDrawerOpen(false)}
+                  className="flex flex-col justify-between rounded-2xl bg-[#104735] p-3.5 text-white shadow-xs hover:bg-[#0D3A2C] transition-all"
                 >
-                  {/* Liquid Glass Highlight Arc (Glossy Reflection) */}
-                  <span
-                    className="pointer-events-none absolute inset-x-1.5 top-1 h-5 rounded-t-full bg-gradient-to-b from-white/70 via-white/20 to-transparent"
-                    aria-hidden="true"
-                  />
-
-                  {/* Shiny Shopping Bag Marketplace Icon */}
-                  <div className="relative z-10 flex items-center justify-center text-white drop-shadow-md">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-                      <path d="M3 6h18" />
-                      <path d="M16 10a4 4 0 0 1-8 0" />
-                    </svg>
+                  <Sparkles className="h-5 w-5 text-emerald-300 mb-2" />
+                  <div>
+                    <span className="text-xs font-bold block">Try On AR</span>
+                    <span className="text-[10px] text-emerald-200">Coba di wajah</span>
                   </div>
-
-                  {/* Red Notification Pill if cart has items */}
-                  {totalItems > 0 && (
-                    <span className="absolute -top-1 -right-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-black text-white shadow-md border-2 border-white animate-pulse">
-                      {totalItems}
-                    </span>
-                  )}
                 </Link>
 
-                <span
-                  className={`text-[9.5px] font-black tracking-tight mt-1 transition-colors ${
-                    isMarketplaceActive ? "text-[#124734]" : "text-[#183C30]"
-                  }`}
+                <Link
+                  href="/marketplace"
+                  onClick={() => setIsMobileDrawerOpen(false)}
+                  className="flex flex-col justify-between rounded-2xl bg-white border border-[#E6E3D9] p-3.5 text-[#104735] shadow-xs hover:bg-[#F3F8F4] transition-all"
                 >
-                  Marketplace
-                </span>
+                  <ShoppingBag className="h-5 w-5 text-[#167B48] mb-2" />
+                  <div>
+                    <span className="text-xs font-bold block">Marketplace</span>
+                    <span className="text-[10px] text-[#68746D]">Belanja online</span>
+                  </div>
+                </Link>
               </div>
 
-              {/* Slot 4: Promo */}
-              <Link
-                href={getPromoSubdomainUrl()}
-                aria-label="Promo Optik I See You"
-                className={`flex flex-col items-center justify-center py-1 transition-all ${
-                  isPromoActive ? "text-[#124734]" : "text-[#626C65] hover:text-[#124734]"
-                }`}
-              >
-                <div className={`relative p-1 rounded-full transition-colors ${isPromoActive ? "bg-[#124734]/10" : ""}`}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={isPromoActive ? "2.5" : "2"} strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" />
-                    <path d="M7 7h.01" />
-                  </svg>
-                  {/* Subtle red badge indicator */}
-                  <span className="absolute top-0 right-0 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white" />
-                </div>
-                <span className={`text-[10px] font-bold mt-0.5 tracking-tight ${isPromoActive ? "font-black text-[#124734]" : ""}`}>
-                  Promo
+              {/* Group 1: Produk & Katalog */}
+              <div className="space-y-2">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#68746D] px-1">
+                  Katalog &amp; Belanja
                 </span>
-              </Link>
+                <nav className="space-y-1">
+                  {[
+                    { href: "/marketplace", label: "I See You Marketplace", icon: ShoppingBag, badge: "Online" },
+                    { href: "/katalog", label: "Katalog Frame Kacamata", icon: Glasses, badge: "100+ Model" },
+                    { href: "/softlens", label: "Katalog Softlens & Cairan", icon: Eye, badge: "Kemenkes RI" },
+                    { href: getPromoSubdomainUrl(), label: "Promo & Campaign", icon: Tag, badge: "Hemat" },
+                  ].map((item) => {
+                    const Icon = item.icon;
+                    const isActive = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setIsMobileDrawerOpen(false)}
+                        className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all ${
+                          isActive
+                            ? "bg-[#104735] text-white shadow-2xs"
+                            : "text-[#263B32] hover:bg-white border border-transparent hover:border-[#E6E3D9]"
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <Icon className={`h-4 w-4 ${isActive ? "text-white" : "text-[#104735]"}`} />
+                          <span>{item.label}</span>
+                        </div>
+                        {item.badge && (
+                          <span
+                            className={`text-[9.5px] font-semibold px-2 py-0.5 rounded-md ${
+                              isActive
+                                ? "bg-white/20 text-white"
+                                : "bg-[#104735]/10 text-[#104735]"
+                            }`}
+                          >
+                            {item.badge}
+                          </span>
+                        )}
+                      </Link>
+                    );
+                  })}
+                </nav>
+              </div>
 
-              {/* Slot 5: Menu / Lainnya */}
-              <button
-                type="button"
-                onClick={() => {
-                  setIsMobileKatalogOpen(false);
-                  setIsMobileMenuOpen((prev) => !prev);
-                }}
-                aria-expanded={isMobileMenuOpen}
-                aria-label="Buka menu navigasi lengkap"
-                className={`flex flex-col items-center justify-center py-1 transition-all cursor-pointer ${
-                  isMobileMenuOpen ? "text-[#124734]" : "text-[#626C65] hover:text-[#124734]"
-                }`}
-              >
-                <div className={`p-1 rounded-full transition-colors ${isMobileMenuOpen ? "bg-[#124734]/10" : ""}`}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="1.5" />
-                    <circle cx="19" cy="12" r="1.5" />
-                    <circle cx="5" cy="12" r="1.5" />
-                  </svg>
-                </div>
-                <span className={`text-[10px] font-bold mt-0.5 tracking-tight ${isMobileMenuOpen ? "font-black text-[#124734]" : ""}`}>
-                  Lainnya
+              {/* Group 2: Pengalaman Interaktif & Layanan */}
+              <div className="space-y-2 border-t border-[#E6E3D9] pt-4">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#68746D] px-1">
+                  Pengalaman Interaktif &amp; Cabang
                 </span>
-              </button>
+                <nav className="space-y-1">
+                  {[
+                    { href: "/try-on", label: "Virtual AR Try-On", icon: Sparkles },
+                    { href: "/photobooth", label: "Virtual Photobooth Kiosk", icon: Camera },
+                    { href: "/cabang", label: "4 Cabang Resmi", icon: MapPin },
+                    { href: "/quiz", label: "Quiz Rekomendasi Wajah", icon: HelpCircle },
+                    { href: "/home-service", label: "Home Service Cek Mata", icon: Truck },
+                    { href: "/blog", label: "Blog & Edukasi Mata", icon: BookOpen },
+                    { href: "/sponsor", label: "Proposal Sponsor", icon: Handshake },
+                  ].map((item) => {
+                    const Icon = item.icon;
+                    const isActive = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setIsMobileDrawerOpen(false)}
+                        className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all ${
+                          isActive
+                            ? "bg-[#104735] text-white shadow-2xs"
+                            : "text-[#263B32] hover:bg-white border border-transparent hover:border-[#E6E3D9]"
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <Icon className={`h-4 w-4 ${isActive ? "text-white" : "text-[#104735]"}`} />
+                          <span>{item.label}</span>
+                        </div>
+                        <ArrowRight className="h-3.5 w-3.5 text-stone-400" />
+                      </Link>
+                    );
+                  })}
+                </nav>
+              </div>
 
+              {/* Group 3: WhatsApp CS & Jam Buka */}
+              <div className="rounded-2xl border border-[#E6E3D9] bg-white p-4 space-y-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-[#167B48]">
+                    <Clock className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-bold text-[#263B32] block">Buka Setiap Hari</span>
+                    <span className="text-[11px] text-[#68746D]">09.00 - 21.00 WIB</span>
+                  </div>
+                </div>
+
+                <a
+                  href="https://wa.me/628214601328?text=Halo%20Optik%20I%20See%20You,%20saya%20ingin%20konsultasi%20kacamata."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-[#167B48] px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#104735] transition-all"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Chat CS WhatsApp Resmi</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
       )}
-
-      {/* Spacer for fixed bottom mobile dock */}
-      {!isQuizPlaying && <div className="h-16 md:hidden pointer-events-none" aria-hidden="true" />}
-
-      {/* ═══ MOBILE KATALOG SELECTION SHEET ═══ */}
-      {isMobileKatalogOpen && !isQuizPlaying && (
-        <>
-          <div
-            className="fixed inset-0 z-40 bg-black/45 backdrop-blur-2xs md:hidden"
-            onClick={() => setIsMobileKatalogOpen(false)}
-          />
-          <div
-            className="fixed left-3 right-3 z-50 md:hidden animate-in slide-in-from-bottom-3 fade-in duration-200"
-            style={{ bottom: "calc(4.5rem + env(safe-area-inset-bottom, 0px))" }}
-          >
-            <div className="overflow-hidden rounded-2xl border border-[#E3E7DF] bg-[#FAF8F3] p-3 shadow-2xl ring-1 ring-black/10">
-              <div className="flex items-center justify-between pb-2 border-b border-[#E3E7DF] px-1 mb-2">
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#124734]">
-                  Pilih Katalog Produk
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setIsMobileKatalogOpen(false)}
-                  className="flex h-6 w-6 items-center justify-center rounded-full bg-stone-200/80 text-stone-700 text-xs font-bold cursor-pointer"
-                >
-                  ✕
-                </button>
-              </div>
-              <div className="space-y-1.5">
-                {katalogOptions.map((opt) => {
-                  const isOptionActive = pathname?.startsWith(opt.href);
-                  return (
-                    <Link
-                      key={opt.href}
-                      href={opt.href}
-                      onClick={() => setIsMobileKatalogOpen(false)}
-                      className={`flex items-center gap-3 rounded-xl p-2.5 transition-colors border ${
-                        isOptionActive
-                          ? "bg-white border-[#124734]/30 shadow-2xs"
-                          : "bg-white border-[#E3E7DF] active:bg-[#FAF8F3]"
-                      }`}
-                    >
-                      <div
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-                          isOptionActive
-                            ? "bg-[#124734] text-white"
-                            : "bg-[#124734]/10 text-[#124734]"
-                        }`}
-                      >
-                        {opt.icon}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#183C30]">
-                            {opt.title}
-                          </span>
-                          <span className="text-[9.5px] font-semibold text-[#124734] bg-[#124734]/10 px-1.5 py-0.5 rounded">
-                            {opt.badge}
-                          </span>
-                        </div>
-                        <p className="text-[10.5px] text-[#626C65] truncate mt-0.5">
-                          {opt.desc}
-                        </p>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </>
-      )}
-
-      {/* ═══ MOBILE "LAINNYA" COMPREHENSIVE MENU DRAWER ═══ */}
-      {isMobileMenuOpen && !isQuizPlaying && (
-        <>
-          <div
-            className="fixed inset-0 z-40 bg-black/45 backdrop-blur-2xs md:hidden"
-            onClick={() => setIsMobileMenuOpen(false)}
-          />
-          <div
-            className="fixed left-3 right-3 z-50 md:hidden animate-in slide-in-from-bottom-3 fade-in duration-200"
-            style={{ bottom: "calc(4.5rem + env(safe-area-inset-bottom, 0px))" }}
-          >
-            <div className="overflow-hidden rounded-2xl border border-[#E3E7DF] bg-[#FAF8F3] p-3.5 shadow-2xl ring-1 ring-black/10">
-              <div className="flex items-center justify-between pb-2.5 border-b border-[#E3E7DF] px-1 mb-2.5">
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#124734]">
-                  Menu &amp; Layanan Optik I See You
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex h-6 w-6 items-center justify-center rounded-full bg-stone-200/80 text-stone-700 text-xs font-bold cursor-pointer"
-                >
-                  ✕
-                </button>
-              </div>
-
-              {/* Grid of Navigation Links */}
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                {/* Cart Shortcut */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    openCart();
-                  }}
-                  className="flex items-center gap-2 rounded-xl border border-emerald-300/60 bg-emerald-50/80 p-2.5 text-left text-[#124734] hover:bg-emerald-100/70 transition-colors col-span-2"
-                >
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#124734] text-white shrink-0">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-                      <path d="M3 6h18" />
-                      <path d="M16 10a4 4 0 0 1-8 0" />
-                    </svg>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold">Keranjang Belanja</span>
-                      <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white">
-                        {totalItems} item
-                      </span>
-                    </div>
-                    <span className="text-[10.5px] text-emerald-800">Buka drawer belanja Anda</span>
-                  </div>
-                </button>
-
-                <Link
-                  href="/photobooth"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2 rounded-xl border border-[#E3E7DF] bg-white p-2.5 hover:bg-[#FAF8F3] transition-colors"
-                >
-                  <span className="text-base">📸</span>
-                  <span className="font-bold text-[#183C30]">Photobooth</span>
-                </Link>
-
-                <Link
-                  href="/cabang"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2 rounded-xl border border-[#E3E7DF] bg-white p-2.5 hover:bg-[#FAF8F3] transition-colors"
-                >
-                  <span className="text-base">📍</span>
-                  <span className="font-bold text-[#183C30]">4 Cabang Resmi</span>
-                </Link>
-
-                <Link
-                  href="/home-service"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2 rounded-xl border border-[#E3E7DF] bg-white p-2.5 hover:bg-[#FAF8F3] transition-colors"
-                >
-                  <span className="text-base">🏠</span>
-                  <span className="font-bold text-[#183C30]">Home Service</span>
-                </Link>
-
-                <Link
-                  href="/quiz"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2 rounded-xl border border-[#E3E7DF] bg-white p-2.5 hover:bg-[#FAF8F3] transition-colors"
-                >
-                  <span className="text-base">🎯</span>
-                  <span className="font-bold text-[#183C30]">Quiz Frame</span>
-                </Link>
-
-                <Link
-                  href="/blog"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2 rounded-xl border border-[#E3E7DF] bg-white p-2.5 hover:bg-[#FAF8F3] transition-colors"
-                >
-                  <span className="text-base">✍️</span>
-                  <span className="font-bold text-[#183C30]">Blog &amp; Tips</span>
-                </Link>
-
-                <Link
-                  href="/sponsor"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2 rounded-xl border border-[#E3E7DF] bg-white p-2.5 hover:bg-[#FAF8F3] transition-colors"
-                >
-                  <span className="text-base">🤝</span>
-                  <span className="font-bold text-[#183C30]">Sponsor</span>
-                </Link>
-
-                <Link
-                  href="/marketplace/lacak"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2 rounded-xl border border-[#E3E7DF] bg-white p-2.5 hover:bg-[#FAF8F3] transition-colors"
-                >
-                  <span className="text-base">📦</span>
-                  <span className="font-bold text-[#183C30]">Lacak Pesanan</span>
-                </Link>
-
-                <Link
-                  href="/marketplace/request-frame"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2 rounded-xl border border-[#E3E7DF] bg-white p-2.5 hover:bg-[#FAF8F3] transition-colors"
-                >
-                  <span className="text-base">👓</span>
-                  <span className="font-bold text-[#183C30]">Request Frame</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </>
-      )}
-
-      {/* Spacer so content doesn't hide under fixed top navbar */}
-      <div className="h-16 sm:h-20" aria-hidden="true" />
     </>
   );
 }

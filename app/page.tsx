@@ -158,127 +158,71 @@ export default function LandingPage() {
       />
       <Navbar />
 
-      {/* Soft glow background */}
       {/* ═══ HERO EDITORIAL SECTION ═══ */}
-      <section className="relative min-h-[85dvh] flex items-center justify-center px-6 md:px-12 lg:px-20 pt-24 sm:pt-28 pb-14 bg-[#F8F5ED]">
-        <div className="mx-auto w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <section className="relative min-h-[85dvh] flex items-center justify-center px-6 md:px-12 lg:px-20 pt-28 sm:pt-32 pb-16 bg-[#F7F4EC] border-b border-[#E6E3D9]">
+        <div className="mx-auto w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-          {/* ── LEFT: Editorial Typography & Stacked CTAs ── */}
+          {/* ── LEFT: Editorial Typography & Clean 2-CTA Layout ── */}
           <div className="flex flex-col items-start text-left justify-center">
 
             {/* Eyebrow */}
-            <div className="mb-3 animate-in fade-in duration-500 ease-out">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#208c49]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#104735]/10 border border-[#104735]/20 mb-4 animate-in fade-in duration-500 ease-out">
+              <span className="h-2 w-2 rounded-full bg-[#167B48] animate-pulse" />
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#104735]">
                 Optik I See You • For Every You
               </p>
             </div>
 
-            {/* Editorial Headline with vibrant 2-tone colors */}
+            {/* Editorial Headline */}
             <div className="animate-in fade-in duration-600 delay-100 ease-out">
-              <h1 className="font-extrabold leading-[1.14] tracking-tight text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem]">
-                <span className="text-[#124734] block">Temukan frame</span>
-                <span className="bg-gradient-to-r from-[#208c49] via-[#1b703e] to-[#124734] bg-clip-text text-transparent block">
-                  yang terasa seperti kamu.
+              <h1 className="font-extrabold leading-[1.12] tracking-tight text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] text-[#104735]">
+                <span className="block">Temukan frame yang</span>
+                <span className="text-[#167B48] block">
+                  terasa seperti kamu.
                 </span>
               </h1>
-              <p className="mt-4 text-sm sm:text-base text-[#626C65] leading-relaxed max-w-lg font-normal">
-                Jelajahi koleksi kacamata dan softlens, coba frame secara virtual, atau kunjungi cabang terdekat.
+              <p className="mt-4 text-base sm:text-lg text-[#68746D] leading-relaxed max-w-lg font-normal">
+                Koleksi kacamata dan softlens pilihan dengan teknologi AR fitting presisi, pemeriksaan refraksi digital gratis, dan lensa resep bergaransi.
               </p>
             </div>
 
-            {/* Action Buttons: Stacked layout with vibrant gradient matching Screenshot 3 */}
-            <div className="mt-7 w-full max-w-[440px] space-y-3.5 animate-in fade-in duration-700 delay-200 ease-out">
-              {/* Primary CTA: Mulai Try-On / Photobooth */}
-              <button
-                type="button"
-                onClick={start}
-                className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#208c49] via-[#1b703e] to-[#124734] py-4 px-6 text-[13px] sm:text-[13.5px] font-black uppercase tracking-[0.12em] text-white shadow-lg shadow-[#208c49]/25 transition-all hover:scale-[1.02] hover:shadow-xl active:scale-[0.98] cursor-pointer"
-              >
-                <span>MULAI TRY-ON / PHOTOBOOTH</span>
-              </button>
-
-              {/* Secondary CTA: Antri Cek Mata & Konsultasi */}
-              <button
-                type="button"
-                onClick={() => {
-                  const el = document.getElementById("antrian-cek-mata");
-                  if (el) {
-                    el.scrollIntoView({ behavior: "smooth", block: "start" });
-                  } else {
-                    router.push("#antrian-cek-mata");
-                  }
-                }}
-                className="w-full flex items-center justify-center gap-2.5 rounded-2xl border-2 border-[#124734]/25 bg-white/95 backdrop-blur-md py-4 px-6 text-[13px] sm:text-[13.5px] font-black uppercase tracking-[0.08em] text-[#124734] shadow-md shadow-black/5 transition-all duration-200 hover:border-[#124734] hover:bg-[#FAF8F3] hover:scale-[1.02] active:scale-[0.98] cursor-pointer group"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-[#208c49] group-hover:scale-110 transition-transform"
-                >
-                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-                <span>ANTRI CEK MATA DAN KONSULTASI</span>
-              </button>
-
-              {/* Dedicated Marketplace Highlight Card */}
+            {/* Clean 2-Button CTAs */}
+            <div className="mt-8 w-full flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 animate-in fade-in duration-700 delay-200 ease-out">
+              {/* Primary CTA: Jelajahi Koleksi */}
               <Link
-                href="/marketplace"
-                className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#124734] via-[#16563e] to-[#0f3d2c] p-4 sm:p-4.5 text-white shadow-lg shadow-[#124734]/20 hover:shadow-xl hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer border border-[#22c55e]/30"
+                href="/katalog"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#104735] hover:bg-[#167B48] px-7 py-4 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-[#104735]/20 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all text-center"
               >
-                <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
-                  <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-[#4ade80] shadow-sm group-hover:bg-[#22c55e] group-hover:text-[#124734] transition-all duration-300">
-                    <ShoppingBag className="h-5 w-5 sm:h-6 sm:w-6" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[13px] sm:text-sm font-black uppercase tracking-wider text-white">
-                        I See You Marketplace
-                      </span>
-                      <span className="rounded-full bg-[#22c55e] px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-[#124734] shadow-xs">
-                        Online
-                      </span>
-                    </div>
-                    <p className="text-[11px] sm:text-xs text-emerald-100/90 font-medium leading-snug mt-0.5 line-clamp-1">
-                      Beli frame &amp; pasang lensa resep dokter tanpa ribet akun
-                    </p>
-                  </div>
-                </div>
-                <div className="shrink-0 flex items-center gap-1.5 rounded-full bg-[#22c55e] px-3.5 sm:px-4 py-2 text-xs font-black uppercase tracking-wider text-[#124734] group-hover:bg-white group-hover:text-[#124734] shadow-md transition-all">
-                  <span>Buka</span>
-                  <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
-                </div>
+                <span>Jelajahi Koleksi</span>
+                <ArrowRight className="h-4 w-4" />
               </Link>
 
-              {/* Supporting CTA below Antrian Cek Mata */}
-              <div className="pt-2 flex flex-wrap items-center gap-2 text-xs">
-                <Link
-                  href="/katalog"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E3E7DF] bg-white px-3.5 py-1.5 text-xs font-bold text-[#124734] shadow-2xs hover:border-[#124734] hover:bg-[#FAF8F3] transition-colors"
-                >
-                  <span>Jelajahi Katalog Frame</span>
-                  <span>→</span>
-                </Link>
-                <Link
-                  href="/softlens"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E3E7DF] bg-white px-3.5 py-1.5 text-xs font-bold text-[#124734] shadow-2xs hover:border-[#124734] hover:bg-[#FAF8F3] transition-colors"
-                >
-                  <span>Katalog Softlens</span>
-                </Link>
-                <Link
-                  href="/cabang"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E3E7DF] bg-white px-3.5 py-1.5 text-xs font-bold text-[#124734] shadow-2xs hover:border-[#124734] hover:bg-[#FAF8F3] transition-colors"
-                >
-                  <span>4 Cabang Resmi</span>
-                </Link>
+              {/* Secondary CTA: Coba Virtual Try-On */}
+              <Link
+                href="/try-on"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full border-2 border-[#104735]/30 bg-white hover:border-[#104735] hover:bg-[#FAF8F3] px-7 py-4 text-sm font-bold uppercase tracking-wider text-[#104735] shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all text-center"
+              >
+                <Glasses className="h-4 w-4 text-[#167B48]" />
+                <span>Coba Virtual Try-On</span>
+              </Link>
+            </div>
+
+            {/* Trust Indicators */}
+            <div className="mt-8 pt-6 border-t border-[#E6E3D9] w-full grid grid-cols-3 gap-2 sm:gap-4 text-[#68746D]">
+              <div className="flex flex-col">
+                <span className="text-base sm:text-lg font-extrabold text-[#104735]">4 Cabang</span>
+                <span className="text-[11px] sm:text-xs text-[#68746D]">Purwokerto &amp; Sekitarnya</span>
+              </div>
+              <div className="flex flex-col border-l border-[#E6E3D9] pl-3 sm:pl-4">
+                <span className="text-base sm:text-lg font-extrabold text-[#104735]">Cek Gratis</span>
+                <span className="text-[11px] sm:text-xs text-[#68746D]">Refraksi Komputer</span>
+              </div>
+              <div className="flex flex-col border-l border-[#E6E3D9] pl-3 sm:pl-4">
+                <span className="text-base sm:text-lg font-extrabold text-[#104735]">CNC 15 Mnt</span>
+                <span className="text-[11px] sm:text-xs text-[#68746D]">Potong Lensa Presisi</span>
               </div>
             </div>
+
           </div>
 
           {/* ── RIGHT: Authentic Floating Glasses Showcase ── */}
@@ -298,21 +242,21 @@ export default function LandingPage() {
               height={260}
             />
 
-            {/* 3 Authentic Quick Action Buttons below Floating Glasses */}
-            <div className="flex items-center justify-center gap-3 sm:gap-4 mt-6 z-10">
+            {/* Quick Action Contact Links below Floating Glasses */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-6 z-10">
               <button
                 type="button"
                 onClick={() => setIsBranchWAModalOpen(true)}
                 aria-label="Hubungi WhatsApp 4 Cabang Resmi Optik I See You"
                 title="Chat WhatsApp 4 Cabang"
-                className="flex items-center gap-2 rounded-xl bg-white border border-[#E3E7DF] px-3.5 py-2 text-xs font-semibold text-[#124734] hover:border-[#124734] hover:shadow-sm transition-all"
+                className="flex items-center gap-2 rounded-full bg-white border border-[#E6E3D9] px-4 py-2 text-xs font-semibold text-[#104735] hover:border-[#104735] hover:shadow-xs transition-all cursor-pointer"
               >
                 <Image
                   src="/logo/Logo-Whatsapp.webp"
                   alt="WhatsApp"
-                  width={18}
-                  height={18}
-                  className="h-4.5 w-4.5 object-contain"
+                  width={16}
+                  height={16}
+                  className="h-4 w-4 object-contain"
                 />
                 <span>WhatsApp Cabang</span>
               </button>
@@ -323,16 +267,16 @@ export default function LandingPage() {
                 rel="noopener noreferrer"
                 aria-label="Kunjungi toko Shopee resmi Optik I See You"
                 title="Toko Shopee Official"
-                className="flex items-center gap-2 rounded-xl bg-white border border-[#E3E7DF] px-3.5 py-2 text-xs font-semibold text-[#626C65] hover:border-[#D4875A] hover:text-[#D4875A] transition-all"
+                className="flex items-center gap-2 rounded-full bg-white border border-[#E6E3D9] px-4 py-2 text-xs font-semibold text-[#68746D] hover:border-[#E8A87C] hover:text-[#D4875A] transition-all"
               >
                 <Image
                   src="/logo/Logo-Shoppe.webp"
                   alt="Shopee"
-                  width={18}
-                  height={18}
-                  className="h-4.5 w-4.5 object-contain"
+                  width={16}
+                  height={16}
+                  className="h-4 w-4 object-contain"
                 />
-                <span>Shopee Official</span>
+                <span>Shopee Store</span>
               </a>
 
               <button
@@ -347,16 +291,16 @@ export default function LandingPage() {
                 }}
                 aria-label="Lihat Lokasi 4 Cabang di Google Maps"
                 title="Lihat Lokasi Cabang"
-                className="flex items-center gap-2 rounded-xl bg-white border border-[#E3E7DF] px-3.5 py-2 text-xs font-semibold text-[#626C65] hover:border-[#124734] hover:text-[#124734] transition-all"
+                className="flex items-center gap-2 rounded-full bg-white border border-[#E6E3D9] px-4 py-2 text-xs font-semibold text-[#68746D] hover:border-[#104735] hover:text-[#104735] transition-all cursor-pointer"
               >
                 <Image
                   src="/logo/Logo-Gmaps.webp"
                   alt="Google Maps"
-                  width={18}
-                  height={18}
-                  className="h-4.5 w-4.5 object-contain"
+                  width={16}
+                  height={16}
+                  className="h-4 w-4 object-contain"
                 />
-                <span>Peta Cabang</span>
+                <span>Peta 4 Cabang</span>
               </button>
             </div>
           </div>
@@ -364,31 +308,98 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ═══ MARKETPLACE HERO HIGHLIGHT BANNER ═══ */}
-      <section className="w-full bg-gradient-to-r from-[#124734] via-[#16563e] to-[#0d3325] text-white py-5 px-4 sm:px-8 border-y border-[#0d3325]/40 shadow-inner">
-        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 text-center sm:text-left">
-            <div className="hidden sm:flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-[#4ade80]">
-              <ShoppingBag className="h-5 w-5" />
-            </div>
+      {/* ═══ STRUCTURED SERVICE ACCESS CARDS SECTION ═══ */}
+      <section className="w-full bg-[#FFFFFF] py-10 px-6 sm:px-10 border-b border-[#E6E3D9]">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* Card 1: Marketplace Online */}
+          <Link
+            href="/marketplace"
+            className="group relative flex flex-col justify-between p-6 rounded-2xl bg-[#F7F4EC] border border-[#E6E3D9] hover:border-[#104735] hover:shadow-md transition-all"
+          >
             <div>
-              <h3 className="text-sm sm:text-base font-black tracking-tight">
-                Ayo Buka I See You Marketplace Online!
+              <div className="flex items-center justify-between mb-4">
+                <div className="h-10 w-10 rounded-xl bg-[#104735] text-white flex items-center justify-center">
+                  <ShoppingBag className="h-5 w-5" />
+                </div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#167B48] bg-[#167B48]/10 px-2.5 py-0.5 rounded-full">
+                  Marketplace Online
+                </span>
+              </div>
+              <h3 className="text-base font-bold text-[#104735] group-hover:text-[#167B48] transition-colors">
+                Beli Frame &amp; Pasang Lensa Resep
               </h3>
-              <p className="text-xs text-emerald-100/80 font-normal">
-                Belanja frame trendi, upload resep dokter, guest checkout instan tanpa ribet akun &amp; bayar via QRIS / BCA resmi.
+              <p className="mt-2 text-xs text-[#68746D] leading-relaxed">
+                Guest checkout instan tanpa ribet bikin akun, pilih paket lensa digital, dan pembayaran aman via QRIS / transfer BCA resmi.
               </p>
             </div>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              href="/marketplace"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#22c55e] to-[#16a34a] px-5 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-lg shadow-[#22c55e]/25 hover:shadow-xl hover:scale-105 active:scale-95 transition-all border border-white/30"
-            >
+            <div className="mt-5 pt-3 border-t border-[#E6E3D9] flex items-center justify-between text-xs font-bold text-[#104735]">
               <span>Buka Marketplace</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+              <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          {/* Card 2: Antrian Cek Mata & Konsultasi */}
+          <button
+            type="button"
+            onClick={() => {
+              const el = document.getElementById("antrian-cek-mata");
+              if (el) {
+                el.scrollIntoView({ behavior: "smooth", block: "start" });
+              } else {
+                router.push("#antrian-cek-mata");
+              }
+            }}
+            className="group text-left relative flex flex-col justify-between p-6 rounded-2xl bg-[#F7F4EC] border border-[#E6E3D9] hover:border-[#104735] hover:shadow-md transition-all cursor-pointer"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div className="h-10 w-10 rounded-xl bg-[#167B48] text-white flex items-center justify-center">
+                  <Eye className="h-5 w-5" />
+                </div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#104735] bg-[#104735]/10 px-2.5 py-0.5 rounded-full">
+                  Layanan Cabang
+                </span>
+              </div>
+              <h3 className="text-base font-bold text-[#104735] group-hover:text-[#167B48] transition-colors">
+                Antri Cek Mata &amp; Konsultasi Gratis
+              </h3>
+              <p className="mt-2 text-xs text-[#68746D] leading-relaxed">
+                Reservasi jadwal pemeriksaan refraksi mata gratis dengan Autorefractor digital dan Trial Lens Set di cabang terdekat.
+              </p>
+            </div>
+            <div className="mt-5 pt-3 border-t border-[#E6E3D9] flex items-center justify-between text-xs font-bold text-[#104735]">
+              <span>Pesan Jadwal Konsultasi</span>
+              <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </button>
+
+          {/* Card 3: Photobooth AR Studio */}
+          <button
+            type="button"
+            onClick={start}
+            className="group text-left relative flex flex-col justify-between p-6 rounded-2xl bg-[#F7F4EC] border border-[#E6E3D9] hover:border-[#104735] hover:shadow-md transition-all cursor-pointer"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div className="h-10 w-10 rounded-xl bg-[#263B32] text-white flex items-center justify-center">
+                  <Camera className="h-5 w-5" />
+                </div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#263B32] bg-[#263B32]/10 px-2.5 py-0.5 rounded-full">
+                  AR Studio
+                </span>
+              </div>
+              <h3 className="text-base font-bold text-[#104735] group-hover:text-[#167B48] transition-colors">
+                AR Try-On &amp; Photobooth
+              </h3>
+              <p className="mt-2 text-xs text-[#68746D] leading-relaxed">
+                Eksplorasi teknologi 3D Face Landmark untuk fitting kacamata langsung di browser dan abadikan foto estetik dengan frame custom.
+              </p>
+            </div>
+            <div className="mt-5 pt-3 border-t border-[#E6E3D9] flex items-center justify-between text-xs font-bold text-[#104735]">
+              <span>Mulai Studio AR</span>
+              <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </button>
         </div>
       </section>
 
