@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import {
   Search,
   Package,
@@ -11,11 +12,11 @@ import {
   Clock,
   AlertCircle,
   ExternalLink,
-  MessageCircle,
   ArrowLeft,
   Glasses,
   Copy,
   Check,
+  CreditCard,
 } from "lucide-react";
 
 interface TrackedItem {
@@ -58,23 +59,25 @@ const STATUS_STEPS = [
 ];
 
 export default function TrackOrderClient() {
-  const [query, setQuery] = useState("");
+  const searchParams = useSearchParams();
+  const initialCode = searchParams?.get("query") || searchParams?.get("code") || "";
+
+  const [query, setQuery] = useState(initialCode);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [order, setOrder] = useState<TrackedOrder | null>(null);
   const [csPhone, setCsPhone] = useState("628214601328");
   const [copiedResi, setCopiedResi] = useState(false);
 
-  const handleSearch = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!query.trim()) return;
+  const performSearch = async (searchTerm: string) => {
+    if (!searchTerm.trim()) return;
 
     setIsLoading(true);
     setErrorMsg("");
     setOrder(null);
 
     try {
-      const res = await fetch(`/api/marketplace/track-order?query=${encodeURIComponent(query.trim())}`);
+      const res = await fetch(`/api/marketplace/track-order?query=${encodeURIComponent(searchTerm.trim())}`);
       const data = await res.json();
 
       if (!res.ok || !data.success) {
@@ -89,6 +92,19 @@ export default function TrackOrderClient() {
       setIsLoading(false);
     }
   };
+
+  const handleSearch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    performSearch(query);
+  };
+
+  // Auto-search on mount if URL has search param
+  useEffect(() => {
+    if (initialCode) {
+      setQuery(initialCode);
+      performSearch(initialCode);
+    }
+  }, [initialCode]);
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
@@ -267,6 +283,30 @@ export default function TrackOrderClient() {
               </div>
             )}
 
+            {/* Link back to Payment & Proof Upload if not yet verified */}
+            {order.paymentStatus !== "PAID" && (
+              <div className="mt-6 rounded-2xl border-2 border-[#104735]/20 bg-[#F7F4EC] p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2.5 w-2.5 rounded-full bg-amber-500 animate-pulse" />
+                    <h4 className="text-sm font-bold text-[#104735]">
+                      Instruksi Pembayaran &amp; Kirim Bukti Transfer
+                    </h4>
+                  </div>
+                  <p className="text-xs text-[#68746D]">
+                    Ingin melihat barcode QRIS statis, nomor rekening BCA, atau mengunggah ulang bukti pembayaran?
+                  </p>
+                </div>
+                <Link
+                  href={`/marketplace/pembayaran/${order.orderCode}`}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#104735] hover:bg-[#167B48] px-5 py-3 text-xs font-bold text-white shadow-md active:scale-95 transition-all shrink-0 cursor-pointer"
+                >
+                  <CreditCard className="h-4 w-4" />
+                  <span>Kirim Bukti Pembayaran &amp; Bayar →</span>
+                </Link>
+              </div>
+            )}
+
             {/* Courier & Resi Info (If Shipped) */}
             {order.shippingCourier && (
               <div className="mt-8 rounded-2xl bg-stone-50 border border-isy-line p-5">
@@ -371,18 +411,24 @@ export default function TrackOrderClient() {
             {/* Direct CS WhatsApp Help Link */}
             <div className="mt-8 border-t border-isy-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
               <p className="text-xs text-stone-500 text-center sm:text-left">
-                Ada pertanyaan mengenai progres pesanan atau ingin mengganti alamat pengiriman?
+                Ada pertanyaan mengenai progres pesanan atau ingin konfirmasi pembayaran langsung ke CS?
               </p>
               <a
                 href={`https://wa.me/${csPhone}?text=${encodeURIComponent(
-                  `Halo CS Optik I See You, saya ingin menanyakan status pesanan nomor: ${order.orderCode}`
+                  `Halo CS Optik I See You, saya ingin konfirmasi/menanyakan status pesanan nomor: ${order.orderCode}`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4.5 py-2.5 text-xs font-bold text-white shadow-sm transition-all shrink-0"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-md hover:shadow-lg transition-all active:scale-95 shrink-0 cursor-pointer"
               >
-                <MessageCircle className="h-4 w-4" />
-                <span>Tanya CS WhatsApp</span>
+                <Image
+                  src="/logo/Logo-Whatsapp.png"
+                  alt="WhatsApp CS"
+                  width={22}
+                  height={22}
+                  className="h-5 w-5 object-contain"
+                />
+                <span>Tanya CS WhatsApp Resmi</span>
               </a>
             </div>
           </div>

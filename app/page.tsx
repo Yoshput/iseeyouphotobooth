@@ -166,14 +166,7 @@ export default function LandingPage() {
           {/* ── LEFT: Editorial Typography & Stacked CTAs ── */}
           <div className="flex flex-col items-start text-left justify-center">
 
-            {/* Top Eyebrow matching Screenshot */}
-            <div className="mb-2 animate-in fade-in duration-500 ease-out">
-              <p className="text-xs sm:text-[13px] font-black uppercase tracking-[0.2em] text-[#167B48]">
-                OPTIK I SEE YOU • FOR EVERY YOU
-              </p>
-            </div>
-
-            {/* Editorial Headline with bold typography & vibrant gradient matching Screenshot */}
+            {/* Editorial Headline with bold typography & vibrant gradient */}
             <div className="animate-in fade-in duration-600 ease-out">
               <h1 className="font-black leading-[1.08] tracking-tight text-4xl sm:text-5xl lg:text-[3.75rem]">
                 <span className="text-[#104735] block">Temukan frame</span>
@@ -197,32 +190,12 @@ export default function LandingPage() {
                 <span>MULAI TRY-ON / PHOTOBOOTH</span>
               </button>
 
-              {/* Second CTA: Marketplace Online with clean icon & shape */}
+              {/* Second CTA: MARKETPLACE (Clean & Centered) */}
               <Link
                 href="/marketplace"
-                className="w-full flex items-center justify-between rounded-2xl border-2 border-[#104735]/25 bg-white/95 backdrop-blur-md py-3.5 px-5 text-[#104735] shadow-md shadow-black/5 transition-all duration-200 hover:border-[#104735] hover:bg-[#FAF8F3] hover:scale-[1.02] active:scale-[0.98] cursor-pointer group"
+                className="w-full flex items-center justify-center rounded-2xl border-2 border-[#104735]/25 bg-white/95 backdrop-blur-md py-4 px-6 text-[13px] sm:text-[13.5px] font-black uppercase tracking-[0.12em] text-[#104735] shadow-md shadow-black/5 transition-all duration-200 hover:border-[#104735] hover:bg-[#FAF8F3] hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#104735]/10 text-[#104735] group-hover:bg-[#104735] group-hover:text-white transition-colors">
-                    <ShoppingBag className="h-5 w-5" />
-                  </div>
-                  <div className="text-left min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[13px] sm:text-[13.5px] font-black uppercase tracking-[0.08em] text-[#104735]">
-                        MARKETPLACE ONLINE
-                      </span>
-                      <span className="rounded-full bg-[#167B48]/15 px-2 py-0.5 text-[10px] font-bold text-[#167B48] uppercase tracking-wider">
-                        Resmi
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-[#626C65] font-medium truncate">
-                      Katalog Frame Kacamata &amp; Pasang Lensa Resep
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center text-[#104735] pl-2 shrink-0">
-                  <ArrowRight className="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-x-1" />
-                </div>
+                <span>MARKETPLACE</span>
               </Link>
 
               {/* Third CTA: Antri Cek Mata & Konsultasi */}

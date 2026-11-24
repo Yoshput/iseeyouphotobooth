@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Metadata } from "next";
 import TrackOrderClient from "@/components/marketplace/TrackOrderClient";
 
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function TrackOrderPage() {
-  return <TrackOrderClient />;
+  return (
+    <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center text-xs font-bold text-stone-400">Memuat Lacak Pesanan...</div>}>
+      <TrackOrderClient />
+    </Suspense>
+  );
 }

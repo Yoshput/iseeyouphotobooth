@@ -110,6 +110,7 @@ export default function MarketplaceCheckoutClient({
   // Prescription Validation & Shake State
   const [shakingItemId, setShakingItemId] = useState<string | null>(null);
   const [missingFieldsByItem, setMissingFieldsByItem] = useState<Record<string, string[]>>({});
+  const [isAddressShaking, setIsAddressShaking] = useState<boolean>(false);
 
   // Per-Item Prescription Configuration (Local State - prevents auto-scroll while typing)
   const [itemRxConfig, setItemRxConfig] = useState<
@@ -396,6 +397,31 @@ export default function MarketplaceCheckoutClient({
     return null;
   };
 
+  // Trigger shake animation and smooth scroll to address container if empty or incomplete
+  const triggerAddressValidation = (err: string) => {
+    setErrorMsg(err);
+    setIsAddressShaking(true);
+
+    setTimeout(() => {
+      const el = document.getElementById("shipping-address-section");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 50);
+
+    // If no address saved yet, automatically open the AddressModal after shake so customer can add it immediately
+    if (savedAddresses.length === 0) {
+      setTimeout(() => {
+        setEditingAddress(null);
+        setIsAddressModalOpen(true);
+      }, 400);
+    }
+
+    setTimeout(() => {
+      setIsAddressShaking(false);
+    }, 850);
+  };
+
   // Trigger shake animation and smooth scroll to incomplete prescription item
   const triggerShakeAndScroll = (variantId: string, missing: string[]) => {
     setShakingItemId(variantId);
@@ -482,9 +508,8 @@ export default function MarketplaceCheckoutClient({
     // Ensure Step 1 is valid
     const step1Err = validateStep1();
     if (step1Err) {
-      setErrorMsg(step1Err);
       setCurrentStep(1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      triggerAddressValidation(step1Err);
       return;
     }
 
@@ -577,12 +602,6 @@ export default function MarketplaceCheckoutClient({
       <div className="mb-8 border-b border-[#E6E3D9] pb-6">
         <div className="flex items-center justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#104735]/10 border border-[#104735]/20 mb-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#167B48]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#104735]">
-                Optik I See You • Guest Checkout
-              </span>
-            </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#104735]">
               Checkout Pesanan Kacamata
             </h1>
@@ -633,7 +652,7 @@ export default function MarketplaceCheckoutClient({
                 setErrorMsg("");
                 setCurrentStep(2);
               } else {
-                setErrorMsg(err);
+                triggerAddressValidation(err);
               }
             }}
             className={`flex items-center gap-2.5 rounded-2xl p-3 sm:p-3.5 border text-left transition-all cursor-pointer ${
@@ -707,31 +726,50 @@ export default function MarketplaceCheckoutClient({
               </div>
 
               {/* Address Cards List matching Screenshot 2 */}
-              {savedAddresses.length === 0 ? (
-                /* Empty State */
-                <div className="rounded-2xl border-2 border-dashed border-[#E6E3D9] p-8 text-center bg-[#FAF8F5]">
-                  <MapPin className="h-8 w-8 text-[#104735]/40 mx-auto mb-2" />
-                  <p className="text-sm font-bold text-[#263B32]">
-                    Belum ada alamat pengiriman tersimpan
-                  </p>
-                  <p className="text-xs text-[#68746D] mt-1 mb-4">
-                    Tambahkan alamat pengiriman dengan kelurahan dan kecamatan lengkap agar kurir dapat mengantar pesananmu.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditingAddress(null);
-                      setIsAddressModalOpen(true);
-                    }}
-                    className="inline-flex items-center gap-2 rounded-full bg-black hover:bg-stone-800 text-white px-5 py-2.5 text-xs font-bold shadow-sm transition-all cursor-pointer"
+              <div id="shipping-address-section" className="transition-all">
+                {savedAddresses.length === 0 ? (
+                  /* Empty State with interactive Shake & Alert */
+                  <div
+                    className={`rounded-2xl border-2 border-dashed p-8 text-center transition-all duration-300 ${
+                      isAddressShaking
+                        ? "animate-shake border-rose-500 bg-rose-50/70 ring-4 ring-rose-200"
+                        : "border-[#E6E3D9] bg-[#FAF8F5]"
+                    }`}
                   >
-                    <Plus className="h-4 w-4" />
-                    <span>+ Tambah Alamat Baru</span>
-                  </button>
-                </div>
-              ) : (
-                /* Saved Address Cards */
-                <div className="space-y-3">
+                    <MapPin className={`h-8 w-8 mx-auto mb-2 transition-colors ${isAddressShaking ? "text-rose-600 animate-bounce" : "text-[#104735]/40"}`} />
+                    <p className="text-sm font-bold text-[#263B32]">
+                      Belum ada alamat pengiriman tersimpan
+                    </p>
+                    <p className="text-xs text-[#68746D] mt-1 mb-3">
+                      Tambahkan alamat pengiriman dengan kelurahan dan kecamatan lengkap agar kurir dapat mengantar pesananmu.
+                    </p>
+                    {isAddressShaking && (
+                      <div className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-rose-100 px-3.5 py-1 text-xs font-bold text-rose-800 animate-pulse">
+                        <AlertCircle className="h-3.5 w-3.5 text-rose-600" />
+                        <span>Wajib menambahkan alamat sebelum melanjutkan!</span>
+                      </div>
+                    )}
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingAddress(null);
+                          setIsAddressModalOpen(true);
+                        }}
+                        className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold shadow-sm transition-all cursor-pointer ${
+                          isAddressShaking
+                            ? "bg-rose-600 hover:bg-rose-700 text-white scale-105"
+                            : "bg-black hover:bg-stone-800 text-white"
+                        }`}
+                      >
+                        <Plus className="h-4 w-4" />
+                        <span>+ Tambah Alamat Baru</span>
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  /* Saved Address Cards */
+                  <div className={`space-y-3 transition-all ${isAddressShaking ? "animate-shake" : ""}`}>
                   {savedAddresses.map((addr) => {
                     const isSelected = selectedAddressId === addr.id;
                     return (
@@ -804,6 +842,7 @@ export default function MarketplaceCheckoutClient({
                   </button>
                 </div>
               )}
+              </div>
 
               {/* GPS Auto-Lokasi Presisi Button */}
               <div className="rounded-2xl border border-[#167B48]/30 bg-[#F7F4EC] p-4">
@@ -899,7 +938,7 @@ export default function MarketplaceCheckoutClient({
                   onClick={() => {
                     const err = validateStep1();
                     if (err) {
-                      setErrorMsg(err);
+                      triggerAddressValidation(err);
                     } else {
                       setErrorMsg("");
                       setCurrentStep(2);
@@ -1116,55 +1155,60 @@ export default function MarketplaceCheckoutClient({
                             </div>
                           </div>
 
-                          {/* Manual Input Form (Smooth typing, no jump) */}
+                          {/* Manual Input Form (Responsive & Crisp on mobile) */}
                           {rx.prescriptionType === "manual" && (
-                            <div className="rounded-xl border border-[#E6E3D9] bg-white p-4 space-y-3">
-                              <div className="flex items-center justify-between">
-                                <p className="text-xs font-bold text-stone-700">
-                                  Masukkan Ukuran Resep (OD = Mata Kanan, OS = Mata Kiri)
+                            <div className="rounded-xl border border-[#E6E3D9] bg-white p-3.5 sm:p-4 space-y-3.5">
+                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 border-b border-stone-100">
+                                <p className="text-xs font-bold text-[#104735]">
+                                  Ukuran Resep (OD = Kanan, OS = Kiri)
                                 </p>
-                                <span className="text-[10px] text-rose-500 font-semibold">* Wajib Diisi</span>
+                                <span className="text-[10px] text-rose-600 font-bold bg-rose-50 border border-rose-100 px-2.5 py-0.5 rounded-full w-fit">
+                                  * Wajib Diisi Lengkap
+                                </span>
                               </div>
 
                               {/* Right Eye (OD) */}
                               <div>
-                                <p className="text-[11px] font-bold text-[#104735] mb-1">Mata Kanan (OD):</p>
+                                <p className="text-[11px] font-bold text-stone-800 mb-1.5 flex items-center gap-1.5">
+                                  <span className="h-1.5 w-1.5 rounded-full bg-[#104735]" />
+                                  <span>Mata Kanan (OD)</span>
+                                </p>
                                 <div className="grid grid-cols-3 gap-2">
                                   <div>
-                                    <label className="text-[10px] font-bold text-stone-500 uppercase">
+                                    <label className="text-[10px] font-bold text-stone-500 uppercase block mb-0.5">
                                       OD SPH <span className="text-rose-500">*</span>
                                     </label>
                                     <input
                                       type="text"
-                                      placeholder="Contoh: -2.00"
+                                      placeholder="-2.00"
                                       value={rx.manualPrescription.odSph || ""}
                                       onChange={(e) => handleManualRxChange(item.variantId, "odSph", e.target.value)}
-                                      className={`w-full rounded-lg border p-2 text-xs text-[#263B32] focus:outline-none focus:border-[#104735] ${
-                                        missingFields.includes("odSph") ? "border-rose-500 bg-rose-50" : "border-[#E6E3D9]"
+                                      className={`w-full rounded-xl border p-2 text-xs font-mono font-medium text-center text-[#263B32] focus:outline-none focus:border-[#104735] ${
+                                        missingFields.includes("odSph") ? "border-rose-500 bg-rose-50 ring-1 ring-rose-300" : "border-[#E6E3D9]"
                                       }`}
                                     />
                                   </div>
                                   <div>
-                                    <label className="text-[10px] font-bold text-stone-500 uppercase">OD CYL</label>
+                                    <label className="text-[10px] font-bold text-stone-500 uppercase block mb-0.5">OD CYL</label>
                                     <input
                                       type="text"
-                                      placeholder="Contoh: -0.50"
+                                      placeholder="-0.50"
                                       value={rx.manualPrescription.odCyl || ""}
                                       onChange={(e) => handleManualRxChange(item.variantId, "odCyl", e.target.value)}
-                                      className="w-full rounded-lg border border-[#E6E3D9] p-2 text-xs text-[#263B32] focus:outline-none focus:border-[#104735]"
+                                      className="w-full rounded-xl border border-[#E6E3D9] p-2 text-xs font-mono font-medium text-center text-[#263B32] focus:outline-none focus:border-[#104735]"
                                     />
                                   </div>
                                   <div>
-                                    <label className="text-[10px] font-bold text-stone-500 uppercase">
+                                    <label className="text-[10px] font-bold text-stone-500 uppercase block mb-0.5">
                                       OD AXIS {rx.manualPrescription.odCyl ? <span className="text-rose-500">*</span> : null}
                                     </label>
                                     <input
                                       type="text"
-                                      placeholder="Contoh: 180"
+                                      placeholder="180"
                                       value={rx.manualPrescription.odAxis || ""}
                                       onChange={(e) => handleManualRxChange(item.variantId, "odAxis", e.target.value)}
-                                      className={`w-full rounded-lg border p-2 text-xs text-[#263B32] focus:outline-none focus:border-[#104735] ${
-                                        missingFields.includes("odAxis") ? "border-rose-500 bg-rose-50" : "border-[#E6E3D9]"
+                                      className={`w-full rounded-xl border p-2 text-xs font-mono font-medium text-center text-[#263B32] focus:outline-none focus:border-[#104735] ${
+                                        missingFields.includes("odAxis") ? "border-rose-500 bg-rose-50 ring-1 ring-rose-300" : "border-[#E6E3D9]"
                                       }`}
                                     />
                                   </div>
@@ -1173,43 +1217,46 @@ export default function MarketplaceCheckoutClient({
 
                               {/* Left Eye (OS) */}
                               <div>
-                                <p className="text-[11px] font-bold text-[#104735] mb-1">Mata Kiri (OS):</p>
+                                <p className="text-[11px] font-bold text-stone-800 mb-1.5 flex items-center gap-1.5">
+                                  <span className="h-1.5 w-1.5 rounded-full bg-[#104735]" />
+                                  <span>Mata Kiri (OS)</span>
+                                </p>
                                 <div className="grid grid-cols-3 gap-2">
                                   <div>
-                                    <label className="text-[10px] font-bold text-stone-500 uppercase">
+                                    <label className="text-[10px] font-bold text-stone-500 uppercase block mb-0.5">
                                       OS SPH <span className="text-rose-500">*</span>
                                     </label>
                                     <input
                                       type="text"
-                                      placeholder="Contoh: -1.75"
+                                      placeholder="-1.75"
                                       value={rx.manualPrescription.osSph || ""}
                                       onChange={(e) => handleManualRxChange(item.variantId, "osSph", e.target.value)}
-                                      className={`w-full rounded-lg border p-2 text-xs text-[#263B32] focus:outline-none focus:border-[#104735] ${
-                                        missingFields.includes("osSph") ? "border-rose-500 bg-rose-50" : "border-[#E6E3D9]"
+                                      className={`w-full rounded-xl border p-2 text-xs font-mono font-medium text-center text-[#263B32] focus:outline-none focus:border-[#104735] ${
+                                        missingFields.includes("osSph") ? "border-rose-500 bg-rose-50 ring-1 ring-rose-300" : "border-[#E6E3D9]"
                                       }`}
                                     />
                                   </div>
                                   <div>
-                                    <label className="text-[10px] font-bold text-stone-500 uppercase">OS CYL</label>
+                                    <label className="text-[10px] font-bold text-stone-500 uppercase block mb-0.5">OS CYL</label>
                                     <input
                                       type="text"
-                                      placeholder="Contoh: 0"
+                                      placeholder="0"
                                       value={rx.manualPrescription.osCyl || ""}
                                       onChange={(e) => handleManualRxChange(item.variantId, "osCyl", e.target.value)}
-                                      className="w-full rounded-lg border border-[#E6E3D9] p-2 text-xs text-[#263B32] focus:outline-none focus:border-[#104735]"
+                                      className="w-full rounded-xl border border-[#E6E3D9] p-2 text-xs font-mono font-medium text-center text-[#263B32] focus:outline-none focus:border-[#104735]"
                                     />
                                   </div>
                                   <div>
-                                    <label className="text-[10px] font-bold text-stone-500 uppercase">
+                                    <label className="text-[10px] font-bold text-stone-500 uppercase block mb-0.5">
                                       OS AXIS {rx.manualPrescription.osCyl ? <span className="text-rose-500">*</span> : null}
                                     </label>
                                     <input
                                       type="text"
-                                      placeholder="Contoh: 90"
+                                      placeholder="90"
                                       value={rx.manualPrescription.osAxis || ""}
                                       onChange={(e) => handleManualRxChange(item.variantId, "osAxis", e.target.value)}
-                                      className={`w-full rounded-lg border p-2 text-xs text-[#263B32] focus:outline-none focus:border-[#104735] ${
-                                        missingFields.includes("osAxis") ? "border-rose-500 bg-rose-50" : "border-[#E6E3D9]"
+                                      className={`w-full rounded-xl border p-2 text-xs font-mono font-medium text-center text-[#263B32] focus:outline-none focus:border-[#104735] ${
+                                        missingFields.includes("osAxis") ? "border-rose-500 bg-rose-50 ring-1 ring-rose-300" : "border-[#E6E3D9]"
                                       }`}
                                     />
                                   </div>
@@ -1218,16 +1265,16 @@ export default function MarketplaceCheckoutClient({
 
                               {/* Pupillary Distance (PD) */}
                               <div>
-                                <label className="text-[10px] font-bold text-stone-500 uppercase">
-                                  PD (Pupillary Distance / Jarak Pupil dalam mm) <span className="text-rose-500">*</span>
+                                <label className="text-[10px] font-bold text-stone-600 uppercase block mb-0.5">
+                                  PD (Pupillary Distance / Jarak Pupil mm) <span className="text-rose-500">*</span>
                                 </label>
                                 <input
                                   type="text"
-                                  placeholder="Contoh: 62 (Standar umum: 58-66 mm)"
+                                  placeholder="62 (Standar umum: 58 - 66 mm)"
                                   value={rx.manualPrescription.pd || ""}
                                   onChange={(e) => handleManualRxChange(item.variantId, "pd", e.target.value)}
-                                  className={`w-full rounded-lg border p-2 text-xs text-[#263B32] focus:outline-none focus:border-[#104735] ${
-                                    missingFields.includes("pd") ? "border-rose-500 bg-rose-50" : "border-[#E6E3D9]"
+                                  className={`w-full rounded-xl border p-2.5 text-xs font-mono text-[#263B32] focus:outline-none focus:border-[#104735] ${
+                                    missingFields.includes("pd") ? "border-rose-500 bg-rose-50 ring-1 ring-rose-300" : "border-[#E6E3D9]"
                                   }`}
                                 />
                               </div>
@@ -1601,7 +1648,7 @@ export default function MarketplaceCheckoutClient({
                   onClick={() => {
                     const err = validateStep1();
                     if (err) {
-                      setErrorMsg(err);
+                      triggerAddressValidation(err);
                     } else {
                       setErrorMsg("");
                       setCurrentStep(2);

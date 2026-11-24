@@ -346,9 +346,15 @@ export default function MarketplacePaymentClient({
                 href={directWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 text-xs font-bold shadow-sm transition-all active:scale-95"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white px-5 py-2.5 text-xs font-bold shadow-md transition-all active:scale-95 cursor-pointer"
               >
-                <MessageCircle className="h-4 w-4" />
+                <Image
+                  src="/logo/Logo-Whatsapp.png"
+                  alt="WhatsApp CS"
+                  width={18}
+                  height={18}
+                  className="h-4.5 w-4.5 object-contain"
+                />
                 <span>Konfirmasi via WhatsApp CS</span>
               </a>
             </div>

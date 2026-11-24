@@ -46,13 +46,6 @@ export default async function MarketplaceLandingPage() {
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left Content */}
             <div className="space-y-5 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#104735]/10 border border-[#104735]/20">
-                <span className="h-2 w-2 rounded-full bg-[#167B48] animate-pulse" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#104735]">
-                  Official Online Store • Optik I See You
-                </span>
-              </div>
-
               <h1 className="text-3xl font-black tracking-tight text-[#104735] sm:text-4xl lg:text-5xl leading-tight">
                 Temukan Frame Impian &amp; Pasang Lensa Resep Tanpa Ribet
               </h1>
