@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { usePathname } from "next/navigation";
 import {
   Sparkles,
   ArrowRight,
@@ -10,12 +11,12 @@ import {
   Compass,
   Map,
 } from "lucide-react";
-import { TOUR_STEPS, TourStep } from "./tourSteps";
+import { TOUR_STEPS, MARKETPLACE_TOUR_STEPS, TourStep } from "./tourSteps";
 import { getTourStatus, setTourStatus } from "./tourStorage";
 
 interface AdminOnboardingTourProps {
   userId?: string;
-  userRole?: "owner" | "admin";
+  userRole?: "owner" | "admin" | "marketplace_cs";
   onOpenSidebar?: () => void;
   onCloseSidebar?: () => void;
 }
@@ -26,6 +27,7 @@ export default function AdminOnboardingTour({
   onOpenSidebar,
   onCloseSidebar,
 }: AdminOnboardingTourProps) {
+  const pathname = usePathname();
   const [showWelcome, setShowWelcome] = useState(false);
   const [isActive, setIsActive] = useState(false);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
@@ -35,14 +37,18 @@ export default function AdminOnboardingTour({
   const tooltipRef = useRef<HTMLDivElement>(null);
   const prevStepRequiredSidebarRef = useRef(false);
 
-  // Stable memoized step list — recalculated only when userRole changes
+  // Switch tour based on role or current pathname
+  const isMarketplaceMode = userRole === "marketplace_cs" || pathname.startsWith("/admin/marketplace");
+  const activeStepsSource = isMarketplaceMode ? MARKETPLACE_TOUR_STEPS : TOUR_STEPS;
+
+  // Stable memoized step list — recalculated only when userRole or mode changes
   const filteredSteps = useMemo(
     () =>
-      TOUR_STEPS.filter((step) => {
+      activeStepsSource.filter((step) => {
         if (!step.roles) return true;
         return step.roles.includes(userRole);
       }),
-    [userRole]
+    [userRole, activeStepsSource]
   );
 
   const currentStep: TourStep | undefined = filteredSteps[currentStepIndex];

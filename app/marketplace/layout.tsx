@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import MarketplaceHeader from "@/components/marketplace/MarketplaceHeader";
 import MarketplaceFooter from "@/components/marketplace/MarketplaceFooter";
+import CustomerLiveChat from "@/components/marketplace/CustomerLiveChat";
 
 export const metadata: Metadata = {
   title: "Optik I See You | Marketplace",
@@ -21,9 +22,10 @@ export default function MarketplaceLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF6EC] font-sans text-isy-text-primary selection:bg-isy-green-bright selection:text-white">
+    <div className="flex min-h-screen flex-col bg-[#FAF6EC] font-sans text-isy-text-primary selection:bg-isy-green-bright selection:text-white relative">
       <MarketplaceHeader />
       <main className="flex-1 w-full">{children}</main>
+      <CustomerLiveChat />
       <MarketplaceFooter />
     </div>
   );

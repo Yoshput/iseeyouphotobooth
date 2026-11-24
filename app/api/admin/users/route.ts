@@ -67,7 +67,7 @@ export async function POST(req: Request) {
       name: String(name).trim(),
       passwordHash: hash,
       salt,
-      role: role === "owner" ? "owner" : "admin",
+      role: role === "owner" ? "owner" : role === "marketplace_cs" ? "marketplace_cs" : "admin",
       isActive: true,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -124,7 +124,7 @@ export async function PATCH(req: Request) {
     }
 
     if (name) targetUser.name = String(name).trim();
-    if (role && (role === "owner" || role === "admin")) targetUser.role = role;
+    if (role && (role === "owner" || role === "admin" || role === "marketplace_cs")) targetUser.role = role;
     if (typeof isActive === "boolean") targetUser.isActive = isActive;
 
     if (password) {

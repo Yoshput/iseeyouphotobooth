@@ -86,7 +86,11 @@ function LoginForm() {
       }
 
       // Login Successful — Hand off smoothly to Admin Entry Loader & Dashboard
-      markRedirecting("/admin", "Mempersiapkan dashboard admin...");
+      const targetUrl =
+        data.user?.role === "marketplace_cs"
+          ? "/admin/marketplace/pesanan"
+          : "/admin";
+      markRedirecting(targetUrl, "Mempersiapkan dashboard admin...");
       router.refresh();
     } catch (err: any) {
       failNavigation(err.message || "Gagal verifikasi login");

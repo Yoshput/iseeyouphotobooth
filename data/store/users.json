@@ -8,7 +8,18 @@
     "role": "owner",
     "isActive": true,
     "createdAt": "2026-10-20T19:26:24.416Z",
-    "updatedAt": "2026-10-21T04:24:25.638Z",
-    "lastLoginAt": "2026-10-21T04:24:24.796Z"
+    "updatedAt": "2026-11-24T07:56:10.832Z",
+    "lastLoginAt": "2026-11-24T07:56:09.991Z"
+  },
+  {
+    "id": "usr-marketplace-cs",
+    "email": "cs.marketplace@optikiseeyou.com",
+    "name": "Admin CS Marketplace",
+    "passwordHash": "982bdd87bcc35f6740b48fc19befbcbb36af8ae68754918f63ebf9c24c62421f7f28209e17c291d2a565d8b6fa4bb0214d3917ae3dc10d4dd3956d842541f4b5",
+    "salt": "daa74ba06eeb1492c375d823b6e987ff",
+    "role": "marketplace_cs",
+    "isActive": true,
+    "createdAt": "2026-11-24T17:00:00.000Z",
+    "updatedAt": "2026-11-24T17:00:00.000Z"
   }
 ]

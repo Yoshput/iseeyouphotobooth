@@ -8,7 +8,7 @@ export interface AdminUser {
   name: string;
   passwordHash: string;
   salt: string;
-  role: "owner" | "admin";
+  role: "owner" | "admin" | "marketplace_cs";
   isActive: boolean;
   lastLoginAt?: string;
   createdAt: string;

@@ -1,0 +1,484 @@
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import {
+  MessageSquare,
+  Search,
+  Send,
+  Loader2,
+  Check,
+  CheckCheck,
+  User,
+  ShoppingBag,
+  RefreshCw,
+  Sparkles,
+  Phone,
+  Clock,
+  ExternalLink,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
+import { ChatSession, ChatMessage } from "@/lib/marketplace/chatTypes";
+
+function playAdminNotificationChime() {
+  try {
+    if (typeof window === "undefined") return;
+    const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+    if (!AudioContextClass) return;
+    const ctx = new AudioContextClass();
+    const now = ctx.currentTime;
+    
+    // Note 1: C5
+    const osc1 = ctx.createOscillator();
+    const gain1 = ctx.createGain();
+    osc1.type = "sine";
+    osc1.frequency.setValueAtTime(523.25, now);
+    gain1.gain.setValueAtTime(0.15, now);
+    gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+    osc1.connect(gain1);
+    gain1.connect(ctx.destination);
+    osc1.start(now);
+    osc1.stop(now + 0.2);
+
+    // Note 2: G5
+    const osc2 = ctx.createOscillator();
+    const gain2 = ctx.createGain();
+    osc2.type = "sine";
+    osc2.frequency.setValueAtTime(783.99, now + 0.1);
+    gain2.gain.setValueAtTime(0.18, now + 0.1);
+    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+    osc2.connect(gain2);
+    gain2.connect(ctx.destination);
+    osc2.start(now + 0.1);
+    osc2.stop(now + 0.4);
+  } catch {
+    // Ignore audio restrictions
+  }
+}
+
+export default function AdminLiveChatClient() {
+  const [sessions, setSessions] = useState<ChatSession[]>([]);
+  const [activeSessionId, setActiveSessionId] = useState<string>("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [inputText, setInputText] = useState("");
+  const [isSending, setIsSending] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [unreadTotal, setUnreadTotal] = useState(0);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const lastUnreadRef = useRef(0);
+
+  // Fetch all chat sessions
+  const fetchSessions = async (silent = false) => {
+    if (!silent) setIsLoading(true);
+    try {
+      const res = await fetch("/api/admin/marketplace/chat");
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.success && Array.isArray(data.sessions)) {
+        setSessions(data.sessions);
+        setUnreadTotal(data.unreadCount || 0);
+
+        // Sound alert if new unread incoming message
+        if (data.unreadCount > lastUnreadRef.current && soundEnabled) {
+          playAdminNotificationChime();
+        }
+        lastUnreadRef.current = data.unreadCount || 0;
+
+        // Auto select first session if none selected
+        if (!activeSessionId && data.sessions.length > 0) {
+          setActiveSessionId(data.sessions[0].id);
+        }
+      }
+    } catch (err) {
+      console.error("Failed to load chat sessions:", err);
+    } finally {
+      if (!silent) setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchSessions();
+    const interval = setInterval(() => fetchSessions(true), 3500);
+    return () => clearInterval(interval);
+  }, [activeSessionId, soundEnabled]);
+
+  // Mark active session as read
+  useEffect(() => {
+    if (!activeSessionId) return;
+
+    const activeSession = sessions.find((s) => s.id === activeSessionId);
+    if (activeSession && activeSession.unreadByCs > 0) {
+      fetch("/api/admin/marketplace/chat", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId: activeSessionId }),
+      }).catch(() => {});
+
+      // Update local state
+      setSessions((prev) =>
+        prev.map((s) =>
+          s.id === activeSessionId ? { ...s, unreadByCs: 0 } : s
+        )
+      );
+    }
+  }, [activeSessionId, sessions]);
+
+  // Auto scroll to bottom
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [activeSessionId, sessions]);
+
+  const activeSession = sessions.find((s) => s.id === activeSessionId);
+
+  // Filter sessions
+  const filteredSessions = sessions.filter((s) => {
+    if (!searchQuery.trim()) return true;
+    const query = searchQuery.toLowerCase();
+    return (
+      s.customerName.toLowerCase().includes(query) ||
+      s.id.toLowerCase().includes(query) ||
+      s.messages.some((m) => m.text.toLowerCase().includes(query))
+    );
+  });
+
+  // Handle Send Message from CS
+  const handleSendCsMessage = async (customText?: string) => {
+    const text = (customText || inputText).trim();
+    if (!text || isSending || !activeSessionId) return;
+
+    setIsSending(true);
+    setInputText("");
+
+    try {
+      const res = await fetch("/api/admin/marketplace/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionId: activeSessionId,
+          text,
+        }),
+      });
+
+      const data = await res.json();
+      if (data.success && data.data?.session) {
+        setSessions((prev) =>
+          prev.map((s) =>
+            s.id === activeSessionId ? data.data.session : s
+          )
+        );
+      }
+    } catch (err) {
+      console.error("Failed to send CS message:", err);
+    } finally {
+      setIsSending(false);
+    }
+  };
+
+  // Canned Response Templates
+  const cannedTemplates = [
+    "Halo kak! Ya betul, kacamata ini ready stock dan bisa langsung dikirim hari ini yaa.",
+    "Untuk resep dokter, kakak bisa kirimkan foto resepnya ke sini agar kami cek ukuran minus & silindernya ya.",
+    "Pesanan kakak saat ini sedang dalam proses faset lensa di lab CNC presisi kami.",
+    "Semua frame kacamata Optik I See You bergaransi resmi 30 hari kak.",
+  ];
+
+  return (
+    <div className="space-y-4 max-w-7xl mx-auto pb-10">
+      {/* ═══ Top Control Bar ═══ */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-stone-200 shadow-2xs">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-stone-900 flex items-center gap-2.5">
+            <span>Live Chat CS Marketplace</span>
+            {unreadTotal > 0 && (
+              <span className="rounded-full bg-rose-600 px-2.5 py-0.5 text-xs font-black text-white animate-pulse">
+                {unreadTotal} Pesan Baru
+              </span>
+            )}
+          </h1>
+          <p className="text-xs sm:text-sm text-stone-600 mt-0.5">
+            Komunikasi interaktif waktu nyata (*real-time*) langsung dengan pembeli di website.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSoundEnabled((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition shadow-2xs cursor-pointer ${
+              soundEnabled
+                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                : "border-stone-200 bg-white text-stone-500"
+            }`}
+            title={soundEnabled ? "Suara notifikasi aktif" : "Suara notifikasi nonaktif"}
+          >
+            {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+            <span className="hidden xs:inline">{soundEnabled ? "Suara Aktif" : "Mute"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => fetchSessions()}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-bold text-stone-700 hover:bg-stone-50 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
+            <span>Refresh</span>
+          </button>
+        </div>
+      </div>
+
+      {/* ═══ Live Chat Main Console Layout (2 Columns) ═══ */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 h-[75vh] min-h-[550px] max-h-[800px]">
+        {/* Left Column: Chat Sessions List (4 cols) */}
+        <div className="lg:col-span-4 flex flex-col rounded-3xl bg-white border border-stone-200 shadow-2xs overflow-hidden">
+          {/* Search Bar */}
+          <div className="p-3.5 border-b border-stone-100 bg-[#FAF7F0]/60">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Cari pembeli / pesan..."
+                className="w-full rounded-xl border border-stone-200 bg-white py-2 pl-9 pr-3 text-xs text-stone-800 placeholder:text-stone-400 focus:border-[#104735] focus:outline-hidden"
+              />
+            </div>
+          </div>
+
+          {/* Sessions List */}
+          <div className="flex-1 overflow-y-auto divide-y divide-stone-100 admin-scrollbar">
+            {filteredSessions.length === 0 ? (
+              <div className="p-8 text-center text-xs text-stone-500">
+                <MessageSquare className="h-8 w-8 text-stone-300 mx-auto mb-2" />
+                <span>Belum ada percakapan aktif dari pembeli.</span>
+              </div>
+            ) : (
+              filteredSessions.map((session) => {
+                const isSelected = session.id === activeSessionId;
+                const lastMsg = session.messages[session.messages.length - 1];
+                const hasUnread = session.unreadByCs > 0;
+
+                return (
+                  <button
+                    key={session.id}
+                    type="button"
+                    onClick={() => setActiveSessionId(session.id)}
+                    className={`w-full text-left p-3.5 transition flex items-start gap-3 cursor-pointer ${
+                      isSelected
+                        ? "bg-[#104735]/10 border-l-4 border-l-[#104735]"
+                        : "hover:bg-stone-50"
+                    }`}
+                  >
+                    <div className="relative shrink-0">
+                      <div className="h-10 w-10 rounded-full bg-stone-100 border border-stone-200 flex items-center justify-center font-bold text-stone-600 text-xs">
+                        {session.customerName.substring(0, 2).toUpperCase()}
+                      </div>
+                      {hasUnread && (
+                        <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-black text-white">
+                          {session.unreadByCs}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-bold text-xs text-stone-900 truncate">
+                          {session.customerName}
+                        </span>
+                        <span className="text-[10px] text-stone-400 shrink-0 font-mono">
+                          {new Date(session.updatedAt).toLocaleTimeString("id-ID", {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
+                        </span>
+                      </div>
+
+                      <p className="text-[11px] text-stone-500 truncate mt-0.5">
+                        {lastMsg ? lastMsg.text : "Percakapan baru dimulai..."}
+                      </p>
+
+                      {session.currentPage && (
+                        <span className="inline-block mt-1 text-[9.5px] font-semibold text-emerald-800 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200/60 max-w-full truncate">
+                          {session.currentPage}
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                );
+              })
+            )}
+          </div>
+        </div>
+
+        {/* Right Column: Active Conversation (8 cols) */}
+        <div className="lg:col-span-8 flex flex-col rounded-3xl bg-white border border-stone-200 shadow-2xs overflow-hidden">
+          {activeSession ? (
+            <>
+              {/* Conversation Header */}
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-stone-200 bg-[#FAF7F0]/40 shrink-0">
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-full bg-[#104735] text-white flex items-center justify-center font-bold text-sm">
+                    {activeSession.customerName.substring(0, 2).toUpperCase()}
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2">
+                      <span>{activeSession.customerName}</span>
+                      <span className="text-[10px] font-mono text-stone-400 bg-stone-100 px-1.5 py-0.2 rounded">
+                        ID: {activeSession.id}
+                      </span>
+                    </h3>
+                    <p className="text-[11px] text-stone-500 flex items-center gap-1.5 mt-0.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      <span>Sedang Aktif di Toko: {activeSession.currentPage || "/marketplace"}</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Message Stream */}
+              <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 bg-[#FAF8F5] admin-scrollbar">
+                {activeSession.messages.map((msg) => {
+                  const isCust = msg.sender === "customer";
+                  return (
+                    <div
+                      key={msg.id}
+                      className={`flex flex-col ${isCust ? "items-start" : "items-end"}`}
+                    >
+                      <span className="text-[10px] text-stone-400 mb-1 px-1">
+                        {isCust ? activeSession.customerName : `CS (${msg.senderName})`}
+                      </span>
+
+                      <div
+                        className={`relative max-w-[75%] rounded-2xl p-3.5 shadow-xs text-xs leading-relaxed space-y-2 ${
+                          isCust
+                            ? "bg-white text-stone-900 border border-stone-200/90 rounded-bl-xs"
+                            : "bg-[#104735] text-white rounded-br-xs"
+                        }`}
+                      >
+                        {/* Attached Product Card if buyer asked about it */}
+                        {msg.productContext && (
+                          <div
+                            className={`rounded-xl p-2.5 flex items-center gap-2.5 border ${
+                              isCust
+                                ? "bg-stone-50 border-stone-200 text-stone-900"
+                                : "bg-black/20 border-white/20 text-white"
+                            }`}
+                          >
+                            {msg.productContext.image && (
+                              <div className="relative h-12 w-12 shrink-0 rounded-lg overflow-hidden bg-white">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={msg.productContext.image}
+                                  alt={msg.productContext.name}
+                                  className="h-full w-full object-cover"
+                                />
+                              </div>
+                            )}
+                            <div className="min-w-0 flex-1">
+                              <p className="text-[11px] font-bold truncate">
+                                {msg.productContext.name}
+                              </p>
+                              <p className={`text-xs font-black ${isCust ? "text-[#104735]" : "text-emerald-200"}`}>
+                                Rp {msg.productContext.price.toLocaleString("id-ID")}
+                              </p>
+                            </div>
+                          </div>
+                        )}
+
+                        <p className="whitespace-pre-wrap">{msg.text}</p>
+
+                        <div
+                          className={`flex items-center justify-end gap-1 text-[9.5px] mt-1 ${
+                            isCust ? "text-stone-400" : "text-emerald-200/80"
+                          }`}
+                        >
+                          <span>
+                            {new Date(msg.createdAt).toLocaleTimeString("id-ID", {
+                              hour: "2-digit",
+                              minute: "2-digit",
+                            })}
+                          </span>
+                          {!isCust && (
+                            <span>
+                              {msg.read ? (
+                                <CheckCheck className="h-3 w-3 text-emerald-300" />
+                              ) : (
+                                <Check className="h-3 w-3 text-emerald-300/70" />
+                              )}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+
+                <div ref={messagesEndRef} />
+              </div>
+
+              {/* Quick Response Templates (Canned Responses) */}
+              <div className="px-4 py-2 border-t border-stone-200/80 bg-white shrink-0">
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                  <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider shrink-0 mr-1">
+                    Template:
+                  </span>
+                  {cannedTemplates.map((template, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => handleSendCsMessage(template)}
+                      className="shrink-0 rounded-full bg-stone-100 hover:bg-stone-200 border border-stone-200 px-3 py-1 text-[11px] font-semibold text-stone-700 transition cursor-pointer active:scale-95 touch-manipulation max-w-[220px] truncate"
+                      title={template}
+                    >
+                      {template}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* CS Input Bar */}
+              <div className="p-3.5 bg-white border-t border-stone-200 shrink-0">
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleSendCsMessage();
+                  }}
+                  className="flex items-center gap-2"
+                >
+                  <input
+                    type="text"
+                    value={inputText}
+                    onChange={(e) => setInputText(e.target.value)}
+                    placeholder={`Ketik balasan untuk ${activeSession.customerName}...`}
+                    className="flex-1 rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#104735] focus:outline-hidden transition"
+                  />
+                  <button
+                    type="submit"
+                    disabled={!inputText.trim() || isSending}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#104735] text-white hover:bg-[#167B48] disabled:opacity-40 transition active:scale-95 cursor-pointer touch-manipulation"
+                    aria-label="Kirim balasan CS"
+                  >
+                    {isSending ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Send className="h-4 w-4" />
+                    )}
+                  </button>
+                </form>
+              </div>
+            </>
+          ) : (
+            <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-stone-400">
+              <MessageSquare className="h-12 w-12 text-stone-300 mb-3" />
+              <h4 className="text-sm font-bold text-stone-700">Pilih Percakapan Pembeli</h4>
+              <p className="text-xs text-stone-500 mt-1 max-w-sm">
+                Pilih salah satu chat dari daftar di sebelah kiri untuk melihat pesan dan membalas langsung secara live.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

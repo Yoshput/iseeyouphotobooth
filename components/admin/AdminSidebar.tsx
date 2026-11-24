@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import {
@@ -23,6 +23,7 @@ import {
   Boxes,
   Layers,
   Sliders,
+  MessageSquare,
 } from "lucide-react";
 
 interface AdminSidebarProps {
@@ -39,6 +40,24 @@ export default function AdminSidebar({
   userRole,
 }: AdminSidebarProps) {
   const pathname = usePathname();
+  const isMarketplaceRoute = pathname.startsWith("/admin/marketplace");
+  const [ownerPortal, setOwnerPortal] = useState<"marketplace" | "cms">(
+    isMarketplaceRoute ? "marketplace" : "cms"
+  );
+
+  // Sync owner portal tab when pathname changes
+  useEffect(() => {
+    if (userRole === "owner") {
+      setOwnerPortal(isMarketplaceRoute ? "marketplace" : "cms");
+    }
+  }, [pathname, isMarketplaceRoute, userRole]);
+
+  const activePortal =
+    userRole === "marketplace_cs"
+      ? "marketplace"
+      : userRole === "admin"
+      ? "cms"
+      : ownerPortal;
 
   // Marketplace Navigation Group
   const marketplaceNavigation = [
@@ -55,6 +74,13 @@ export default function AdminSidebar({
       icon: ClipboardCheck,
       tourId: "sidebar-marketplace-orders",
       badge: "CS",
+    },
+    {
+      name: "Live Chat CS",
+      href: "/admin/marketplace/chat",
+      icon: MessageSquare,
+      tourId: "sidebar-marketplace-chat",
+      badge: "Live",
     },
     {
       name: "Produk & Varian",
@@ -186,9 +212,12 @@ export default function AdminSidebar({
           desktopOpen ? "lg:w-72 lg:opacity-100" : "lg:w-0 lg:overflow-hidden lg:border-r-0 lg:opacity-0"
         }`}
       >
-        {/* Brand Header */}
+        {/* Brand Header with dynamic Portal Branding */}
         <div className="flex h-16 sm:h-20 shrink-0 items-center justify-between border-b border-isy-line px-5 sm:px-6">
-          <Link href="/admin" className="flex items-center gap-2.5 group">
+          <Link
+            href={activePortal === "marketplace" ? "/admin/marketplace/pesanan" : "/admin"}
+            className="flex items-center gap-2.5 group"
+          >
             <Image
               src="/logo.webp"
               alt="Optik I See You"
@@ -197,8 +226,14 @@ export default function AdminSidebar({
               className="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-102"
               priority
             />
-            <span className="rounded-md bg-isy-mist px-2 py-0.5 text-[11px] font-bold text-isy-emerald border border-isy-line shadow-2xs">
-              CMS
+            <span
+              className={`rounded-md px-2 py-0.5 text-[10px] font-extrabold border shadow-2xs ${
+                activePortal === "marketplace"
+                  ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                  : "bg-isy-mist text-isy-emerald border-isy-line"
+              }`}
+            >
+              {activePortal === "marketplace" ? "TOKO & CS" : "CMS"}
             </span>
           </Link>
           <button
@@ -213,95 +248,144 @@ export default function AdminSidebar({
         </div>
 
         {/* Navigation Items */}
-        <div className="flex-1 overflow-y-auto px-4 py-5 admin-scrollbar space-y-6">
-          {/* Marketplace Group */}
-          <div>
-            <div className="mb-2 px-3 flex items-center justify-between">
-              <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-isy-emerald">
-                I See You Marketplace
-              </span>
-              <span className="rounded bg-emerald-100 px-1.5 py-0.2 text-[9px] font-extrabold text-emerald-800">
-                Toko
-              </span>
+        <div className="flex-1 overflow-y-auto px-4 py-4 admin-scrollbar space-y-4">
+          {/* Owner 1-Click Portal Switcher (Toko Marketplace <-> CMS Konten) */}
+          {userRole === "owner" && (
+            <div className="mb-3">
+              <div className="flex rounded-2xl bg-[#FAF7F0] p-1 border border-isy-line shadow-2xs">
+                <Link
+                  href="/admin/marketplace/pesanan"
+                  onClick={() => setOwnerPortal("marketplace")}
+                  className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition-all ${
+                    activePortal === "marketplace"
+                      ? "bg-[#104735] text-white shadow-xs"
+                      : "text-stone-600 hover:text-stone-900"
+                  }`}
+                >
+                  <ShoppingBag className="h-3.5 w-3.5" />
+                  <span>Portal Toko</span>
+                </Link>
+                <Link
+                  href="/admin"
+                  onClick={() => setOwnerPortal("cms")}
+                  className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition-all ${
+                    activePortal === "cms"
+                      ? "bg-[#104735] text-white shadow-xs"
+                      : "text-stone-600 hover:text-stone-900"
+                  }`}
+                >
+                  <LayoutDashboard className="h-3.5 w-3.5" />
+                  <span>Portal CMS</span>
+                </Link>
+              </div>
             </div>
-            <nav className="space-y-1">
-              {marketplaceNavigation.map((item) => {
-                const active = isActive(item);
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    data-tour={item.tourId}
-                    onClick={() => {
-                      if (window.innerWidth < 1024) onClose();
-                    }}
-                    className={`group flex items-center gap-3.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
-                      active
-                        ? "bg-isy-emerald text-white shadow-xs"
-                        : "text-isy-text-primary hover:bg-isy-mist hover:text-isy-emerald"
-                    }`}
-                  >
-                    <Icon
-                      className={`h-4.5 w-4.5 shrink-0 transition-transform duration-200 ${
-                        active
-                          ? "text-white scale-105"
-                          : "text-isy-text-secondary group-hover:text-isy-emerald group-hover:scale-105"
-                      }`}
-                    />
-                    <span className="truncate">{item.name}</span>
-                    {active && (
-                      <span className="ml-auto flex h-2 w-2 items-center justify-center">
-                        <span className="h-1.5 w-1.5 rounded-full bg-isy-green-bright shadow-[0_0_8px_#2FA84F]" />
-                      </span>
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
+          )}
 
-          {/* Core CMS Group */}
-          <div className="border-t border-isy-line/80 pt-4">
-            <div className="mb-2 px-3 text-[10.5px] font-bold uppercase tracking-wider text-isy-text-secondary/70">
-              Konten &amp; CMS Utama
-            </div>
-            <nav className="space-y-1">
-              {navigation.map((item) => {
-                const active = isActive(item);
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    data-tour={item.tourId}
-                    onClick={() => {
-                      if (window.innerWidth < 1024) onClose();
-                    }}
-                    className={`group flex items-center gap-3.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all ${
-                      active
-                        ? "bg-isy-emerald text-white shadow-xs"
-                        : "text-isy-text-primary hover:bg-isy-mist hover:text-isy-emerald"
-                    }`}
-                  >
-                    <Icon
-                      className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+          {/* Marketplace Navigation Group (Visible in Marketplace Mode) */}
+          {activePortal === "marketplace" && (
+            <div>
+              <div className="mb-2 px-3 flex items-center justify-between">
+                <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-isy-emerald">
+                  Menu Toko &amp; CS
+                </span>
+                <span className="rounded bg-emerald-100 px-1.5 py-0.2 text-[9px] font-extrabold text-emerald-800">
+                  Online
+                </span>
+              </div>
+              <nav className="space-y-1">
+                {marketplaceNavigation.map((item) => {
+                  const active = isActive(item);
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      data-tour={item.tourId}
+                      onClick={() => {
+                        if (window.innerWidth < 1024) onClose();
+                      }}
+                      className={`group flex items-center gap-3.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
                         active
-                          ? "text-white scale-105"
-                          : "text-isy-text-secondary group-hover:text-isy-emerald group-hover:scale-105"
+                          ? "bg-isy-emerald text-white shadow-xs"
+                          : "text-isy-text-primary hover:bg-isy-mist hover:text-isy-emerald"
                       }`}
-                    />
-                    <span className="truncate">{item.name}</span>
-                    {active && (
-                      <span className="ml-auto flex h-2 w-2 items-center justify-center">
-                        <span className="h-1.5 w-1.5 rounded-full bg-isy-green-bright shadow-[0_0_8px_#2FA84F]" />
-                      </span>
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
+                    >
+                      <Icon
+                        className={`h-4.5 w-4.5 shrink-0 transition-transform duration-200 ${
+                          active
+                            ? "text-white scale-105"
+                            : "text-isy-text-secondary group-hover:text-isy-emerald group-hover:scale-105"
+                        }`}
+                      />
+                      <span className="truncate">{item.name}</span>
+                      {item.badge && (
+                        <span
+                          className={`ml-auto rounded-full px-1.5 py-0.2 text-[9.5px] font-extrabold ${
+                            active
+                              ? "bg-white/20 text-white"
+                              : item.badge === "Live"
+                              ? "bg-rose-100 text-rose-800 border border-rose-300"
+                              : "bg-emerald-100 text-emerald-800"
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                      {active && !item.badge && (
+                        <span className="ml-auto flex h-2 w-2 items-center justify-center">
+                          <span className="h-1.5 w-1.5 rounded-full bg-isy-green-bright shadow-[0_0_8px_#2FA84F]" />
+                        </span>
+                      )}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
+          )}
+
+          {/* Core CMS Group (Visible in CMS Mode) */}
+          {activePortal === "cms" && (
+            <div>
+              <div className="mb-2 px-3 text-[10.5px] font-bold uppercase tracking-wider text-isy-text-secondary/70">
+                Konten &amp; CMS Utama
+              </div>
+              <nav className="space-y-1">
+                {navigation.map((item) => {
+                  const active = isActive(item);
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      data-tour={item.tourId}
+                      onClick={() => {
+                        if (window.innerWidth < 1024) onClose();
+                      }}
+                      className={`group flex items-center gap-3.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all ${
+                        active
+                          ? "bg-isy-emerald text-white shadow-xs"
+                          : "text-isy-text-primary hover:bg-isy-mist hover:text-isy-emerald"
+                      }`}
+                    >
+                      <Icon
+                        className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                          active
+                            ? "text-white scale-105"
+                            : "text-isy-text-secondary group-hover:text-isy-emerald group-hover:scale-105"
+                        }`}
+                      />
+                      <span className="truncate">{item.name}</span>
+                      {active && (
+                        <span className="ml-auto flex h-2 w-2 items-center justify-center">
+                          <span className="h-1.5 w-1.5 rounded-full bg-isy-green-bright shadow-[0_0_8px_#2FA84F]" />
+                        </span>
+                      )}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
+          )}
         </div>
 
         {/* Footer Shortcut to Public Site */}

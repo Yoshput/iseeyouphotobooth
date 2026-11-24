@@ -3,7 +3,7 @@ export interface TourStep {
   target: string; // CSS selector, e.g. [data-tour='sidebar-frame']
   title: string;
   description: string;
-  roles?: ("owner" | "admin")[];
+  roles?: ("owner" | "admin" | "marketplace_cs")[];
   placement?: "top" | "bottom" | "left" | "right" | "auto";
   requiresSidebarOpen?: boolean;
 }
@@ -121,5 +121,62 @@ export const TOUR_STEPS: TourStep[] = [
     description:
       "Klik tombol ini kapan saja jika Anda ingin mengulang kembali tur panduan fitur dashboard ini.",
     placement: "bottom",
+  },
+];
+
+export const MARKETPLACE_TOUR_STEPS: TourStep[] = [
+  {
+    id: "marketplace-orders",
+    target: "[data-tour='sidebar-marketplace-orders']",
+    title: "Pesanan & Verifikasi CS",
+    description:
+      "Pusat kendali pesanan masuk dari pembeli. Verifikasi bukti transfer BCA/QRIS statis, ACC pembayaran, dan kelola proses lab lensa.",
+    placement: "right",
+    requiresSidebarOpen: true,
+  },
+  {
+    id: "marketplace-chat",
+    target: "[data-tour='sidebar-marketplace-chat']",
+    title: "Live Chat CS Real-Time",
+    description:
+      "Komunikasi interaktif waktu nyata dengan pembeli seperti di Shopee. Jawab konsultasi resep dokter, kirim kartu produk, dan berikan respon instan.",
+    placement: "right",
+    requiresSidebarOpen: true,
+  },
+  {
+    id: "marketplace-products",
+    target: "[data-tour='sidebar-marketplace-products']",
+    title: "Katalog Produk & Varian",
+    description:
+      "Atur status aktif frame kacamata di toko online, atur harga dasar, diskon promo, dan kelola varian warna.",
+    placement: "right",
+    requiresSidebarOpen: true,
+  },
+  {
+    id: "marketplace-inventory",
+    target: "[data-tour='sidebar-marketplace-inventory']",
+    title: "Inventori & Stok Fisik",
+    description:
+      "Pantau ketersediaan stok fisik siap kirim per SKU kacamata, threshold stok menipis, dan riwayat mutasi audit otomatis.",
+    placement: "right",
+    requiresSidebarOpen: true,
+  },
+  {
+    id: "marketplace-lenses",
+    target: "[data-tour='sidebar-marketplace-lenses']",
+    title: "Paket Lensa Resep",
+    description:
+      "Kelola paket lensa tambahan (CRMC, Blueray, Photochromic, Bluechromic) yang dipilih pembeli saat checkout.",
+    placement: "right",
+    requiresSidebarOpen: true,
+  },
+  {
+    id: "marketplace-settings",
+    target: "[data-tour='sidebar-marketplace-settings']",
+    title: "Pengaturan Toko & CS",
+    description:
+      "Atur nomor rekening BCA resmi toko, nomor CS WhatsApp resmi, dan konfigurasi QRIS statis merchant.",
+    placement: "right",
+    requiresSidebarOpen: true,
   },
 ];

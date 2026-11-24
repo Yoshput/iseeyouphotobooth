@@ -20,7 +20,7 @@ export function AdminOnboardingProvider({
 }: {
   children: React.ReactNode;
   userId?: string;
-  userRole?: "owner" | "admin";
+  userRole?: "owner" | "admin" | "marketplace_cs";
   onOpenSidebar?: () => void;
   onCloseSidebar?: () => void;
 }) {

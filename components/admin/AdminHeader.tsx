@@ -22,7 +22,7 @@ interface AdminHeaderProps {
   user?: {
     name: string;
     email: string;
-    role: "owner" | "admin";
+    role: "owner" | "admin" | "marketplace_cs";
   };
 }
 
@@ -264,10 +264,12 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
                 className={`rounded-full px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider ${
                   user.role === "owner"
                     ? "bg-amber-100 text-amber-900 border border-amber-300"
+                    : user.role === "marketplace_cs"
+                    ? "bg-blue-100 text-blue-900 border border-blue-300"
                     : "bg-emerald-100 text-emerald-900 border border-emerald-300"
                 }`}
               >
-                {user.role}
+                {user.role === "marketplace_cs" ? "CS TOKO" : user.role}
               </span>
             </div>
           )}
