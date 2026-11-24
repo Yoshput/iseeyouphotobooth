@@ -31,10 +31,25 @@ import { SponsorshipItem } from "@/lib/db/sponsorships";
 import AdminToast, { useAdminToast } from "@/components/admin/AdminToast";
 import SponsorQRModal from "@/components/admin/SponsorQRModal";
 
+function isEventDateExpired(tanggalKegiatan?: string): boolean {
+  if (!tanggalKegiatan) return false;
+  try {
+    const cleanDate = tanggalKegiatan.trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) {
+      const endOfDay = new Date(`${cleanDate}T23:59:59+07:00`).getTime();
+      if (!isNaN(endOfDay)) return Date.now() > endOfDay;
+    }
+    const parsed = new Date(cleanDate).getTime();
+    if (!isNaN(parsed)) return Date.now() > parsed + 24 * 60 * 60 * 1000;
+  } catch {}
+  return false;
+}
+
 export default function AdminSponsorPage() {
   // ── Data & Filter States ───────────────────────────────────────────────────
   const [items, setItems] = useState<SponsorshipItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isPruning, setIsPruning] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCabang, setSelectedCabang] = useState("Semua");
   const [selectedStatus, setSelectedStatus] = useState("Semua");
@@ -165,6 +180,31 @@ export default function AdminSponsorPage() {
     }
   };
 
+  // ── Prune Expired Proposals Handler ─────────────────────────────────────────
+  const handlePruneExpired = async () => {
+    if (isPruning) return;
+    setIsPruning(true);
+    try {
+      const res = await fetch("/api/sponsor?action=prune_expired", {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        showToast(
+          data.message || "Pembersihan proposal expired berhasil dilakukan.",
+          "success"
+        );
+        await loadData();
+      } else {
+        showToast(data.error || "Gagal membersihkan proposal expired", "error");
+      }
+    } catch {
+      showToast("Terjadi kesalahan saat menghubungi server", "error");
+    } finally {
+      setIsPruning(false);
+    }
+  };
+
   // ── Delete Proposal Handler ────────────────────────────────────────────────
   const handleConfirmDelete = async () => {
     if (!itemToDelete) return;
@@ -285,6 +325,10 @@ export default function AdminSponsorPage() {
   const pendingCount = items.filter((i) => i.status === "Menunggu Review").length;
   const approvedCount = items.filter((i) => i.status === "Disetujui").length;
   const rejectedCount = items.filter((i) => i.status === "Ditolak").length;
+  const expiredCount = useMemo(
+    () => items.filter((i) => isEventDateExpired(i.tanggalKegiatan)).length,
+    [items]
+  );
 
   return (
     <div className="flex flex-col h-full min-h-0 space-y-4">
@@ -334,6 +378,21 @@ export default function AdminSponsorPage() {
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Google Sheets</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handlePruneExpired}
+              disabled={isPruning || isLoading}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95 disabled:opacity-50 ${
+                expiredCount > 0
+                  ? "border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-800 animate-pulse"
+                  : "border-stone-200 bg-white hover:bg-stone-50 text-stone-700"
+              }`}
+              title="Hapus otomatis proposal yang tanggal acaranya sudah terlewati (Hari H lewat) & bersihkan berkas PDF dari Cloudflare R2"
+            >
+              <Trash2 className={`w-3.5 h-3.5 text-rose-600 ${isPruning ? "animate-spin" : ""}`} />
+              <span>Bersihkan Expired {expiredCount > 0 ? `(${expiredCount})` : ""}</span>
             </button>
 
             <button
@@ -667,8 +726,13 @@ export default function AdminSponsorPage() {
                           <span className="inline-block text-[10px] font-bold text-isy-emerald bg-isy-mist px-2 py-0.5 rounded-md border border-isy-line">
                             Cabang: {item.cabang}
                           </span>
-                          <span className="text-[10px] text-isy-text-secondary">
-                            Tgl: {item.tanggalKegiatan || "-"}
+                          <span className="text-[10px] text-isy-text-secondary flex items-center gap-1">
+                            <span>Tgl: {item.tanggalKegiatan || "-"}</span>
+                            {isEventDateExpired(item.tanggalKegiatan) && (
+                              <span className="text-[9px] font-bold text-rose-700 bg-rose-50 px-1.5 py-0.2 rounded border border-rose-200">
+                                Hari H Lewat
+                              </span>
+                            )}
                           </span>
                         </div>
                       </td>
@@ -1146,7 +1210,7 @@ export default function AdminSponsorPage() {
               Hapus Pengajuan Sponsorship?
             </h3>
             <p className="text-xs text-isy-text-secondary leading-relaxed mb-4">
-              Pengajuan dari <strong>{itemToDelete.instansi}</strong> (#{itemToDelete.id}) akan dihapus permanen.
+              Pengajuan dari <strong>{itemToDelete.instansi}</strong> (#{itemToDelete.id}) beserta berkas PDF proposal di Cloudflare R2 akan dihapus secara permanen untuk menghemat storage.
             </p>
 
             <div className="flex items-center justify-end gap-2">

@@ -180,67 +180,61 @@ export default function AdminLiveChatClient() {
   ];
 
   return (
-    <div className="space-y-4 max-w-7xl mx-auto pb-10 pt-4 sm:pt-6">
-      {/* ═══ Top Control Bar ═══ */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-stone-200 shadow-2xs">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-stone-900 flex items-center gap-2.5">
-            <span>Live Chat CS Marketplace</span>
-            {unreadTotal > 0 && (
-              <span className="rounded-full bg-rose-600 px-2.5 py-0.5 text-xs font-black text-white animate-pulse">
-                {unreadTotal} Pesan Baru
-              </span>
-            )}
-          </h1>
-          <p className="text-xs sm:text-sm text-stone-600 mt-0.5">
-            Layanan pesan langsung real-time dengan pengunjung dan pembeli toko online.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setSoundEnabled((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition shadow-2xs cursor-pointer ${
-              soundEnabled
-                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                : "border-stone-200 bg-white text-stone-500"
-            }`}
-            title={soundEnabled ? "Suara notifikasi aktif" : "Suara notifikasi nonaktif"}
-          >
-            {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-            <span className="hidden xs:inline">{soundEnabled ? "Suara Aktif" : "Mute"}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => fetchSessions()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-bold text-stone-700 hover:bg-stone-50 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
-            <span>Refresh</span>
-          </button>
-        </div>
-      </div>
-
+    <div className="max-w-7xl mx-auto h-[calc(100vh-76px)] sm:h-[calc(100vh-86px)] flex flex-col pt-1 sm:pt-3 pb-2 sm:pb-3">
       {/* ═══ Live Chat Main Console Layout (Tokopedia Mobile Master-Detail + Desktop Side-by-Side) ═══ */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 h-[75vh] min-h-[550px] max-h-[800px]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 flex-1 min-h-0">
         {/* Left Column: Chat Sessions List (Visible on desktop, or on mobile when NO session is active) */}
         <div
           className={`${
             activeSessionId ? "hidden lg:flex" : "flex"
           } lg:col-span-4 flex-col rounded-3xl bg-white border border-stone-200 shadow-2xs overflow-hidden h-full`}
         >
+          {/* Header of Chat Sessions List */}
+          <div className="p-3.5 border-b border-stone-100 bg-[#FAF7F0] flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-bold text-stone-900">Pesan Masuk</span>
+              {unreadTotal > 0 && (
+                <span className="rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-black text-white animate-bounce">
+                  {unreadTotal}
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSoundEnabled((prev) => !prev)}
+                className={`p-1.5 rounded-xl border transition shadow-2xs cursor-pointer ${
+                  soundEnabled
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                    : "border-stone-200 bg-white text-stone-400"
+                }`}
+                title={soundEnabled ? "Suara notifikasi aktif" : "Mute"}
+              >
+                {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => fetchSessions()}
+                className="p-1.5 rounded-xl border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation"
+                title="Segarkan pesan"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
+              </button>
+            </div>
+          </div>
+
           {/* Search Bar */}
-          <div className="p-3.5 border-b border-stone-100 bg-[#FAF7F0]/60">
+          <div className="p-3 border-b border-stone-100 bg-[#FAF7F0]/40 shrink-0">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-stone-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari pembeli / pesan..."
-                className="w-full rounded-xl border border-stone-200 bg-white py-2 pl-9 pr-3 text-xs text-stone-800 placeholder:text-stone-400 focus:border-[#104735] focus:outline-hidden"
+                className="w-full rounded-xl border border-stone-200 bg-white py-1.5 pl-8 pr-3 text-xs text-stone-800 placeholder:text-stone-400 focus:border-[#104735] focus:outline-hidden"
               />
             </div>
           </div>
@@ -318,35 +312,56 @@ export default function AdminLiveChatClient() {
         >
           {activeSession ? (
             <>
-              {/* Conversation Header with Mobile Back Button */}
-              <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-stone-200 bg-[#FAF7F0]/40 shrink-0">
-                <div className="flex items-center gap-3">
+              {/* Conversation Header with Profile Chat & Action Controls */}
+              <div className="flex items-center justify-between px-3 sm:px-5 py-3 border-b border-stone-200 bg-[#FAF7F0] shrink-0">
+                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                   {/* Back button on mobile to return to Chat List */}
                   <button
                     type="button"
                     onClick={() => setActiveSessionId("")}
-                    className="lg:hidden p-2 -ml-1 rounded-xl text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition cursor-pointer active:scale-95 touch-manipulation"
+                    className="lg:hidden p-2 -ml-1 rounded-xl text-stone-600 hover:text-stone-900 hover:bg-stone-200/60 transition cursor-pointer active:scale-95 touch-manipulation shrink-0"
                     aria-label="Kembali ke daftar pesan pembeli"
                     title="Kembali ke daftar pembeli"
                   >
                     <ArrowLeft className="h-5 w-5" />
                   </button>
 
-                  <div className="h-10 w-10 rounded-full bg-[#104735] text-white flex items-center justify-center font-bold text-sm shrink-0">
+                  <div className="h-10 w-10 rounded-full bg-[#104735] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
                     {activeSession.customerName.substring(0, 2).toUpperCase()}
                   </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                      <span>{activeSession.customerName}</span>
-                      <span className="text-[10px] font-mono text-stone-400 bg-stone-100 px-1.5 py-0.2 rounded hidden sm:inline">
-                        ID: {activeSession.id}
-                      </span>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2 truncate">
+                      <span className="truncate">{activeSession.customerName}</span>
                     </h3>
-                    <p className="text-[11px] text-stone-500 flex items-center gap-1.5 mt-0.5 truncate max-w-[200px] sm:max-w-none">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
-                      <span className="truncate">Sedang di Toko: {activeSession.currentPage || "/marketplace"}</span>
+                    <p className="text-[11px] text-stone-500 flex items-center gap-1.5 mt-0.5 truncate">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0 animate-pulse" />
+                      <span className="truncate">Online • {activeSession.currentPage || "/marketplace"}</span>
                     </p>
                   </div>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setSoundEnabled((prev) => !prev)}
+                    className={`p-2 rounded-xl border transition shadow-2xs cursor-pointer ${
+                      soundEnabled
+                        ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                        : "border-stone-200 bg-white text-stone-400"
+                    }`}
+                    title={soundEnabled ? "Suara notifikasi aktif" : "Suara notifikasi nonaktif"}
+                  >
+                    {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => fetchSessions()}
+                    className="p-2 rounded-xl border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation"
+                    title="Segarkan pesan"
+                  >
+                    <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`} />
+                  </button>
                 </div>
               </div>
 

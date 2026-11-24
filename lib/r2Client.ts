@@ -5,7 +5,7 @@
  * Server-side only — keeps API credentials protected.
  */
 
-import { S3Client, PutObjectCommand, HeadObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, PutObjectCommand, HeadObjectCommand, DeleteObjectCommand } from "@aws-sdk/client-s3";
 
 export const R2_ACCOUNT_ID = process.env.R2_ACCOUNT_ID?.trim() ?? "";
 export const R2_ACCESS_KEY_ID = (
@@ -84,4 +84,30 @@ export async function uploadBufferToR2(
     : `https://${targetBucket}.${R2_ACCOUNT_ID}.r2.cloudflarestorage.com/${key}`;
 
   return { key, publicUrl };
+}
+
+/**
+ * Delete an object from Cloudflare R2 bucket.
+ */
+export async function deleteObjectFromR2(
+  key: string,
+  bucketName?: string
+): Promise<boolean> {
+  if (!isR2Configured()) return false;
+  try {
+    const client = getR2Client();
+    const targetBucket = bucketName || R2_BUCKET_NAME;
+    const command = new DeleteObjectCommand({
+      Bucket: targetBucket,
+      Key: key,
+    });
+    await client.send(command);
+    return true;
+  } catch (err: any) {
+    console.warn(
+      `Failed to delete object "${key}" from R2 bucket "${bucketName}":`,
+      err.message
+    );
+    return false;
+  }
 }

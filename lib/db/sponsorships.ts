@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
-import { getR2Client, isR2Configured } from "@/lib/r2Client";
+import { getR2Client, isR2Configured, deleteObjectFromR2 } from "@/lib/r2Client";
 
 export interface SponsorshipItem {
   id: string;
@@ -130,4 +130,114 @@ export async function syncToGoogleSheet(item: SponsorshipItem) {
   } catch (e) {
     console.warn("Failed to sync to Google Sheet webhook:", e);
   }
+}
+
+/**
+ * Check if a sponsorship proposal has expired (Hari H acara sudah terlewati).
+ */
+export function isProposalExpired(item: SponsorshipItem): boolean {
+  if (!item.tanggalKegiatan) return false;
+  try {
+    const cleanDate = item.tanggalKegiatan.trim();
+    // Support format YYYY-MM-DD
+    if (/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) {
+      // Expired after 23:59:59 WIB (+07:00) on the day of the event
+      const endOfDay = new Date(`${cleanDate}T23:59:59+07:00`).getTime();
+      if (!isNaN(endOfDay)) {
+        return Date.now() > endOfDay;
+      }
+    }
+    // Fallback standard parse
+    const parsed = new Date(cleanDate).getTime();
+    if (!isNaN(parsed)) {
+      // 24-hour buffer after the date
+      return Date.now() > parsed + 24 * 60 * 60 * 1000;
+    }
+  } catch {
+    // If unparseable date, keep safe
+  }
+  return false;
+}
+
+/**
+ * Delete a proposal PDF file from Cloudflare R2 bucket ('isy-sponsor-storage') or local disk.
+ */
+export async function deleteSponsorshipFile(proposalUrl: string): Promise<boolean> {
+  if (!proposalUrl) return false;
+  const cleanUrl = proposalUrl.trim();
+  const bucket = getSponsorBucket();
+
+  // 1. Delete from Cloudflare R2 (key format 'proposals/prop_...')
+  if (cleanUrl.includes("proposals/")) {
+    const key = cleanUrl.substring(cleanUrl.indexOf("proposals/"));
+    try {
+      await deleteObjectFromR2(key, bucket);
+    } catch (e) {
+      console.warn(`R2 delete failed for key ${key}:`, e);
+    }
+  }
+
+  // 2. Delete from local filesystem fallback
+  if (cleanUrl.startsWith("/uploads/proposals/")) {
+    try {
+      const localPath = path.join(process.cwd(), "public", cleanUrl.replace(/^\//, ""));
+      if (fs.existsSync(localPath)) {
+        fs.unlinkSync(localPath);
+      }
+    } catch (e) {
+      console.warn(`Local file delete failed for ${cleanUrl}:`, e);
+    }
+  }
+
+  return true;
+}
+
+/**
+ * Automatically prune expired sponsorship proposals whose event date has passed.
+ * Also permanently deletes the uploaded PDF files from Cloudflare R2 storage to save disk space.
+ */
+export async function pruneExpiredSponsorships(): Promise<{
+  removedCount: number;
+  remainingCount: number;
+  removedItems: { id: string; namaKegiatan: string; tanggalKegiatan: string }[];
+}> {
+  const items = await readSponsorships();
+  const activeItems: SponsorshipItem[] = [];
+  const expiredItems: SponsorshipItem[] = [];
+
+  for (const item of items) {
+    if (isProposalExpired(item)) {
+      expiredItems.push(item);
+    } else {
+      activeItems.push(item);
+    }
+  }
+
+  if (expiredItems.length === 0) {
+    return {
+      removedCount: 0,
+      remainingCount: items.length,
+      removedItems: [],
+    };
+  }
+
+  // Permanently delete PDF files from Cloudflare R2 to reclaim storage
+  for (const expired of expiredItems) {
+    if (expired.proposalUrl) {
+      await deleteSponsorshipFile(expired.proposalUrl);
+    }
+  }
+
+  // Persist updated list
+  await writeSponsorships(activeItems);
+
+  return {
+    removedCount: expiredItems.length,
+    remainingCount: activeItems.length,
+    removedItems: expiredItems.map((e) => ({
+      id: e.id,
+      namaKegiatan: e.namaKegiatan,
+      tanggalKegiatan: e.tanggalKegiatan,
+    })),
+  };
 }
