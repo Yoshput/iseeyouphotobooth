@@ -196,8 +196,8 @@ export default function Navbar() {
                 priority
               />
               <span
-                className="hidden 2xl:inline-block border-l border-[#E6E3D9] pl-3 text-xs tracking-[0.14em] text-[#68746D] font-medium italic select-none"
-                style={{ fontFamily: "var(--font-playfair)" }}
+                className="hidden sm:inline-block border-l border-[#124734]/25 pl-3 text-sm tracking-[0.12em] text-[#124734]/85 font-medium italic select-none"
+                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
               >
                 for every you
               </span>
@@ -389,14 +389,6 @@ export default function Navbar() {
             >
               Blog
             </Link>
-
-            {/* Slogan italic */}
-            <span
-              className="hidden xl:inline-block border-l border-[#E6E3D9] pl-2.5 text-xs tracking-[0.14em] text-[#124734]/80 font-medium italic select-none"
-              style={{ fontFamily: "var(--font-playfair)" }}
-            >
-              for every you
-            </span>
           </nav>
 
           {/* ── Right: Marketplace Icon, Shopping Cart Icon & Try On AR CTA ── */}

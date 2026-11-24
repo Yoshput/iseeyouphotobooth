@@ -109,6 +109,7 @@ Link: ${productUrl}`;
       variantSku: activeVariant?.variantSku || product.sku,
       stock: currentStock,
       price: framePrice,
+      originalPrice: product.basePrice,
       quantity,
       purchaseType,
       lensOptionId: purchaseType === "frame_and_lens" ? selectedLens?.id : "lens-frame-only",

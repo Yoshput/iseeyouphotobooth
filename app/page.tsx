@@ -166,20 +166,11 @@ export default function LandingPage() {
           {/* ── LEFT: Editorial Typography & Stacked CTAs ── */}
           <div className="flex flex-col items-start text-left justify-center">
 
-            {/* Eyebrow */}
-            <div className="mb-3 animate-in fade-in duration-500 ease-out">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#208c49]">
-                Optik I See You • For Every You
-              </p>
-            </div>
-
-            {/* Editorial Headline with vibrant 2-tone colors matching Screenshot 4 */}
-            <div className="animate-in fade-in duration-600 delay-100 ease-out">
-              <h1 className="font-extrabold leading-[1.14] tracking-tight text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem]">
-                <span className="text-[#124734] block">Temukan frame</span>
-                <span className="bg-gradient-to-r from-[#208c49] via-[#1b703e] to-[#124734] bg-clip-text text-transparent block">
-                  yang terasa seperti kamu.
-                </span>
+            {/* Editorial Headline matching original Optik I See You bold typography */}
+            <div className="animate-in fade-in duration-600 ease-out">
+              <h1 className="font-black leading-[1.12] tracking-tight text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] text-[#124734]">
+                <span className="block">Temukan frame</span>
+                <span className="block">yang terasa seperti kamu.</span>
               </h1>
               <p className="mt-4 text-sm sm:text-base text-[#626C65] leading-relaxed max-w-lg font-normal">
                 Jelajahi koleksi kacamata dan softlens, coba frame secara virtual, atau kunjungi cabang terdekat.

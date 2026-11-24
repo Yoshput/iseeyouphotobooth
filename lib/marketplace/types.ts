@@ -225,6 +225,7 @@ export interface CartItem {
   variantSku: string;
   stock: number;
   price: number;
+  originalPrice?: number;
   quantity: number;
   lensOptionId?: string;
   lensOptionName?: string;

@@ -61,6 +61,7 @@ export default function MarketplaceProductCard({
       variantSku: activeVariant?.variantSku || product.sku,
       stock: activeVariant?.stock || product.totalStock,
       price: currentPrice,
+      originalPrice: product.basePrice,
       quantity: 1,
       purchaseType: "frame_only",
       lensOptionId: "lens-frame-only",
@@ -132,7 +133,7 @@ export default function MarketplaceProductCard({
         </Link>
 
         {/* Content Info */}
-        <div className="p-4 sm:p-4.5">
+        <div className="p-3 sm:p-4.5">
           {/* SKU & Collection */}
           <div className="flex items-center justify-between text-[11px] text-[#68746D] mb-1">
             <span className="font-mono tracking-tight font-semibold text-[#68746D]">{product.sku}</span>
@@ -195,28 +196,28 @@ export default function MarketplaceProductCard({
       </div>
 
       {/* Action Footer */}
-      <div className="p-4 sm:p-4.5 pt-0">
-        <div className="grid grid-cols-2 gap-2">
+      <div className="p-3 sm:p-4.5 pt-0">
+        <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
           <Link
             href={`/marketplace/product/${product.slug}`}
-            className="flex items-center justify-center gap-1.5 rounded-full border border-[#E6E3D9] bg-[#F7F4EC] py-2 text-[11px] sm:text-xs font-bold text-[#104735] hover:bg-white hover:border-[#104735] transition-all active:scale-95 touch-manipulation min-h-[38px]"
+            className="flex items-center justify-center gap-1 sm:gap-1.5 rounded-full border border-[#E6E3D9] bg-[#F7F4EC] px-2 py-2 text-[10.5px] sm:text-xs font-bold text-[#104735] hover:bg-white hover:border-[#104735] transition-all active:scale-95 touch-manipulation min-h-[36px] sm:min-h-[38px] whitespace-nowrap shadow-2xs"
           >
-            <Eye className="h-3.5 w-3.5" />
-            <span>Detail</span>
+            <Eye className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">Detail</span>
           </Link>
 
           <button
             type="button"
             disabled={isOutOfStock}
             onClick={handleQuickAdd}
-            className={`flex items-center justify-center gap-1.5 rounded-full py-2 text-[11px] sm:text-xs font-bold transition-all active:scale-95 touch-manipulation min-h-[38px] ${
+            className={`flex items-center justify-center gap-1 sm:gap-1.5 rounded-full px-2 py-2 text-[10.5px] sm:text-xs font-bold transition-all active:scale-95 touch-manipulation min-h-[36px] sm:min-h-[38px] whitespace-nowrap ${
               isOutOfStock
                 ? "bg-stone-200 text-stone-400 cursor-not-allowed"
                 : "bg-[#104735] text-white hover:bg-[#167B48] shadow-xs hover:shadow-md"
             }`}
           >
-            <ShoppingBag className="h-3.5 w-3.5" />
-            <span>+ Keranjang</span>
+            <ShoppingBag className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">+ Keranjang</span>
           </button>
         </div>
       </div>
