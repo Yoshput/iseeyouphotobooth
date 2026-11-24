@@ -36,26 +36,6 @@ export default function MarketplaceHeader() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-isy-line bg-[#FAF6EC]/95 backdrop-blur-md transition-all">
-      {/* Top Banner Notice */}
-      <div className="bg-isy-emerald px-4 py-1.5 text-center text-[10.5px] sm:text-xs font-semibold text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <span className="hidden sm:inline">
-            👓 Belanja Kacamata &amp; Pasang Lensa Resep Tanpa Ribet Akun
-          </span>
-          <span className="sm:hidden mx-auto">
-            👓 Belanja Kacamata Resmi Optik I See You
-          </span>
-          <div className="hidden sm:flex items-center gap-4 text-[10.5px] text-emerald-200">
-            <span>Gratis Ongkir min. Rp 500rb</span>
-            <span>•</span>
-            <Link href="/" className="text-white underline hover:text-emerald-100 flex items-center gap-1">
-              <ArrowLeft className="h-3 w-3" />
-              Kembali ke Website Utama
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* Main Navigation Bar */}
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         {/* Brand Logo & Marketplace Badge */}

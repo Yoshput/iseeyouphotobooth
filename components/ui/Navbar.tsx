@@ -22,6 +22,8 @@ import {
   MessageCircle,
   Clock,
   ArrowRight,
+  Home,
+  Store,
 } from "lucide-react";
 import { getPromoSubdomainUrl } from "@/lib/promo";
 import { useMarketplaceCart } from "@/hooks/useMarketplaceCart";
@@ -202,22 +204,24 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* ── Center: Clean Editorial Desktop Navigation (No collisions on 1024px - 1440px) ── */}
+          {/* ── Center: Authentic Desktop Navigation Bar matching Screenshot 4 ── */}
           <nav
             aria-label="Navigasi Utama"
-            className="hidden lg:flex items-center gap-1 xl:gap-2 min-w-0"
+            className="hidden lg:flex items-center gap-1 xl:gap-1.5 min-w-0"
           >
-            {/* Beranda */}
+            {/* Home Icon Button */}
             <Link
               href="/"
               data-analytics-id="nav-home"
-              className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+              aria-label="Beranda"
+              title="Beranda"
+              className={`rounded-full p-2 transition-all duration-200 flex items-center justify-center shrink-0 ${
                 pathname === "/"
-                  ? "bg-[#104735] text-white shadow-xs"
-                  : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
+                  ? "bg-[#124734] text-white shadow-xs"
+                  : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
               }`}
             >
-              Beranda
+              <Home className="h-4 w-4" />
             </Link>
 
             {/* Katalog Dropdown */}
@@ -233,15 +237,15 @@ export default function Navbar() {
                 aria-expanded={isKatalogDropdownOpen}
                 aria-haspopup="true"
                 data-analytics-id="nav-katalog-dropdown"
-                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1 rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                   isKatalogActive || isKatalogDropdownOpen
-                    ? "bg-[#104735] text-white shadow-xs"
-                    : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
+                    ? "bg-[#124734] text-white shadow-xs"
+                    : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
                 }`}
               >
                 <span>Katalog</span>
                 <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                  className={`h-3 w-3 transition-transform duration-200 ${
                     isKatalogDropdownOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -265,11 +269,11 @@ export default function Navbar() {
                             onClick={() => setIsKatalogDropdownOpen(false)}
                             className={`flex items-start gap-3 rounded-xl p-2.5 transition-colors border ${
                               isSelected
-                                ? "bg-white border-[#104735]/30 shadow-2xs"
+                                ? "bg-white border-[#124734]/30 shadow-2xs"
                                 : "hover:bg-white border-transparent hover:border-[#E6E3D9]"
                             }`}
                           >
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#104735]/10 text-[#104735] mt-0.5">
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#124734]/10 text-[#124734] mt-0.5">
                               <Icon className="h-4 w-4" />
                             </div>
                             <div className="flex-1 min-w-0">
@@ -277,7 +281,7 @@ export default function Navbar() {
                                 <span className="text-xs font-bold text-[#263B32]">
                                   {item.title}
                                 </span>
-                                <span className="text-[9px] font-semibold text-[#104735] bg-[#104735]/10 px-1.5 py-0.2 rounded">
+                                <span className="text-[9px] font-semibold text-[#124734] bg-[#124734]/10 px-1.5 py-0.2 rounded">
                                   {item.badge}
                                 </span>
                               </div>
@@ -294,27 +298,14 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* Marketplace */}
-            <Link
-              href="/marketplace"
-              data-analytics-id="nav-marketplace"
-              className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
-                isMarketplaceActive
-                  ? "bg-[#104735] text-white shadow-xs"
-                  : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
-              }`}
-            >
-              Marketplace
-            </Link>
-
             {/* Promo */}
             <Link
               href={getPromoSubdomainUrl()}
               data-analytics-id="nav-promo"
-              className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+              className={`rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
                 isPromoActive
-                  ? "bg-[#104735] text-white shadow-xs"
-                  : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
+                  ? "bg-[#124734] text-white shadow-xs"
+                  : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
               }`}
             >
               Promo
@@ -324,142 +315,132 @@ export default function Navbar() {
             <Link
               href="/photobooth"
               data-analytics-id="nav-photobooth"
-              className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+              className={`rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
                 pathname?.startsWith("/photobooth")
-                  ? "bg-[#104735] text-white shadow-xs"
-                  : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
+                  ? "bg-[#124734] text-white shadow-xs"
+                  : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
               }`}
             >
               Photobooth
             </Link>
 
-            {/* 4 Cabang */}
+            {/* Cabang */}
             <Link
               href="/cabang"
               data-analytics-id="nav-cabang"
-              className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+              className={`rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
                 pathname?.startsWith("/cabang")
-                  ? "bg-[#104735] text-white shadow-xs"
-                  : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
+                  ? "bg-[#124734] text-white shadow-xs"
+                  : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
               }`}
             >
-              4 Cabang
+              Cabang
+            </Link>
+
+            {/* Home Service */}
+            <Link
+              href="/home-service"
+              data-analytics-id="nav-homeservice"
+              className={`rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
+                pathname?.startsWith("/home-service")
+                  ? "bg-[#124734] text-white shadow-xs"
+                  : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
+              }`}
+            >
+              Home Service
+            </Link>
+
+            {/* Sponsor */}
+            <Link
+              href="/sponsor"
+              data-analytics-id="nav-sponsor"
+              className={`rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
+                pathname?.startsWith("/sponsor")
+                  ? "bg-[#124734] text-white shadow-xs"
+                  : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
+              }`}
+            >
+              Sponsor
+            </Link>
+
+            {/* Quiz Frame (with green dot) */}
+            <Link
+              href="/quiz"
+              data-analytics-id="nav-quiz"
+              className={`relative rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
+                pathname?.startsWith("/quiz")
+                  ? "bg-[#124734] text-white shadow-xs"
+                  : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
+              }`}
+            >
+              <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-[#208c49]" />
+              Quiz Frame
             </Link>
 
             {/* Blog */}
             <Link
               href="/blog"
               data-analytics-id="nav-blog"
-              className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+              className={`rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
                 pathname?.startsWith("/blog")
-                  ? "bg-[#104735] text-white shadow-xs"
-                  : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
+                  ? "bg-[#124734] text-white shadow-xs"
+                  : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
               }`}
             >
               Blog
             </Link>
 
-            {/* Layanan & Edukasi Dropdown (Prevents navbar collision with Quiz/Home Service) */}
-            <div
-              ref={lainnyaDropdownRef}
-              className="relative shrink-0"
-              onMouseEnter={() => setIsLainnyaDropdownOpen(true)}
-              onMouseLeave={() => setIsLainnyaDropdownOpen(false)}
+            {/* Slogan italic */}
+            <span
+              className="hidden xl:inline-block border-l border-[#E6E3D9] pl-2.5 text-xs tracking-[0.14em] text-[#124734]/80 font-medium italic select-none"
+              style={{ fontFamily: "var(--font-playfair)" }}
             >
-              <button
-                type="button"
-                onClick={() => setIsLainnyaDropdownOpen((prev) => !prev)}
-                aria-expanded={isLainnyaDropdownOpen}
-                aria-haspopup="true"
-                data-analytics-id="nav-more-dropdown"
-                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
-                  isLainnyaDropdownOpen
-                    ? "bg-[#104735] text-white shadow-xs"
-                    : "text-[#263B32] hover:bg-[#EFECE3] hover:text-[#104735]"
-                }`}
-              >
-                <span>Lainnya</span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    isLainnyaDropdownOpen ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-
-              {/* Popover */}
-              {isLainnyaDropdownOpen && (
-                <div className="absolute right-0 top-full pt-2 z-50 w-64 animate-in fade-in slide-in-from-top-1 duration-150">
-                  <div className="overflow-hidden rounded-2xl border border-[#E6E3D9] bg-[#FAF8F3] p-2 shadow-xl ring-1 ring-black/5">
-                    <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#68746D]">
-                      Layanan Khusus &amp; Edukasi
-                    </div>
-                    <div className="space-y-1">
-                      {secondaryServices.map((item) => {
-                        const Icon = item.icon;
-                        const isSelected = pathname === item.href;
-                        return (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            onClick={() => setIsLainnyaDropdownOpen(false)}
-                            className={`flex items-start gap-3 rounded-xl p-2.5 transition-colors border ${
-                              isSelected
-                                ? "bg-white border-[#104735]/30 shadow-2xs"
-                                : "hover:bg-white border-transparent hover:border-[#E6E3D9]"
-                            }`}
-                          >
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#104735]/10 text-[#104735] mt-0.5">
-                              <Icon className="h-4 w-4" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <span className="text-xs font-bold text-[#263B32] block">
-                                {item.title}
-                              </span>
-                              <p className="text-[11px] text-[#68746D] leading-snug mt-0.5 line-clamp-1">
-                                {item.desc}
-                              </p>
-                            </div>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
+              for every you
+            </span>
           </nav>
 
-          {/* ── Right: Shopping Cart & Try On AR CTA ── */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Cart Trigger Button */}
+          {/* ── Right: Marketplace Icon, Shopping Cart Icon & Try On AR CTA ── */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            {/* Marketplace Icon Button (Saves horizontal space) */}
+            <Link
+              href="/marketplace"
+              aria-label="I See You Marketplace Online"
+              title="Marketplace Online"
+              data-analytics-id="nav-marketplace-icon"
+              className={`relative flex items-center justify-center h-8.5 w-8.5 sm:h-9 sm:w-9 rounded-full border transition-all duration-200 shrink-0 ${
+                isMarketplaceActive
+                  ? "bg-[#124734] text-white shadow-xs border-transparent"
+                  : "border-[#E3E7DF] bg-white text-[#124734] hover:bg-[#F2ECE0] hover:scale-105 active:scale-95 shadow-2xs"
+              }`}
+            >
+              <Store className="h-4 w-4" />
+            </Link>
+
+            {/* Cart Trigger Button (Icon Only - Saves space) */}
             <button
               type="button"
               onClick={openCart}
               aria-label={`Buka Keranjang Belanja (${totalItems} item)`}
+              title="Keranjang Belanja"
               data-analytics-id="nav-cart-btn"
-              className="relative flex items-center justify-center h-10 w-10 sm:h-10 sm:w-auto sm:px-3 rounded-full border border-[#E6E3D9] bg-white text-[#104735] hover:bg-[#FAF8F3] hover:border-[#104735]/40 transition-all active:scale-95 cursor-pointer shadow-2xs"
+              className="relative flex items-center justify-center h-8.5 w-8.5 sm:h-9 sm:w-9 rounded-full border border-[#E3E7DF] bg-white text-[#124734] hover:bg-[#F2ECE0] hover:border-[#124734]/40 transition-all active:scale-95 cursor-pointer shadow-2xs shrink-0"
             >
-              <ShoppingBag className="h-4.5 w-4.5" />
-              <span className="hidden xl:inline text-xs font-bold ml-1.5">Keranjang</span>
+              <ShoppingBag className="h-4 w-4" />
               {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-[#167B48] px-1 text-[10px] font-black text-white shadow-xs">
+                <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#208c49] px-1 text-[9px] font-black text-white shadow-xs">
                   {totalItems}
                 </span>
               )}
             </button>
 
-            {/* Try On AR CTA Button (Desktop & Tablet) */}
+            {/* Try On AR CTA Button - Restored matching Screenshot 4 */}
             <Link
               href="/try-on"
               data-analytics-id="nav-cta-tryon"
-              className={`hidden sm:inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-black uppercase tracking-wider transition-all duration-200 active:scale-95 shadow-xs ${
-                isTryOnActive
-                  ? "bg-[#167B48] text-white ring-2 ring-[#167B48]/30"
-                  : "bg-[#104735] text-white hover:bg-[#0D3A2C] hover:shadow-md"
-              }`}
+              className="group relative hidden sm:inline-flex items-center gap-1.5 sm:gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#208c49] to-[#124734] px-3.5 sm:px-4.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-black uppercase tracking-wider text-white shadow-md shadow-[#208c49]/25 transition-all hover:shadow-lg hover:scale-105 active:scale-95 shrink-0"
             >
-              <Sparkles className="h-3.5 w-3.5 text-emerald-300" />
-              <span>Try On AR</span>
+              <Eye className="h-3.5 w-3.5" />
+              <span>TRY ON AR</span>
             </Link>
 
             {/* Mobile Navigation Drawer Hamburger Button */}
@@ -531,7 +512,7 @@ export default function Navbar() {
                   onClick={() => setIsMobileDrawerOpen(false)}
                   className="flex flex-col justify-between rounded-2xl bg-[#104735] p-3.5 text-white shadow-xs hover:bg-[#0D3A2C] transition-all"
                 >
-                  <Sparkles className="h-5 w-5 text-emerald-300 mb-2" />
+                  <Eye className="h-5 w-5 text-emerald-300 mb-2" />
                   <div>
                     <span className="text-xs font-bold block">Try On AR</span>
                     <span className="text-[10px] text-emerald-200">Coba di wajah</span>
