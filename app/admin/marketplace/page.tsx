@@ -57,14 +57,9 @@ export default async function AdminMarketplaceOverviewPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-6">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-stone-900">
-              I See You Marketplace
-            </h1>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
-              <ShieldCheck className="w-3.5 h-3.5" /> Phase 2 Active
-            </span>
-          </div>
+          <h1 className="text-2xl font-bold tracking-tight text-stone-900">
+            I See You Marketplace
+          </h1>
           <p className="text-sm text-stone-600 mt-1">
             Pusat manajemen katalog produk, stok inventori, paket lensa resep, dan pengaturan pembayaran toko online resmi.
           </p>

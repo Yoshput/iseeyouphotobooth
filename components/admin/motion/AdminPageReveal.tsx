@@ -68,7 +68,7 @@ const AdminPageReveal = memo(function AdminPageReveal({
       data-admin-page={pathname}
       // Start invisible to prevent flash before GSAP kicks in
       style={{ opacity: 0 }}
-      className="flex-1 flex flex-col h-full min-h-0 overflow-hidden"
+      className="flex-1 flex flex-col min-h-0 w-full"
     >
       {children}
     </div>
