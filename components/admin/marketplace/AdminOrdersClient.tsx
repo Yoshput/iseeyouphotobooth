@@ -876,23 +876,23 @@ export default function AdminOrdersClient({
                       )}
 
                       {item.prescriptionType === "upload" && item.prescriptionFile && (
-                        <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-3 text-xs">
-                          <div className="font-bold text-blue-900 mb-1 flex items-center justify-between">
+                        <div className="rounded-xl border border-stone-200 bg-stone-50/70 p-3 text-xs">
+                          <div className="font-bold text-stone-900 mb-1 flex items-center justify-between">
                             <span className="flex items-center gap-1">
-                              <FileText className="h-3.5 w-3.5" />
+                              <FileText className="h-3.5 w-3.5 text-[#104735]" />
                               Foto Resep Dokter Diunggah:
                             </span>
                             <a
                               href={item.prescriptionFile.fileUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-blue-700 hover:underline inline-flex items-center gap-1 font-bold"
+                              className="text-[#104735] hover:underline inline-flex items-center gap-1 font-bold"
                             >
                               <span>Buka Gambar Asli</span>
                               <ExternalLink className="h-3 w-3" />
                             </a>
                           </div>
-                          <div className="relative h-40 w-full rounded-lg overflow-hidden border border-blue-200 bg-white">
+                          <div className="relative h-40 w-full rounded-lg overflow-hidden border border-stone-200 bg-white">
                             <Image
                               src={item.prescriptionFile.fileUrl}
                               alt="Resep Medis"
@@ -1023,7 +1023,7 @@ export default function AdminOrdersClient({
             <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-stone-200 space-y-4 animate-in zoom-in-95 duration-200 my-auto">
               <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                 <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                  <Truck className="h-5 w-5 text-blue-600" />
+                  <Truck className="h-5 w-5 text-[#104735]" />
                   Input Pengiriman &amp; Resi Kurir
                 </h3>
                 <button
@@ -1097,7 +1097,7 @@ export default function AdminOrdersClient({
                   type="button"
                   onClick={handleConfirmShipOrder}
                   disabled={actionLoading}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 transition cursor-pointer active:scale-95"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#104735] px-4 py-2 text-xs font-bold text-white hover:bg-[#0E3D2E] transition cursor-pointer active:scale-95 shadow-xs"
                 >
                   {actionLoading ? (
                     <RefreshCw className="h-3.5 w-3.5 animate-spin" />

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, ReactNode } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import {
   Layers,
@@ -15,8 +16,17 @@ import {
   Sparkles,
   Boxes,
   Tag,
+  CheckCircle2,
 } from "lucide-react";
 import { MarketplaceProduct, MarketplaceVariant } from "@/lib/marketplace/types";
+
+// Portals modal dialogs directly into document.body to prevent containing block trap
+function ModalPortal({ children }: { children: ReactNode }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted || typeof document === "undefined") return null;
+  return createPortal(children, document.body);
+}
 
 interface AdminProductsClientProps {
   initialProducts: MarketplaceProduct[];
@@ -216,16 +226,16 @@ export default function AdminProductsClient({
   };
 
   return (
-    <div className="space-y-5 max-w-7xl mx-auto pb-16">
-      {/* ═══ STICKY CONTROL PANE (Title, Metrics, Search & Filter) ═══ */}
-      <div className="sticky top-0 z-20 bg-isy-ivory pt-4 sm:pt-6 pb-4 -mx-3.5 sm:-mx-6 lg:-mx-8 px-3.5 sm:px-6 lg:px-8 border-b border-stone-200/80 shadow-2xs space-y-4">
-        {/* Header Info */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div className="space-y-4 max-w-7xl mx-auto pb-24 lg:pb-12">
+      {/* ═══ COMPACT CONTROL PANE (Title, Metrics, Search & Horizontal Filters) ═══ */}
+      <div className="sticky top-0 z-20 bg-isy-ivory pt-3 sm:pt-5 pb-3 -mx-3.5 sm:-mx-6 lg:-mx-8 px-3.5 sm:px-6 lg:px-8 border-b border-stone-200/80 shadow-2xs space-y-3">
+        {/* Header Info & Primary CTA */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-stone-900">
+            <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-stone-900 leading-snug">
               Manajemen Produk &amp; Varian Marketplace
             </h1>
-            <p className="text-xs sm:text-sm text-stone-600 mt-0.5">
+            <p className="text-[11px] sm:text-xs text-stone-600 mt-0.5 line-clamp-1 sm:line-clamp-none">
               Atur status jual frame kacamata, harga dasar, diskon promo, dan stok varian di toko online.
             </p>
           </div>
@@ -233,305 +243,431 @@ export default function AdminProductsClient({
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#104735] px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#167B48] transition-all active:scale-95 touch-manipulation self-start sm:self-auto min-h-[40px] cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#104735] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-[#0E3D2E] transition-all active:scale-95 touch-manipulation min-h-[42px] cursor-pointer ios-tap-bounce shrink-0"
           >
             <Plus className="h-4 w-4" />
             <span>+ Tambah Produk Baru</span>
           </button>
         </div>
 
-        {/* Metric Cards */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-2xl border border-isy-line bg-white p-3.5 sm:p-4 shadow-2xs">
-            <span className="text-[11px] font-bold uppercase text-stone-500 block">Total Produk</span>
-            <span className="text-lg sm:text-2xl font-black text-isy-emerald mt-1 block font-mono">
-              {totalProducts}
+        {/* Metric Cards - Strict 76-84px Compact Height (2 Cols on Mobile, 4 on Desktop) */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
+          {/* Stat 1: Total Produk */}
+          <div className="rounded-2xl border border-stone-200/90 bg-white p-2.5 sm:p-3 shadow-2xs h-[76px] sm:h-[84px] flex flex-col justify-between">
+            <div className="flex items-center justify-between text-stone-500">
+              <span className="text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider truncate">
+                Total Produk
+              </span>
+              <Boxes className="h-3.5 w-3.5 text-stone-400 shrink-0" />
+            </div>
+            <div className="flex items-baseline gap-1">
+              <span className="text-xl sm:text-2xl font-black text-[#104735] font-mono leading-none">
+                {totalProducts}
+              </span>
+              <span className="text-[10px] text-stone-400">model</span>
+            </div>
+            <span className="text-[9.5px] text-stone-400 truncate leading-none">
+              Model terdaftar
             </span>
-            <span className="text-[10.5px] text-stone-400">Model terdaftar</span>
           </div>
 
-          <div className="rounded-2xl border border-isy-line bg-white p-3.5 sm:p-4 shadow-2xs">
-            <span className="text-[11px] font-bold uppercase text-stone-500 block">Aktif di Toko</span>
-            <span className="text-lg sm:text-2xl font-black text-isy-green-bright mt-1 block font-mono">
-              {activeProducts}
+          {/* Stat 2: Aktif di Toko */}
+          <div className="rounded-2xl border border-stone-200/90 bg-white p-2.5 sm:p-3 shadow-2xs h-[76px] sm:h-[84px] flex flex-col justify-between">
+            <div className="flex items-center justify-between text-stone-500">
+              <span className="text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider truncate">
+                Aktif di Toko
+              </span>
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+            </div>
+            <div className="flex items-baseline gap-1">
+              <span className="text-xl sm:text-2xl font-black text-[#167B48] font-mono leading-none">
+                {activeProducts}
+              </span>
+              <span className="text-[10px] text-stone-400">live</span>
+            </div>
+            <span className="text-[9.5px] text-stone-400 truncate leading-none">
+              Bisa di-checkout
             </span>
-            <span className="text-[10.5px] text-stone-400">Bisa di-checkout</span>
           </div>
 
-          <div className="rounded-2xl border border-isy-line bg-white p-3.5 sm:p-4 shadow-2xs">
-            <span className="text-[11px] font-bold uppercase text-stone-500 block">Total Varian Warna</span>
-            <span className="text-lg sm:text-2xl font-black text-blue-600 mt-1 block font-mono">
-              {totalVariants}
+          {/* Stat 3: Total Varian Warna */}
+          <div className="rounded-2xl border border-stone-200/90 bg-white p-2.5 sm:p-3 shadow-2xs h-[76px] sm:h-[84px] flex flex-col justify-between">
+            <div className="flex items-center justify-between text-stone-500">
+              <span className="text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider truncate">
+                Total Varian
+              </span>
+              <Layers className="h-3.5 w-3.5 text-stone-400 shrink-0" />
+            </div>
+            <div className="flex items-baseline gap-1">
+              <span className="text-xl sm:text-2xl font-black text-[#104735] font-mono leading-none">
+                {totalVariants}
+              </span>
+              <span className="text-[10px] text-stone-400">opsi</span>
+            </div>
+            <span className="text-[9.5px] text-stone-400 truncate leading-none">
+              Pilihan warna ready
             </span>
-            <span className="text-[10.5px] text-stone-400">Pilihan warna ready</span>
           </div>
 
-          <div className="rounded-2xl border border-isy-line bg-white p-3.5 sm:p-4 shadow-2xs">
-            <span className="text-[11px] font-bold uppercase text-stone-500 block">Stok Menipis</span>
-            <span className="text-lg sm:text-2xl font-black text-amber-600 mt-1 block font-mono">
-              {lowStockProducts}
+          {/* Stat 4: Stok Menipis */}
+          <div className="rounded-2xl border border-stone-200/90 bg-white p-2.5 sm:p-3 shadow-2xs h-[76px] sm:h-[84px] flex flex-col justify-between">
+            <div className="flex items-center justify-between text-stone-500">
+              <span className="text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider truncate">
+                Stok Menipis
+              </span>
+              <AlertCircle className={`h-3.5 w-3.5 shrink-0 ${lowStockProducts > 0 ? "text-amber-600" : "text-stone-300"}`} />
+            </div>
+            <div className="flex items-baseline gap-1">
+              <span className={`text-xl sm:text-2xl font-black font-mono leading-none ${lowStockProducts > 0 ? "text-amber-700" : "text-stone-400"}`}>
+                {lowStockProducts}
+              </span>
+              <span className="text-[10px] text-stone-400">kategori</span>
+            </div>
+            <span className="text-[9.5px] text-stone-400 truncate leading-none">
+              Stok &lt; 5 pcs
             </span>
-            <span className="text-[10.5px] text-stone-400">&lt; 5 pcs</span>
           </div>
         </div>
 
-        {/* Toolbar Filter & Search */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-3 shadow-2xs">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
+        {/* 100% Width Search Bar & Horizontal Shape Chips */}
+        <div className="space-y-2">
+          {/* Search Bar */}
+          <div className="relative w-full">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cari nama kacamata, SKU..."
-              className="w-full rounded-xl border border-stone-200 bg-[#FAF7F0] py-2 pl-9 pr-3 text-xs text-isy-ink focus:outline-hidden focus:ring-1 focus:ring-[#104735]"
+              placeholder="Cari nama kacamata, SKU, atau model..."
+              className="w-full rounded-xl border border-stone-200 bg-white py-2.5 pl-10 pr-4 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-hidden focus:border-[#104735] focus:ring-1 focus:ring-[#104735] shadow-2xs transition"
             />
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-stone-500 font-medium">Bentuk:</span>
-            <select
-              value={selectedShape}
-              onChange={(e) => setSelectedShape(e.target.value)}
-              className="rounded-xl border border-stone-200 bg-[#FAF7F0] px-3 py-2 text-xs font-bold text-[#104735] focus:outline-hidden focus:ring-1 focus:ring-[#104735] cursor-pointer"
-            >
-              <option value="all">Semua Bentuk</option>
-              <option value="Cat-Eye">Cat-Eye</option>
-              <option value="Square">Square</option>
-              <option value="Round">Round</option>
-              <option value="Oval">Oval</option>
-              <option value="Browline">Browline</option>
-            </select>
+          {/* Horizontal Shape Filter Chips with Mobile Scroll */}
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+            {["all", "Cat-Eye", "Square", "Round", "Oval", "Browline"].map((shape) => {
+              const isActive = selectedShape.toLowerCase() === shape.toLowerCase();
+              const count =
+                shape === "all"
+                  ? products.length
+                  : products.filter(
+                      (p) => p.shape.toLowerCase() === shape.toLowerCase()
+                    ).length;
+
+              return (
+                <button
+                  key={shape}
+                  type="button"
+                  onClick={() => setSelectedShape(shape)}
+                  className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition-all active:scale-95 touch-manipulation ios-tap-bounce cursor-pointer ${
+                    isActive
+                      ? "bg-[#104735] text-white shadow-2xs"
+                      : "bg-white text-stone-600 border border-stone-200 hover:border-stone-300"
+                  }`}
+                >
+                  <span>{shape === "all" ? "Semua Bentuk" : shape}</span>
+                  <span
+                    className={`ml-1 text-[10px] font-semibold ${
+                      isActive ? "text-emerald-200" : "text-stone-400"
+                    }`}
+                  >
+                    ({count})
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* Success Banner */}
+      {/* Success Notification Banner */}
       {successMsg && (
-        <div className="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs font-bold text-emerald-800">
-          <Check className="h-4 w-4 text-isy-green-bright" />
+        <div className="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs font-bold text-emerald-800 animate-in fade-in">
+          <Check className="h-4 w-4 text-[#167B48]" />
           <span>{successMsg}</span>
         </div>
       )}
 
-      {/* Products Table (Desktop) / Cards (Mobile) */}
-      <div className="rounded-2xl border border-isy-line bg-white shadow-xs overflow-hidden">
+      {/* ═══ PRODUCT LIST (MOBILE-FIRST CARDS + DESKTOP TABLE) ═══ */}
+      <div>
         {filtered.length === 0 ? (
-          <div className="p-12 text-center text-xs text-stone-500">
-            Tidak ada produk yang cocok dengan pencarian.
+          <div className="rounded-2xl border border-stone-200 bg-white p-12 text-center text-xs text-stone-500 shadow-2xs">
+            <Boxes className="h-10 w-10 text-stone-300 mx-auto mb-2" />
+            <p className="font-bold text-stone-700">Tidak ada produk ditemukan</p>
+            <p className="text-stone-400 mt-0.5">Coba ubah kata kunci pencarian atau filter bentuk.</p>
           </div>
         ) : (
           <>
-            {/* Desktop Table View */}
-            <div className="hidden md:block overflow-x-auto">
-              <table className="w-full text-left text-xs text-isy-text-primary">
-                <thead className="bg-[#FAF7F0] border-b border-isy-line text-[11px] font-extrabold uppercase tracking-wider text-stone-500">
-                  <tr>
-                    <th className="px-5 py-3.5">Produk</th>
-                    <th className="px-4 py-3.5">Bentuk &amp; Bahan</th>
-                    <th className="px-4 py-3.5">Harga Dasar / Promo</th>
-                    <th className="px-4 py-3.5">Stok Varian</th>
-                    <th className="px-4 py-3.5 text-center">Status Toko</th>
-                    <th className="px-4 py-3.5 text-right">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-isy-line/60">
-                  {filtered.map((product) => {
-                    const price = product.promotionalPrice || product.basePrice;
-                    const hasPromo = product.promotionalPrice && product.promotionalPrice < product.basePrice;
+            {/* MOBILE PRODUCT CARDS (Full-Width Mobile Experience) */}
+            <div className="space-y-3 md:hidden">
+              {filtered.map((product) => {
+                const price = product.promotionalPrice || product.basePrice;
+                const hasPromo =
+                  product.promotionalPrice && product.promotionalPrice < product.basePrice;
 
-                    return (
-                      <tr key={product.id} className="hover:bg-isy-mist/30 transition-colors">
-                        <td className="px-5 py-3.5">
-                          <div className="flex items-center gap-3">
-                            <div className="relative h-12 w-12 shrink-0 rounded-xl border border-isy-line bg-[#FAF7F0] overflow-hidden">
-                              <Image
-                                src={product.coverImage || product.images[0] || "/placeholder-glasses.png"}
-                                alt={product.name}
-                                fill
-                                className="object-contain p-1"
-                              />
-                            </div>
-                            <div className="min-w-0">
-                              <span className="font-bold text-isy-ink block truncate max-w-xs">
-                                {product.name}
-                              </span>
-                              <span className="font-mono text-[10.5px] text-stone-400 font-semibold block">
-                                SKU: {product.sku}
-                              </span>
-                            </div>
-                          </div>
-                        </td>
+                return (
+                  <div
+                    key={product.id}
+                    className="rounded-2xl border border-stone-200/90 bg-white p-3.5 shadow-2xs hover:border-[#104735]/40 transition-all space-y-3"
+                  >
+                    {/* Top Row: Thumbnail + Info */}
+                    <div className="flex items-start gap-3">
+                      {/* Product Thumbnail (76-88px proportional) */}
+                      <div className="relative h-20 w-20 shrink-0 rounded-xl border border-stone-200/80 bg-[#FAF7F0] p-1.5 flex items-center justify-center overflow-hidden">
+                        <Image
+                          src={product.coverImage || product.images[0] || "/placeholder-glasses.png"}
+                          alt={product.name}
+                          fill
+                          className="object-contain p-1 select-none"
+                        />
+                      </div>
 
-                        <td className="px-4 py-3.5">
-                          <span className="rounded bg-isy-mist px-2 py-0.5 text-[10px] font-bold text-isy-emerald border border-isy-line block w-fit mb-0.5">
+                      {/* Info Column */}
+                      <div className="flex-1 min-w-0">
+                        {/* Badges: Shape + Status */}
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="rounded-md bg-stone-100 text-stone-600 text-[9.5px] font-bold px-2 py-0.5 border border-stone-200/60">
                             {product.shape}
                           </span>
-                          <span className="text-[11px] text-stone-500 block truncate max-w-[140px]">
-                            {product.material || "Composite"}
-                          </span>
-                        </td>
-
-                        <td className="px-4 py-3.5">
-                          <span className="font-extrabold text-isy-emerald font-mono block text-xs">
-                            Rp {price.toLocaleString("id-ID")}
-                          </span>
-                          {hasPromo && (
-                            <span className="text-[10px] text-stone-400 line-through font-mono block">
-                              Rp {product.basePrice.toLocaleString("id-ID")}
-                            </span>
-                          )}
-                        </td>
-
-                        <td className="px-4 py-3.5">
                           <span
-                            className={`font-mono font-bold block ${
-                              product.totalStock < 5 ? "text-amber-600" : "text-isy-ink"
-                            }`}
-                          >
-                            {product.totalStock} pcs
-                          </span>
-                          <span className="text-[10.5px] text-stone-400 block">
-                            {product.variants?.length || 0} varian warna
-                          </span>
-                        </td>
-
-                        <td className="px-4 py-3.5 text-center">
-                          <button
-                            type="button"
-                            onClick={() => handleToggleEligibility(product)}
-                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold transition-all ${
+                            className={`rounded-full px-2 py-0.5 text-[9.5px] font-bold inline-flex items-center gap-1 ${
                               product.isMarketplaceEligible
-                                ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                                : "bg-stone-100 text-stone-600 border border-stone-300"
+                                ? "bg-emerald-50 text-[#104735] border border-emerald-200"
+                                : "bg-stone-100 text-stone-500 border border-stone-200"
                             }`}
                           >
                             <span
                               className={`h-1.5 w-1.5 rounded-full ${
-                                product.isMarketplaceEligible ? "bg-isy-green-bright" : "bg-stone-400"
+                                product.isMarketplaceEligible ? "bg-[#167B48]" : "bg-stone-400"
                               }`}
                             />
-                            {product.isMarketplaceEligible ? "Aktif di Toko" : "Nonaktif"}
-                          </button>
-                        </td>
+                            <span>{product.isMarketplaceEligible ? "Aktif di Toko" : "Nonaktif"}</span>
+                          </span>
+                        </div>
 
-                        <td className="px-4 py-3.5 text-right">
-                          <div className="flex items-center justify-end gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => handleOpenEdit(product)}
-                              className="rounded-lg p-1.5 text-isy-emerald hover:bg-isy-mist transition-colors"
-                              title="Edit produk"
-                            >
-                              <Edit2 className="h-4 w-4" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteProduct(product.id, product.name)}
-                              className="rounded-lg p-1.5 text-stone-400 hover:text-red-600 transition-colors"
-                              title="Hapus produk"
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </button>
+                        {/* Title (Max 2 lines) */}
+                        <h3 className="font-bold text-stone-900 text-xs sm:text-sm line-clamp-2 leading-snug mt-1.5">
+                          {product.name}
+                        </h3>
+
+                        {/* SKU & Material */}
+                        <p className="font-mono text-[10.5px] text-stone-400 mt-0.5 truncate">
+                          SKU: {product.sku}
+                        </p>
+
+                        {/* Price & Stock Display */}
+                        <div className="mt-1.5 flex items-baseline justify-between gap-2 flex-wrap">
+                          <div className="flex items-baseline gap-1.5">
+                            <span className="text-sm font-black text-[#104735] font-mono">
+                              Rp {price.toLocaleString("id-ID")}
+                            </span>
+                            {hasPromo && (
+                              <span className="text-[10px] text-stone-400 line-through font-mono">
+                                Rp {product.basePrice.toLocaleString("id-ID")}
+                              </span>
+                            )}
                           </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
 
-            {/* Mobile Card View */}
-            <div className="grid grid-cols-1 divide-y divide-isy-line md:hidden">
-              {filtered.map((product) => (
-                <div key={product.id} className="p-4 space-y-3">
-                  <div className="flex items-center gap-3">
-                    <div className="relative h-14 w-14 shrink-0 rounded-xl border border-isy-line bg-[#FAF7F0] overflow-hidden">
-                      <Image
-                        src={product.coverImage || product.images[0] || "/placeholder-glasses.png"}
-                        alt={product.name}
-                        fill
-                        className="object-contain p-1"
-                      />
+                          <span
+                            className={`text-[10.5px] font-bold font-mono px-2 py-0.5 rounded border ${
+                              product.totalStock < 5
+                                ? "bg-amber-50 text-amber-800 border-amber-200"
+                                : "bg-stone-50 text-stone-700 border-stone-200"
+                            }`}
+                          >
+                            Stok: {product.totalStock} pcs
+                          </span>
+                        </div>
+                      </div>
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <span className="font-bold text-isy-ink block text-xs leading-tight">
-                        {product.name}
-                      </span>
-                      <span className="font-mono text-[10px] text-stone-400">
-                        {product.sku} • {product.shape}
-                      </span>
-                      <div className="mt-1 flex items-baseline gap-2">
-                        <span className="font-extrabold text-isy-emerald text-xs">
-                          Rp {(product.promotionalPrice || product.basePrice).toLocaleString("id-ID")}
-                        </span>
-                        <span className="text-[10px] text-stone-500 font-mono">
-                          Stok: {product.totalStock} pcs
-                        </span>
+
+                    {/* Bottom Action Row: Toggle & Actions */}
+                    <div className="pt-2.5 border-t border-stone-100 flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleToggleEligibility(product)}
+                        className={`text-[11px] font-bold inline-flex items-center gap-1.5 transition touch-manipulation cursor-pointer ${
+                          product.isMarketplaceEligible
+                            ? "text-stone-500 hover:text-stone-800"
+                            : "text-[#104735] hover:underline"
+                        }`}
+                      >
+                        <span className={`h-2 w-2 rounded-full ${product.isMarketplaceEligible ? "bg-emerald-500 animate-pulse" : "bg-stone-300"}`} />
+                        <span>{product.isMarketplaceEligible ? "Jadikan Nonaktif" : "Aktifkan ke Toko"}</span>
+                      </button>
+
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleOpenEdit(product)}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-bold text-[#104735] hover:bg-stone-100 transition shadow-2xs active:scale-95 touch-manipulation min-h-[36px] cursor-pointer"
+                        >
+                          <Edit2 className="h-3.5 w-3.5" />
+                          <span>Edit</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteProduct(product.id, product.name)}
+                          className="inline-flex items-center justify-center rounded-xl border border-stone-200 bg-white p-2 text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition active:scale-95 touch-manipulation min-h-[36px] min-w-[36px] shadow-2xs cursor-pointer"
+                          title="Hapus produk"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
                       </div>
                     </div>
                   </div>
+                );
+              })}
+            </div>
 
-                  <div className="flex items-center justify-between pt-1">
-                    <button
-                      type="button"
-                      onClick={() => handleToggleEligibility(product)}
-                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
-                        product.isMarketplaceEligible
-                          ? "bg-emerald-100 text-emerald-800"
-                          : "bg-stone-100 text-stone-600"
-                      }`}
-                    >
-                      {product.isMarketplaceEligible ? "Aktif di Toko" : "Nonaktif"}
-                    </button>
+            {/* DESKTOP TABLE VIEW */}
+            <div className="hidden md:block rounded-2xl border border-stone-200 bg-white shadow-xs overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-stone-800">
+                  <thead className="bg-[#FAF7F0] border-b border-stone-200 text-[11px] font-extrabold uppercase tracking-wider text-stone-500">
+                    <tr>
+                      <th className="px-5 py-3.5">Produk</th>
+                      <th className="px-4 py-3.5">Bentuk &amp; Bahan</th>
+                      <th className="px-4 py-3.5">Harga Dasar / Promo</th>
+                      <th className="px-4 py-3.5">Stok Varian</th>
+                      <th className="px-4 py-3.5 text-center">Status Toko</th>
+                      <th className="px-4 py-3.5 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-stone-100">
+                    {filtered.map((product) => {
+                      const price = product.promotionalPrice || product.basePrice;
+                      const hasPromo =
+                        product.promotionalPrice && product.promotionalPrice < product.basePrice;
 
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() => handleOpenEdit(product)}
-                        className="flex items-center gap-1 rounded-lg border border-isy-line bg-isy-mist px-2.5 py-1 text-xs font-bold text-isy-emerald"
-                      >
-                        <Edit2 className="h-3 w-3" />
-                        <span>Edit</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteProduct(product.id, product.name)}
-                        className="rounded-lg p-1.5 text-stone-400 hover:text-red-500"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))}
+                      return (
+                        <tr key={product.id} className="hover:bg-stone-50/70 transition-colors">
+                          <td className="px-5 py-3.5">
+                            <div className="flex items-center gap-3">
+                              <div className="relative h-12 w-12 shrink-0 rounded-xl border border-stone-200 bg-[#FAF7F0] overflow-hidden">
+                                <Image
+                                  src={product.coverImage || product.images[0] || "/placeholder-glasses.png"}
+                                  alt={product.name}
+                                  fill
+                                  className="object-contain p-1"
+                                />
+                              </div>
+                              <div className="min-w-0">
+                                <span className="font-bold text-stone-900 block truncate max-w-xs">
+                                  {product.name}
+                                </span>
+                                <span className="font-mono text-[10.5px] text-stone-400 font-semibold block">
+                                  SKU: {product.sku}
+                                </span>
+                              </div>
+                            </div>
+                          </td>
+
+                          <td className="px-4 py-3.5">
+                            <span className="rounded bg-stone-100 px-2 py-0.5 text-[10px] font-bold text-stone-700 border border-stone-200 block w-fit mb-0.5">
+                              {product.shape}
+                            </span>
+                            <span className="text-[11px] text-stone-500 block truncate max-w-[140px]">
+                              {product.material || "Composite"}
+                            </span>
+                          </td>
+
+                          <td className="px-4 py-3.5">
+                            <span className="font-extrabold text-[#104735] font-mono block text-xs">
+                              Rp {price.toLocaleString("id-ID")}
+                            </span>
+                            {hasPromo && (
+                              <span className="text-[10px] text-stone-400 line-through font-mono block">
+                                Rp {product.basePrice.toLocaleString("id-ID")}
+                              </span>
+                            )}
+                          </td>
+
+                          <td className="px-4 py-3.5">
+                            <span
+                              className={`font-mono font-bold block ${
+                                product.totalStock < 5 ? "text-amber-600" : "text-stone-900"
+                              }`}
+                            >
+                              {product.totalStock} pcs
+                            </span>
+                            <span className="text-[10.5px] text-stone-400 block">
+                              {product.variants?.length || 0} varian warna
+                            </span>
+                          </td>
+
+                          <td className="px-4 py-3.5 text-center">
+                            <button
+                              type="button"
+                              onClick={() => handleToggleEligibility(product)}
+                              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold transition-all cursor-pointer ${
+                                product.isMarketplaceEligible
+                                  ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                                  : "bg-stone-100 text-stone-600 border border-stone-300"
+                              }`}
+                            >
+                              <span
+                                className={`h-1.5 w-1.5 rounded-full ${
+                                  product.isMarketplaceEligible ? "bg-[#167B48]" : "bg-stone-400"
+                                }`}
+                              />
+                              {product.isMarketplaceEligible ? "Aktif di Toko" : "Nonaktif"}
+                            </button>
+                          </td>
+
+                          <td className="px-4 py-3.5 text-right">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => handleOpenEdit(product)}
+                                className="rounded-lg p-1.5 text-[#104735] hover:bg-stone-100 transition-colors cursor-pointer"
+                                title="Edit produk"
+                              >
+                                <Edit2 className="h-4 w-4" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteProduct(product.id, product.name)}
+                                className="rounded-lg p-1.5 text-stone-400 hover:text-red-600 transition-colors cursor-pointer"
+                                title="Hapus produk"
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </>
         )}
       </div>
 
-      {/* Edit / Create Product Modal */}
+      {/* Edit / Create Product Modal (Portaled cleanly to document.body) */}
       {isModalOpen && editingProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div
-            onClick={() => setIsModalOpen(false)}
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
-          />
+        <ModalPortal>
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-in fade-in duration-200">
+            <div
+              onClick={() => setIsModalOpen(false)}
+              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+            />
 
-          <div className="relative w-full max-w-2xl rounded-3xl border border-isy-line bg-white shadow-2xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto admin-scrollbar">
-            <div className="flex items-center justify-between border-b border-isy-line pb-3 mb-4">
-              <h2 className="text-base font-black text-isy-emerald">
-                {editingProduct.id?.startsWith("prod-") ? "Tambah Produk Baru" : "Edit Produk Marketplace"}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(false)}
-                className="rounded-lg p-1 text-stone-400 hover:bg-isy-mist"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
+            <div className="relative w-full max-w-2xl rounded-3xl border border-stone-200 bg-white shadow-2xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto admin-scrollbar my-auto">
+              <div className="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
+                <h2 className="text-base font-black text-[#104735]">
+                  {editingProduct.id?.startsWith("prod-") ? "Tambah Produk Baru" : "Edit Produk Marketplace"}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  className="rounded-lg p-1 text-stone-400 hover:bg-stone-100 transition cursor-pointer"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
 
             {errorMsg && (
               <div className="mb-4 flex items-center gap-2 rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-700">
@@ -749,18 +885,18 @@ export default function AdminProductsClient({
               </div>
 
               {/* Modal Action Buttons */}
-              <div className="border-t border-isy-line pt-4 flex justify-end gap-2.5">
+              <div className="border-t border-stone-200 pt-4 flex justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="rounded-xl border border-isy-line px-4 py-2 font-bold text-stone-600 hover:bg-isy-mist"
+                  className="rounded-xl border border-stone-200 px-4 py-2 font-bold text-stone-600 hover:bg-stone-50 transition cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="rounded-xl bg-isy-emerald px-5 py-2 font-bold text-white shadow-xs hover:bg-isy-emerald-hover active:scale-95 disabled:opacity-50"
+                  className="rounded-xl bg-[#104735] px-5 py-2 font-bold text-white shadow-xs hover:bg-[#0E3D2E] active:scale-95 disabled:opacity-50 transition cursor-pointer"
                 >
                   {isSaving ? "Menyimpan..." : "Simpan Produk"}
                 </button>
@@ -768,6 +904,7 @@ export default function AdminProductsClient({
             </form>
           </div>
         </div>
+        </ModalPortal>
       )}
     </div>
   );

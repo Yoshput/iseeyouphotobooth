@@ -63,44 +63,45 @@ export default async function AdminMarketplaceOverviewPage() {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-6 sm:pb-8">
-      {/* ═══ EXECUTIVE HERO / COMMAND BANNER (DERMAYU PUSDALOPS AUTO-LAYOUT) ═══ */}
+      {/* ═══ EXECUTIVE HERO / COMMAND BANNER (COMPACT MOBILE-FIRST AUTO-LAYOUT) ═══ */}
       <div
         data-tour="marketplace-hero"
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#104735] via-[#0E3D2E] to-[#08261B] text-white p-6 sm:p-8 md:p-10 shadow-md border border-emerald-900/60"
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#104735] via-[#0E3D2E] to-[#08261B] text-white p-4.5 sm:p-6 md:p-8 shadow-md border border-emerald-900/60"
       >
         {/* Floating Pastel Glasses Asset in Top-Right Corner (Kanan Atas) */}
-        <div className="absolute top-2 right-2 sm:top-4 sm:right-6 md:right-8 w-24 xs:w-28 sm:w-40 md:w-52 pointer-events-none select-none z-10">
+        <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-6 md:right-8 w-20 xs:w-24 sm:w-36 md:w-44 pointer-events-none select-none z-10">
           <div className="relative flex items-center justify-center">
             {/* Ambient emerald radial glow aura */}
-            <div className="absolute inset-0 bg-emerald-400/20 rounded-full blur-2xl -z-10 animate-pulse" />
+            <div className="absolute inset-0 bg-emerald-400/20 rounded-full blur-xl -z-10 animate-pulse" />
             <div className="relative animate-float-gentle transition-transform duration-500">
               <Image
                 src="/glasses/Transparan-Frame%20Depan/Cat%20Eye%20Pastel.png"
                 alt="Optik I See You Pastel Frame"
-                width={240}
-                height={120}
+                width={200}
+                height={100}
                 priority
-                className="w-full h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)]"
+                className="w-full h-auto object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.45)]"
               />
             </div>
           </div>
         </div>
 
-        {/* Content Area with Generous Space to Breathe (Ruang Bernafas Lega) */}
-        <div className="relative z-20 space-y-3.5 sm:space-y-4.5 max-w-2xl pr-16 sm:pr-36 md:pr-0">
-          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-snug">
+        {/* Content Area with Generous Space to Breathe */}
+        <div className="relative z-20 space-y-2.5 sm:space-y-3 max-w-2xl pr-20 xs:pr-24 sm:pr-36 md:pr-0">
+          <h1 className="text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
             Pusat Operasional Toko
           </h1>
 
-          <p className="text-xs sm:text-sm md:text-base text-emerald-100/90 leading-relaxed max-w-xl">
+          <p className="text-[11.5px] sm:text-sm text-emerald-100/90 leading-relaxed max-w-xl line-clamp-2 sm:line-clamp-none">
             Pantau pesanan kacamata masuk secara aktual, verifikasi bukti transfer via WhatsApp, pemrosesan lab faset lensa resep, dan stok fisik katalog terpusat.
           </p>
 
-          {/* Action CTAs with iOS Tactile Bounce */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
+          {/* Action CTAs with Structured Mobile Hierarchy & iOS Tactile Bounce */}
+          <div className="pt-1.5 flex flex-col sm:flex-row sm:items-center gap-2">
+            {/* Primary Action: Kelola Pesanan CS */}
             <Link
               href="/admin/marketplace/pesanan"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-[#104735] hover:bg-emerald-50 transition-all shadow-sm active:scale-95 touch-manipulation ios-tap-bounce"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-[#104735] hover:bg-emerald-50 transition-all shadow-sm active:scale-95 touch-manipulation ios-tap-bounce min-h-[40px]"
             >
               <ClipboardCheck className="h-4 w-4 text-[#104735]" />
               <span>Kelola Pesanan CS</span>
@@ -111,23 +112,26 @@ export default async function AdminMarketplaceOverviewPage() {
               )}
             </Link>
 
-            <Link
-              href="/admin/marketplace/chat"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-white/25 border border-white/20 transition-all shadow-2xs active:scale-95 touch-manipulation ios-tap-bounce"
-            >
-              <MessageSquare className="h-4 w-4" />
-              <span>Live Chat CS</span>
-            </Link>
+            {/* Secondary Actions: Live Chat CS and Kunjungi Toko (Side-by-side 2 cols on mobile) */}
+            <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
+              <Link
+                href="/admin/marketplace/chat"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/15 px-3 py-2 text-xs sm:text-sm font-bold text-white hover:bg-white/25 border border-white/20 transition-all shadow-2xs active:scale-95 touch-manipulation ios-tap-bounce min-h-[38px] text-center"
+              >
+                <MessageSquare className="h-3.5 w-3.5" />
+                <span>Live Chat CS</span>
+              </Link>
 
-            <Link
-              href="/marketplace"
-              target="_blank"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-white/20 border border-white/15 transition-all shadow-2xs active:scale-95 touch-manipulation ios-tap-bounce"
-              title="Buka Website Etalase Toko"
-            >
-              <ExternalLink className="h-4 w-4" />
-              <span>Kunjungi Toko</span>
-            </Link>
+              <Link
+                href="/marketplace"
+                target="_blank"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-xs sm:text-sm font-bold text-white hover:bg-white/20 border border-white/15 transition-all shadow-2xs active:scale-95 touch-manipulation ios-tap-bounce min-h-[38px] text-center"
+                title="Buka Website Etalase Toko"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                <span>Kunjungi Toko</span>
+              </Link>
+            </div>
           </div>
         </div>
       </div>
