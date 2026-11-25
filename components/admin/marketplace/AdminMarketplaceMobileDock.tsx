@@ -76,6 +76,7 @@ export default function AdminMarketplaceMobileDock() {
 
   return (
     <nav
+      data-tour="marketplace-dock"
       aria-label="Navigasi Bawah Marketplace Mobile"
       className="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-stone-200/90 py-1.5 px-2 flex items-center justify-around shadow-[0_-4px_24px_rgba(0,0,0,0.08)] pb-[calc(0.5rem+env(safe-area-inset-bottom))] lg:hidden"
     >

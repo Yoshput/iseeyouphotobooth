@@ -190,7 +190,7 @@ export default function AdminLiveChatClient({
   ];
 
   return (
-    <div className="max-w-7xl mx-auto h-[calc(100vh-76px)] sm:h-[calc(100vh-86px)] flex flex-col pt-1 sm:pt-3 pb-2 sm:pb-3">
+    <div className="max-w-7xl mx-auto h-[calc(100dvh-136px)] sm:h-[calc(100dvh-146px)] lg:h-[calc(100vh-96px)] flex flex-col pt-1 sm:pt-2 pb-1 sm:pb-2">
       {/* ═══ Live Chat Main Console Layout (Tokopedia Mobile Master-Detail + Desktop Side-by-Side) ═══ */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 flex-1 min-h-0">
         {/* Left Column: Chat Sessions List (Visible on desktop, or on mobile when NO session is active) */}
@@ -457,8 +457,8 @@ export default function AdminLiveChatClient({
               </div>
 
               {/* Quick Response Templates (Canned Responses) */}
-              <div className="px-4 py-2 border-t border-stone-200/80 bg-white shrink-0">
-                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              <div className="px-3 sm:px-4 py-1.5 sm:py-2 border-t border-stone-200/80 bg-white shrink-0">
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                   <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider shrink-0 mr-1">
                     Template:
                   </span>
@@ -467,7 +467,7 @@ export default function AdminLiveChatClient({
                       key={idx}
                       type="button"
                       onClick={() => handleSendCsMessage(template)}
-                      className="shrink-0 rounded-full bg-stone-100 hover:bg-stone-200 border border-stone-200 px-3 py-1 text-[11px] font-semibold text-stone-700 transition cursor-pointer active:scale-95 touch-manipulation max-w-[220px] truncate"
+                      className="shrink-0 rounded-full bg-stone-100 hover:bg-stone-200 border border-stone-200 px-3 py-1 text-[11px] font-semibold text-stone-700 transition cursor-pointer active:scale-95 touch-manipulation max-w-[200px] truncate ios-tap-bounce"
                       title={template}
                     >
                       {template}
@@ -476,8 +476,8 @@ export default function AdminLiveChatClient({
                 </div>
               </div>
 
-              {/* CS Input Bar */}
-              <div className="p-3.5 bg-white border-t border-stone-200 shrink-0">
+              {/* CS Input Bar - Fully Visible Above Mobile Dock */}
+              <div className="p-2.5 sm:p-3.5 bg-white border-t border-stone-200 shrink-0">
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -490,12 +490,12 @@ export default function AdminLiveChatClient({
                     value={inputText}
                     onChange={(e) => setInputText(e.target.value)}
                     placeholder={`Ketik balasan untuk ${activeSession.customerName}...`}
-                    className="flex-1 rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#104735] focus:outline-hidden transition"
+                    className="flex-1 rounded-xl sm:rounded-2xl border border-stone-200 bg-stone-50 px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#104735] focus:outline-hidden transition"
                   />
                   <button
                     type="submit"
                     disabled={!inputText.trim() || isSending}
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#104735] text-white hover:bg-[#167B48] disabled:opacity-40 transition active:scale-95 cursor-pointer touch-manipulation"
+                    className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-[#104735] text-white hover:bg-[#167B48] disabled:opacity-40 transition active:scale-95 cursor-pointer touch-manipulation ios-tap-bounce shadow-xs"
                     aria-label="Kirim balasan CS"
                   >
                     {isSending ? (

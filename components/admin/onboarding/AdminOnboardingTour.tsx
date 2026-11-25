@@ -83,6 +83,16 @@ export default function AdminOnboardingTour({
       const isMobile = window.innerWidth < 1024;
       if (!isMobile) return; // Desktop: sidebar always visible
 
+      // In marketplace mode or when step doesn't require sidebar, ensure sidebar is NEVER opened on mobile
+      if (isMarketplaceMode || !step.requiresSidebarOpen) {
+        if (sidebarOpenedByTour) {
+          onCloseSidebar?.();
+          setSidebarOpenedByTour(false);
+        }
+        prevStepRequiredSidebarRef.current = false;
+        return;
+      }
+
       if (step.requiresSidebarOpen) {
         if (!sidebarOpenedByTour) {
           onOpenSidebar?.();
@@ -98,7 +108,7 @@ export default function AdminOnboardingTour({
         prevStepRequiredSidebarRef.current = false;
       }
     },
-    [onOpenSidebar, onCloseSidebar, sidebarOpenedByTour]
+    [onOpenSidebar, onCloseSidebar, sidebarOpenedByTour, isMarketplaceMode]
   );
 
   // Tooltip positioning — computed from actual DOM rect

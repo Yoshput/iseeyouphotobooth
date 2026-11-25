@@ -64,7 +64,10 @@ export default async function AdminMarketplaceOverviewPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-6 sm:pb-8">
       {/* ═══ EXECUTIVE HERO / COMMAND BANNER (DERMAYU PUSDALOPS AUTO-LAYOUT) ═══ */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#104735] via-[#0E3D2E] to-[#08261B] text-white p-6 sm:p-8 md:p-10 shadow-md border border-emerald-900/60">
+      <div
+        data-tour="marketplace-hero"
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#104735] via-[#0E3D2E] to-[#08261B] text-white p-6 sm:p-8 md:p-10 shadow-md border border-emerald-900/60"
+      >
         {/* Floating Pastel Glasses Asset in Top-Right Corner (Kanan Atas) */}
         <div className="absolute top-2 right-2 sm:top-4 sm:right-6 md:right-8 w-24 xs:w-28 sm:w-40 md:w-52 pointer-events-none select-none z-10">
           <div className="relative flex items-center justify-center">
@@ -130,7 +133,7 @@ export default async function AdminMarketplaceOverviewPage() {
       </div>
 
       {/* ═══ AKSES CEPAT OPERASIONAL (3-COLUMN AUTO LAYOUT ON MOBILE MATCHING SCREENSHOT 2) ═══ */}
-      <div className="space-y-3">
+      <div data-tour="marketplace-quick-access" className="space-y-3">
         <div>
           <h2 className="text-sm sm:text-base font-bold tracking-tight text-stone-900">
             Akses Cepat Operasional
@@ -233,7 +236,7 @@ export default async function AdminMarketplaceOverviewPage() {
       </div>
 
       {/* ═══ RINGKASAN OPERASIONAL TOKO (2-COLUMN AUTO LAYOUT ON MOBILE) ═══ */}
-      <div className="space-y-3">
+      <div data-tour="marketplace-summary" className="space-y-3">
         <h2 className="text-sm sm:text-base font-bold tracking-tight text-stone-900">
           Ringkasan Operasional Toko
         </h2>
@@ -347,7 +350,7 @@ export default async function AdminMarketplaceOverviewPage() {
       </div>
 
       {/* ═══ ALUR PIPELINE PESANAN (CLEAN WHITE CARDS WITH SHADOW & STROKE) ═══ */}
-      <div className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-2xs space-y-3.5">
+      <div data-tour="marketplace-pipeline" className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-2xs space-y-3.5">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-sm sm:text-base font-bold text-stone-900">
