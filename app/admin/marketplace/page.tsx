@@ -30,7 +30,7 @@ import { MarketplaceProduct, MarketplaceVariant } from "@/lib/marketplace/types"
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Pusat Kendali Toko Online | Admin Optik I See You",
+  title: "Pusat Operasional Toko | Admin Optik I See You",
 };
 
 export default async function AdminMarketplaceOverviewPage() {
@@ -66,15 +66,9 @@ export default async function AdminMarketplaceOverviewPage() {
       {/* ═══ EXECUTIVE HERO / COMMAND BANNER (DERMAYU PUSDALOPS AESTHETIC) ═══ */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#104735] via-[#0E3D2E] to-[#08261B] text-white p-6 sm:p-8 shadow-md border border-emerald-900/60">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2.5 max-w-3xl">
-            {/* Pill Tag */}
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold text-emerald-200 border border-white/15 backdrop-blur-xs">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Pusat Kendali Toko Online • Optik I See You</span>
-            </div>
-
+          <div className="space-y-2 max-w-3xl">
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
-              Pusat Operasional Toko &amp; CS Marketplace
+              Pusat Operasional Toko
             </h1>
 
             <p className="text-xs sm:text-sm text-emerald-100/85 leading-relaxed">
