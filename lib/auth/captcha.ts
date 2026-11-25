@@ -12,7 +12,7 @@ const CAPTCHA_SECRET =
   process.env.NEXTAUTH_SECRET ||
   "isy-security-salt-2026-c4ptch4-k3y-optikiseeyou";
 
-const EXPIRATION_MS = 3 * 60 * 1000; // 3 minutes
+const EXPIRATION_MS = 30 * 60 * 1000; // 30 minutes (graceful window for human admins)
 
 export interface CaptchaChallenge {
   token: string;
@@ -96,7 +96,8 @@ export function verifyCaptcha(
   }
 
   const now = Date.now();
-  if (now - timestamp > EXPIRATION_MS) {
+  // Allow up to 30 minutes in past, and up to 5 minutes in future (clock skew tolerance)
+  if (now - timestamp > EXPIRATION_MS || timestamp - now > 5 * 60 * 1000) {
     return { valid: false, error: "Kode verifikasi telah kedaluwarsa. Silakan muat ulang kode baru." };
   }
 
@@ -107,12 +108,10 @@ export function verifyCaptcha(
     .update(payload)
     .digest("hex");
 
-  const isMatch = crypto.timingSafeEqual(
-    Buffer.from(calculatedHmac),
-    Buffer.from(expectedHmac)
-  );
+  const calcBuf = Buffer.from(calculatedHmac);
+  const expBuf = Buffer.from(expectedHmac);
 
-  if (!isMatch) {
+  if (calcBuf.length !== expBuf.length || !crypto.timingSafeEqual(calcBuf, expBuf)) {
     return { valid: false, error: "Jawaban verifikasi keamanan (CAPTCHA) tidak sesuai." };
   }
 

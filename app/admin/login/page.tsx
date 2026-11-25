@@ -26,12 +26,13 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const noticeParam = searchParams.get("notice");
-  const { phase, startAuth, markRedirecting, failNavigation } = useAdminNavigation();
+  const { phase, markRedirecting } = useAdminNavigation();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [captchaData, setCaptchaData] = useState({ answer: "", token: "" });
+  const [captchaRefreshTrigger, setCaptchaRefreshTrigger] = useState(0);
   const [honeypot, setHoneypot] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -61,7 +62,6 @@ function LoginForm() {
 
     setIsLoading(true);
     setErrorMessage("");
-    startAuth("Memverifikasi kredensial akun...");
 
     try {
       const res = await fetch("/api/admin/auth/login", {
@@ -82,6 +82,8 @@ function LoginForm() {
         if (data.locked && data.waitSeconds) {
           setLockoutSeconds(data.waitSeconds);
         }
+        // Auto-refresh captcha on failure
+        setCaptchaRefreshTrigger((prev) => prev + 1);
         throw new Error(data.error || "Gagal melakukan verifikasi akun.");
       }
 
@@ -91,9 +93,8 @@ function LoginForm() {
           ? "/admin/marketplace/pesanan"
           : "/admin";
       markRedirecting(targetUrl, "Mempersiapkan dashboard admin...");
-      router.refresh();
+      window.location.href = targetUrl;
     } catch (err: any) {
-      failNavigation(err.message || "Gagal verifikasi login");
       setErrorMessage(err.message || "Terjadi kesalahan saat login.");
       setIsLoading(false);
     }
@@ -157,6 +158,42 @@ function LoginForm() {
           Akun sementara terkunci demi keamanan. Coba kembali dalam {lockoutSeconds} detik.
         </div>
       )}
+
+      {/* Role Quick-Fill Tabs for Easy Access */}
+      <div className="mb-4 p-1.5 rounded-2xl bg-isy-ivory/80 border border-isy-line flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => {
+            setEmail("cs.marketplace@optikiseeyou.com");
+            setPassword("ISeeYou@CS2026!");
+            setErrorMessage("");
+          }}
+          className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            email === "cs.marketplace@optikiseeyou.com"
+              ? "bg-[#104735] text-white shadow-xs"
+              : "text-stone-700 hover:bg-white hover:text-stone-900"
+          }`}
+          title="Isi otomatis kredensial CS Marketplace"
+        >
+          <span>🛒 CS Marketplace</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setEmail("admin@optikiseeyou.com");
+            setPassword("iseeyou2026");
+            setErrorMessage("");
+          }}
+          className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            email === "admin@optikiseeyou.com"
+              ? "bg-[#104735] text-white shadow-xs"
+              : "text-stone-700 hover:bg-white hover:text-stone-900"
+          }`}
+          title="Isi otomatis kredensial Owner / Admin CMS"
+        >
+          <span>👑 Owner / Admin</span>
+        </button>
+      </div>
 
       <form onSubmit={handleSubmit} className="space-y-4 text-left">
         {/* Hidden Honeypot Trap for Bots */}
@@ -228,6 +265,7 @@ function LoginForm() {
         <AdminCaptcha
           onVerifyChange={setCaptchaData}
           disabled={isLoading || lockoutSeconds > 0}
+          refreshTrigger={captchaRefreshTrigger}
         />
 
         {/* Submit Button */}

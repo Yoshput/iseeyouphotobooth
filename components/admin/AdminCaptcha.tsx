@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { RefreshCw, ShieldCheck, AlertCircle } from "lucide-react";
 
 interface AdminCaptchaProps {
   onVerifyChange: (data: { answer: string; token: string }) => void;
   disabled?: boolean;
+  refreshTrigger?: number;
 }
 
-export default function AdminCaptcha({ onVerifyChange, disabled }: AdminCaptchaProps) {
+export default function AdminCaptcha({ onVerifyChange, disabled, refreshTrigger }: AdminCaptchaProps) {
   const [question, setQuestion] = useState("");
   const [token, setToken] = useState("");
+  const tokenRef = useRef("");
   const [answer, setAnswer] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [fetchError, setFetchError] = useState("");
@@ -19,14 +21,24 @@ export default function AdminCaptcha({ onVerifyChange, disabled }: AdminCaptchaP
     setIsLoading(true);
     setFetchError("");
     setAnswer("");
+    tokenRef.current = "";
     onVerifyChange({ answer: "", token: "" });
 
     try {
-      const res = await fetch("/api/admin/auth/captcha", { credentials: "omit" });
+      const res = await fetch(`/api/admin/auth/captcha?_t=${Date.now()}`, {
+        cache: "no-store",
+        credentials: "omit",
+        headers: {
+          "Cache-Control": "no-cache",
+          Pragma: "no-cache",
+        },
+      });
       const data = await res.json();
       if (data.success && data.data) {
         setQuestion(data.data.question);
         setToken(data.data.token);
+        tokenRef.current = data.data.token;
+        onVerifyChange({ answer: "", token: data.data.token });
       } else {
         throw new Error(data.error || "Gagal memuat CAPTCHA");
       }
@@ -39,11 +51,11 @@ export default function AdminCaptcha({ onVerifyChange, disabled }: AdminCaptchaP
 
   useEffect(() => {
     fetchChallenge();
-  }, [fetchChallenge]);
+  }, [fetchChallenge, refreshTrigger]);
 
   const handleInputChange = (val: string) => {
     setAnswer(val);
-    onVerifyChange({ answer: val, token });
+    onVerifyChange({ answer: val, token: tokenRef.current || token });
   };
 
   return (
