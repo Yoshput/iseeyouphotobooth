@@ -39,7 +39,7 @@ export default function AdminOrdersClient({
   initialOrders = [],
 }: AdminOrdersClientProps) {
   const [orders, setOrders] = useState<MarketplaceOrder[]>(initialOrders);
-  const [loading, setLoading] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<string>("ALL");
   const [selectedOrder, setSelectedOrder] = useState<MarketplaceOrder | null>(null);
@@ -58,41 +58,39 @@ export default function AdminOrdersClient({
   const [shipNotes, setShipNotes] = useState("");
   const [cancelReason, setCancelReason] = useState("");
 
-  // Counts state
-  const [counts, setCounts] = useState({
-    all: 0,
-    waitingPayment: 0,
-    processingLens: 0,
-    shipped: 0,
-    completed: 0,
-    cancelled: 0,
-  });
+  // Instant in-memory counts computation (0ms latency)
+  const counts = useMemo(() => ({
+    all: orders.length,
+    waitingPayment: orders.filter((o) => o.orderStatus === "WAITING_PAYMENT").length,
+    processingLens: orders.filter(
+      (o) => o.orderStatus === "PROCESSING" || o.orderStatus === "PAID"
+    ).length,
+    shipped: orders.filter((o) => o.orderStatus === "SHIPPED").length,
+    completed: orders.filter((o) => o.orderStatus === "COMPLETED").length,
+    cancelled: orders.filter((o) => o.orderStatus === "CANCELLED").length,
+  }), [orders]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 4000);
   };
 
+  // Background refresh without blocking UI
   const fetchOrders = async () => {
-    setLoading(true);
+    setIsRefreshing(true);
     try {
-      const res = await fetch(`/api/admin/marketplace/orders?status=${activeTab}`);
+      const res = await fetch("/api/admin/marketplace/orders?status=ALL");
       const data = await res.json();
-      if (data.success) {
+      if (data.success && Array.isArray(data.orders)) {
         setOrders(data.orders);
-        if (data.counts) setCounts(data.counts);
       }
     } catch (err) {
       console.error("Gagal memuat pesanan:", err);
       showToast("Gagal menyinkronkan data pesanan.");
     } finally {
-      setLoading(false);
+      setIsRefreshing(false);
     }
   };
-
-  useEffect(() => {
-    fetchOrders();
-  }, [activeTab]);
 
   const copyToClipboard = (text: string, code: string) => {
     navigator.clipboard.writeText(text);
@@ -101,21 +99,42 @@ export default function AdminOrdersClient({
     showToast(`Disalin: ${text}`);
   };
 
-  // Filter orders by search query
+  // Instant in-memory filter by activeTab AND search query (0ms latency, zero layout shift)
   const filteredOrders = useMemo(() => {
-    if (!searchQuery.trim()) return orders;
-    const q = searchQuery.toLowerCase().trim();
-    return orders.filter((o) => {
-      const matchCode = o.orderCode.toLowerCase().includes(q);
-      const matchName = o.customer.fullName.toLowerCase().includes(q);
-      const matchPhone = o.customer.phone.includes(q);
-      const matchCity = o.customer.city?.toLowerCase().includes(q) || false;
-      const matchProduct = o.items.some((i) =>
-        i.productName.toLowerCase().includes(q)
-      );
-      return matchCode || matchName || matchPhone || matchCity || matchProduct;
-    });
-  }, [orders, searchQuery]);
+    let result = orders;
+
+    // 1. Tab filter
+    if (activeTab !== "ALL") {
+      if (activeTab === "PENDING_VERIFICATION") {
+        result = result.filter(
+          (o) => o.orderStatus === "WAITING_PAYMENT" || o.paymentStatus === "PENDING"
+        );
+      } else if (activeTab === "PROCESSING") {
+        result = result.filter(
+          (o) => o.orderStatus === "PROCESSING" || o.orderStatus === "PAID"
+        );
+      } else {
+        result = result.filter((o) => o.orderStatus === activeTab);
+      }
+    }
+
+    // 2. Search query filter
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase().trim();
+      result = result.filter((o) => {
+        const matchCode = o.orderCode.toLowerCase().includes(q);
+        const matchName = o.customer.fullName.toLowerCase().includes(q);
+        const matchPhone = o.customer.phone.includes(q);
+        const matchCity = o.customer.city?.toLowerCase().includes(q) || false;
+        const matchProduct = o.items.some((i) =>
+          i.productName.toLowerCase().includes(q)
+        );
+        return matchCode || matchName || matchPhone || matchCity || matchProduct;
+      });
+    }
+
+    return result;
+  }, [orders, activeTab, searchQuery]);
 
   // Handle Confirmed ACC Pembayaran
   const handleConfirmVerifyPayment = async () => {
@@ -343,11 +362,11 @@ export default function AdminOrdersClient({
             <button
               type="button"
               onClick={fetchOrders}
-              disabled={loading}
+              disabled={isRefreshing}
               className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-bold text-stone-700 hover:bg-stone-50 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-              <span className="hidden xs:inline">Refresh</span>
+              <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
+              <span className="hidden xs:inline">{isRefreshing ? "Menyinkronkan..." : "Refresh"}</span>
             </button>
             <Link
               href="/marketplace/lacak"
@@ -431,7 +450,7 @@ export default function AdminOrdersClient({
       </div>
 
       {/* ═══ ORDERS LIST CONTAINER (INDEPENDENTLY SCROLLABLE) ═══ */}
-      {loading ? (
+      {orders.length === 0 && isRefreshing ? (
         <div className="flex flex-col items-center justify-center p-12 bg-white rounded-3xl border border-stone-200 text-center shadow-2xs">
           <RefreshCw className="h-7 w-7 text-[#104735] animate-spin mb-3" />
           <p className="text-sm font-bold text-stone-700">Memuat data pesanan...</p>

@@ -56,14 +56,22 @@ function playAdminNotificationChime() {
   }
 }
 
-export default function AdminLiveChatClient() {
-  const [sessions, setSessions] = useState<ChatSession[]>([]);
+interface AdminLiveChatClientProps {
+  initialSessions?: ChatSession[];
+}
+
+export default function AdminLiveChatClient({
+  initialSessions = [],
+}: AdminLiveChatClientProps) {
+  const [sessions, setSessions] = useState<ChatSession[]>(initialSessions);
   const [activeSessionId, setActiveSessionId] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState("");
   const [inputText, setInputText] = useState("");
   const [isSending, setIsSending] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [unreadTotal, setUnreadTotal] = useState(0);
+  const [isLoading, setIsLoading] = useState(initialSessions.length === 0);
+  const [unreadTotal, setUnreadTotal] = useState(() =>
+    initialSessions.reduce((acc, s) => acc + (s.unreadByCs || 0), 0)
+  );
   const [soundEnabled, setSoundEnabled] = useState(true);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -94,7 +102,9 @@ export default function AdminLiveChatClient() {
   };
 
   useEffect(() => {
-    fetchSessions();
+    if (initialSessions.length === 0) {
+      fetchSessions();
+    }
     const interval = setInterval(() => fetchSessions(true), 3500);
     return () => clearInterval(interval);
   }, [activeSessionId, soundEnabled]);

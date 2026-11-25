@@ -24,7 +24,7 @@ export async function GET(req: Request) {
     }
 
     const sessions = await getChatSessions();
-    const unreadCount = await getUnreadChatCountForCs();
+    const unreadCount = sessions.reduce((acc, s) => acc + (s.unreadByCs || 0), 0);
 
     return NextResponse.json({
       success: true,

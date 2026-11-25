@@ -18,7 +18,19 @@ export async function GET(req: Request) {
     const status = searchParams.get("status");
     const search = searchParams.get("search")?.toLowerCase().trim();
 
-    let orders = await getMarketplaceOrders();
+    const allOrders = await getMarketplaceOrders();
+
+    // Calculate status counts once from allOrders
+    const counts = {
+      all: allOrders.length,
+      waitingPayment: allOrders.filter((o) => o.orderStatus === "WAITING_PAYMENT").length,
+      processingLens: allOrders.filter((o) => o.orderStatus === "PROCESSING" || o.orderStatus === "PAID").length,
+      shipped: allOrders.filter((o) => o.orderStatus === "SHIPPED").length,
+      completed: allOrders.filter((o) => o.orderStatus === "COMPLETED").length,
+      cancelled: allOrders.filter((o) => o.orderStatus === "CANCELLED").length,
+    };
+
+    let orders = [...allOrders];
 
     // Sort descending by created date
     orders.sort(
@@ -54,17 +66,6 @@ export async function GET(req: Request) {
         return matchCode || matchName || matchPhone || matchCity || matchItems;
       });
     }
-
-    // Calculate status counts for quick tabs
-    const allOrders = await getMarketplaceOrders();
-    const counts = {
-      all: allOrders.length,
-      waitingPayment: allOrders.filter((o) => o.orderStatus === "WAITING_PAYMENT").length,
-      processingLens: allOrders.filter((o) => o.orderStatus === "PROCESSING" || o.orderStatus === "PAID").length,
-      shipped: allOrders.filter((o) => o.orderStatus === "SHIPPED").length,
-      completed: allOrders.filter((o) => o.orderStatus === "COMPLETED").length,
-      cancelled: allOrders.filter((o) => o.orderStatus === "CANCELLED").length,
-    };
 
     return NextResponse.json({
       success: true,

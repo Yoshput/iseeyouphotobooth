@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { usePathname } from "next/navigation";
 import {
-  Sparkles,
   ArrowRight,
   ArrowLeft,
   CheckCircle2,
@@ -274,18 +273,20 @@ export default function AdminOnboardingTour({
               className="inline-flex items-center gap-1.5 rounded-full bg-isy-mist px-3 py-1 text-xs font-bold text-isy-emerald border border-isy-line"
               aria-hidden="true"
             >
-              <Sparkles className="h-3.5 w-3.5 text-isy-green-bright" />
-              <span>Panduan Fitur Panel Admin</span>
+              <span>{isMarketplaceMode ? "Panduan Fitur Toko & CS" : "Panduan Fitur Panel Admin"}</span>
             </div>
             <h3
               id="tour-welcome-title"
               className="text-lg sm:text-xl font-extrabold text-isy-emerald"
             >
-              Selamat Datang di I See You CMS
+              {isMarketplaceMode
+                ? "Selamat Datang di I See You Marketplace"
+                : "Selamat Datang di I See You CMS"}
             </h3>
             <p id="tour-welcome-desc" className="text-xs sm:text-sm text-isy-text-secondary leading-relaxed">
-              Kelola katalog kacamata, softlens, dan konten website dari satu panel
-              terpusat. Ikuti tur singkat untuk mengenal fungsi utamanya.
+              {isMarketplaceMode
+                ? "Kelola pesanan kacamata, resep dokter, verifikasi pembayaran, dan live chat pembeli dalam satu dashboard terpusat. Ikuti tur singkat untuk mengenal fitur utamanya."
+                : "Kelola katalog kacamata, softlens, dan konten website dari satu panel terpusat. Ikuti tur singkat untuk mengenal fungsi utamanya."}
             </p>
           </div>
 

@@ -5,6 +5,18 @@ import { getR2Client, isR2Configured } from "@/lib/r2Client";
 
 export const STORE_DIR = path.join(process.cwd(), "data", "store");
 
+// Fast in-memory cache to eliminate redundant Cloudflare R2 HTTPS roundtrip latency
+const STORE_MEMORY_CACHE = new Map<string, { data: any; expiresAt: number }>();
+const STORE_CACHE_TTL_MS = 15 * 1000; // 15 seconds cache TTL
+
+export function invalidateStoreCache(collectionName?: string) {
+  if (collectionName) {
+    STORE_MEMORY_CACHE.delete(collectionName);
+  } else {
+    STORE_MEMORY_CACHE.clear();
+  }
+}
+
 function getStorageBucket(): string {
   return (
     process.env.R2_BUCKET_NAME?.trim() ||
@@ -15,10 +27,20 @@ function getStorageBucket(): string {
 
 /**
  * Read persistent JSON data from Cloudflare R2 (production) or local store (development).
+ * Leverages memory caching for ultra-fast (sub-millisecond) reads.
  */
 export async function readStore<T>(collectionName: string, defaultValue: T): Promise<T> {
+  // 0. Instant in-memory cache check
+  const now = Date.now();
+  const cached = STORE_MEMORY_CACHE.get(collectionName);
+  if (cached && now < cached.expiresAt) {
+    return cached.data as T;
+  }
+
   const r2Key = `db/${collectionName}.json`;
   const localFile = path.join(STORE_DIR, `${collectionName}.json`);
+
+  let resultData: T | null = null;
 
   // 1. Try reading from Cloudflare R2
   if (isR2Configured()) {
@@ -31,7 +53,7 @@ export async function readStore<T>(collectionName: string, defaultValue: T): Pro
       const res = await client.send(cmd);
       const body = await res.Body?.transformToString();
       if (body) {
-        return JSON.parse(body) as T;
+        resultData = JSON.parse(body) as T;
       }
     } catch (r2Err: any) {
       if (r2Err.name !== "NoSuchKey" && r2Err.Code !== "NoSuchKey") {
@@ -41,27 +63,46 @@ export async function readStore<T>(collectionName: string, defaultValue: T): Pro
   }
 
   // 2. Fallback to local filesystem
-  try {
-    if (!fs.existsSync(STORE_DIR)) {
-      fs.mkdirSync(STORE_DIR, { recursive: true });
+  if (resultData === null) {
+    try {
+      if (!fs.existsSync(STORE_DIR)) {
+        fs.mkdirSync(STORE_DIR, { recursive: true });
+      }
+      if (!fs.existsSync(localFile)) {
+        // Write default value initially
+        fs.writeFileSync(localFile, JSON.stringify(defaultValue, null, 2), "utf-8");
+        resultData = defaultValue;
+      } else {
+        const raw = fs.readFileSync(localFile, "utf-8");
+        resultData = JSON.parse(raw) as T;
+      }
+    } catch (err) {
+      console.error(`Error reading local store for ${collectionName}:`, err);
+      resultData = defaultValue;
     }
-    if (!fs.existsSync(localFile)) {
-      // Write default value initially
-      fs.writeFileSync(localFile, JSON.stringify(defaultValue, null, 2), "utf-8");
-      return defaultValue;
-    }
-    const raw = fs.readFileSync(localFile, "utf-8");
-    return JSON.parse(raw) as T;
-  } catch (err) {
-    console.error(`Error reading local store for ${collectionName}:`, err);
-    return defaultValue;
   }
+
+  // Cache result in memory for fast subsequent queries
+  if (resultData !== null) {
+    STORE_MEMORY_CACHE.set(collectionName, {
+      data: resultData,
+      expiresAt: Date.now() + STORE_CACHE_TTL_MS,
+    });
+  }
+
+  return resultData ?? defaultValue;
 }
 
 /**
  * Write persistent JSON data to Cloudflare R2 (production) and local store (development).
  */
 export async function writeStore<T>(collectionName: string, data: T): Promise<void> {
+  // Update memory cache immediately so reads within the same process are instant
+  STORE_MEMORY_CACHE.set(collectionName, {
+    data,
+    expiresAt: Date.now() + STORE_CACHE_TTL_MS,
+  });
+
   const jsonContent = JSON.stringify(data, null, 2);
   const r2Key = `db/${collectionName}.json`;
   const localFile = path.join(STORE_DIR, `${collectionName}.json`);
