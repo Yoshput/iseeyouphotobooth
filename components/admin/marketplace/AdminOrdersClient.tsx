@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -33,6 +34,15 @@ import { MarketplaceOrder, OrderStatus } from "@/lib/marketplace/types";
 
 interface AdminOrdersClientProps {
   initialOrders?: MarketplaceOrder[];
+}
+
+function ModalPortal({ children }: { children: React.ReactNode }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  if (!mounted || typeof document === "undefined") return null;
+  return createPortal(children, document.body);
 }
 
 export default function AdminOrdersClient({
@@ -182,6 +192,7 @@ export default function AdminOrdersClient({
 
   // Open dedicated Ship Modal
   const handleOpenShipModal = (order: MarketplaceOrder) => {
+    setSelectedOrder(null);
     setOrderToShip(order);
     setShipCourier(order.courierName || "J&T Express");
     setShipTrackingNumber(order.trackingNumber || "");
@@ -644,89 +655,92 @@ export default function AdminOrdersClient({
 
       {/* ═══ ANIMATED ACC CONFIRMATION MODAL (REPLACING BROWSER CONFIRM) ═══ */}
       {orderToVerify && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-stone-200 space-y-4 animate-in zoom-in-95 duration-200">
-            {/* Header Icon */}
-            <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-                <CheckCircle2 className="h-6 w-6 text-emerald-700" />
+        <ModalPortal>
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-200">
+            <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-stone-200 space-y-4 animate-in zoom-in-95 duration-200 my-auto">
+              {/* Header Icon */}
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="h-6 w-6 text-emerald-700" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-stone-900 leading-snug">
+                    Verifikasi &amp; ACC Pembayaran?
+                  </h3>
+                  <p className="text-xs text-stone-500">
+                    Pastikan bukti transfer atau mutasi rekening telah sesuai.
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-base font-bold text-stone-900 leading-snug">
-                  Verifikasi &amp; ACC Pembayaran?
-                </h3>
-                <p className="text-xs text-stone-500">
-                  Pastikan bukti transfer atau mutasi rekening telah sesuai.
-                </p>
-              </div>
-            </div>
 
-            {/* Order Card Preview */}
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2 text-xs">
-              <div className="flex justify-between items-center">
-                <span className="font-semibold text-stone-600">Kode Pesanan:</span>
-                <span className="font-mono font-bold text-emerald-900">
-                  {orderToVerify.orderCode}
-                </span>
+              {/* Order Card Preview */}
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2 text-xs">
+                <div className="flex justify-between items-center">
+                  <span className="font-semibold text-stone-600">Kode Pesanan:</span>
+                  <span className="font-mono font-bold text-emerald-900">
+                    {orderToVerify.orderCode}
+                  </span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="font-semibold text-stone-600">Nama Pembeli:</span>
+                  <span className="font-bold text-stone-900">
+                    {orderToVerify.customer.fullName}
+                  </span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="font-semibold text-stone-600">Metode Bayar:</span>
+                  <span className="font-bold text-stone-800">
+                    {orderToVerify.paymentMethod === "QRIS" ? "QRIS Statis Merchant" : "Transfer Bank BCA"}
+                  </span>
+                </div>
+                <div className="pt-2 border-t border-emerald-200/80 flex justify-between items-center text-sm">
+                  <span className="font-bold text-stone-700">Total Tagihan:</span>
+                  <span className="font-black text-[#104735]">
+                    Rp {orderToVerify.grandTotal.toLocaleString("id-ID")}
+                  </span>
+                </div>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="font-semibold text-stone-600">Nama Pembeli:</span>
-                <span className="font-bold text-stone-900">
-                  {orderToVerify.customer.fullName}
-                </span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="font-semibold text-stone-600">Metode Bayar:</span>
-                <span className="font-bold text-stone-800">
-                  {orderToVerify.paymentMethod === "QRIS" ? "QRIS Statis Merchant" : "Transfer Bank BCA"}
-                </span>
-              </div>
-              <div className="pt-2 border-t border-emerald-200/80 flex justify-between items-center text-sm">
-                <span className="font-bold text-stone-700">Total Tagihan:</span>
-                <span className="font-black text-[#104735]">
-                  Rp {orderToVerify.grandTotal.toLocaleString("id-ID")}
-                </span>
-              </div>
-            </div>
 
-            <p className="text-[11px] text-stone-500 leading-relaxed">
-              Setelah dikonfirmasi, status pesanan otomatis berubah ke <strong>&quot;Diproses Lab Lensa&quot;</strong> dan WhatsApp konfirmasi resmi ke pembeli akan terbuka otomatis.
-            </p>
+              <p className="text-[11px] text-stone-500 leading-relaxed">
+                Setelah dikonfirmasi, status pesanan otomatis berubah ke <strong>&quot;Diproses Lab Lensa&quot;</strong> dan WhatsApp konfirmasi resmi ke pembeli akan terbuka otomatis.
+              </p>
 
-            {/* Actions */}
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-stone-100">
-              <button
-                type="button"
-                onClick={() => setOrderToVerify(null)}
-                disabled={actionLoading}
-                className="rounded-xl border border-stone-200 px-4 py-2.5 text-xs font-bold text-stone-600 hover:bg-stone-50 transition cursor-pointer"
-              >
-                Batal / Periksa Lagi
-              </button>
-              <button
-                type="button"
-                onClick={handleConfirmVerifyPayment}
-                disabled={actionLoading}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-[#104735] px-5 py-2.5 text-xs font-bold text-white hover:opacity-95 transition shadow-sm cursor-pointer active:scale-95"
-              >
-                {actionLoading ? (
-                  <RefreshCw className="h-4 w-4 animate-spin" />
-                ) : (
-                  <CheckCircle2 className="h-4 w-4" />
-                )}
-                <span>Ya, ACC Pembayaran</span>
-              </button>
+              {/* Actions */}
+              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-stone-100">
+                <button
+                  type="button"
+                  onClick={() => setOrderToVerify(null)}
+                  disabled={actionLoading}
+                  className="rounded-xl border border-stone-200 px-4 py-2.5 text-xs font-bold text-stone-600 hover:bg-stone-50 transition cursor-pointer"
+                >
+                  Batal / Periksa Lagi
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmVerifyPayment}
+                  disabled={actionLoading}
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-[#104735] px-5 py-2.5 text-xs font-bold text-white hover:opacity-95 transition shadow-sm cursor-pointer active:scale-95"
+                >
+                  {actionLoading ? (
+                    <RefreshCw className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <CheckCircle2 className="h-4 w-4" />
+                  )}
+                  <span>Ya, ACC Pembayaran</span>
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </ModalPortal>
       )}
 
       {/* ═══ DETAIL ORDER MODAL ═══ */}
       {selectedOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
-          <div className="relative flex flex-col w-full max-w-2xl max-h-[90vh] bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden animate-in zoom-in-95 duration-200">
-            {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4 bg-stone-50/80">
+        <ModalPortal>
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-200">
+            <div className="relative flex flex-col w-full max-w-2xl max-h-[90vh] bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden animate-in zoom-in-95 duration-200 my-auto">
+              {/* Modal Header */}
+              <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4 bg-stone-50/80">
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-base sm:text-lg font-black text-stone-900">
@@ -939,7 +953,9 @@ export default function AdminOrdersClient({
                   <button
                     type="button"
                     onClick={() => {
-                      setOrderToCancel(selectedOrder);
+                      const ord = selectedOrder;
+                      setSelectedOrder(null);
+                      setOrderToCancel(ord);
                       setCancelReason("");
                     }}
                     className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 transition cursor-pointer"
@@ -953,7 +969,11 @@ export default function AdminOrdersClient({
                 {selectedOrder.orderStatus === "WAITING_PAYMENT" && (
                   <button
                     type="button"
-                    onClick={() => setOrderToVerify(selectedOrder)}
+                    onClick={() => {
+                      const ord = selectedOrder;
+                      setSelectedOrder(null);
+                      setOrderToVerify(ord);
+                    }}
                     className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-[#104735] px-4 py-2.5 text-xs font-bold text-white hover:opacity-90 transition shadow-xs cursor-pointer active:scale-95"
                   >
                     <CheckCircle2 className="h-4 w-4" />
@@ -995,139 +1015,144 @@ export default function AdminOrdersClient({
             </div>
           </div>
         </div>
+        </ModalPortal>
       )}
 
       {/* ═══ SHIP MODAL (INPUT RESI) ═══ */}
       {orderToShip && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-stone-200 space-y-4 animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-              <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                <Truck className="h-5 w-5 text-blue-600" />
-                Input Pengiriman &amp; Resi Kurir
-              </h3>
-              <button
-                type="button"
-                onClick={() => setOrderToShip(null)}
-                className="text-stone-400 hover:text-stone-700 cursor-pointer"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <p className="text-xs text-stone-600">
-              Masukkan nomor resi pengiriman untuk pesanan <strong>{orderToShip.orderCode}</strong> atas nama <strong>{orderToShip.customer.fullName}</strong>.
-            </p>
-
-            <div className="space-y-3 text-xs">
-              <div>
-                <label className="font-bold text-stone-700 block mb-1">
-                  Nama Kurir Ekspedisi:
-                </label>
-                <select
-                  value={shipCourier}
-                  onChange={(e) => setShipCourier(e.target.value)}
-                  className="w-full rounded-xl border border-stone-300 p-2.5 font-medium text-stone-800 bg-white focus:border-[#104735]"
+        <ModalPortal>
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-200">
+            <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-stone-200 space-y-4 animate-in zoom-in-95 duration-200 my-auto">
+              <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+                <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
+                  <Truck className="h-5 w-5 text-blue-600" />
+                  Input Pengiriman &amp; Resi Kurir
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setOrderToShip(null)}
+                  className="text-stone-400 hover:text-stone-700 cursor-pointer"
                 >
-                  <option value="J&T Express">J&amp;T Express</option>
-                  <option value="SiCepat Express">SiCepat Express</option>
-                  <option value="JNE Express">JNE Express</option>
-                  <option value="AnterAja">AnterAja</option>
-                  <option value="POS Indonesia">POS Indonesia</option>
-                  <option value="Kurir Toko / Ambil di Cabang">Kurir Toko / Ambil di Cabang</option>
-                </select>
+                  <X className="h-5 w-5" />
+                </button>
               </div>
 
-              <div>
-                <label className="font-bold text-stone-700 block mb-1">
-                  Nomor Resi Pengiriman (Tracking Number): *
-                </label>
-                <input
-                  type="text"
-                  value={shipTrackingNumber}
-                  onChange={(e) => setShipTrackingNumber(e.target.value)}
-                  placeholder="Contoh: JT8392019302"
-                  className="w-full rounded-xl border border-stone-300 p-2.5 font-mono font-bold text-stone-900 focus:border-[#104735]"
-                />
+              <p className="text-xs text-stone-600">
+                Masukkan nomor resi pengiriman untuk pesanan <strong>{orderToShip.orderCode}</strong> atas nama <strong>{orderToShip.customer.fullName}</strong>.
+              </p>
+
+              <div className="space-y-3 text-xs">
+                <div>
+                  <label className="font-bold text-stone-700 block mb-1">
+                    Nama Kurir Ekspedisi:
+                  </label>
+                  <select
+                    value={shipCourier}
+                    onChange={(e) => setShipCourier(e.target.value)}
+                    className="w-full rounded-xl border border-stone-300 p-2.5 font-medium text-stone-800 bg-white focus:border-[#104735]"
+                  >
+                    <option value="J&T Express">J&amp;T Express</option>
+                    <option value="SiCepat Express">SiCepat Express</option>
+                    <option value="JNE Express">JNE Express</option>
+                    <option value="AnterAja">AnterAja</option>
+                    <option value="POS Indonesia">POS Indonesia</option>
+                    <option value="Kurir Toko / Ambil di Cabang">Kurir Toko / Ambil di Cabang</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="font-bold text-stone-700 block mb-1">
+                    Nomor Resi Pengiriman (Tracking Number): *
+                  </label>
+                  <input
+                    type="text"
+                    value={shipTrackingNumber}
+                    onChange={(e) => setShipTrackingNumber(e.target.value)}
+                    placeholder="Contoh: JT8392019302"
+                    className="w-full rounded-xl border border-stone-300 p-2.5 font-mono font-bold text-stone-900 focus:border-[#104735]"
+                  />
+                </div>
+
+                <div>
+                  <label className="font-bold text-stone-700 block mb-1">
+                    Catatan Pengiriman (Opsional):
+                  </label>
+                  <textarea
+                    value={shipNotes}
+                    onChange={(e) => setShipNotes(e.target.value)}
+                    placeholder="Contoh: Paket dipacking bubble wrap 3 lapis + hardcase optik."
+                    rows={2}
+                    className="w-full rounded-xl border border-stone-300 p-2 text-stone-800 focus:border-[#104735]"
+                  />
+                </div>
               </div>
 
-              <div>
-                <label className="font-bold text-stone-700 block mb-1">
-                  Catatan Pengiriman (Opsional):
-                </label>
-                <textarea
-                  value={shipNotes}
-                  onChange={(e) => setShipNotes(e.target.value)}
-                  placeholder="Contoh: Paket dipacking bubble wrap 3 lapis + hardcase optik."
-                  rows={2}
-                  className="w-full rounded-xl border border-stone-300 p-2 text-stone-800 focus:border-[#104735]"
-                />
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-stone-100">
+                <button
+                  type="button"
+                  onClick={() => setOrderToShip(null)}
+                  className="rounded-xl border border-stone-200 px-3.5 py-2 text-xs font-bold text-stone-600 hover:bg-stone-50 cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmShipOrder}
+                  disabled={actionLoading}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 transition cursor-pointer active:scale-95"
+                >
+                  {actionLoading ? (
+                    <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Send className="h-3.5 w-3.5" />
+                  )}
+                  <span>Simpan &amp; Kabari via WA</span>
+                </button>
               </div>
-            </div>
-
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-stone-100">
-              <button
-                type="button"
-                onClick={() => setOrderToShip(null)}
-                className="rounded-xl border border-stone-200 px-3.5 py-2 text-xs font-bold text-stone-600 hover:bg-stone-50 cursor-pointer"
-              >
-                Batal
-              </button>
-              <button
-                type="button"
-                onClick={handleConfirmShipOrder}
-                disabled={actionLoading}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 transition cursor-pointer active:scale-95"
-              >
-                {actionLoading ? (
-                  <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                ) : (
-                  <Send className="h-3.5 w-3.5" />
-                )}
-                <span>Simpan &amp; Kabari via WA</span>
-              </button>
             </div>
           </div>
-        </div>
+        </ModalPortal>
       )}
 
       {/* ═══ CANCEL MODAL ═══ */}
       {orderToCancel && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-stone-200 space-y-4 animate-in zoom-in-95 duration-200">
-            <h3 className="text-base font-bold text-rose-800 flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-rose-600" />
-              Batalkan Pesanan {orderToCancel.orderCode}?
-            </h3>
-            <p className="text-xs text-stone-600">
-              Pesanan yang dibatalkan tidak dapat diaktifkan kembali. Berikan alasan pembatalan:
-            </p>
-            <textarea
-              value={cancelReason}
-              onChange={(e) => setCancelReason(e.target.value)}
-              placeholder="Contoh: Pembeli meminta batal / batas waktu pembayaran habis."
-              rows={3}
-              className="w-full rounded-xl border border-stone-300 p-2.5 text-xs text-stone-800 focus:border-rose-500"
-            />
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-stone-100">
-              <button
-                type="button"
-                onClick={() => setOrderToCancel(null)}
-                className="rounded-xl border border-stone-200 px-3.5 py-2 text-xs font-bold text-stone-600 hover:bg-stone-50 cursor-pointer"
-              >
-                Kembali
-              </button>
-              <button
-                type="button"
-                onClick={handleConfirmCancelOrder}
-                disabled={actionLoading}
-                className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 transition cursor-pointer active:scale-95"
-              >
-                Ya, Batalkan Pesanan
-              </button>
+        <ModalPortal>
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-200">
+            <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-stone-200 space-y-4 animate-in zoom-in-95 duration-200 my-auto">
+              <h3 className="text-base font-bold text-rose-800 flex items-center gap-2">
+                <AlertTriangle className="h-5 w-5 text-rose-600" />
+                Batalkan Pesanan {orderToCancel.orderCode}?
+              </h3>
+              <p className="text-xs text-stone-600">
+                Pesanan yang dibatalkan tidak dapat diaktifkan kembali. Berikan alasan pembatalan:
+              </p>
+              <textarea
+                value={cancelReason}
+                onChange={(e) => setCancelReason(e.target.value)}
+                placeholder="Contoh: Pembeli meminta batal / batas waktu pembayaran habis."
+                rows={3}
+                className="w-full rounded-xl border border-stone-300 p-2.5 text-xs text-stone-800 focus:border-rose-500"
+              />
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-stone-100">
+                <button
+                  type="button"
+                  onClick={() => setOrderToCancel(null)}
+                  className="rounded-xl border border-stone-200 px-3.5 py-2 text-xs font-bold text-stone-600 hover:bg-stone-50 cursor-pointer"
+                >
+                  Kembali
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmCancelOrder}
+                  disabled={actionLoading}
+                  className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 transition cursor-pointer active:scale-95"
+                >
+                  Ya, Batalkan Pesanan
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </ModalPortal>
       )}
     </div>
   );

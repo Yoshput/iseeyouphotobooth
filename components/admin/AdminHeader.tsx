@@ -11,6 +11,7 @@ import {
   Clock,
   CheckCircle2,
   ChevronRight,
+  ChevronDown,
   ShoppingBag,
   ExternalLink,
 } from "lucide-react";
@@ -36,6 +37,10 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
   const [pendingCount, setPendingCount] = useState(0);
   const [recentOrders, setRecentOrders] = useState<MarketplaceOrder[]>([]);
   const notifRef = useRef<HTMLDivElement>(null);
+
+  // User Profile Popover State
+  const [showUserDropdown, setShowUserDropdown] = useState(false);
+  const userDropdownRef = useRef<HTMLDivElement>(null);
 
   // Fetch real-time pending orders for notifications
   const fetchPendingNotifications = async () => {
@@ -64,20 +69,23 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
     };
   }, []);
 
-  // Close notification popover on outside click
+  // Close popovers on outside click
   useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {
       if (notifRef.current && !notifRef.current.contains(e.target as Node)) {
         setShowNotificationDropdown(false);
       }
+      if (userDropdownRef.current && !userDropdownRef.current.contains(e.target as Node)) {
+        setShowUserDropdown(false);
+      }
     };
-    if (showNotificationDropdown) {
+    if (showNotificationDropdown || showUserDropdown) {
       document.addEventListener("mousedown", handleOutsideClick);
     }
     return () => {
       document.removeEventListener("mousedown", handleOutsideClick);
     };
-  }, [showNotificationDropdown]);
+  }, [showNotificationDropdown, showUserDropdown]);
 
   const handleLogout = async () => {
     setIsLoggingOut(true);
@@ -108,12 +116,9 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
             <Menu className="h-5 w-5" />
           </button>
           <div className="min-w-0">
-            <h1 className="text-xs font-bold text-isy-emerald sm:text-base truncate">
-              Optik I See You — Panel Admin
+            <h1 className="text-sm sm:text-base font-bold text-stone-900 tracking-tight">
+              Pusat Kendali Admin
             </h1>
-            <p className="hidden text-xs text-isy-text-secondary sm:block">
-              Kelola katalog kacamata, softlens, artikel, dan konten website terpusat
-            </p>
           </div>
         </div>
 
@@ -246,43 +251,146 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
             <span className="hidden md:inline">Panduan</span>
           </button>
 
+          {/* User Profile with Interactive Dropdown Popup */}
           {user && (
-            <div
-              data-tour="header-user"
-              className="flex items-center gap-2 sm:gap-3 rounded-full border border-isy-line bg-isy-ivory/60 py-1 pl-1.5 pr-2.5 sm:py-1.5 sm:pl-3 sm:pr-4 shadow-2xs"
-            >
-              <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-isy-emerald text-white text-[11px] sm:text-xs font-bold shrink-0">
-                {user.name.charAt(0).toUpperCase()}
-              </div>
-              <div className="hidden text-left sm:block">
-                <div className="text-xs font-bold text-isy-emerald leading-tight">
-                  {user.name}
-                </div>
-                <div className="text-[10px] text-isy-text-secondary">{user.email}</div>
-              </div>
-              <span
-                className={`rounded-full px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider ${
-                  user.role === "owner"
-                    ? "bg-amber-100 text-amber-900 border border-amber-300"
-                    : user.role === "marketplace_cs"
-                    ? "bg-blue-100 text-blue-900 border border-blue-300"
-                    : "bg-emerald-100 text-emerald-900 border border-emerald-300"
+            <div className="relative" ref={userDropdownRef}>
+              <button
+                type="button"
+                data-tour="header-user"
+                onClick={() => setShowUserDropdown((prev) => !prev)}
+                className={`flex items-center gap-2 sm:gap-2.5 rounded-full border py-1 pl-1.5 pr-2 sm:py-1.5 sm:pl-2.5 sm:pr-3 transition-all cursor-pointer touch-manipulation active:scale-95 shadow-2xs ${
+                  showUserDropdown
+                    ? "border-[#104735] bg-[#104735]/10 text-[#104735]"
+                    : "border-stone-200 bg-white hover:border-[#104735] hover:bg-stone-50"
                 }`}
+                title="Buka Menu Profil & Akun"
+                aria-label="Menu Profil Admin"
               >
-                {user.role === "marketplace_cs" ? "CS TOKO" : user.role}
-              </span>
+                <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#104735] text-white text-[11px] sm:text-xs font-bold shrink-0">
+                  {user.name.charAt(0).toUpperCase()}
+                </div>
+                <div className="hidden text-left sm:block">
+                  <div className="text-xs font-bold text-stone-900 leading-tight">
+                    {user.name}
+                  </div>
+                  <div className="text-[10px] text-stone-500 font-mono">{user.email}</div>
+                </div>
+                <span
+                  className={`hidden xs:inline-block rounded-full px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider ${
+                    user.role === "owner"
+                      ? "bg-amber-100 text-amber-900 border border-amber-300"
+                      : user.role === "marketplace_cs"
+                      ? "bg-blue-100 text-blue-900 border border-blue-300"
+                      : "bg-emerald-100 text-emerald-900 border border-emerald-300"
+                  }`}
+                >
+                  {user.role === "marketplace_cs" ? "CS Toko" : user.role === "owner" ? "Owner" : "Admin"}
+                </span>
+                <ChevronDown className={`h-3.5 w-3.5 text-stone-400 transition-transform duration-200 ${showUserDropdown ? "rotate-180" : ""}`} />
+              </button>
+
+              {/* User Dropdown Menu Popover */}
+              {showUserDropdown && (
+                <div className="absolute right-0 mt-2 w-72 sm:w-80 rounded-2xl border border-stone-200 bg-white p-3 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-150">
+                  {/* User Profile Header */}
+                  <div className="p-2.5 border-b border-stone-100">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#104735] text-white text-sm font-bold shrink-0">
+                        {user.name.charAt(0).toUpperCase()}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-stone-900 truncate">
+                          {user.name}
+                        </div>
+                        <div className="text-[11px] text-stone-500 font-mono truncate">
+                          {user.email}
+                        </div>
+                        <div className="mt-1">
+                          <span
+                            className={`inline-block rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider ${
+                              user.role === "owner"
+                                ? "bg-amber-100 text-amber-900 border border-amber-300"
+                                : user.role === "marketplace_cs"
+                                ? "bg-blue-100 text-blue-900 border border-blue-300"
+                                : "bg-emerald-100 text-emerald-900 border border-emerald-300"
+                            }`}
+                          >
+                            {user.role === "marketplace_cs"
+                              ? "Admin CS Marketplace Toko"
+                              : user.role === "owner"
+                              ? "Owner & Super Admin"
+                              : "Staff Administrator CMS"}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Quick Action Navigation Links */}
+                  <div className="py-2 space-y-1">
+                    {user.role === "owner" && (
+                      <Link
+                        href="/admin/marketplace"
+                        onClick={() => setShowUserDropdown(false)}
+                        className="flex items-center justify-between rounded-xl p-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-50 transition"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <ShoppingBag className="h-4 w-4 text-[#104735]" />
+                          <span>Pusat Kendali Toko Online</span>
+                        </div>
+                        <ChevronRight className="h-3.5 w-3.5 text-stone-400" />
+                      </Link>
+                    )}
+
+                    <Link
+                      href="/"
+                      target="_blank"
+                      onClick={() => setShowUserDropdown(false)}
+                      className="flex items-center justify-between rounded-xl p-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-50 transition"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <ExternalLink className="h-4 w-4 text-stone-500" />
+                        <span>Kunjungi Website Publik</span>
+                      </div>
+                      <ChevronRight className="h-3.5 w-3.5 text-stone-400" />
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowUserDropdown(false);
+                        if (typeof window !== "undefined") {
+                          window.dispatchEvent(new CustomEvent("admin:start-tour"));
+                        }
+                      }}
+                      className="w-full flex items-center justify-between rounded-xl p-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-50 transition cursor-pointer text-left"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <CircleHelp className="h-4 w-4 text-emerald-700" />
+                        <span>Panduan Interaktif Fitur</span>
+                      </div>
+                      <ChevronRight className="h-3.5 w-3.5 text-stone-400" />
+                    </button>
+                  </div>
+
+                  {/* Logout Button */}
+                  <div className="border-t border-stone-100 pt-2 mt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowUserDropdown(false);
+                        setShowLogoutConfirm(true);
+                      }}
+                      className="w-full flex items-center gap-2.5 rounded-xl p-2.5 text-xs font-bold text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                    >
+                      <LogOut className="h-4 w-4 text-rose-600" />
+                      <span>Keluar dari Panel Admin</span>
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
-
-          <button
-            type="button"
-            onClick={() => setShowLogoutConfirm(true)}
-            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-isy-line text-isy-text-secondary hover:border-red-300 hover:bg-red-50 hover:text-red-600 transition-colors touch-manipulation cursor-pointer"
-            title="Keluar dari Admin"
-            aria-label="Keluar dari Panel Admin"
-          >
-            <LogOut className="h-4 w-4" />
-          </button>
         </div>
       </header>
 

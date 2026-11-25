@@ -21,7 +21,7 @@ const AdminPageReveal = memo(function AdminPageReveal({
     if (isFirstMountRef.current) {
       isFirstMountRef.current = false;
       if (containerRef.current) {
-        gsap.set(containerRef.current, { opacity: 1, y: 0 });
+        gsap.set(containerRef.current, { opacity: 1, clearProps: "transform" });
       }
       return;
     }
@@ -34,7 +34,7 @@ const AdminPageReveal = memo(function AdminPageReveal({
     ).matches;
 
     if (prefersReducedMotion) {
-      gsap.set(containerRef.current, { opacity: 1, y: 0, clearProps: "all" });
+      gsap.set(containerRef.current, { opacity: 1, clearProps: "all" });
       return;
     }
 
@@ -46,9 +46,15 @@ const AdminPageReveal = memo(function AdminPageReveal({
         {
           opacity: 1,
           y: 0,
-          duration: 0.26,
+          duration: 0.22,
           ease: "power2.out",
-          clearProps: "transform,opacity",
+          onComplete: () => {
+            // CRITICAL: clear transform on finish so position:sticky works natively
+            // and fixed portals / modals are not entrapped in a containing block
+            if (containerRef.current) {
+              gsap.set(containerRef.current, { clearProps: "transform" });
+            }
+          },
         }
       );
     }, containerRef);
