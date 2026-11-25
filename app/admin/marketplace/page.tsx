@@ -62,74 +62,69 @@ export default async function AdminMarketplaceOverviewPage() {
   );
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-28 lg:pb-16">
+    <div className="space-y-6 max-w-7xl mx-auto pb-6 sm:pb-8">
       {/* ═══ EXECUTIVE HERO / COMMAND BANNER (DERMAYU PUSDALOPS AUTO-LAYOUT) ═══ */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#104735] via-[#0E3D2E] to-[#08261B] text-white p-5 sm:p-7 shadow-md border border-emerald-900/60">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
-          {/* Left Text & Actions */}
-          <div className="space-y-2.5 max-w-2xl flex-1">
-            <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-200/90 flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Lokasi: Pusat Operasional Toko Online Optik I See You</span>
-            </div>
-
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
-              Pusat Operasional Toko
-            </h1>
-
-            <p className="text-xs sm:text-sm text-emerald-100/85 leading-relaxed">
-              Pantau pesanan kacamata masuk secara aktual, verifikasi bukti transfer via WhatsApp, pemrosesan lab faset lensa resep, dan stok fisik katalog terpusat.
-            </p>
-
-            {/* Action CTAs */}
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-1">
-              <Link
-                href="/admin/marketplace/pesanan"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-[#104735] hover:bg-emerald-50 transition shadow-sm active:scale-95 touch-manipulation"
-              >
-                <ClipboardCheck className="h-4 w-4 text-[#104735]" />
-                <span>Kelola Pesanan CS</span>
-                {pendingOrders.length > 0 && (
-                  <span className="rounded-full bg-[#104735] px-1.5 py-0.2 text-[9.5px] font-black text-white">
-                    {pendingOrders.length}
-                  </span>
-                )}
-              </Link>
-
-              <Link
-                href="/admin/marketplace/chat"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/15 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/25 border border-white/20 transition shadow-2xs active:scale-95 touch-manipulation"
-              >
-                <MessageSquare className="h-4 w-4" />
-                <span>Live Chat CS</span>
-              </Link>
-
-              <Link
-                href="/marketplace"
-                target="_blank"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20 border border-white/15 transition shadow-2xs active:scale-95 touch-manipulation"
-                title="Buka Website Etalase Toko"
-              >
-                <ExternalLink className="h-4 w-4" />
-                <span>Kunjungi Toko</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Right 3D Floating Glasses Asset (Exclusive Luxury Visual Effect) */}
-          <div className="relative shrink-0 flex items-center justify-center self-center md:self-auto pt-1 md:pt-0">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#104735] via-[#0E3D2E] to-[#08261B] text-white p-4.5 sm:p-6 shadow-md border border-emerald-900/60">
+        {/* Floating Pastel Glasses Asset in Top-Right Corner (Kanan Atas) */}
+        <div className="absolute top-1 right-1 sm:top-2 sm:right-4 w-28 xs:w-36 sm:w-48 md:w-56 pointer-events-none select-none z-10">
+          <div className="relative flex items-center justify-center">
             {/* Ambient emerald radial glow aura */}
             <div className="absolute inset-0 bg-emerald-400/20 rounded-full blur-2xl -z-10 animate-pulse" />
             <div className="relative animate-float-gentle transition-transform duration-500">
               <Image
-                src="/glasses/Transparan-Frame%20Depan/Frame%20Aviator.png"
-                alt="Optik I See You Luxury Frame"
-                width={260}
-                height={140}
+                src="/glasses/Transparan-Frame%20Depan/Cat%20Eye%20Pastel.png"
+                alt="Optik I See You Pastel Frame"
+                width={240}
+                height={120}
                 priority
-                className="w-36 xs:w-44 sm:w-56 md:w-60 h-auto object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.55)] select-none pointer-events-none"
+                className="w-full h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)]"
               />
             </div>
+          </div>
+        </div>
+
+        {/* Content Area with Top-Right Clearance */}
+        <div className="relative z-10 space-y-2.5 max-w-2xl pr-24 xs:pr-32 sm:pr-48">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
+            Pusat Operasional Toko
+          </h1>
+
+          <p className="text-xs sm:text-sm text-emerald-100/85 leading-relaxed line-clamp-2 sm:line-clamp-none">
+            Pantau pesanan kacamata masuk secara aktual, verifikasi bukti transfer via WhatsApp, pemrosesan lab faset lensa resep, dan stok fisik katalog terpusat.
+          </p>
+
+          {/* Action CTAs */}
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <Link
+              href="/admin/marketplace/pesanan"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-[#104735] hover:bg-emerald-50 transition shadow-sm active:scale-95 touch-manipulation"
+            >
+              <ClipboardCheck className="h-4 w-4 text-[#104735]" />
+              <span>Kelola Pesanan CS</span>
+              {pendingOrders.length > 0 && (
+                <span className="rounded-full bg-[#104735] px-1.5 py-0.2 text-[9.5px] font-black text-white">
+                  {pendingOrders.length}
+                </span>
+              )}
+            </Link>
+
+            <Link
+              href="/admin/marketplace/chat"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/15 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/25 border border-white/20 transition shadow-2xs active:scale-95 touch-manipulation"
+            >
+              <MessageSquare className="h-4 w-4" />
+              <span>Live Chat CS</span>
+            </Link>
+
+            <Link
+              href="/marketplace"
+              target="_blank"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20 border border-white/15 transition shadow-2xs active:scale-95 touch-manipulation"
+              title="Buka Website Etalase Toko"
+            >
+              <ExternalLink className="h-4 w-4" />
+              <span>Kunjungi Toko</span>
+            </Link>
           </div>
         </div>
       </div>
@@ -409,55 +404,6 @@ export default async function AdminMarketplaceOverviewPage() {
           </div>
         </div>
       </div>
-
-      {/* ═══ MOBILE BOTTOM NAVIGATION DOCK (FIXED APP BAR ON MOBILE ONLY) ═══ */}
-      <nav
-        aria-label="Navigasi Bawah Mobile"
-        className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 py-1.5 px-2 flex items-center justify-around shadow-[0_-4px_24px_rgba(0,0,0,0.08)] lg:hidden"
-      >
-        <Link
-          href="/admin/marketplace"
-          className="flex flex-col items-center justify-center py-1 px-3 text-[#104735] font-bold text-[10px] gap-0.5"
-        >
-          <LayoutDashboard className="h-5 w-5" />
-          <span>Dasbor</span>
-        </Link>
-
-        <Link
-          href="/admin/marketplace/pesanan"
-          className="flex flex-col items-center justify-center py-1 px-3 text-stone-600 hover:text-[#104735] font-semibold text-[10px] gap-0.5 relative"
-        >
-          <ClipboardCheck className="h-5 w-5" />
-          <span>Pesanan</span>
-          {pendingOrders.length > 0 && (
-            <span className="absolute top-0.5 right-2 h-2 w-2 rounded-full bg-rose-600 ring-2 ring-white" />
-          )}
-        </Link>
-
-        <Link
-          href="/admin/marketplace/chat"
-          className="flex flex-col items-center justify-center py-1 px-3 text-stone-600 hover:text-[#104735] font-semibold text-[10px] gap-0.5"
-        >
-          <MessageSquare className="h-5 w-5" />
-          <span>Live Chat</span>
-        </Link>
-
-        <Link
-          href="/admin/marketplace/produk"
-          className="flex flex-col items-center justify-center py-1 px-3 text-stone-600 hover:text-[#104735] font-semibold text-[10px] gap-0.5"
-        >
-          <Package className="h-5 w-5" />
-          <span>Produk</span>
-        </Link>
-
-        <Link
-          href="/admin/marketplace/inventori"
-          className="flex flex-col items-center justify-center py-1 px-3 text-stone-600 hover:text-[#104735] font-semibold text-[10px] gap-0.5"
-        >
-          <Layers className="h-5 w-5" />
-          <span>Stok</span>
-        </Link>
-      </nav>
     </div>
   );
 }

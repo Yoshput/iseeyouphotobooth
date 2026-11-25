@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Menu,
   LogOut,
@@ -104,18 +105,36 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
   return (
     <>
       <header className="sticky top-0 z-30 flex h-16 sm:h-20 w-full shrink-0 items-center justify-between border-b border-isy-line bg-white/95 px-3 sm:px-8 backdrop-blur-md">
-        {/* Left: Hamburger Toggle & Welcome */}
+        {/* Left: Desktop Hamburger / Mobile Brand Logo */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          {/* Desktop Only: Collapsible Sidebar Hamburger */}
           <button
             type="button"
             onClick={onMenuClick}
-            className="rounded-xl border border-isy-line p-2 text-isy-emerald hover:bg-isy-mist shrink-0 touch-manipulation min-h-[40px] min-w-[40px] flex items-center justify-center transition-all active:scale-95 cursor-pointer shadow-2xs"
+            className="hidden lg:flex rounded-xl border border-isy-line p-2 text-isy-emerald hover:bg-isy-mist shrink-0 touch-manipulation min-h-[40px] min-w-[40px] items-center justify-center transition-all active:scale-95 cursor-pointer shadow-2xs"
             aria-label="Toggle menu sidebar"
             title="Buka / Tutup Sidebar"
           >
             <Menu className="h-5 w-5" />
           </button>
-          <div className="min-w-0">
+
+          {/* Mobile Only: Brand Logo (clean, sleek, matching Screenshot 3 reference) */}
+          <Link
+            href="/admin/marketplace"
+            className="flex lg:hidden items-center shrink-0 py-1"
+            title="Pusat Kendali Optik I See You"
+          >
+            <Image
+              src="/logo.webp"
+              alt="Optik I See You"
+              width={112}
+              height={30}
+              className="h-6.5 sm:h-7 w-auto object-contain"
+              priority
+            />
+          </Link>
+
+          <div className="hidden sm:block min-w-0">
             <h1 className="text-sm sm:text-base font-bold text-stone-900 tracking-tight">
               Pusat Kendali Admin
             </h1>
