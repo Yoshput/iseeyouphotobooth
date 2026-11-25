@@ -57,6 +57,19 @@ a,
   user-select: none;
 }
 
+/* ── Floating Glasses Animation (Executive 3D Visual Effect) ──────────── */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(3deg);
+  }
+}
+.animate-float-gentle {
+  animation: float-gentle 4.5s ease-in-out infinite;
+}
+
 /* ── Shutter flash ───────────────────────────────────────────────────────── */
 @keyframes shutter-flash {
   0%   { opacity: 0; }
