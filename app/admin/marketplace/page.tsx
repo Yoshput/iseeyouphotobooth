@@ -85,7 +85,7 @@ export default async function AdminMarketplaceOverviewPage() {
               <ClipboardCheck className="h-4 w-4 text-[#104735]" />
               <span>Kelola Pesanan CS</span>
               {pendingOrders.length > 0 && (
-                <span className="rounded-full bg-rose-600 px-1.5 py-0.2 text-[10px] font-black text-white">
+                <span className="rounded-full bg-[#104735] px-1.5 py-0.2 text-[10px] font-black text-white">
                   {pendingOrders.length}
                 </span>
               )}
@@ -133,13 +133,13 @@ export default async function AdminMarketplaceOverviewPage() {
           </div>
           <div className="mt-2 text-xs">
             {pendingOrders.length > 0 ? (
-              <span className="inline-flex items-center gap-1 font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
-                <Clock className="h-3 w-3 animate-spin" />
+              <span className="inline-flex items-center gap-1 font-semibold text-stone-700 bg-stone-50 px-2 py-0.5 rounded-md border border-stone-200">
+                <Clock className="h-3 w-3 text-stone-500 animate-spin" />
                 {pendingOrders.length} perlu verifikasi ACC
               </span>
             ) : (
-              <span className="text-emerald-700 font-semibold flex items-center gap-1">
-                <CheckCircle2 className="h-3 w-3" />
+              <span className="text-[#104735] font-semibold flex items-center gap-1">
+                <CheckCircle2 className="h-3 w-3 text-[#104735]" />
                 Semua pesanan terproses
               </span>
             )}
@@ -155,7 +155,7 @@ export default async function AdminMarketplaceOverviewPage() {
             <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
               Diproses Lab Lensa
             </span>
-            <CheckCircle2 className="h-4 w-4 text-stone-400 group-hover:text-emerald-700 transition" />
+            <CheckCircle2 className="h-4 w-4 text-stone-400 group-hover:text-[#104735] transition" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-extrabold text-[#104735] font-mono">
@@ -177,7 +177,7 @@ export default async function AdminMarketplaceOverviewPage() {
             <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
               Total Fisik Stok
             </span>
-            <Layers className="h-4 w-4 text-stone-400 group-hover:text-blue-700 transition" />
+            <Layers className="h-4 w-4 text-stone-400 group-hover:text-[#104735] transition" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-extrabold text-stone-900 font-mono">
@@ -187,12 +187,12 @@ export default async function AdminMarketplaceOverviewPage() {
           </div>
           <div className="mt-2 text-xs">
             {lowStockVariants.length > 0 ? (
-              <span className="inline-flex items-center gap-1 font-semibold text-amber-700">
-                <AlertTriangle className="h-3 w-3" />
+              <span className="inline-flex items-center gap-1 font-semibold text-stone-700">
+                <AlertTriangle className="h-3 w-3 text-stone-400" />
                 {lowStockVariants.length} varian menipis (&le; 3 pcs)
               </span>
             ) : (
-              <span className="text-emerald-700 font-semibold">
+              <span className="text-[#104735] font-semibold">
                 Ketersediaan stok aman
               </span>
             )}
@@ -208,7 +208,7 @@ export default async function AdminMarketplaceOverviewPage() {
             <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
               Katalog Frame Aktif
             </span>
-            <Package className="h-4 w-4 text-stone-400 group-hover:text-purple-700 transition" />
+            <Package className="h-4 w-4 text-stone-400 group-hover:text-[#104735] transition" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-extrabold text-stone-900 font-mono">
@@ -222,7 +222,7 @@ export default async function AdminMarketplaceOverviewPage() {
         </Link>
       </div>
 
-      {/* ═══ ORDER FLOW PIPELINE PROGRESS ═══ */}
+      {/* ═══ ORDER FLOW PIPELINE PROGRESS (CLEAN WHITE CARDS WITH SHADOW & STROKE) ═══ */}
       <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-2xs space-y-4">
         <div className="flex items-center justify-between">
           <div>
@@ -244,37 +244,37 @@ export default async function AdminMarketplaceOverviewPage() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1">
           {/* Step 1 */}
-          <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3.5 space-y-1">
-            <div className="flex items-center justify-between text-xs text-amber-900 font-semibold">
+          <div className="rounded-2xl border border-stone-200 bg-white p-4 space-y-1 shadow-2xs hover:border-[#104735] transition">
+            <div className="flex items-center justify-between text-xs text-stone-800 font-bold">
               <span>1. Perlu ACC Bayar</span>
-              <span className="font-mono font-bold text-amber-950 text-sm">{pendingOrders.length}</span>
+              <span className="font-mono font-black text-[#104735] text-base">{pendingOrders.length}</span>
             </div>
-            <p className="text-[11px] text-amber-800/80">Verifikasi manual bukti transfer CS</p>
+            <p className="text-[11px] text-stone-500">Verifikasi manual bukti transfer CS</p>
           </div>
 
           {/* Step 2 */}
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 space-y-1">
-            <div className="flex items-center justify-between text-xs text-emerald-900 font-semibold">
+          <div className="rounded-2xl border border-stone-200 bg-white p-4 space-y-1 shadow-2xs hover:border-[#104735] transition">
+            <div className="flex items-center justify-between text-xs text-stone-800 font-bold">
               <span>2. Diproses Lab Lensa</span>
-              <span className="font-mono font-bold text-emerald-950 text-sm">{processingOrders.length}</span>
+              <span className="font-mono font-black text-[#104735] text-base">{processingOrders.length}</span>
             </div>
-            <p className="text-[11px] text-emerald-800/80">Faset kacamata &amp; pemasangan lensa</p>
+            <p className="text-[11px] text-stone-500">Faset kacamata &amp; pemasangan lensa</p>
           </div>
 
           {/* Step 3 */}
-          <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-3.5 space-y-1">
-            <div className="flex items-center justify-between text-xs text-blue-900 font-semibold">
+          <div className="rounded-2xl border border-stone-200 bg-white p-4 space-y-1 shadow-2xs hover:border-[#104735] transition">
+            <div className="flex items-center justify-between text-xs text-stone-800 font-bold">
               <span>3. Dikirim Kurir</span>
-              <span className="font-mono font-bold text-blue-950 text-sm">{shippedOrders.length}</span>
+              <span className="font-mono font-black text-[#104735] text-base">{shippedOrders.length}</span>
             </div>
-            <p className="text-[11px] text-blue-800/80">Nomor resi aktif &amp; terlacak</p>
+            <p className="text-[11px] text-stone-500">Nomor resi aktif &amp; terlacak</p>
           </div>
 
           {/* Step 4 */}
-          <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5 space-y-1">
-            <div className="flex items-center justify-between text-xs text-stone-700 font-semibold">
+          <div className="rounded-2xl border border-stone-200 bg-white p-4 space-y-1 shadow-2xs hover:border-[#104735] transition">
+            <div className="flex items-center justify-between text-xs text-stone-800 font-bold">
               <span>4. Pesanan Selesai</span>
-              <span className="font-mono font-bold text-stone-900 text-sm">{completedOrders.length}</span>
+              <span className="font-mono font-black text-stone-900 text-base">{completedOrders.length}</span>
             </div>
             <p className="text-[11px] text-stone-500">Telah diterima oleh pembeli</p>
           </div>
@@ -296,12 +296,12 @@ export default async function AdminMarketplaceOverviewPage() {
           {/* Module 1: Pesanan & Verifikasi */}
           <Link
             href="/admin/marketplace/pesanan"
-            className="group block p-5 rounded-2xl border border-stone-200 bg-white shadow-2xs hover:border-[#104735] hover:shadow-md transition"
+            className="group block p-5 rounded-2xl border border-stone-200 bg-white shadow-2xs hover:border-[#104735] hover:shadow-xs transition"
           >
             <div className="flex items-center justify-between">
               <ClipboardCheck className="h-5 w-5 text-[#104735]" />
               {pendingOrders.length > 0 && (
-                <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-black text-rose-800">
+                <span className="rounded-full border border-stone-200 bg-stone-50 px-2 py-0.5 text-[10px] font-bold text-stone-700">
                   {pendingOrders.length} Perlu ACC
                 </span>
               )}
@@ -317,12 +317,12 @@ export default async function AdminMarketplaceOverviewPage() {
           {/* Module 2: Live Chat */}
           <Link
             href="/admin/marketplace/chat"
-            className="group block p-5 rounded-2xl border border-stone-200 bg-white shadow-2xs hover:border-[#104735] hover:shadow-md transition"
+            className="group block p-5 rounded-2xl border border-stone-200 bg-white shadow-2xs hover:border-[#104735] hover:shadow-xs transition"
           >
             <div className="flex items-center justify-between">
-              <MessageSquare className="h-5 w-5 text-emerald-700" />
-              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-                Real-time
+              <MessageSquare className="h-5 w-5 text-[#104735]" />
+              <span className="rounded-full border border-stone-200 bg-stone-50 px-2 py-0.5 text-[10px] font-bold text-stone-700">
+                Online
               </span>
             </div>
             <h3 className="text-sm sm:text-base font-bold text-stone-900 mt-3 group-hover:text-[#104735] transition">
@@ -336,7 +336,7 @@ export default async function AdminMarketplaceOverviewPage() {
           {/* Module 3: Katalog Produk */}
           <Link
             href="/admin/marketplace/produk"
-            className="group block p-5 rounded-2xl border border-stone-200 bg-white shadow-2xs hover:border-[#104735] hover:shadow-md transition"
+            className="group block p-5 rounded-2xl border border-stone-200 bg-white shadow-2xs hover:border-[#104735] hover:shadow-xs transition"
           >
             <div className="flex items-center justify-between">
               <Package className="h-5 w-5 text-stone-700" />
@@ -355,7 +355,7 @@ export default async function AdminMarketplaceOverviewPage() {
           {/* Module 4: Stok Inventori */}
           <Link
             href="/admin/marketplace/inventori"
-            className="group block p-5 rounded-2xl border border-stone-200 bg-white shadow-2xs hover:border-[#104735] hover:shadow-md transition"
+            className="group block p-5 rounded-2xl border border-stone-200 bg-white shadow-2xs hover:border-[#104735] hover:shadow-xs transition"
           >
             <div className="flex items-center justify-between">
               <Layers className="h-5 w-5 text-stone-700" />
@@ -374,7 +374,7 @@ export default async function AdminMarketplaceOverviewPage() {
           {/* Module 5: Paket Lensa */}
           <Link
             href="/admin/marketplace/lensa"
-            className="group block p-5 rounded-2xl border border-stone-200 bg-white shadow-2xs hover:border-[#104735] hover:shadow-md transition"
+            className="group block p-5 rounded-2xl border border-stone-200 bg-white shadow-2xs hover:border-[#104735] hover:shadow-xs transition"
           >
             <div className="flex items-center justify-between">
               <Sparkles className="h-5 w-5 text-stone-700" />
@@ -393,7 +393,7 @@ export default async function AdminMarketplaceOverviewPage() {
           {/* Module 6: Pengaturan Toko */}
           <Link
             href="/admin/marketplace/pengaturan"
-            className="group block p-5 rounded-2xl border border-stone-200 bg-white shadow-2xs hover:border-[#104735] hover:shadow-md transition"
+            className="group block p-5 rounded-2xl border border-stone-200 bg-white shadow-2xs hover:border-[#104735] hover:shadow-xs transition"
           >
             <div className="flex items-center justify-between">
               <Sliders className="h-5 w-5 text-stone-700" />

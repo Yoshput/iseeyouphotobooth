@@ -73,14 +73,12 @@ export default function AdminSidebar({
       href: "/admin/marketplace/pesanan",
       icon: ClipboardCheck,
       tourId: "sidebar-marketplace-orders",
-      badge: "CS",
     },
     {
       name: "Live Chat CS",
       href: "/admin/marketplace/chat",
       icon: MessageSquare,
       tourId: "sidebar-marketplace-chat",
-      badge: "Live",
     },
     {
       name: "Produk & Varian",
@@ -284,12 +282,9 @@ export default function AdminSidebar({
           {/* Marketplace Navigation Group (Visible in Marketplace Mode) */}
           {activePortal === "marketplace" && (
             <div>
-              <div className="mb-2 px-3 flex items-center justify-between">
+              <div className="mb-2 px-3">
                 <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-isy-emerald">
                   Menu Toko &amp; CS
-                </span>
-                <span className="rounded bg-emerald-100 px-1.5 py-0.2 text-[9px] font-extrabold text-emerald-800">
-                  Online
                 </span>
               </div>
               <nav className="space-y-1">
@@ -318,24 +313,6 @@ export default function AdminSidebar({
                         }`}
                       />
                       <span className="truncate">{item.name}</span>
-                      {item.badge && (
-                        <span
-                          className={`ml-auto rounded-full px-1.5 py-0.2 text-[9.5px] font-extrabold ${
-                            active
-                              ? "bg-white/20 text-white"
-                              : item.badge === "Live"
-                              ? "bg-rose-100 text-rose-800 border border-rose-300"
-                              : "bg-emerald-100 text-emerald-800"
-                          }`}
-                        >
-                          {item.badge}
-                        </span>
-                      )}
-                      {active && !item.badge && (
-                        <span className="ml-auto flex h-2 w-2 items-center justify-center">
-                          <span className="h-1.5 w-1.5 rounded-full bg-isy-green-bright shadow-[0_0_8px_#2FA84F]" />
-                        </span>
-                      )}
                     </Link>
                   );
                 })}
@@ -375,11 +352,6 @@ export default function AdminSidebar({
                         }`}
                       />
                       <span className="truncate">{item.name}</span>
-                      {active && (
-                        <span className="ml-auto flex h-2 w-2 items-center justify-center">
-                          <span className="h-1.5 w-1.5 rounded-full bg-isy-green-bright shadow-[0_0_8px_#2FA84F]" />
-                        </span>
-                      )}
                     </Link>
                   );
                 })}
