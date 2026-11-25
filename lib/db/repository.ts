@@ -5,7 +5,7 @@ import { SOFTLENS_SERIES_LIST } from "@/lib/softlens";
 import { BLOG_POSTS } from "@/lib/blog";
 import { BRANCHES } from "@/lib/branches";
 import { hashPassword } from "@/lib/auth/passwords";
-import { readStore, writeStore } from "./storage";
+import { readStore, writeStore, STORE_DIR } from "./storage";
 import {
   AdminUser,
   AdminSession,
@@ -172,20 +172,23 @@ export async function seedInitialDataIfNeeded() {
     await writeStore("settings", defaultSettings);
   }
 
-  // 5. Seed Initial Admin User if none exists
+  // 5. Seed Initial Admin Users (Owner & Marketplace CS)
   const existingUsers = await readStore<AdminUser[]>("users", []);
-  if (!existingUsers || existingUsers.length === 0) {
-    const email = (process.env.INITIAL_ADMIN_EMAIL || "admin@optikiseeyou.com").toLowerCase().trim();
+  let usersToUpdate = Array.isArray(existingUsers) ? [...existingUsers] : [];
+  let usersChanged = false;
+
+  // 5a. Ensure Owner account exists
+  const ownerEmail = (process.env.INITIAL_ADMIN_EMAIL || "admin@optikiseeyou.com").toLowerCase().trim();
+  const hasOwner = usersToUpdate.some((u) => u.email.toLowerCase() === ownerEmail);
+  if (!hasOwner) {
     const plainPassword =
       process.env.INITIAL_ADMIN_PASSWORD ||
       process.env.ADMIN_SPONSOR_PIN ||
       "iseeyou2026";
-
     const { hash, salt } = hashPassword(plainPassword);
-
-    const initialOwner: AdminUser = {
+    usersToUpdate.unshift({
       id: "usr-owner-initial",
-      email,
+      email: ownerEmail,
       name: "Owner Optik I See You",
       passwordHash: hash,
       salt,
@@ -193,18 +196,31 @@ export async function seedInitialDataIfNeeded() {
       isActive: true,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
-    };
-
-    await writeStore("users", [initialOwner]);
-
-    // Initial audit log
-    await addAuditLog({
-      userEmail: "system",
-      action: "seed",
-      module: "auth",
-      targetId: initialOwner.id,
-      details: { message: "Akun owner awal otomatis diinisialisasi" },
     });
+    usersChanged = true;
+  }
+
+  // 5b. Ensure Marketplace CS account exists
+  const csEmail = "cs.marketplace@optikiseeyou.com";
+  const hasCs = usersToUpdate.some((u) => u.email.toLowerCase() === csEmail);
+  if (!hasCs) {
+    const { hash, salt } = hashPassword("ISeeYou@CS2026!");
+    usersToUpdate.push({
+      id: "usr-marketplace-cs",
+      email: csEmail,
+      name: "Admin CS Marketplace",
+      passwordHash: hash,
+      salt,
+      role: "marketplace_cs",
+      isActive: true,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
+    usersChanged = true;
+  }
+
+  if (usersChanged) {
+    await writeStore("users", usersToUpdate);
   }
 
   // 6. Seed Media Library initially from catalog assets
@@ -919,8 +935,28 @@ export async function getAdminUsers(): Promise<Omit<AdminUser, "passwordHash" | 
 
 export async function getAdminUserByEmailWithAuth(email: string): Promise<AdminUser | null> {
   await seedInitialDataIfNeeded();
+  const cleanEmail = email.toLowerCase().trim();
   const users = await readStore<AdminUser[]>("users", []);
-  return users.find((u) => u.email.toLowerCase() === email.toLowerCase()) || null;
+  const found = users.find((u) => u.email.toLowerCase() === cleanEmail);
+  if (found) return found;
+
+  // Local fallback if R2 store was desynced
+  try {
+    const localFile = path.join(STORE_DIR, "users.json");
+    if (fs.existsSync(localFile)) {
+      const localUsers: AdminUser[] = JSON.parse(fs.readFileSync(localFile, "utf-8"));
+      const localFound = localUsers.find((u) => u.email.toLowerCase() === cleanEmail);
+      if (localFound) {
+        users.push(localFound);
+        await writeStore("users", users);
+        return localFound;
+      }
+    }
+  } catch (err) {
+    console.warn("Fallback local read for user failed:", err);
+  }
+
+  return null;
 }
 
 export async function getAdminUserById(id: string): Promise<AdminUser | null> {
