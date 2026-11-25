@@ -39,15 +39,17 @@ const AdminPageReveal = memo(function AdminPageReveal({
     }
 
     // Scoped GSAP context — auto-cleans all tweens when context is reverted
+    // iOS-style elastic spring momentum entrance on tab / page navigation
     const ctx = gsap.context(() => {
       gsap.fromTo(
         containerRef.current,
-        { opacity: 0, y: 8 },
+        { opacity: 0, y: 12, scale: 0.988 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.22,
-          ease: "power2.out",
+          scale: 1,
+          duration: 0.32,
+          ease: "back.out(1.18)",
           onComplete: () => {
             // CRITICAL: clear transform on finish so position:sticky works natively
             // and fixed portals / modals are not entrapped in a containing block

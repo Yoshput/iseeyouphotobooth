@@ -118,19 +118,18 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
             <Menu className="h-5 w-5" />
           </button>
 
-          {/* Mobile Only: Brand Logo (clean, sleek, matching Screenshot 3 reference) */}
+          {/* Mobile Only: Brand Logo (strictly constrained height, no blowout) */}
           <Link
             href="/admin/marketplace"
-            className="flex lg:hidden items-center shrink-0 py-1"
+            className="flex lg:hidden items-center shrink-0 h-8 max-w-[120px] overflow-hidden"
             title="Pusat Kendali Optik I See You"
           >
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src="/logo.webp"
               alt="Optik I See You"
-              width={112}
-              height={30}
-              className="h-6.5 sm:h-7 w-auto object-contain"
-              priority
+              className="h-7 max-h-7 w-auto max-w-[110px] object-contain select-none"
+              style={{ maxHeight: "28px", maxWidth: "110px", width: "auto" }}
             />
           </Link>
 

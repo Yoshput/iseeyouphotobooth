@@ -77,7 +77,7 @@ export default function AdminMarketplaceMobileDock() {
   return (
     <nav
       aria-label="Navigasi Bawah Marketplace Mobile"
-      className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200/90 py-1 px-1.5 flex items-center justify-around shadow-[0_-4px_24px_rgba(0,0,0,0.08)] pb-[calc(0.4rem+env(safe-area-inset-bottom))] lg:hidden"
+      className="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-stone-200/90 py-1.5 px-2 flex items-center justify-around shadow-[0_-4px_24px_rgba(0,0,0,0.08)] pb-[calc(0.5rem+env(safe-area-inset-bottom))] lg:hidden"
     >
       {navItems.map((item) => {
         const Icon = item.icon;
@@ -86,15 +86,20 @@ export default function AdminMarketplaceMobileDock() {
           <Link
             key={item.href}
             href={item.href}
-            className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all relative touch-manipulation min-w-[56px] ${
+            className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all duration-150 relative touch-manipulation min-w-[56px] select-none ios-tap-bounce ${
               active
                 ? "text-[#104735] font-black"
                 : "text-stone-500 hover:text-stone-800 font-medium"
             }`}
           >
+            {/* Top iOS Active Indicator Pip */}
+            {active && (
+              <span className="absolute -top-1.5 h-1 w-6 rounded-full bg-[#104735] shadow-xs" />
+            )}
+
             <div
-              className={`p-1 rounded-xl transition-all ${
-                active ? "bg-emerald-100/70 text-[#104735]" : "text-stone-500"
+              className={`p-1 rounded-xl transition-all duration-200 ${
+                active ? "bg-emerald-100 text-[#104735] scale-105" : "text-stone-500"
               }`}
             >
               <Icon className="h-5 w-5" />

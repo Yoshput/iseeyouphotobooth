@@ -64,9 +64,9 @@ export default async function AdminMarketplaceOverviewPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-6 sm:pb-8">
       {/* ═══ EXECUTIVE HERO / COMMAND BANNER (DERMAYU PUSDALOPS AUTO-LAYOUT) ═══ */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#104735] via-[#0E3D2E] to-[#08261B] text-white p-4.5 sm:p-6 shadow-md border border-emerald-900/60">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#104735] via-[#0E3D2E] to-[#08261B] text-white p-6 sm:p-8 md:p-10 shadow-md border border-emerald-900/60">
         {/* Floating Pastel Glasses Asset in Top-Right Corner (Kanan Atas) */}
-        <div className="absolute top-1 right-1 sm:top-2 sm:right-4 w-28 xs:w-36 sm:w-48 md:w-56 pointer-events-none select-none z-10">
+        <div className="absolute top-2 right-2 sm:top-4 sm:right-6 md:right-8 w-24 xs:w-28 sm:w-40 md:w-52 pointer-events-none select-none z-10">
           <div className="relative flex items-center justify-center">
             {/* Ambient emerald radial glow aura */}
             <div className="absolute inset-0 bg-emerald-400/20 rounded-full blur-2xl -z-10 animate-pulse" />
@@ -83,21 +83,21 @@ export default async function AdminMarketplaceOverviewPage() {
           </div>
         </div>
 
-        {/* Content Area with Top-Right Clearance */}
-        <div className="relative z-10 space-y-2.5 max-w-2xl pr-24 xs:pr-32 sm:pr-48">
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
+        {/* Content Area with Generous Space to Breathe (Ruang Bernafas Lega) */}
+        <div className="relative z-20 space-y-3.5 sm:space-y-4.5 max-w-2xl pr-16 sm:pr-36 md:pr-0">
+          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-snug">
             Pusat Operasional Toko
           </h1>
 
-          <p className="text-xs sm:text-sm text-emerald-100/85 leading-relaxed line-clamp-2 sm:line-clamp-none">
+          <p className="text-xs sm:text-sm md:text-base text-emerald-100/90 leading-relaxed max-w-xl">
             Pantau pesanan kacamata masuk secara aktual, verifikasi bukti transfer via WhatsApp, pemrosesan lab faset lensa resep, dan stok fisik katalog terpusat.
           </p>
 
-          {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
+          {/* Action CTAs with iOS Tactile Bounce */}
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
             <Link
               href="/admin/marketplace/pesanan"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-[#104735] hover:bg-emerald-50 transition shadow-sm active:scale-95 touch-manipulation"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-[#104735] hover:bg-emerald-50 transition-all shadow-sm active:scale-95 touch-manipulation ios-tap-bounce"
             >
               <ClipboardCheck className="h-4 w-4 text-[#104735]" />
               <span>Kelola Pesanan CS</span>
@@ -110,7 +110,7 @@ export default async function AdminMarketplaceOverviewPage() {
 
             <Link
               href="/admin/marketplace/chat"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/15 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/25 border border-white/20 transition shadow-2xs active:scale-95 touch-manipulation"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-white/25 border border-white/20 transition-all shadow-2xs active:scale-95 touch-manipulation ios-tap-bounce"
             >
               <MessageSquare className="h-4 w-4" />
               <span>Live Chat CS</span>
@@ -119,7 +119,7 @@ export default async function AdminMarketplaceOverviewPage() {
             <Link
               href="/marketplace"
               target="_blank"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20 border border-white/15 transition shadow-2xs active:scale-95 touch-manipulation"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-white/20 border border-white/15 transition-all shadow-2xs active:scale-95 touch-manipulation ios-tap-bounce"
               title="Buka Website Etalase Toko"
             >
               <ExternalLink className="h-4 w-4" />
@@ -144,7 +144,7 @@ export default async function AdminMarketplaceOverviewPage() {
           {/* Quick 1: Pesanan CS */}
           <Link
             href="/admin/marketplace/pesanan"
-            className="group relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-2 shadow-2xs hover:border-[#104735] hover:shadow-xs transition-all active:scale-95 touch-manipulation"
+            className="group relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-2 shadow-2xs hover:border-[#104735] hover:shadow-xs transition-all active:scale-95 touch-manipulation ios-tap-bounce"
           >
             <div className="absolute -top-3 -right-3 h-8 w-8 rounded-full bg-stone-50 border border-stone-100/60 pointer-events-none" />
             <div className="relative h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-stone-50 border border-stone-100 flex items-center justify-center text-[#104735] group-hover:bg-[#104735] group-hover:text-white transition">
@@ -163,7 +163,7 @@ export default async function AdminMarketplaceOverviewPage() {
           {/* Quick 2: Live Chat */}
           <Link
             href="/admin/marketplace/chat"
-            className="group relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-2 shadow-2xs hover:border-[#104735] hover:shadow-xs transition-all active:scale-95 touch-manipulation"
+            className="group relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-2 shadow-2xs hover:border-[#104735] hover:shadow-xs transition-all active:scale-95 touch-manipulation ios-tap-bounce"
           >
             <div className="absolute -top-3 -right-3 h-8 w-8 rounded-full bg-stone-50 border border-stone-100/60 pointer-events-none" />
             <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-stone-50 border border-stone-100 flex items-center justify-center text-[#104735] group-hover:bg-[#104735] group-hover:text-white transition">
@@ -177,7 +177,7 @@ export default async function AdminMarketplaceOverviewPage() {
           {/* Quick 3: Katalog Produk */}
           <Link
             href="/admin/marketplace/produk"
-            className="group relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-2 shadow-2xs hover:border-[#104735] hover:shadow-xs transition-all active:scale-95 touch-manipulation"
+            className="group relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-2 shadow-2xs hover:border-[#104735] hover:shadow-xs transition-all active:scale-95 touch-manipulation ios-tap-bounce"
           >
             <div className="absolute -top-3 -right-3 h-8 w-8 rounded-full bg-stone-50 border border-stone-100/60 pointer-events-none" />
             <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-stone-50 border border-stone-100 flex items-center justify-center text-[#104735] group-hover:bg-[#104735] group-hover:text-white transition">
@@ -191,7 +191,7 @@ export default async function AdminMarketplaceOverviewPage() {
           {/* Quick 4: Stok Inventori */}
           <Link
             href="/admin/marketplace/inventori"
-            className="group relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-2 shadow-2xs hover:border-[#104735] hover:shadow-xs transition-all active:scale-95 touch-manipulation"
+            className="group relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-2 shadow-2xs hover:border-[#104735] hover:shadow-xs transition-all active:scale-95 touch-manipulation ios-tap-bounce"
           >
             <div className="absolute -top-3 -right-3 h-8 w-8 rounded-full bg-stone-50 border border-stone-100/60 pointer-events-none" />
             <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-stone-50 border border-stone-100 flex items-center justify-center text-[#104735] group-hover:bg-[#104735] group-hover:text-white transition">
@@ -205,7 +205,7 @@ export default async function AdminMarketplaceOverviewPage() {
           {/* Quick 5: Paket Lensa */}
           <Link
             href="/admin/marketplace/lensa"
-            className="group relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-2 shadow-2xs hover:border-[#104735] hover:shadow-xs transition-all active:scale-95 touch-manipulation"
+            className="group relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-2 shadow-2xs hover:border-[#104735] hover:shadow-xs transition-all active:scale-95 touch-manipulation ios-tap-bounce"
           >
             <div className="absolute -top-3 -right-3 h-8 w-8 rounded-full bg-stone-50 border border-stone-100/60 pointer-events-none" />
             <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-stone-50 border border-stone-100 flex items-center justify-center text-[#104735] group-hover:bg-[#104735] group-hover:text-white transition">
@@ -219,7 +219,7 @@ export default async function AdminMarketplaceOverviewPage() {
           {/* Quick 6: Pengaturan */}
           <Link
             href="/admin/marketplace/pengaturan"
-            className="group relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-2 shadow-2xs hover:border-[#104735] hover:shadow-xs transition-all active:scale-95 touch-manipulation"
+            className="group relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-2 shadow-2xs hover:border-[#104735] hover:shadow-xs transition-all active:scale-95 touch-manipulation ios-tap-bounce"
           >
             <div className="absolute -top-3 -right-3 h-8 w-8 rounded-full bg-stone-50 border border-stone-100/60 pointer-events-none" />
             <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-stone-50 border border-stone-100 flex items-center justify-center text-[#104735] group-hover:bg-[#104735] group-hover:text-white transition">
