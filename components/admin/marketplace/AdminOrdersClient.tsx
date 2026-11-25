@@ -347,24 +347,24 @@ export default function AdminOrdersClient({
   };
 
   return (
-    <div className="space-y-5 max-w-7xl mx-auto pb-20">
+    <div className="space-y-5 max-w-7xl mx-auto pb-32 lg:pb-12">
       {/* Toast Alert */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-2xl bg-stone-900 px-4 py-3 text-sm font-semibold text-white shadow-xl animate-in fade-in slide-in-from-bottom-2">
+        <div className="fixed bottom-24 lg:bottom-6 right-4 sm:right-6 z-50 flex items-center gap-2 rounded-2xl bg-stone-900 px-4 py-3 text-sm font-semibold text-white shadow-xl animate-in fade-in slide-in-from-bottom-2">
           <CheckCircle2 className="h-4 w-4 text-emerald-400" />
           <span>{toastMessage}</span>
         </div>
       )}
 
-      {/* ═══ STICKY TOP CONTROL BAR (Title, Tabs, Search) ═══ */}
-      <div className="sticky top-0 z-20 bg-isy-ivory pt-4 sm:pt-6 pb-4 -mx-3.5 sm:-mx-6 lg:-mx-8 px-3.5 sm:px-6 lg:px-8 border-b border-stone-200/80 shadow-2xs space-y-3.5">
+      {/* ═══ STICKY TOP CONTROL BAR (Title, 1-Screen Tabs, Search) ═══ */}
+      <div className="sticky top-0 z-20 bg-isy-ivory pt-3 sm:pt-5 pb-3 -mx-3.5 sm:-mx-6 lg:-mx-8 px-3.5 sm:px-6 lg:px-8 border-b border-stone-200/80 shadow-2xs space-y-3">
         {/* Title Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-stone-900">
+            <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-stone-900 leading-snug">
               Pesanan &amp; Verifikasi CS
             </h1>
-            <p className="text-xs sm:text-sm text-stone-600 mt-0.5">
+            <p className="text-[11px] sm:text-xs text-stone-600 mt-0.5 line-clamp-1 sm:line-clamp-none">
               Pantau pesanan masuk secara aktual, ACC pembayaran, dan kelola pengiriman lab lensa.
             </p>
           </div>
@@ -377,7 +377,7 @@ export default function AdminOrdersClient({
               className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-bold text-stone-700 hover:bg-stone-50 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
-              <span className="hidden xs:inline">{isRefreshing ? "Menyinkronkan..." : "Refresh"}</span>
+              <span>{isRefreshing ? "Sinkron..." : "Refresh"}</span>
             </button>
             <Link
               href="/marketplace/lacak"
@@ -390,24 +390,24 @@ export default function AdminOrdersClient({
           </div>
         </div>
 
-        {/* Tabs Filter */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+        {/* 1-Screen Shopee-Style Status Tabs (No horizontal swipe needed on mobile) */}
+        <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
           {[
             { id: "ALL", label: "Semua", count: counts.all },
             {
               id: "PENDING_VERIFICATION",
-              label: "Perlu ACC / Pembayaran",
+              label: "Perlu ACC",
               count: counts.waitingPayment,
               urgent: counts.waitingPayment > 0,
             },
             {
               id: "PROCESSING",
-              label: "Diproses Lab Lensa",
+              label: "Lab Lensa",
               count: counts.processingLens,
             },
             { id: "SHIPPED", label: "Dikirim", count: counts.shipped },
             { id: "COMPLETED", label: "Selesai", count: counts.completed },
-            { id: "CANCELLED", label: "Dibatalkan", count: counts.cancelled },
+            { id: "CANCELLED", label: "Batal", count: counts.cancelled },
           ].map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -415,19 +415,19 @@ export default function AdminOrdersClient({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all whitespace-nowrap cursor-pointer active:scale-95 touch-manipulation ${
+                className={`flex items-center justify-between sm:justify-center gap-1.5 rounded-xl px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold transition-all cursor-pointer active:scale-95 touch-manipulation ios-tap-bounce min-h-[36px] ${
                   isActive
                     ? "bg-[#104735] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50 shadow-2xs"
+                    : "bg-white text-stone-700 border border-stone-200/90 hover:bg-stone-50 shadow-2xs"
                 }`}
               >
-                <span>{tab.label}</span>
+                <span className="truncate">{tab.label}</span>
                 <span
-                  className={`rounded-full px-1.5 py-0.2 text-[10px] font-extrabold ${
+                  className={`shrink-0 rounded-full px-1.5 py-0.2 text-[9.5px] sm:text-[10px] font-extrabold font-mono ${
                     isActive
                       ? "bg-white/25 text-white"
                       : tab.urgent
-                      ? "bg-amber-100 text-amber-900 border border-amber-300 animate-pulse"
+                      ? "bg-amber-100 text-amber-900 border border-amber-300"
                       : "bg-stone-100 text-stone-600"
                   }`}
                 >

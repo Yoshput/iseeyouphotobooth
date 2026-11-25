@@ -62,14 +62,14 @@ export default async function AdminMarketplaceOverviewPage() {
   );
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-6 sm:pb-8">
+    <div className="space-y-6 max-w-7xl mx-auto pb-36 sm:pb-20">
       {/* ═══ EXECUTIVE HERO / COMMAND BANNER (COMPACT MOBILE-FIRST AUTO-LAYOUT) ═══ */}
       <div
         data-tour="marketplace-hero"
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#104735] via-[#0E3D2E] to-[#08261B] text-white p-4.5 sm:p-6 md:p-8 shadow-md border border-emerald-900/60"
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#104735] via-[#0E3D2E] to-[#08261B] text-white p-5 sm:p-7 md:p-8 shadow-md border border-emerald-900/60"
       >
         {/* Floating Pastel Glasses Asset in Top-Right Corner (Kanan Atas) */}
-        <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-6 md:right-8 w-20 xs:w-24 sm:w-36 md:w-44 pointer-events-none select-none z-10">
+        <div className="absolute top-3 right-3 sm:top-4 sm:right-6 md:right-8 w-20 xs:w-24 sm:w-36 md:w-44 pointer-events-none select-none z-10">
           <div className="relative flex items-center justify-center">
             {/* Ambient emerald radial glow aura */}
             <div className="absolute inset-0 bg-emerald-400/20 rounded-full blur-xl -z-10 animate-pulse" />
@@ -87,14 +87,16 @@ export default async function AdminMarketplaceOverviewPage() {
         </div>
 
         {/* Content Area with Generous Space to Breathe */}
-        <div className="relative z-20 space-y-2.5 sm:space-y-3 max-w-2xl pr-20 xs:pr-24 sm:pr-36 md:pr-0">
-          <h1 className="text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
-            Pusat Operasional Toko
-          </h1>
+        <div className="relative z-20 space-y-2.5 sm:space-y-3 max-w-2xl">
+          <div className="pr-22 xs:pr-26 sm:pr-40 md:pr-0 space-y-2">
+            <h1 className="text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
+              Pusat Operasional Toko
+            </h1>
 
-          <p className="text-[11.5px] sm:text-sm text-emerald-100/90 leading-relaxed max-w-xl line-clamp-2 sm:line-clamp-none">
-            Pantau pesanan kacamata masuk secara aktual, verifikasi bukti transfer via WhatsApp, pemrosesan lab faset lensa resep, dan stok fisik katalog terpusat.
-          </p>
+            <p className="text-[11.5px] sm:text-sm text-emerald-100/90 leading-relaxed max-w-xl">
+              Pantau pesanan masuk secara aktual, verifikasi transfer via WhatsApp, dan kelola stok katalog terpusat.
+            </p>
+          </div>
 
           {/* Action CTAs with Structured Mobile Hierarchy & iOS Tactile Bounce */}
           <div className="pt-1.5 flex flex-col sm:flex-row sm:items-center gap-2">

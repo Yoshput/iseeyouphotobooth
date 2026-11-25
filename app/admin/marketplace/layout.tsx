@@ -13,7 +13,7 @@ export default function AdminMarketplaceLayout({
   const isChat = pathname.startsWith("/admin/marketplace/chat");
 
   return (
-    <div className={`relative min-h-full ${isChat ? "pb-16 lg:pb-0" : "pb-24 lg:pb-6"}`}>
+    <div className={`relative min-h-full ${isChat ? "pb-16 lg:pb-0" : "pb-32 lg:pb-8"}`}>
       {children}
       <AdminMarketplaceMobileDock />
     </div>

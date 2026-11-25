@@ -226,7 +226,7 @@ export default function AdminProductsClient({
   };
 
   return (
-    <div className="space-y-4 max-w-7xl mx-auto pb-24 lg:pb-12">
+    <div className="space-y-4 max-w-7xl mx-auto pb-32 lg:pb-12">
       {/* ═══ COMPACT CONTROL PANE (Title, Metrics, Search & Horizontal Filters) ═══ */}
       <div className="sticky top-0 z-20 bg-isy-ivory pt-3 sm:pt-5 pb-3 -mx-3.5 sm:-mx-6 lg:-mx-8 px-3.5 sm:px-6 lg:px-8 border-b border-stone-200/80 shadow-2xs space-y-3">
         {/* Header Info & Primary CTA */}
