@@ -72,6 +72,57 @@ export default function MarketplacePaymentClient({
     }
   };
 
+  const compressImageToWebP = (file: File): Promise<File> => {
+    return new Promise((resolve) => {
+      if (!file.type.startsWith("image/")) {
+        resolve(file);
+        return;
+      }
+      const img = new window.Image();
+      const objectUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        const MAX_DIM = 1000;
+        let { width, height } = img;
+        if (width > MAX_DIM || height > MAX_DIM) {
+          if (width > height) {
+            height = Math.round((height * MAX_DIM) / width);
+            width = MAX_DIM;
+          } else {
+            width = Math.round((width * MAX_DIM) / height);
+            height = MAX_DIM;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(file);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              resolve(file);
+              return;
+            }
+            const baseName = file.name.replace(/\.[^/.]+$/, "");
+            resolve(new File([blob], `${baseName}.webp`, { type: "image/webp" }));
+          },
+          "image/webp",
+          0.72
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        resolve(file);
+      };
+      img.src = objectUrl;
+    });
+  };
+
   const handleUploadProof = async () => {
     if (!proofFile) {
       setErrorMsg("Pilih file bukti pembayaran terlebih dahulu.");
@@ -82,9 +133,12 @@ export default function MarketplacePaymentClient({
     setErrorMsg("");
 
     try {
+      // Compress & convert image to lightweight WebP before upload
+      const optimizedFile = await compressImageToWebP(proofFile);
+
       // 1. Upload file
       const uploadForm = new FormData();
-      uploadForm.append("file", proofFile);
+      uploadForm.append("file", optimizedFile);
       uploadForm.append("orderCode", order.orderCode);
 
       const uploadRes = await fetch("/api/marketplace/upload-payment-proof", {

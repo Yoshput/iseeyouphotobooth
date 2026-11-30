@@ -258,13 +258,13 @@ export async function POST(req: NextRequest) {
     // 9. Prepare CS WhatsApp notification URL
     const csNumber = settings.csWhatsappNumber || "628214601328";
     const waText = encodeURIComponent(
-      `Halo Admin Optik I See You, saya telah membuat pesanan di Marketplace:\n\n` +
-      `*Kode Pesanan:* ${orderCode}\n` +
-      `*Nama Pemesan:* ${fullName}\n` +
-      `*Total Tagihan:* Rp ${grandTotal.toLocaleString("id-ID")}\n` +
-      `*Metode Bayar:* ${paymentMethod === "BCA_TRANSFER" ? "Transfer BCA" : "QRIS Statis"}\n` +
-      `*Tujuan:* ${city}, ${province}\n\n` +
-      `Mohon dibantu konfirmasi ya. Terima kasih!`
+      `Halo Admin Optik I See You, saya telah membuat pesanan di Belanja Online Optik I See You:\n\n` +
+      `- *Kode Pesanan:* ${orderCode}\n` +
+      `- *Nama Pemesan:* ${fullName}\n` +
+      `- *Total Tagihan:* Rp ${grandTotal.toLocaleString("id-ID")}\n` +
+      `- *Metode Bayar:* ${paymentMethod === "BCA_TRANSFER" ? "Transfer BCA" : "QRIS Statis"}\n` +
+      `- *Tujuan:* ${city}, ${province}\n\n` +
+      `Mohon dibantu konfirmasinya. Terima kasih.`
     );
     const whatsappConfirmationUrl = `https://wa.me/${csNumber}?text=${waText}`;
 

@@ -69,7 +69,7 @@ export default async function AdminMarketplaceOverviewPage() {
         className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#104735] via-[#0E3D2E] to-[#08261B] text-white p-5 sm:p-7 md:p-8 shadow-md border border-emerald-900/60"
       >
         {/* Floating Pastel Glasses Asset in Top-Right Corner (Kanan Atas) */}
-        <div className="absolute top-3 right-3 sm:top-4 sm:right-6 md:right-8 w-20 xs:w-24 sm:w-36 md:w-44 pointer-events-none select-none z-10">
+        <div className="absolute top-3.5 right-3.5 sm:top-5 sm:right-6 md:right-8 w-20 sm:w-32 md:w-40 pointer-events-none select-none z-10">
           <div className="relative flex items-center justify-center">
             {/* Ambient emerald radial glow aura */}
             <div className="absolute inset-0 bg-emerald-400/20 rounded-full blur-xl -z-10 animate-pulse" />
@@ -86,15 +86,14 @@ export default async function AdminMarketplaceOverviewPage() {
           </div>
         </div>
 
-        {/* Content Area with Generous Space to Breathe */}
-        <div className="relative z-20 space-y-2.5 sm:space-y-3 max-w-2xl">
-          <div className="pr-22 xs:pr-26 sm:pr-40 md:pr-0 space-y-2">
+        {/* Content Area — Generous Breathing Room */}
+        <div className="relative z-20 space-y-4 max-w-2xl">
+          <div className="pr-24 sm:pr-36 md:pr-44 space-y-1.5">
             <h1 className="text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
               Pusat Operasional Toko
             </h1>
-
-            <p className="text-[11.5px] sm:text-sm text-emerald-100/90 leading-relaxed max-w-xl">
-              Pantau pesanan masuk secara aktual, verifikasi transfer via WhatsApp, dan kelola stok katalog terpusat.
+            <p className="text-xs sm:text-sm text-emerald-100/85 leading-relaxed max-w-md">
+              Pantau pesanan masuk, verifikasi pembayaran, dan kelola stok katalog toko.
             </p>
           </div>
 

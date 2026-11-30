@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  ShoppingBag,
+  ShoppingCart,
   Sparkles,
   Menu,
   X,
@@ -133,10 +133,10 @@ export default function Navbar() {
     },
     {
       href: "/marketplace",
-      title: "Marketplace Online",
+      title: "Belanja Online",
       desc: "Belanja frame & pasang lensa resep resmi tanpa ribet",
       badge: "Online Shop",
-      icon: ShoppingBag,
+      icon: ShoppingCart,
     },
   ];
 
@@ -177,7 +177,7 @@ export default function Navbar() {
           backdropFilter: "blur(20px)",
         }}
       >
-        <div className="mx-auto flex h-18 sm:h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex min-h-[68px] py-3 sm:h-20 sm:py-0 max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           
           {/* ── Left: Brand Identity ── */}
           <div className="flex items-center gap-3 shrink-0">
@@ -195,19 +195,13 @@ export default function Navbar() {
                 className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-102"
                 priority
               />
-              <span
-                className="hidden sm:inline-block border-l border-[#124734]/25 pl-3 text-sm tracking-[0.12em] text-[#124734]/85 font-medium italic select-none"
-                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
-              >
-                for every you
-              </span>
             </Link>
           </div>
 
-          {/* ── Center: Authentic Desktop Navigation Bar matching Screenshot 4 ── */}
+          {/* ── Center: Desktop Navigation Bar ── */}
           <nav
             aria-label="Navigasi Utama"
-            className="hidden lg:flex items-center gap-1 xl:gap-1.5 min-w-0"
+            className="hidden xl:flex items-center justify-center gap-1 min-w-0"
           >
             {/* Home Icon Button */}
             <Link
@@ -237,7 +231,7 @@ export default function Navbar() {
                 aria-expanded={isKatalogDropdownOpen}
                 aria-haspopup="true"
                 data-analytics-id="nav-katalog-dropdown"
-                className={`flex items-center gap-1 rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                   isKatalogActive || isKatalogDropdownOpen
                     ? "bg-[#124734] text-white shadow-xs"
                     : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
@@ -302,7 +296,7 @@ export default function Navbar() {
             <Link
               href={getPromoSubdomainUrl()}
               data-analytics-id="nav-promo"
-              className={`rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
+              className={`rounded-full px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
                 isPromoActive
                   ? "bg-[#124734] text-white shadow-xs"
                   : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
@@ -315,7 +309,7 @@ export default function Navbar() {
             <Link
               href="/photobooth"
               data-analytics-id="nav-photobooth"
-              className={`rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
+              className={`rounded-full px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
                 pathname?.startsWith("/photobooth")
                   ? "bg-[#124734] text-white shadow-xs"
                   : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
@@ -328,7 +322,7 @@ export default function Navbar() {
             <Link
               href="/cabang"
               data-analytics-id="nav-cabang"
-              className={`rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
+              className={`rounded-full px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
                 pathname?.startsWith("/cabang")
                   ? "bg-[#124734] text-white shadow-xs"
                   : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
@@ -341,7 +335,7 @@ export default function Navbar() {
             <Link
               href="/home-service"
               data-analytics-id="nav-homeservice"
-              className={`rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
+              className={`rounded-full px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
                 pathname?.startsWith("/home-service")
                   ? "bg-[#124734] text-white shadow-xs"
                   : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
@@ -354,7 +348,7 @@ export default function Navbar() {
             <Link
               href="/sponsor"
               data-analytics-id="nav-sponsor"
-              className={`rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
+              className={`rounded-full px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
                 pathname?.startsWith("/sponsor")
                   ? "bg-[#124734] text-white shadow-xs"
                   : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
@@ -363,25 +357,25 @@ export default function Navbar() {
               Sponsor
             </Link>
 
-            {/* Quiz Frame (with green dot) */}
+            {/* Quiz Frame */}
             <Link
               href="/quiz"
               data-analytics-id="nav-quiz"
-              className={`relative rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
                 pathname?.startsWith("/quiz")
                   ? "bg-[#124734] text-white shadow-xs"
                   : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
               }`}
             >
-              <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-[#208c49]" />
-              Quiz Frame
+              <span>Quiz Frame</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-[#208c49] shrink-0" />
             </Link>
 
             {/* Blog */}
             <Link
               href="/blog"
               data-analytics-id="nav-blog"
-              className={`rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold transition-all shrink-0 ${
+              className={`rounded-full px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
                 pathname?.startsWith("/blog")
                   ? "bg-[#124734] text-white shadow-xs"
                   : "text-[#124734]/80 hover:bg-[#F2ECE0] hover:text-[#124734] hover:scale-105 active:scale-95"
@@ -391,57 +385,58 @@ export default function Navbar() {
             </Link>
           </nav>
 
-          {/* ── Right: Marketplace Icon, Shopping Cart Icon & Try On AR CTA ── */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            {/* Marketplace Icon Button (Saves horizontal space) */}
+          {/* ── Right: Belanja CTA, Shopping Cart Icon & Try On AR CTA ── */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {/* Belanja (Online Store) Button */}
             <Link
               href="/marketplace"
-              aria-label="I See You Marketplace Online"
-              title="Marketplace Online"
+              aria-label="Belanja Online Optik I See You"
+              title="Belanja Online"
               data-analytics-id="nav-marketplace-icon"
-              className={`relative flex items-center justify-center h-8.5 w-8.5 sm:h-9 sm:w-9 rounded-full border transition-all duration-200 shrink-0 ${
+              className={`inline-flex items-center justify-center gap-1.5 h-10 px-3 sm:px-3.5 rounded-full border text-xs font-bold transition-all duration-200 shrink-0 active:scale-95 touch-manipulation ${
                 isMarketplaceActive
                   ? "bg-[#124734] text-white shadow-xs border-transparent"
-                  : "border-[#E3E7DF] bg-white text-[#124734] hover:bg-[#F2ECE0] hover:scale-105 active:scale-95 shadow-2xs"
+                  : "border-[#E3E7DF] bg-white text-[#124734] hover:bg-[#F2ECE0] shadow-2xs"
               }`}
             >
-              <Store className="h-4 w-4" />
+              <Store className="h-4 w-4 shrink-0" />
+              <span>Belanja</span>
             </Link>
 
-            {/* Cart Trigger Button (Icon Only - Saves space) */}
+            {/* Cart Trigger Button (Plain Trolley Icon) */}
             <button
               type="button"
               onClick={openCart}
               aria-label={`Buka Keranjang Belanja (${totalItems} item)`}
               title="Keranjang Belanja"
               data-analytics-id="nav-cart-btn"
-              className="relative flex items-center justify-center h-8.5 w-8.5 sm:h-9 sm:w-9 rounded-full border border-[#E3E7DF] bg-white text-[#124734] hover:bg-[#F2ECE0] hover:border-[#124734]/40 transition-all active:scale-95 cursor-pointer shadow-2xs shrink-0"
+              className="relative flex items-center justify-center h-10 w-10 rounded-full text-[#124734] hover:bg-[#F2ECE0]/70 transition-all active:scale-95 cursor-pointer shrink-0 touch-manipulation"
             >
-              <ShoppingBag className="h-4 w-4" />
+              <ShoppingCart className="h-5 w-5" />
               {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#208c49] px-1 text-[9px] font-black text-white shadow-xs">
+                <span className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-[#124734] px-1 text-[10px] font-black text-white shadow-xs ring-2 ring-white">
                   {totalItems}
                 </span>
               )}
             </button>
 
-            {/* Try On AR CTA Button - Restored matching Screenshot 4 */}
+            {/* Try On AR CTA Button */}
             <Link
               href="/try-on"
               data-analytics-id="nav-cta-tryon"
-              className="group relative hidden sm:inline-flex items-center gap-1.5 sm:gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#208c49] to-[#124734] px-3.5 sm:px-4.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-black uppercase tracking-wider text-white shadow-md shadow-[#208c49]/25 transition-all hover:shadow-lg hover:scale-105 active:scale-95 shrink-0"
+              className="group relative hidden md:inline-flex items-center gap-1.5 sm:gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#208c49] to-[#124734] px-4 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-md shadow-[#208c49]/25 transition-all hover:shadow-lg hover:scale-105 active:scale-95 shrink-0"
             >
               <Eye className="h-3.5 w-3.5" />
               <span>TRY ON AR</span>
             </Link>
 
-            {/* Mobile Navigation Drawer Hamburger Button */}
+            {/* Mobile & Tablet Navigation Drawer Hamburger Button */}
             <button
               type="button"
               onClick={() => setIsMobileDrawerOpen(true)}
               aria-label="Buka menu navigasi"
               aria-expanded={isMobileDrawerOpen}
-              className="flex lg:hidden items-center justify-center h-10 w-10 rounded-full border border-[#E6E3D9] bg-white text-[#104735] hover:bg-[#FAF8F3] transition-all active:scale-95 cursor-pointer shadow-2xs"
+              className="flex xl:hidden items-center justify-center h-10 w-10 rounded-full border border-[#E6E3D9] bg-white text-[#104735] hover:bg-[#FAF8F3] transition-all active:scale-95 cursor-pointer shadow-2xs"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -451,11 +446,11 @@ export default function Navbar() {
       </header>
 
       {/* Spacer to prevent page content from being obscured by fixed header */}
-      <div className="h-18 sm:h-20 w-full" aria-hidden="true" />
+      <div className="h-[68px] sm:h-20 w-full" aria-hidden="true" />
 
       {/* ═══ POLISHED MOBILE NAVIGATION DRAWER ═══ */}
       {isMobileDrawerOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-50 xl:hidden">
           {/* Backdrop Blur */}
           <div
             className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-300"
@@ -516,10 +511,10 @@ export default function Navbar() {
                   onClick={() => setIsMobileDrawerOpen(false)}
                   className="flex flex-col justify-between rounded-2xl bg-white border border-[#E6E3D9] p-3.5 text-[#104735] shadow-xs hover:bg-[#F3F8F4] transition-all"
                 >
-                  <ShoppingBag className="h-5 w-5 text-[#167B48] mb-2" />
+                  <ShoppingCart className="h-5 w-5 text-[#167B48] mb-2" />
                   <div>
-                    <span className="text-xs font-bold block">Marketplace</span>
-                    <span className="text-[10px] text-[#68746D]">Belanja online</span>
+                    <span className="text-xs font-bold block">Belanja</span>
+                    <span className="text-[10px] text-[#68746D]">Toko online</span>
                   </div>
                 </Link>
               </div>
@@ -531,7 +526,7 @@ export default function Navbar() {
                 </span>
                 <nav className="space-y-1">
                   {[
-                    { href: "/marketplace", label: "I See You Marketplace", icon: ShoppingBag, badge: "Online" },
+                    { href: "/marketplace", label: "Belanja Online", icon: ShoppingCart, badge: "Online" },
                     { href: "/katalog", label: "Katalog Frame Kacamata", icon: Glasses, badge: "100+ Model" },
                     { href: "/softlens", label: "Katalog Softlens & Cairan", icon: Eye, badge: "Kemenkes RI" },
                     { href: getPromoSubdomainUrl(), label: "Promo & Campaign", icon: Tag, badge: "Hemat" },
@@ -609,23 +604,13 @@ export default function Navbar() {
                 </nav>
               </div>
 
-              {/* Group 3: WhatsApp CS & Jam Buka */}
-              <div className="rounded-2xl border border-[#E6E3D9] bg-white p-4 space-y-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-[#167B48]">
-                    <Clock className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold text-[#263B32] block">Buka Setiap Hari</span>
-                    <span className="text-[11px] text-[#68746D]">09.00 - 21.00 WIB</span>
-                  </div>
-                </div>
-
+              {/* Group 3: WhatsApp CS */}
+              <div className="pt-1">
                 <a
                   href="https://wa.me/628214601328?text=Halo%20Optik%20I%20See%20You,%20saya%20ingin%20konsultasi%20kacamata."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-xl bg-[#167B48] px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#104735] transition-all"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-[#167B48] px-4 py-3 text-xs font-bold text-white shadow-xs hover:bg-[#104735] transition-all"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Chat CS WhatsApp Resmi</span>

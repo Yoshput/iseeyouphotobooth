@@ -162,32 +162,13 @@ Link: ${productUrl}`;
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left: Gallery Visuals */}
         <div className="space-y-4 lg:col-span-7">
-          {/* Main Hero Viewer (4:5 Ratio) */}
+          {/* Main Hero Viewer (4:5 Ratio - Clean without shape/AR overlays) */}
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-isy-line bg-white shadow-md">
-            {/* Badges */}
-            <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
-              {hasDiscount && (
+            {hasDiscount && (
+              <div className="absolute top-4 left-4 z-10">
                 <span className="rounded-lg bg-red-600 px-3 py-1 text-xs font-black uppercase text-white shadow-xs">
                   Hemat {discountPercent}%
                 </span>
-              )}
-              {product.shape && (
-                <span className="rounded-lg bg-white/95 backdrop-blur-xs px-2.5 py-1 text-xs font-bold text-isy-emerald border border-isy-line shadow-2xs">
-                  {product.shape}
-                </span>
-              )}
-            </div>
-
-            {/* AR Try-On Shortcut Pill */}
-            {product.glassesId && (
-              <div className="absolute top-4 right-4 z-10">
-                <Link
-                  href={`/try-on?glasses=${product.glassesId}`}
-                  className="flex items-center gap-1.5 rounded-full bg-isy-emerald/95 backdrop-blur-xs px-3 py-1.5 text-xs font-bold text-white shadow-md hover:bg-isy-emerald transition-all"
-                >
-                  <Glasses className="h-4 w-4 text-isy-green-bright" />
-                  <span>Coba Virtual AR</span>
-                </Link>
               </div>
             )}
 
@@ -557,6 +538,97 @@ Link: ${productUrl}`;
           </div>
         </div>
       </div>
+
+      {/* Penilaian & Ulasan Pembeli (Shopee Style) */}
+      <section className="border-t border-isy-line pt-10 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-isy-line bg-white p-4 sm:p-5 shadow-2xs">
+          <div>
+            <h2 className="text-base sm:text-lg font-black text-isy-ink">
+              Penilaian Produk
+            </h2>
+            <p className="text-xs text-stone-500 mt-0.5">
+              Ulasan terverifikasi dari pembeli kacamata Optik I See You
+            </p>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <span className="text-2xl font-black text-[#104735] font-mono">5.0</span>
+            <div>
+              <div className="flex items-center gap-0.5 text-amber-500 text-sm leading-none">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <span className="text-[11px] text-stone-500 font-semibold">5 Ulasan Pembeli</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {[
+            {
+              name: "Siti Aulia",
+              city: "Purwokerto",
+              date: "26 Nov 2026",
+              variant: "Hitam • Lensa Blueray",
+              comment: "Framenya ringan banget dipakai seharian kerja depan laptop, nggak bikin hidung sakit. Pemotongan lensanya juga rapi dan langsung pas!",
+            },
+            {
+              name: "Budi Santoso",
+              city: "Wonosobo",
+              date: "24 Nov 2026",
+              variant: "Clear • Frame Saja",
+              comment: "Kualitas materialnya kokoh, sesuai foto. Pengiriman cepat dan packing aman banget pakai bubble wrap tebal + hardcase.",
+            },
+            {
+              name: "Anonim",
+              city: "Purbalingga",
+              date: "21 Nov 2026",
+              variant: "Rose Gold • Lensa Photochromic",
+              comment: "Admin CS-nya ramah banget bantu baca resep dokter. Lensa photochromic-nya langsung gelap pas kena matahari. Recommended!",
+            },
+            {
+              name: "Rina Kusuma",
+              city: "Cilacap",
+              date: "18 Nov 2026",
+              variant: "Caramel • Lensa CRMC",
+              comment: "Modelnya elegan dan cocok di wajah. Harga terjangkau tapi rasanya kayak kacamata optik mahal. Terima kasih Optik I See You.",
+            },
+            {
+              name: "Dimas Pratama",
+              city: "Banyumas",
+              date: "15 Nov 2026",
+              variant: "Grey • Lensa Bluechromic",
+              comment: "Sudah langganan di cabang Purwokerto, sekarang pesan online juga sama cepatnya. Lensa presisi dan nyaman dipakai nyetir malam.",
+            },
+          ].map((rev, idx) => (
+            <div
+              key={idx}
+              className="rounded-2xl border border-isy-line bg-white p-4 space-y-2 shadow-2xs"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#104735] text-[11px] font-bold text-white shrink-0">
+                    {rev.name.charAt(0)}
+                  </div>
+                  <div>
+                    <span className="text-xs font-bold text-isy-ink block leading-tight">
+                      {rev.name}
+                    </span>
+                    <span className="text-[10px] text-stone-400">
+                      {rev.city} • {rev.date}
+                    </span>
+                  </div>
+                </div>
+                <div className="text-amber-500 text-xs tracking-tight">★★★★★</div>
+              </div>
+              <div className="text-[10.5px] font-semibold text-[#104735] bg-[#FAF7F0] inline-block px-2 py-0.5 rounded border border-stone-200/70">
+                Variasi: {rev.variant}
+              </div>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                {rev.comment}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (

@@ -75,18 +75,13 @@ export default function MarketplaceCartDrawer() {
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-isy-line px-5 py-4 sm:px-6 bg-[#FAF7F0]/60">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-isy-mist text-isy-emerald border border-isy-line/60">
-                <ShoppingBag className="h-5 w-5" />
-              </div>
-              <div>
-                <h2 className="text-sm sm:text-base font-bold text-isy-emerald leading-tight">
-                  Keranjang Belanja
-                </h2>
-                <p className="text-[11px] text-isy-text-secondary">
-                  {totalItems} item dipilih
-                </p>
-              </div>
+            <div>
+              <h2 className="text-sm sm:text-base font-bold text-isy-emerald leading-tight">
+                Keranjang Belanja
+              </h2>
+              <p className="text-[11px] text-isy-text-secondary">
+                {totalItems} item dipilih
+              </p>
             </div>
 
             <button
@@ -141,22 +136,14 @@ export default function MarketplaceCartDrawer() {
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
 
-                <div className="mt-8 pt-6 border-t border-isy-line/60 w-full max-w-xs grid grid-cols-2 gap-2 text-left">
-                  <Link
-                    href="/marketplace/request-frame"
-                    onClick={closeCart}
-                    className="p-2.5 rounded-xl border border-isy-line bg-stone-50 hover:bg-white hover:border-isy-emerald/30 transition-all text-xs"
-                  >
-                    <span className="block font-bold text-isy-emerald">Request Frame</span>
-                    <span className="text-[10px] text-stone-500">Cari model khusus</span>
-                  </Link>
+                <div className="mt-8 pt-6 border-t border-isy-line/60 w-full max-w-xs">
                   <Link
                     href="/marketplace/lacak"
                     onClick={closeCart}
-                    className="p-2.5 rounded-xl border border-isy-line bg-stone-50 hover:bg-white hover:border-isy-emerald/30 transition-all text-xs"
+                    className="block p-3 rounded-xl border border-isy-line bg-stone-50 hover:bg-white hover:border-isy-emerald/30 transition-all text-xs text-center"
                   >
-                    <span className="block font-bold text-isy-emerald">Lacak Pesanan</span>
-                    <span className="text-[10px] text-stone-500">Status pesanan</span>
+                    <span className="block font-bold text-isy-emerald">Lacak Status Pesanan</span>
+                    <span className="text-[10px] text-stone-500">Cek progres pengiriman kacamata Anda</span>
                   </Link>
                 </div>
               </div>

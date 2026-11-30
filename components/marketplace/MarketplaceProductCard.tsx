@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingBag, Eye, Sparkles } from "lucide-react";
+import { ShoppingCart, Eye } from "lucide-react";
 import { MarketplaceProduct, MarketplaceVariant } from "@/lib/marketplace/types";
 import { useMarketplaceCart } from "@/hooks/useMarketplaceCart";
 
@@ -90,8 +90,7 @@ export default function MarketplaceProductCard({
               </span>
             )}
             {product.isNewArrival && !hasDiscount && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#104735] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-white shadow-xs">
-                <Sparkles className="h-2.5 w-2.5 text-[#167B48]" />
+              <span className="inline-flex items-center rounded-full bg-[#104735] px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-white shadow-xs">
                 Baru
               </span>
             )}
@@ -186,28 +185,28 @@ export default function MarketplaceProductCard({
       </div>
 
       {/* Action Footer */}
-      <div className="p-3 sm:p-4.5 pt-0">
+      <div className="p-2.5 sm:p-4.5 pt-0">
         <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
           <Link
             href={`/marketplace/product/${product.slug}`}
-            className="flex items-center justify-center gap-1 sm:gap-1.5 rounded-full border border-[#E6E3D9] bg-[#F7F4EC] px-2 py-2 text-[10.5px] sm:text-xs font-bold text-[#104735] hover:bg-white hover:border-[#104735] transition-all active:scale-95 touch-manipulation min-h-[36px] sm:min-h-[38px] whitespace-nowrap shadow-2xs"
+            className="flex items-center justify-center gap-1 rounded-full border border-[#E6E3D9] bg-[#F7F4EC] px-2 py-2 text-[11px] sm:text-xs font-bold text-[#104735] hover:bg-white hover:border-[#104735] transition-all active:scale-95 touch-manipulation min-h-[36px] sm:min-h-[38px] shadow-2xs"
           >
             <Eye className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate">Detail</span>
+            <span>Detail</span>
           </Link>
 
           <button
             type="button"
             disabled={isOutOfStock}
             onClick={handleQuickAdd}
-            className={`flex items-center justify-center gap-1 rounded-full px-1.5 sm:px-2 py-2 text-[10px] sm:text-xs font-bold transition-all active:scale-95 touch-manipulation min-h-[36px] sm:min-h-[38px] whitespace-nowrap ${
+            className={`flex items-center justify-center gap-1 rounded-full px-2 py-2 text-[11px] sm:text-xs font-bold transition-all active:scale-95 touch-manipulation min-h-[36px] sm:min-h-[38px] cursor-pointer ${
               isOutOfStock
                 ? "bg-stone-200 text-stone-400 cursor-not-allowed"
                 : "bg-[#104735] text-white hover:bg-[#167B48] shadow-xs hover:shadow-md"
             }`}
           >
-            <ShoppingBag className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
-            <span>Keranjang</span>
+            <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
+            <span>Beli</span>
           </button>
         </div>
       </div>

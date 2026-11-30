@@ -168,7 +168,7 @@ export interface WebsiteSettings {
   updatedAt: string;
 }
 
-export type PromoCategory = "weekly" | "monthly" | "special";
+export type PromoCategory = "daily" | "weekly" | "monthly" | "special";
 export type PromoStatus = "draft" | "published" | "archived";
 export type PromoDetailLayout = "image-left" | "image-right";
 export type PromoCollageLayout = "grid-2" | "grid-3" | "masonry" | "carousel" | "split-hero";

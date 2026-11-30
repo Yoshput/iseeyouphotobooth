@@ -8,6 +8,7 @@ import {
   ShoppingBag,
   ArrowRight,
   ArrowLeft,
+  Check,
   CheckCircle2,
   AlertCircle,
   MapPin,
@@ -42,9 +43,6 @@ interface CheckoutClientProps {
 
 const COURIER_OPTIONS = [
   { id: "JNE", name: "JNE Express", service: "Reguler (2-3 Hari Kerja)", fee: 15000 },
-  { id: "JNT", name: "J&T Express", service: "EZ Reguler (2-3 Hari Kerja)", fee: 15000 },
-  { id: "SICEPAT", name: "SiCepat Ekspres", service: "Reguler (2-3 Hari Kerja)", fee: 15000 },
-  { id: "POS", name: "POS Indonesia", service: "Kilat Khusus (2-4 Hari Kerja)", fee: 15000 },
 ];
 
 const SAVED_ADDRESSES_KEY = "isy_saved_addresses_v1";
@@ -618,84 +616,62 @@ export default function MarketplaceCheckoutClient({
           </Link>
         </div>
 
-        {/* Checkout Steps Indicator */}
-        <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
-          {/* Step 1 Tab */}
-          <button
-            type="button"
-            onClick={() => setCurrentStep(1)}
-            className={`flex items-center gap-2.5 rounded-2xl p-3 sm:p-3.5 border text-left transition-all cursor-pointer ${
-              currentStep === 1
-                ? "border-[#104735] bg-white shadow-sm ring-1 ring-[#104735]"
-                : "border-[#E6E3D9] bg-[#FAF8F5] opacity-75 hover:opacity-100"
-            }`}
-          >
-            <div
-              className={`flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-xl text-xs font-black transition-colors ${
-                currentStep === 1 ? "bg-[#104735] text-white" : "bg-[#F7F4EC] text-[#68746D]"
-              }`}
-            >
-              1
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-bold text-[#263B32] truncate">Alamat Pengiriman</p>
-              <p className="text-[10px] text-[#68746D] truncate hidden sm:block">Data &amp; Kurir</p>
-            </div>
-          </button>
+        {/* Simple Circular Steps Indicator */}
+        <div className="mt-6 flex items-center justify-between max-w-md mx-auto px-2">
+          {[
+            { step: 1, label: "Alamat" },
+            { step: 2, label: "Lensa" },
+            { step: 3, label: "Pembayaran" },
+            { step: 4, label: "Selesai" },
+          ].map((item) => {
+            const isDone = currentStep > item.step;
+            const isCurrent = currentStep === item.step;
+            const isClickable = item.step <= 3;
 
-          {/* Step 2 Tab */}
-          <button
-            type="button"
-            onClick={() => {
-              const err = validateStep1();
-              if (!err) {
-                setErrorMsg("");
-                setCurrentStep(2);
-              } else {
-                triggerAddressValidation(err);
-              }
-            }}
-            className={`flex items-center gap-2.5 rounded-2xl p-3 sm:p-3.5 border text-left transition-all cursor-pointer ${
-              currentStep === 2
-                ? "border-[#104735] bg-white shadow-sm ring-1 ring-[#104735]"
-                : "border-[#E6E3D9] bg-[#FAF8F5] opacity-75 hover:opacity-100"
-            }`}
-          >
-            <div
-              className={`flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-xl text-xs font-black transition-colors ${
-                currentStep === 2 ? "bg-[#104735] text-white" : "bg-[#F7F4EC] text-[#68746D]"
-              }`}
-            >
-              2
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-bold text-[#263B32] truncate">Lensa &amp; Resep</p>
-              <p className="text-[10px] text-[#68746D] truncate hidden sm:block">Ukuran Mata</p>
-            </div>
-          </button>
-
-          {/* Step 3 Tab */}
-          <button
-            type="button"
-            onClick={handleProceedToPayment}
-            className={`flex items-center gap-2.5 rounded-2xl p-3 sm:p-3.5 border text-left transition-all cursor-pointer ${
-              currentStep === 3
-                ? "border-[#104735] bg-white shadow-sm ring-1 ring-[#104735]"
-                : "border-[#E6E3D9] bg-[#FAF8F5] opacity-75 hover:opacity-100"
-            }`}
-          >
-            <div
-              className={`flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-xl text-xs font-black transition-colors ${
-                currentStep === 3 ? "bg-[#104735] text-white" : "bg-[#F7F4EC] text-[#68746D]"
-              }`}
-            >
-              3
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-bold text-[#263B32] truncate">Pembayaran</p>
-              <p className="text-[10px] text-[#68746D] truncate hidden sm:block">QRIS / BCA</p>
-            </div>
-          </button>
+            return (
+              <button
+                key={item.step}
+                type="button"
+                disabled={!isClickable}
+                onClick={() => {
+                  if (item.step === 1) setCurrentStep(1);
+                  else if (item.step === 2) {
+                    const err = validateStep1();
+                    if (!err) {
+                      setErrorMsg("");
+                      setCurrentStep(2);
+                    } else {
+                      triggerAddressValidation(err);
+                    }
+                  } else if (item.step === 3) {
+                    handleProceedToPayment();
+                  }
+                }}
+                className={`flex flex-col items-center gap-1.5 ${
+                  isClickable ? "cursor-pointer" : "cursor-default"
+                }`}
+              >
+                <div
+                  className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold transition-all ${
+                    isDone
+                      ? "bg-[#104735] text-white"
+                      : isCurrent
+                      ? "border-2 border-[#104735] bg-white text-[#104735] shadow-2xs"
+                      : "border border-stone-300 bg-white text-stone-400"
+                  }`}
+                >
+                  {isDone ? <Check className="h-4 w-4" /> : item.step}
+                </div>
+                <span
+                  className={`text-[11px] font-semibold ${
+                    isDone || isCurrent ? "text-[#104735]" : "text-stone-400"
+                  }`}
+                >
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 

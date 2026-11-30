@@ -63,7 +63,7 @@ export default function AdminOrdersClient({
   const [orderToCancel, setOrderToCancel] = useState<MarketplaceOrder | null>(null);
 
   // Ship form inputs
-  const [shipCourier, setShipCourier] = useState("J&T Express");
+  const [shipCourier, setShipCourier] = useState("JNE Express");
   const [shipTrackingNumber, setShipTrackingNumber] = useState("");
   const [shipNotes, setShipNotes] = useState("");
   const [cancelReason, setCancelReason] = useState("");
@@ -177,7 +177,7 @@ export default function AdminOrdersClient({
         // Open WhatsApp directly to customer
         const cleanPhone = order.customer.phone.replace(/[^0-9]/g, "").replace(/^0/, "62");
         const msg = encodeURIComponent(
-          `Halo Kak *${order.customer.fullName}*,\n\nTerima kasih atas konfirmasinya! Pembayaran untuk pesanan kacamata *${order.orderCode}* sebesar *Rp ${order.grandTotal.toLocaleString("id-ID")}* telah berhasil diverifikasi oleh CS Resmi Optik I See You. ✅\n\nSaat ini frame kacamata dan paket lensa resep pilihan kakak sedang dalam proses antrean pengerjaan di lab faset CNC presisi Optik I See You. Kami akan segera menginfokan kembali nomor resi pengiriman setelah paket diserahkan ke kurir.\n\nLacak status pesanan: https://optikiseeyou.com/marketplace/lacak?code=${order.orderCode}&token=${order.trackingToken}\n\nSalam hangat,\n*Tim CS Optik I See You*`
+          `Halo Kak *${order.customer.fullName}*,\n\nTerima kasih atas konfirmasinya. Pembayaran untuk pesanan kacamata *${order.orderCode}* sebesar *Rp ${order.grandTotal.toLocaleString("id-ID")}* telah berhasil diverifikasi oleh CS Resmi Optik I See You.\n\nSaat ini frame kacamata dan paket lensa resep pilihan Kakak sedang dalam proses antrean pengerjaan di lab faset CNC presisi Optik I See You. Kami akan segera menginfokan kembali nomor resi pengiriman setelah paket diserahkan ke kurir.\n\nLacak status pesanan:\nhttps://optikiseeyou.com/marketplace/lacak?code=${order.orderCode}&token=${order.trackingToken}\n\nSalam hangat,\n*Tim CS Optik I See You*`
         );
         window.open(`https://wa.me/${cleanPhone}?text=${msg}`, "_blank");
       } else {
@@ -194,7 +194,7 @@ export default function AdminOrdersClient({
   const handleOpenShipModal = (order: MarketplaceOrder) => {
     setSelectedOrder(null);
     setOrderToShip(order);
-    setShipCourier(order.courierName || "J&T Express");
+    setShipCourier(order.courierName || "JNE Express");
     setShipTrackingNumber(order.trackingNumber || "");
     setShipNotes("");
   };
@@ -236,7 +236,7 @@ export default function AdminOrdersClient({
         // Auto open WhatsApp with shipping confirmation
         const cleanPhone = shippedOrder.customer.phone.replace(/[^0-9]/g, "").replace(/^0/, "62");
         const msg = encodeURIComponent(
-          `Halo Kak *${shippedOrder.customer.fullName}*,\n\nKabar gembira! Pesanan kacamata *${shippedOrder.orderCode}* telah selesai dikerjakan di lab lensa dan sudah dikirim melalui kurir *${shipCourier}* dengan No. Resi:\n\n👉 *${shipTrackingNumber.trim()}*\n\nKakak dapat melacak posisi pesanan secara berkala melalui tautan resmi ini:\nhttps://optikiseeyou.com/marketplace/lacak?code=${shippedOrder.orderCode}&token=${shippedOrder.trackingToken}\n\nTerima kasih telah mempercayakan penglihatan Anda bersama *Optik I See You*! ✨`
+          `Halo Kak *${shippedOrder.customer.fullName}*,\n\nPesanan kacamata *${shippedOrder.orderCode}* telah selesai dikerjakan di lab lensa dan sudah dikirim melalui kurir *${shipCourier}* dengan rincian:\n\n- *No. Resi:* *${shipTrackingNumber.trim()}*\n\nKakak dapat melacak posisi pesanan secara berkala melalui tautan resmi berikut:\nhttps://optikiseeyou.com/marketplace/lacak?code=${shippedOrder.orderCode}&token=${shippedOrder.trackingToken}\n\nTerima kasih telah mempercayakan penglihatan Anda bersama *Optik I See You*.\n\nSalam hangat,\n*Tim CS Optik I See You*`
         );
         window.open(`https://wa.me/${cleanPhone}?text=${msg}`, "_blank");
       } else {
@@ -261,7 +261,7 @@ export default function AdminOrdersClient({
       : `\n- Frame Saja (Lensa Dummy Pabrik)`;
 
     const msg = encodeURIComponent(
-      `Halo Tim Lab Faset CNC Optik I See You,\n\nMohon konfirmasi status pengerjaan kacamata untuk pesanan berikut:\n• *Kode Pesanan:* ${order.orderCode}\n• *Customer:* ${order.customer.fullName}\n• *Frame:* ${item?.productName || "-"} (${item?.variantColor || "-"})\n• *Paket Lensa:* ${item?.lensOptionName || "-"}${prescriptionText}\n\nApakah kacamata ini sudah selesai difaset dan siap dikirim? Terima kasih! 🙏`
+      `Halo Tim Lab Faset CNC Optik I See You,\n\nMohon konfirmasi status pengerjaan kacamata untuk pesanan berikut:\n- *Kode Pesanan:* ${order.orderCode}\n- *Customer:* ${order.customer.fullName}\n- *Frame:* ${item?.productName || "-"} (${item?.variantColor || "-"})\n- *Paket Lensa:* ${item?.lensOptionName || "-"}${prescriptionText}\n\nApakah kacamata ini sudah selesai difaset dan siap dikirim? Terima kasih.`
     );
     window.open(`https://wa.me/${labPhone}?text=${msg}`, "_blank");
   };
@@ -699,6 +699,36 @@ export default function AdminOrdersClient({
                 </div>
               </div>
 
+              {/* Payment Proof Preview */}
+              {orderToVerify.paymentProofUrl ? (
+                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3 space-y-2 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-stone-800">Bukti Transfer Pembeli:</span>
+                    <a
+                      href={orderToVerify.paymentProofUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#104735] font-bold hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>Buka Penuh</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
+                  <div className="relative h-44 w-full rounded-xl overflow-hidden border border-stone-200 bg-white">
+                    <Image
+                      src={orderToVerify.paymentProofUrl}
+                      alt="Bukti Pembayaran"
+                      fill
+                      className="object-contain p-1"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-[11px] text-amber-800 font-medium">
+                  Pembeli belum mengunggah foto bukti transfer di halaman pembayaran (atau mengirimnya via WhatsApp).
+                </div>
+              )}
+
               <p className="text-[11px] text-stone-500 leading-relaxed">
                 Setelah dikonfirmasi, status pesanan otomatis berubah ke <strong>&quot;Diproses Lab Lensa&quot;</strong> dan WhatsApp konfirmasi resmi ke pembeli akan terbuka otomatis.
               </p>
@@ -935,6 +965,32 @@ export default function AdminOrdersClient({
                 </div>
               </div>
 
+              {/* Payment Proof Image */}
+              {selectedOrder.paymentProofUrl && (
+                <div className="rounded-2xl border border-stone-200 bg-stone-50/80 p-4 space-y-2 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-stone-800">Bukti Transfer / Pembayaran:</span>
+                    <a
+                      href={selectedOrder.paymentProofUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#104735] font-bold hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>Buka Gambar Asli</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
+                  <div className="relative h-48 w-full rounded-xl overflow-hidden border border-stone-200 bg-white">
+                    <Image
+                      src={selectedOrder.paymentProofUrl}
+                      alt="Bukti Transfer Pembayaran"
+                      fill
+                      className="object-contain p-1"
+                    />
+                  </div>
+                </div>
+              )}
+
               {/* Admin Notes */}
               {selectedOrder.adminNotes && (
                 <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
@@ -1049,12 +1105,7 @@ export default function AdminOrdersClient({
                     onChange={(e) => setShipCourier(e.target.value)}
                     className="w-full rounded-xl border border-stone-300 p-2.5 font-medium text-stone-800 bg-white focus:border-[#104735]"
                   >
-                    <option value="J&T Express">J&amp;T Express</option>
-                    <option value="SiCepat Express">SiCepat Express</option>
                     <option value="JNE Express">JNE Express</option>
-                    <option value="AnterAja">AnterAja</option>
-                    <option value="POS Indonesia">POS Indonesia</option>
-                    <option value="Kurir Toko / Ambil di Cabang">Kurir Toko / Ambil di Cabang</option>
                   </select>
                 </div>
 

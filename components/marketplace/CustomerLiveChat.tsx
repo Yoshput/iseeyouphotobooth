@@ -228,39 +228,47 @@ export default function CustomerLiveChat({ currentProduct }: CustomerLiveChatPro
 
   return (
     <>
-      {/* Floating Chat Trigger Button (Shopee style, bottom-right) */}
+      {/* Floating Chat Trigger Button (bottom-right) */}
       {!isOpen && (
-        <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
-          {/* Helpful callout tooltip (Tokopedia style) */}
-          <div className="hidden sm:flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2 text-xs font-bold text-stone-800 shadow-xl border border-stone-200/80 animate-in fade-in slide-in-from-right-3">
+        <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2.5 sm:gap-3">
+          {/* Helpful callout pill */}
+          <button
+            type="button"
+            onClick={handleOpenChat}
+            className={`${
+              unreadCount > 0 ? "flex" : "hidden sm:flex"
+            } items-center gap-2 rounded-2xl bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 shadow-lg border border-stone-200/90 hover:bg-stone-50 active:scale-95 transition cursor-pointer animate-in fade-in slide-in-from-right-3`}
+          >
             {unreadCount > 0 ? (
               <>
-                <span className="flex h-2.5 w-2.5 rounded-full bg-rose-500 animate-ping" />
-                <span className="text-rose-700 font-extrabold">{unreadCount} Pesan Baru dari CS!</span>
+                <span
+                  className="h-2.5 w-2.5 shrink-0 rounded-full bg-rose-500 animate-pulse"
+                  style={{ animationDuration: "2.8s" }}
+                />
+                <span className="text-rose-700 font-bold">
+                  {unreadCount} Pesan baru dari CS!
+                </span>
               </>
             ) : (
               <>
-                <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="flex h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
                 <span>Chat CS Optik Langsung</span>
               </>
             )}
-          </div>
+          </button>
 
           <button
             type="button"
             onClick={handleOpenChat}
-            className={`group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#104735] text-white shadow-2xl hover:bg-[#167B48] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer touch-manipulation focus:outline-hidden ${
-              unreadCount > 0 ? "ring-4 ring-emerald-300/60 animate-pulse" : ""
-            }`}
+            className="group relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#104735] text-white shadow-xl hover:bg-[#167B48] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer touch-manipulation focus:outline-hidden"
             aria-label="Buka Live Chat CS"
           >
             <MessageCircle className="h-6 w-6 transition-transform group-hover:scale-110" />
-            
-            {/* Tokopedia-Style Animated Unread Badge */}
+
+            {/* Steady Unread Badge */}
             {unreadCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 flex h-6 min-w-[24px] items-center justify-center rounded-full bg-rose-600 px-1.5 text-[11px] font-black text-white shadow-lg animate-bounce ring-2 ring-white">
-                <span className="absolute inset-0 rounded-full bg-rose-400 opacity-60 animate-ping" />
-                <span className="relative z-10">{unreadCount > 9 ? "9+" : unreadCount}</span>
+              <span className="absolute -top-1 -right-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-rose-600 px-1.5 text-[11px] font-bold text-white shadow-md ring-2 ring-white">
+                {unreadCount > 9 ? "9+" : unreadCount}
               </span>
             )}
           </button>

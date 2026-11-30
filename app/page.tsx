@@ -28,7 +28,7 @@ import BranchWhatsAppModal from "@/components/ui/BranchWhatsAppModal";
 import PromoSection from "@/components/landing/PromoSection";
 import FeaturedPromoPopup from "@/components/ui/FeaturedPromoPopup";
 import Link from "next/link";
-import { ScanFace, Glasses, Camera, QrCode, Eye, ShoppingBag, ArrowRight } from "lucide-react";
+import { ScanFace, Glasses, Camera, QrCode, Eye, Store, ArrowRight } from "lucide-react";
 import { CATALOG_COLLECTIONS } from "@/lib/catalog";
 import {
   BRANCHES,
@@ -190,13 +190,13 @@ export default function LandingPage() {
                 <span>MULAI TRY-ON / PHOTOBOOTH</span>
               </button>
 
-              {/* Second CTA: MARKETPLACE ONLINE (with clean icon on the left) */}
+              {/* Second CTA: BELANJA ONLINE */}
               <Link
                 href="/marketplace"
                 className="w-full flex items-center justify-center gap-2.5 rounded-2xl border-2 border-[#104735]/25 bg-white/95 backdrop-blur-md py-4 px-6 text-[13px] sm:text-[13.5px] font-black uppercase tracking-[0.12em] text-[#104735] shadow-md shadow-black/5 transition-all duration-200 hover:border-[#104735] hover:bg-[#FAF8F3] hover:scale-[1.02] active:scale-[0.98] cursor-pointer group"
               >
-                <ShoppingBag className="h-4.5 w-4.5 text-[#167B48] group-hover:scale-110 transition-transform shrink-0" />
-                <span>MARKETPLACE ONLINE</span>
+                <Store className="h-4.5 w-4.5 text-[#167B48] group-hover:scale-110 transition-transform shrink-0" />
+                <span>BELANJA ONLINE</span>
               </Link>
 
               {/* Third CTA: Antri Cek Mata & Konsultasi */}
@@ -289,24 +289,6 @@ export default function LandingPage() {
                 />
                 <span>WhatsApp Cabang</span>
               </button>
-
-              <a
-                href={SHOPEE_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Kunjungi toko Shopee resmi Optik I See You"
-                title="Toko Shopee Official"
-                className="flex items-center gap-2 rounded-xl bg-white border border-[#E3E7DF] px-3.5 py-2 text-xs font-semibold text-[#626C65] hover:border-[#D4875A] hover:text-[#D4875A] transition-all"
-              >
-                <Image
-                  src="/logo/Logo-Shoppe.webp"
-                  alt="Shopee"
-                  width={18}
-                  height={18}
-                  className="h-4.5 w-4.5 object-contain"
-                />
-                <span>Shopee Official</span>
-              </a>
 
               <button
                 type="button"
@@ -442,16 +424,8 @@ export default function LandingPage() {
       {/* ═══ PAGE 9: FAQ & PERTANYAAN ═══ */}
       <LocalFaqSection />
 
-      {/* ═══ 2-WARNA GRADASI: PUTIH KE HIJAU EMERALD SAMPAI BAWAH ═══ */}
-      <div
-        className="relative w-full h-32 sm:h-44 lg:h-52 -mt-px -mb-px pointer-events-none select-none"
-        style={{
-          background: "linear-gradient(to bottom, #FFFFFF 0%, #0D2F1D 100%)",
-        }}
-      />
-
       {/* ═══ FOOTER - Luxury Emerald Multi-Column Layout ═══ */}
-      <footer className="w-full bg-[#0D2F1D] text-white">
+      <footer className="w-full bg-[#0D2F1D] text-white border-t border-[#167B48]/25">
         {/* Main 4-Column Footer Content */}
         <div className="mx-auto max-w-6xl px-6 sm:px-10 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Col 1: Brand & Identity */}
@@ -480,15 +454,6 @@ export default function LandingPage() {
             </p>
 
             <div className="flex flex-wrap gap-2 pt-2">
-              <a
-                href={SHOPEE_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#E8A87C]/35 px-3 py-1 text-[11px] font-semibold text-orange-300 transition-all hover:bg-[#D4875A]/20 active:scale-95"
-              >
-                <Image src="/logo/Logo-Shoppe.png" alt="Shopee" width={12} height={12} className="h-3 w-3 object-contain" />
-                Shopee
-              </a>
               <button
                 type="button"
                 onClick={() => setIsBranchWAModalOpen(true)}
@@ -643,6 +608,27 @@ export default function LandingPage() {
               </Link>
             </div>
           </div>
+        </div>
+
+        {/* ── Panorama Landmark 4 Kota Cabang Resmi (Seamless Gradient Blending) ── */}
+        <div className="relative w-full overflow-hidden select-none pointer-events-none">
+          <Image
+            src="/footer-landmarks.webp"
+            alt="Panorama Landmark 4 Kota Cabang Resmi Optik I See You – Menara Teratai Purwokerto, Patung Jenderal Soedirman Purbalingga, Patung Biawak Wonosobo, Tugu Lilin Cilacap"
+            width={1024}
+            height={312}
+            className="w-full h-auto block object-cover object-bottom"
+            loading="lazy"
+            priority={false}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to bottom, #0D2F1D 0%, rgba(13, 47, 29, 0.92) 16%, rgba(13, 47, 29, 0.65) 34%, rgba(13, 47, 29, 0.25) 54%, rgba(13, 47, 29, 0) 74%)",
+            }}
+          />
         </div>
       </footer>
 

@@ -17,8 +17,30 @@ import {
   Boxes,
   Tag,
   CheckCircle2,
+  Upload,
+  Image as ImageIcon,
+  RefreshCw,
 } from "lucide-react";
 import { MarketplaceProduct, MarketplaceVariant } from "@/lib/marketplace/types";
+
+const PRESET_COLOR_OPTIONS = [
+  "Caramel",
+  "Hitam",
+  "Clear",
+  "Silver",
+  "Rose Gold",
+  "Gold",
+  "Grey",
+  "Coklat",
+  "Green",
+  "Hitam Rosegold",
+  "Coklat Rose Gold",
+  "Black RoseGold",
+  "Brown RoseGold",
+  "Black Silver",
+  "Caramel Black",
+  "Champagne",
+];
 
 // Portals modal dialogs directly into document.body to prevent containing block trap
 function ModalPortal({ children }: { children: ReactNode }) {
@@ -41,8 +63,62 @@ export default function AdminProductsClient({
   const [editingProduct, setEditingProduct] = useState<Partial<MarketplaceProduct> | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+
+  const resolveColorHex = (colorName: string): string => {
+    const c = colorName.toLowerCase();
+    if (c.includes("hitam") || c.includes("black") || c.includes("noir") || c.includes("obsidian")) return "#18181b";
+    if (c.includes("hijau") || c.includes("green") || c.includes("emerald")) return "#104735";
+    if (c.includes("abu") || c.includes("grey") || c.includes("gray")) return "#78716c";
+    if (c.includes("coklat") || c.includes("brown") || c.includes("tortoise")) return "#78350f";
+    if (c.includes("emas") || c.includes("gold")) return "#ca8a04";
+    if (c.includes("silver") || c.includes("perak")) return "#9ca3af";
+    if (c.includes("biru") || c.includes("blue") || c.includes("navy")) return "#1d4ed8";
+    if (c.includes("merah") || c.includes("red") || c.includes("maroon")) return "#b91c1c";
+    if (c.includes("pink") || c.includes("rose")) return "#ec4899";
+    if (c.includes("putih") || c.includes("white") || c.includes("clear") || c.includes("bening")) return "#e7e5e4";
+    return "#57534e";
+  };
+
+  const handleUploadPhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !editingProduct) return;
+
+    setIsUploadingImage(true);
+    setErrorMsg("");
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("category", "marketplace-products");
+      formData.append("altText", editingProduct.name || file.name);
+
+      const res = await fetch("/api/admin/media/upload", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success || !data.data?.url) {
+        throw new Error(data.error || "Gagal mengunggah foto produk.");
+      }
+
+      const uploadedUrl = data.data.url as string;
+      const existingImages = Array.isArray(editingProduct.images)
+        ? editingProduct.images.filter((img) => img && img !== "/placeholder-glasses.png")
+        : [];
+      setEditingProduct({
+        ...editingProduct,
+        coverImage: uploadedUrl,
+        images: [uploadedUrl, ...existingImages.filter((img) => img !== uploadedUrl)],
+      });
+    } catch (err: any) {
+      setErrorMsg(err.message || "Gagal mengunggah foto.");
+    } finally {
+      setIsUploadingImage(false);
+      e.target.value = "";
+    }
+  };
 
   // Filtered products
   const filtered = products.filter((p) => {
@@ -764,7 +840,65 @@ export default function AdminProductsClient({
                 </div>
               </div>
 
-              {/* Color Variants Sub-Form */}
+              {/* Foto Produk Upload Section */}
+              <div className="border-t border-isy-line pt-3 space-y-2.5">
+                <span className="font-bold text-isy-emerald uppercase tracking-wider text-[11px] block">
+                  Foto Produk Kacamata
+                </span>
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 rounded-2xl bg-[#FAF7F0] p-3 border border-isy-line/80">
+                  <div className="relative h-20 w-20 shrink-0 rounded-xl border border-stone-200 bg-white overflow-hidden flex items-center justify-center">
+                    {editingProduct.coverImage ? (
+                      <Image
+                        src={editingProduct.coverImage}
+                        alt={editingProduct.name || "Preview Produk"}
+                        fill
+                        className="object-contain p-1.5"
+                      />
+                    ) : (
+                      <ImageIcon className="h-6 w-6 text-stone-300" />
+                    )}
+                  </div>
+
+                  <div className="flex-1 w-full space-y-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="inline-flex items-center gap-1.5 rounded-xl bg-[#104735] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0E3D2E] transition cursor-pointer active:scale-95">
+                        {isUploadingImage ? (
+                          <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <Upload className="h-3.5 w-3.5" />
+                        )}
+                        <span>{isUploadingImage ? "Mengunggah..." : "Upload Foto Produk"}</span>
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp"
+                          onChange={handleUploadPhoto}
+                          disabled={isUploadingImage}
+                          className="hidden"
+                        />
+                      </label>
+                      <span className="text-[10.5px] text-stone-500">
+                        JPG, PNG, atau WebP (maks. 10MB)
+                      </span>
+                    </div>
+
+                    <input
+                      type="text"
+                      value={editingProduct.coverImage || ""}
+                      onChange={(e) =>
+                        setEditingProduct({
+                          ...editingProduct,
+                          coverImage: e.target.value,
+                          images: e.target.value ? [e.target.value] : [],
+                        })
+                      }
+                      placeholder="Atau tempel URL foto produk..."
+                      className="w-full rounded-lg border border-isy-line bg-white px-2.5 py-1.5 text-[11px] text-stone-700"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Color Variants Sub-Form (Manual Color Text Only) */}
               <div className="border-t border-isy-line pt-3 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-isy-emerald uppercase tracking-wider text-[11px]">
@@ -773,87 +907,109 @@ export default function AdminProductsClient({
                   <button
                     type="button"
                     onClick={handleAddVariant}
-                    className="rounded-lg bg-isy-mist px-2.5 py-1 text-[11px] font-bold text-isy-emerald border border-isy-line hover:bg-white"
+                    className="rounded-lg bg-isy-mist px-2.5 py-1 text-[11px] font-bold text-isy-emerald border border-isy-line hover:bg-white cursor-pointer"
                   >
                     + Tambah Varian Warna
                   </button>
                 </div>
 
-                <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
-                  {(editingProduct.variants || []).map((v, vIdx) => (
-                    <div
-                      key={v.id || vIdx}
-                      className="grid grid-cols-12 gap-2 items-center rounded-xl bg-[#FAF7F0] p-2 border border-isy-line/80 text-[11px]"
-                    >
-                      <div className="col-span-4">
-                        <input
-                          type="text"
-                          required
-                          value={v.colorName}
-                          onChange={(e) => {
-                            const vars = [...(editingProduct.variants || [])];
-                            vars[vIdx].colorName = e.target.value;
-                            setEditingProduct({ ...editingProduct, variants: vars });
-                          }}
-                          placeholder="Nama Warna (Clear Gray)"
-                          className="w-full rounded-lg border border-isy-line bg-white px-2 py-1"
-                        />
-                      </div>
+                <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                  {(editingProduct.variants || []).map((v, vIdx) => {
+                    const isPreset = PRESET_COLOR_OPTIONS.includes(v.colorName);
+                    const selectValue = isPreset ? v.colorName : "__custom__";
 
-                      <div className="col-span-2">
-                        <input
-                          type="color"
-                          value={v.colorHex || "#333333"}
-                          onChange={(e) => {
-                            const vars = [...(editingProduct.variants || [])];
-                            vars[vIdx].colorHex = e.target.value;
-                            setEditingProduct({ ...editingProduct, variants: vars });
-                          }}
-                          className="w-full h-7 rounded border border-isy-line cursor-pointer"
-                        />
-                      </div>
+                    return (
+                      <div
+                        key={v.id || vIdx}
+                        className="rounded-xl bg-[#FAF7F0] p-2.5 border border-isy-line/80 text-[11px] space-y-2"
+                      >
+                        <div className="grid grid-cols-12 gap-2 items-center">
+                          <div className="col-span-5">
+                            <select
+                              value={selectValue}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                const vars = [...(editingProduct.variants || [])];
+                                if (val === "__custom__") {
+                                  if (PRESET_COLOR_OPTIONS.includes(vars[vIdx].colorName)) {
+                                    vars[vIdx].colorName = "";
+                                  }
+                                } else {
+                                  vars[vIdx].colorName = val;
+                                  vars[vIdx].colorHex = resolveColorHex(val);
+                                }
+                                setEditingProduct({ ...editingProduct, variants: vars });
+                              }}
+                              className="w-full rounded-lg border border-isy-line bg-white px-2 py-1.5 font-semibold text-stone-800"
+                            >
+                              {PRESET_COLOR_OPTIONS.map((opt) => (
+                                <option key={opt} value={opt}>
+                                  {opt}
+                                </option>
+                              ))}
+                              <option value="__custom__">Lainnya (Isi Manual)...</option>
+                            </select>
+                          </div>
 
-                      <div className="col-span-3">
-                        <input
-                          type="text"
-                          value={v.variantSku}
-                          onChange={(e) => {
-                            const vars = [...(editingProduct.variants || [])];
-                            vars[vIdx].variantSku = e.target.value;
-                            setEditingProduct({ ...editingProduct, variants: vars });
-                          }}
-                          placeholder="SKU Varian"
-                          className="w-full rounded-lg border border-isy-line bg-white px-2 py-1 font-mono uppercase"
-                        />
-                      </div>
+                          <div className="col-span-4">
+                            <input
+                              type="text"
+                              value={v.variantSku}
+                              onChange={(e) => {
+                                const vars = [...(editingProduct.variants || [])];
+                                vars[vIdx].variantSku = e.target.value;
+                                setEditingProduct({ ...editingProduct, variants: vars });
+                              }}
+                              placeholder="SKU Varian"
+                              className="w-full rounded-lg border border-isy-line bg-white px-2.5 py-1.5 font-mono uppercase"
+                            />
+                          </div>
 
-                      <div className="col-span-2">
-                        <input
-                          type="number"
-                          min="0"
-                          value={v.stock}
-                          onChange={(e) => {
-                            const vars = [...(editingProduct.variants || [])];
-                            vars[vIdx].stock = Number(e.target.value);
-                            setEditingProduct({ ...editingProduct, variants: vars });
-                          }}
-                          placeholder="Stok"
-                          className="w-full rounded-lg border border-isy-line bg-white px-2 py-1 font-mono font-bold"
-                        />
-                      </div>
+                          <div className="col-span-2">
+                            <input
+                              type="number"
+                              min="0"
+                              value={v.stock}
+                              onChange={(e) => {
+                                const vars = [...(editingProduct.variants || [])];
+                                vars[vIdx].stock = Number(e.target.value);
+                                setEditingProduct({ ...editingProduct, variants: vars });
+                              }}
+                              placeholder="Stok"
+                              className="w-full rounded-lg border border-isy-line bg-white px-2 py-1.5 font-mono font-bold"
+                            />
+                          </div>
 
-                      <div className="col-span-1 text-center">
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveVariant(vIdx)}
-                          className="text-stone-400 hover:text-red-600 p-1"
-                          title="Hapus varian"
-                        >
-                          ✕
-                        </button>
+                          <div className="col-span-1 text-center">
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveVariant(vIdx)}
+                              className="text-stone-400 hover:text-red-600 p-1 cursor-pointer"
+                              title="Hapus varian"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        </div>
+
+                        {selectValue === "__custom__" && (
+                          <input
+                            type="text"
+                            required
+                            value={v.colorName}
+                            onChange={(e) => {
+                              const vars = [...(editingProduct.variants || [])];
+                              vars[vIdx].colorName = e.target.value;
+                              vars[vIdx].colorHex = resolveColorHex(e.target.value);
+                              setEditingProduct({ ...editingProduct, variants: vars });
+                            }}
+                            placeholder="Ketik warna manual (misal: Olive Matte)"
+                            className="w-full rounded-lg border border-isy-line bg-white px-2.5 py-1.5"
+                          />
+                        )}
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 

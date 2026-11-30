@@ -1,5 +1,415 @@
 [
   {
+    "userId": "usr-marketplace-cs",
+    "userName": "Admin CS Marketplace",
+    "userEmail": "cs.marketplace@optikiseeyou.com",
+    "action": "update",
+    "module": "marketplace",
+    "targetId": "prod-1796023685264",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1",
+    "details": {
+      "productName": "Cat Eye Josjis",
+      "sku": "SK50005",
+      "basePrice": 300000,
+      "totalStock": 1,
+      "variantsCount": 1
+    },
+    "id": "log-1796024609997-289",
+    "createdAt": "2026-11-30T07:43:29.997Z"
+  },
+  {
+    "userId": "usr-marketplace-cs",
+    "userName": "Admin CS Marketplace",
+    "userEmail": "cs.marketplace@optikiseeyou.com",
+    "action": "create",
+    "module": "marketplace",
+    "targetId": "prod-1796023685264",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "details": {
+      "productName": "Cat Eye Josjis",
+      "sku": "SK50005",
+      "basePrice": 300000,
+      "totalStock": 1,
+      "variantsCount": 1
+    },
+    "id": "log-1796023743897-647",
+    "createdAt": "2026-11-30T07:29:03.897Z"
+  },
+  {
+    "userId": "usr-marketplace-cs",
+    "userName": "Admin CS Marketplace",
+    "userEmail": "cs.marketplace@optikiseeyou.com",
+    "action": "verify_payment",
+    "module": "marketplace",
+    "targetId": "ISY-261130-72J5",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "details": {
+      "orderCode": "ISY-261130-72J5",
+      "customerName": "Yanuar",
+      "grandTotal": 227500,
+      "paymentMethod": "QRIS",
+      "notes": "Diverifikasi & di-ACC oleh CS via WhatsApp"
+    },
+    "id": "log-1796023466248-502",
+    "createdAt": "2026-11-30T07:24:26.248Z"
+  },
+  {
+    "userId": "cust-ISY-261130-72J5",
+    "userName": "Yanuar",
+    "userEmail": "6287778683766",
+    "action": "stock_adjustment",
+    "module": "marketplace",
+    "targetId": "var-clarity-1-1",
+    "details": {
+      "productName": "Luna Cat Eye CF33013",
+      "variantColor": "Clear Gray",
+      "oldStock": 13,
+      "newStock": 12,
+      "changeQty": -1,
+      "changeType": "order_placed",
+      "notes": "Pesanan ISY-261130-72J5 oleh Yanuar"
+    },
+    "id": "log-1796023268985-472",
+    "createdAt": "2026-11-30T07:21:08.985Z"
+  },
+  {
+    "userId": "usr-marketplace-cs",
+    "userName": "Admin CS Marketplace",
+    "userEmail": "cs.marketplace@optikiseeyou.com",
+    "action": "login_success",
+    "module": "auth",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1",
+    "device": "HP iPhone • Safari 16",
+    "deviceType": "mobile",
+    "details": {
+      "role": "marketplace_cs",
+      "userName": "Admin CS Marketplace",
+      "device": "HP iPhone • Safari 16",
+      "os": "iOS 16.0",
+      "browser": "Safari 16"
+    },
+    "id": "log-1796022277101-578",
+    "createdAt": "2026-11-30T07:04:37.101Z"
+  },
+  {
+    "userId": "usr-marketplace-cs",
+    "userEmail": "cs.marketplace@optikiseeyou.com",
+    "action": "logout",
+    "module": "auth",
+    "id": "log-1796022133980-253",
+    "createdAt": "2026-11-30T07:02:13.980Z"
+  },
+  {
+    "userId": "usr-owner-initial",
+    "userEmail": "admin@optikiseeyou.com",
+    "action": "logout",
+    "module": "auth",
+    "id": "log-1795880748364-511",
+    "createdAt": "2026-11-28T15:45:48.365Z"
+  },
+  {
+    "userId": "usr-owner-initial",
+    "userName": "Owner Optik I See You",
+    "userEmail": "admin@optikiseeyou.com",
+    "action": "login_success",
+    "module": "auth",
+    "ipAddress": "162.158.106.168",
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "device": "HP Android • Chrome 158",
+    "deviceType": "mobile",
+    "details": {
+      "role": "owner",
+      "userName": "Owner Optik I See You",
+      "device": "HP Android • Chrome 158",
+      "os": "Android 10 (K)",
+      "browser": "Chrome 158"
+    },
+    "id": "log-1795844977853-301",
+    "createdAt": "2026-11-28T05:49:37.853Z"
+  },
+  {
+    "userId": "usr-marketplace-cs",
+    "userName": "Admin CS Marketplace",
+    "userEmail": "cs.marketplace@optikiseeyou.com",
+    "action": "login_success",
+    "module": "auth",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "device": "Laptop (Windows) • Chrome 158",
+    "deviceType": "desktop",
+    "details": {
+      "role": "marketplace_cs",
+      "userName": "Admin CS Marketplace",
+      "device": "Laptop (Windows) • Chrome 158",
+      "os": "Windows 11/10",
+      "browser": "Chrome 158"
+    },
+    "id": "log-1795586919487-695",
+    "createdAt": "2026-11-25T06:08:39.487Z"
+  },
+  {
+    "userId": "usr-owner-initial",
+    "userEmail": "admin@optikiseeyou.com",
+    "action": "logout",
+    "module": "auth",
+    "id": "log-1795586838213-514",
+    "createdAt": "2026-11-25T06:07:18.213Z"
+  },
+  {
+    "userId": "usr-marketplace-cs",
+    "userName": "Admin CS Marketplace",
+    "userEmail": "cs.marketplace@optikiseeyou.com",
+    "action": "login_success",
+    "module": "auth",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "device": "Laptop (Windows) • Chrome 158",
+    "deviceType": "desktop",
+    "details": {
+      "role": "marketplace_cs",
+      "userName": "Admin CS Marketplace",
+      "device": "Laptop (Windows) • Chrome 158",
+      "os": "Windows 11/10",
+      "browser": "Chrome 158"
+    },
+    "id": "log-1795576308979-462",
+    "createdAt": "2026-11-25T03:11:48.979Z"
+  },
+  {
+    "userId": "usr-marketplace-cs",
+    "userName": "Admin CS Marketplace",
+    "userEmail": "cs.marketplace@optikiseeyou.com",
+    "action": "login_success",
+    "module": "auth",
+    "ipAddress": "::ffff:127.0.0.1",
+    "userAgent": "",
+    "device": "Perangkat Tidak Dikenal",
+    "deviceType": "unknown",
+    "details": {
+      "role": "marketplace_cs",
+      "userName": "Admin CS Marketplace",
+      "device": "Perangkat Tidak Dikenal",
+      "os": "Unknown OS",
+      "browser": "Unknown Browser"
+    },
+    "id": "log-1795576178351-805",
+    "createdAt": "2026-11-25T03:09:38.351Z"
+  },
+  {
+    "userId": "usr-owner-initial",
+    "userEmail": "admin@optikiseeyou.com",
+    "action": "logout",
+    "module": "auth",
+    "id": "log-1795574649235-924",
+    "createdAt": "2026-11-25T02:44:09.235Z"
+  },
+  {
+    "userId": "usr-owner-initial",
+    "userName": "Owner Optik I See You",
+    "userEmail": "admin@optikiseeyou.com",
+    "action": "login_success",
+    "module": "auth",
+    "ipAddress": "104.22.222.59",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+    "device": "Laptop (Windows) • Chrome 157",
+    "deviceType": "desktop",
+    "details": {
+      "role": "owner",
+      "userName": "Owner Optik I See You",
+      "device": "Laptop (Windows) • Chrome 157",
+      "os": "Windows 11/10",
+      "browser": "Chrome 157"
+    },
+    "id": "log-1795516217021-490",
+    "createdAt": "2026-11-24T10:30:17.021Z"
+  },
+  {
+    "userId": "usr-owner-initial",
+    "userName": "Owner Optik I See You",
+    "userEmail": "admin@optikiseeyou.com",
+    "action": "login_success",
+    "module": "auth",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+    "device": "Laptop (Windows) • Chrome 157",
+    "deviceType": "desktop",
+    "details": {
+      "role": "owner",
+      "userName": "Owner Optik I See You",
+      "device": "Laptop (Windows) • Chrome 157",
+      "os": "Windows 11/10",
+      "browser": "Chrome 157"
+    },
+    "id": "log-1795506971741-636",
+    "createdAt": "2026-11-24T07:56:11.741Z"
+  },
+  {
+    "userId": "usr-owner-initial",
+    "userName": "Owner Optik I See You",
+    "userEmail": "admin@optikiseeyou.com",
+    "action": "verify_payment",
+    "module": "marketplace",
+    "targetId": "ISY-261124-58TN",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+    "details": {
+      "orderCode": "ISY-261124-58TN",
+      "customerName": "Yossika Putra Erlangga",
+      "grandTotal": 660000,
+      "paymentMethod": "QRIS",
+      "notes": "Diverifikasi & di-ACC oleh CS via WhatsApp"
+    },
+    "id": "log-1795504721345-829",
+    "createdAt": "2026-11-24T07:18:41.345Z"
+  },
+  {
+    "userId": "cust-ISY-261124-58TN",
+    "userName": "Yossika Putra Erlangga",
+    "userEmail": "6287778683766",
+    "action": "stock_adjustment",
+    "module": "marketplace",
+    "targetId": "var-clarity-1-1",
+    "details": {
+      "productName": "Luna Cat Eye CF33013",
+      "variantColor": "Clear Gray",
+      "oldStock": 14,
+      "newStock": 13,
+      "changeQty": -1,
+      "changeType": "order_placed",
+      "notes": "Pesanan ISY-261124-58TN oleh Yossika Putra Erlangga"
+    },
+    "id": "log-1795504600658-180",
+    "createdAt": "2026-11-24T07:16:40.658Z"
+  },
+  {
+    "userId": "cust-ISY-261124-58TN",
+    "userName": "Yossika Putra Erlangga",
+    "userEmail": "6287778683766",
+    "action": "stock_adjustment",
+    "module": "marketplace",
+    "targetId": "var-ck1011-1",
+    "details": {
+      "productName": "Clear Frame Modern CK1011",
+      "variantColor": "Clear Grey",
+      "oldStock": 20,
+      "newStock": 19,
+      "changeQty": -1,
+      "changeType": "order_placed",
+      "notes": "Pesanan ISY-261124-58TN oleh Yossika Putra Erlangga"
+    },
+    "id": "log-1795504598825-441",
+    "createdAt": "2026-11-24T07:16:38.825Z"
+  },
+  {
+    "userId": "usr-owner-initial",
+    "userName": "Owner Optik I See You",
+    "userEmail": "admin@optikiseeyou.com",
+    "action": "login_success",
+    "module": "auth",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+    "device": "Laptop (Windows) • Chrome 157",
+    "deviceType": "desktop",
+    "details": {
+      "role": "owner",
+      "userName": "Owner Optik I See You",
+      "device": "Laptop (Windows) • Chrome 157",
+      "os": "Windows 11/10",
+      "browser": "Chrome 157"
+    },
+    "id": "log-1795504381947-235",
+    "createdAt": "2026-11-24T07:13:01.947Z"
+  },
+  {
+    "userId": "usr-owner-initial",
+    "userEmail": "admin@optikiseeyou.com",
+    "action": "logout",
+    "module": "auth",
+    "id": "log-1795498379402-586",
+    "createdAt": "2026-11-24T05:32:59.402Z"
+  },
+  {
+    "userId": "usr-owner-initial",
+    "userName": "Owner Optik I See You",
+    "userEmail": "admin@optikiseeyou.com",
+    "action": "login_success",
+    "module": "auth",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+    "device": "Laptop (Windows) • Chrome 157",
+    "deviceType": "desktop",
+    "details": {
+      "role": "owner",
+      "userName": "Owner Optik I See You",
+      "device": "Laptop (Windows) • Chrome 157",
+      "os": "Windows 11/10",
+      "browser": "Chrome 157"
+    },
+    "id": "log-1795498127337-454",
+    "createdAt": "2026-11-24T05:28:47.337Z"
+  },
+  {
+    "userId": "cust-ISY-261124-R7B7",
+    "userName": "Yossika Putra Erlangga",
+    "userEmail": "6287778683766",
+    "action": "stock_adjustment",
+    "module": "marketplace",
+    "targetId": "var-ck1011-1",
+    "details": {
+      "productName": "Clear Frame Modern CK1011",
+      "variantColor": "Clear Grey",
+      "oldStock": 21,
+      "newStock": 20,
+      "changeQty": -1,
+      "changeType": "order_placed",
+      "notes": "Pesanan ISY-261124-R7B7 oleh Yossika Putra Erlangga"
+    },
+    "id": "log-1795496731503-223",
+    "createdAt": "2026-11-24T05:05:31.503Z"
+  },
+  {
+    "userId": "cust-ISY-261124-3R3L",
+    "userName": "Yossika Putra Erlangga",
+    "userEmail": "6287778683766",
+    "action": "stock_adjustment",
+    "module": "marketplace",
+    "targetId": "var-ck81309-1",
+    "details": {
+      "productName": "Clear Frame Acetate CK81309",
+      "variantColor": "Clear Grey",
+      "oldStock": 18,
+      "newStock": 17,
+      "changeQty": -1,
+      "changeType": "order_placed",
+      "notes": "Pesanan ISY-261124-3R3L oleh Yossika Putra Erlangga"
+    },
+    "id": "log-1795495209995-773",
+    "createdAt": "2026-11-24T04:40:09.995Z"
+  },
+  {
+    "userId": "cust-ISY-261124-3R3L",
+    "userName": "Yossika Putra Erlangga",
+    "userEmail": "6287778683766",
+    "action": "stock_adjustment",
+    "module": "marketplace",
+    "targetId": "var-clarity-1-1",
+    "details": {
+      "productName": "Luna Cat Eye CF33013",
+      "variantColor": "Clear Gray",
+      "oldStock": 15,
+      "newStock": 14,
+      "changeQty": -1,
+      "changeType": "order_placed",
+      "notes": "Pesanan ISY-261124-3R3L oleh Yossika Putra Erlangga"
+    },
+    "id": "log-1795495207735-158",
+    "createdAt": "2026-11-24T04:40:07.735Z"
+  },
+  {
     "userEmail": "system",
     "action": "seed",
     "module": "promos",

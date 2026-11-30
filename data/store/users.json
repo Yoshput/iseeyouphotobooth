@@ -8,8 +8,8 @@
     "role": "owner",
     "isActive": true,
     "createdAt": "2026-10-20T19:26:24.416Z",
-    "updatedAt": "2026-11-24T07:56:10.832Z",
-    "lastLoginAt": "2026-11-24T07:56:09.991Z"
+    "updatedAt": "2026-11-28T05:49:35.237Z",
+    "lastLoginAt": "2026-11-28T05:49:32.088Z"
   },
   {
     "id": "usr-marketplace-cs",
@@ -20,6 +20,7 @@
     "role": "marketplace_cs",
     "isActive": true,
     "createdAt": "2026-11-24T17:00:00.000Z",
-    "updatedAt": "2026-11-24T17:00:00.000Z"
+    "updatedAt": "2026-11-30T07:04:35.291Z",
+    "lastLoginAt": "2026-11-30T07:04:35.290Z"
   }
 ]

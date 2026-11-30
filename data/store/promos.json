@@ -124,5 +124,115 @@
     "createdAt": "2026-11-01T00:00:00+07:00",
     "updatedAt": "2026-11-19T12:00:00+07:00",
     "createdBy": "Owner Optik I See You"
+  },
+  {
+    "id": "promo-b1g1-premium-frame-2026",
+    "slug": "buy-1-get-1-premium-frame",
+    "title": "Buy 1 Get 1 Premium Frame",
+    "subtitle": "Gratis 1 Frame Bebas Pilih dengan Label Hijau",
+    "excerpt": "Promo Spesial! Setiap pembelian Frame Premium Brand di Optik I See You, langsung dapatkan GRATIS 1 Frame bebas pilih dengan label hijau.",
+    "description": "Nikmati penawaran Promo Spesial Optik I See You: BUY 1 GET 1 untuk koleksi Frame Premium Brand!\n\n• Beli 1 Frame Premium Brand pilihan kamu\n• Langsung GRATIS 1 Frame bebas pilih bertanda Label Hijau\n• Bisa untuk pasangan, keluarga, atau koleksi kacamata cadangan dengan gaya berbeda\n• Gratis pemeriksaan refraksi mata digital & fitting kenyamanan oleh optometris berpengalaman\n\nPromo berlaku selama postingan promo ini masih tersedia di Instagram resmi @iseeyou.glasses & website Optik I See You (jika sudah dihapus berarti promo telah berakhir).",
+    "category": "special",
+    "status": "published",
+    "startAt": "2026-11-30T00:00:00+07:00",
+    "endAt": "",
+    "heroImageUrl": "/PROMO/Mingguan/b1g1-premium-frame-display.webp",
+    "heroImageAlt": "Poster Promo Spesial Buy 1 Get 1 Premium Frame Gratis 1 Frame Label Hijau Optik I See You",
+    "galleryImages": [
+      {
+        "url": "/PROMO/Mingguan/b1g1-premium-frame.webp",
+        "alt": "Promo Buy 1 Get 1 Premium Frame - Gratis 1 Frame Label Hijau"
+      },
+      {
+        "url": "/PROMO/undian-akhir-tahun.webp",
+        "alt": "Undian Akhir Tahun 2026"
+      }
+    ],
+    "detailLayout": "image-left",
+    "collageLayout": "grid-2",
+    "ctaLabel": "Klaim Promo Buy 1 Get 1",
+    "ctaUrl": "",
+    "termsAndConditions": "1. Promo berlaku untuk setiap pembelian Frame Premium Brand di Optik I See You.\n2. Gratis 1 Frame berlaku bebas pilih untuk koleksi frame bertanda Label Hijau.\n3. Promo berlaku selama postingan & poster promo ini masih tersedia di Instagram resmi @iseeyou.glasses (jika sudah dihapus berarti promo sudah tidak berlaku).\n4. Berlaku di seluruh 4 cabang resmi Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap).\n5. Termasuk fasilitas periksa mata gratis dan fitting kenyamanan kacamata.\n6. Tidak dapat digabungkan dengan promo diskon frame lainnya. Syarat dan ketentuan berlaku.",
+    "showOnHomepage": true,
+    "showInPopup": false,
+    "popupPriority": 9,
+    "sortOrder": 2,
+    "seoTitle": "Promo Spesial Buy 1 Get 1 Premium Frame Gratis Frame Label Hijau | Optik I See You",
+    "seoDescription": "Promo Spesial Optik I See You: Beli 1 Frame Premium Brand, langsung gratis 1 Frame bebas pilih dengan Label Hijau selama promo masih tersedia di Instagram.",
+    "createdAt": "2026-11-30T12:00:00+07:00",
+    "updatedAt": "2026-11-30T12:38:00+07:00",
+    "createdBy": "Owner Optik I See You"
+  },
+  {
+    "id": "promo-hoya-visupro-desember-2026",
+    "slug": "promo-hoya-visupro-potongan-1-juta",
+    "title": "HOYA VisuPro & Lensa Progresif — Potongan Rp1.000.000",
+    "subtitle": "Baca Dekat Lebih Nyaman, Aktivitas Tetap Jalan — Berlaku Selama Desember 2026",
+    "excerpt": "Mata cepat lelah & layar gadget harus dijauhkan saat baca? Dapatkan spesial potongan harga Rp1.000.000 untuk semua Lensa Progresif dan HOYA VisuPro Series RX3 selama Desember 2026.",
+    "description": "Waspadai mata tua dini di usia produktif! Jangan biarkan mata cepat lelah saat membaca dekat atau menatap layar gadget.\n\nNikmati Promo Bulanan Desember 2026 kolaborasi Optik I See You x HOYA:\n• Spesial Potongan Harga Rp1.000.000 untuk semua Lensa Progresif dan HOYA VisuPro Series RX3\n• Anti Pusing: Transisi fokus halus tanpa efek goyang (swim effect)\n• All-Day Comfort: Satu lensa pintar untuk semua jarak pandang sepanjang hari\n• Premium Protection: Dilengkapi perlindungan radiasi gadget & sinar UV\n\nChat kami atau tunjukkan poster promo ini di 4 cabang resmi Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap) untuk klaim promonya!",
+    "category": "monthly",
+    "status": "published",
+    "startAt": "2026-11-30T00:00:00+07:00",
+    "endAt": "2026-12-31T23:59:59+07:00",
+    "heroImageUrl": "/PROMO/Bulanan/hoya-visupro-slide-1-display.webp",
+    "heroImageAlt": "Poster Promo Bulanan HOYA VisuPro & Lensa Progresif Potongan Rp1.000.000 Optik I See You",
+    "galleryImages": [
+      {
+        "url": "/PROMO/Bulanan/hoya-visupro-slide-1.webp",
+        "alt": "HOYA VisuPro — Spesial Potongan Harga Rp1.000.000 Lensa Progresif & VisuPro Series RX3"
+      },
+      {
+        "url": "/PROMO/Bulanan/hoya-visupro-slide-2.webp",
+        "alt": "Keunggulan Lensa HOYA VisuPro: Anti Pusing, All-Day Comfort, Premium Protection"
+      }
+    ],
+    "detailLayout": "image-left",
+    "collageLayout": "grid-2",
+    "ctaLabel": "Klaim Potongan Rp1.000.000",
+    "ctaUrl": "",
+    "termsAndConditions": "1. Periode promo berlaku selama bulan Desember 2026 (hingga 31 Desember 2026).\n2. Spesial potongan harga Rp1.000.000 berlaku untuk pembelian semua Lensa Progresif dan HOYA VisuPro Series RX3.\n3. Sudah termasuk pemeriksaan refraksi mata digital gratis dan fitting kenyamanan kacamata oleh optometris.\n4. Tunjukkan poster promo ini atau hubungi CS resmi saat transaksi di cabang.\n5. Berlaku di seluruh 4 cabang resmi Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap).\n6. Syarat dan ketentuan berlaku.",
+    "showOnHomepage": true,
+    "showInPopup": false,
+    "popupPriority": 8,
+    "sortOrder": 3,
+    "seoTitle": "Promo Lensa HOYA VisuPro & Progresif Potongan Rp1.000.000 | Optik I See You",
+    "seoDescription": "Promo Bulanan Desember 2026 di Optik I See You: Potongan Rp1.000.000 untuk Lensa Progresif & HOYA VisuPro Series RX3. Anti pusing & nyaman sepanjang hari.",
+    "createdAt": "2026-11-30T13:07:00+07:00",
+    "updatedAt": "2026-11-30T13:07:00+07:00",
+    "createdBy": "Owner Optik I See You"
+  },
+  {
+    "id": "promo-bundling-happy-des-2026",
+    "slug": "promo-bundling-happy-desember",
+    "title": "Promo Bundling Happy — Paket Frame + Lensa Hemat",
+    "subtitle": "Exclusive 3 Hari Saja (1–3 Desember 2026)",
+    "excerpt": "Promo Harian Exclusive 1–3 Desember 2026! Paket Premium Bundling Frame + Lensa mulai Rp420.000 saja (Element UV 420, Night Protect, Photogrey, hingga Single Fokus Vision Drive).",
+    "description": "Penawaran kilat eksklusif hanya 3 hari (1–3 Desember 2026): Promo Bundling Happy Optik I See You!\n\nPilihan Paket Premium Bundling Frame + Lensa:\n• Paket Element UV 420: Rp430.000 (harga normal Rp470.000)\n• Paket Element Night Protect: Rp490.000 (harga normal Rp530.000)\n• Paket Photogrey: Rp710.000 (harga normal Rp750.000)\n• Single Fokus FSV 1.56 HVP XP UV 420: Rp420.000 (harga normal Rp450.000)\n• Single Fokus FSV ASP 1.56 HVP SPF Blue XP UV 420 Photogrey: Rp750.000 (harga normal Rp790.000)\n• Single Fokus FSV ASP 1.56 HVP Vision Drive ST Drive Photogrey: Rp960.000 (harga normal Rp1.000.000)\n\nBerlaku terbatas selama 1–3 Desember 2026 di 4 cabang resmi Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap).",
+    "category": "daily",
+    "status": "published",
+    "startAt": "2026-12-01T00:00:00+07:00",
+    "endAt": "2026-12-03T23:59:59+07:00",
+    "heroImageUrl": "/PROMO/Harian/promo-bundling-happy-display.webp",
+    "heroImageAlt": "Poster Promo Harian Bundling Happy Exclusive 1-3 Desember 2026 Optik I See You",
+    "galleryImages": [
+      {
+        "url": "/PROMO/Harian/promo-bundling-happy.webp",
+        "alt": "Promo Spesial Bundling Happy Exclusive 1-3 Desember 2026 - Paket Frame + Lensa"
+      }
+    ],
+    "detailLayout": "image-left",
+    "collageLayout": "grid-2",
+    "ctaLabel": "Klaim Bundling Happy",
+    "ctaUrl": "",
+    "termsAndConditions": "1. Promo Harian Exclusive berlaku khusus 3 hari saja mulai tanggal 1 hingga 3 Desember 2026.\n2. Harga bundling sudah termasuk paket frame + lensa sesuai kategori paket yang tertera pada poster.\n3. Sudah termasuk fasilitas periksa mata digital gratis dan fitting kacamata.\n4. Berlaku di seluruh 4 cabang resmi Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap).\n5. Tidak dapat digabungkan dengan promo diskon lainnya. Syarat dan ketentuan berlaku.",
+    "showOnHomepage": true,
+    "showInPopup": false,
+    "popupPriority": 9,
+    "sortOrder": 1,
+    "seoTitle": "Promo Harian Bundling Happy Frame + Lensa 1-3 Des 2026 | Optik I See You",
+    "seoDescription": "Promo Bundling Happy Exclusive 1–3 Desember 2026 di Optik I See You. Paket lengkap Frame + Lensa mulai Rp420.000 di 4 cabang resmi.",
+    "createdAt": "2026-11-30T16:28:00+07:00",
+    "updatedAt": "2026-11-30T16:28:00+07:00",
+    "createdBy": "Owner Optik I See You"
   }
 ]

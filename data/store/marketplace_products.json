@@ -1,5 +1,36 @@
 [
   {
+    "id": "prod-1796023685264",
+    "name": "Cat Eye Josjis",
+    "sku": "SK50005",
+    "slug": "cat-eye-josjis",
+    "shape": "Round",
+    "material": "High Quality Composite Acetate",
+    "basePrice": 300000,
+    "coverImage": "/placeholder-glasses.png",
+    "images": [
+      "/placeholder-glasses.png"
+    ],
+    "description": "",
+    "isMarketplaceEligible": false,
+    "isFeatured": false,
+    "isNewArrival": true,
+    "variants": [
+      {
+        "id": "var-1796023685264-1",
+        "productId": "prod-1796023685264",
+        "colorName": "Abu",
+        "colorHex": "#000000",
+        "variantSku": "",
+        "stock": 1,
+        "isActive": true
+      }
+    ],
+    "totalStock": 1,
+    "updatedAt": "2026-11-30T07:43:29.602Z",
+    "createdAt": "2026-11-30T07:29:02.159Z"
+  },
+  {
     "id": "clarity-1",
     "sku": "CF33013",
     "name": "Luna Cat Eye CF33013",
@@ -47,7 +78,7 @@
     "isMarketplaceEligible": true,
     "isFeatured": true,
     "isNewArrival": true,
-    "totalStock": 32,
+    "totalStock": 29,
     "variants": [
       {
         "id": "var-clarity-1-1",
@@ -55,10 +86,11 @@
         "colorName": "Clear Gray",
         "colorHex": "#949DA5",
         "variantSku": "CF33013-1",
-        "stock": 15,
+        "stock": 12,
         "reservedStock": 0,
         "image": "/katalog/Clarity Series/1-medium.webp",
-        "isActive": true
+        "isActive": true,
+        "updatedAt": "2026-11-30T07:21:05.910Z"
       },
       {
         "id": "var-clarity-1-2",
@@ -74,7 +106,7 @@
     ],
     "sortOrder": 1,
     "createdAt": "2026-10-20T19:26:19.345Z",
-    "updatedAt": "2026-10-20T19:26:19.345Z"
+    "updatedAt": "2026-11-30T07:21:05.910Z"
   },
   {
     "id": "ck81309",
@@ -126,7 +158,7 @@
     "isMarketplaceEligible": true,
     "isFeatured": true,
     "isNewArrival": true,
-    "totalStock": 38,
+    "totalStock": 37,
     "variants": [
       {
         "id": "var-ck81309-1",
@@ -134,10 +166,11 @@
         "colorName": "Clear Grey",
         "colorHex": "#7D838A",
         "variantSku": "CK81309-1",
-        "stock": 18,
+        "stock": 17,
         "reservedStock": 0,
         "image": "/katalog/Clear Frame Series (Acetate)/18-medium.webp",
-        "isActive": true
+        "isActive": true,
+        "updatedAt": "2026-11-24T04:40:08.697Z"
       },
       {
         "id": "var-ck81309-2",
@@ -153,7 +186,7 @@
     ],
     "sortOrder": 2,
     "createdAt": "2026-10-20T19:26:19.345Z",
-    "updatedAt": "2026-10-20T19:26:19.345Z"
+    "updatedAt": "2026-11-24T04:40:08.697Z"
   },
   {
     "id": "ck1011",
@@ -207,7 +240,7 @@
     "isMarketplaceEligible": true,
     "isFeatured": true,
     "isNewArrival": true,
-    "totalStock": 44,
+    "totalStock": 42,
     "variants": [
       {
         "id": "var-ck1011-1",
@@ -215,10 +248,11 @@
         "colorName": "Clear Grey",
         "colorHex": "#B0B5BA",
         "variantSku": "CK1011-1",
-        "stock": 21,
+        "stock": 19,
         "reservedStock": 0,
         "image": "/katalog/Clear Frame Series/21-medium.webp",
-        "isActive": true
+        "isActive": true,
+        "updatedAt": "2026-11-24T07:16:37.605Z"
       },
       {
         "id": "var-ck1011-2",
@@ -234,7 +268,7 @@
     ],
     "sortOrder": 3,
     "createdAt": "2026-10-20T19:26:19.345Z",
-    "updatedAt": "2026-10-20T19:26:19.345Z"
+    "updatedAt": "2026-11-24T07:16:37.605Z"
   },
   {
     "id": "ck2127",

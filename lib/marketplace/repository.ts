@@ -125,21 +125,6 @@ export const DEFAULT_MARKETPLACE_SETTINGS: MarketplaceSettings = {
       name: "JNE Express",
       services: ["Reguler (2-3 hari kerja)", "YES - Yakin Esok Sampai (1 hari)"],
     },
-    {
-      id: "jnt",
-      name: "J&T Express",
-      services: ["EZ (Reguler 2-3 hari kerja)"],
-    },
-    {
-      id: "sicepat",
-      name: "SiCepat Ekspres",
-      services: ["REG (Reguler 2-3 hari kerja)", "BEST - Besok Sampai Tujuan"],
-    },
-    {
-      id: "pos",
-      name: "POS Indonesia",
-      services: ["Pos Kilat Khusus (2-4 hari)"],
-    },
   ],
   updatedAt: new Date().toISOString(),
   updatedBy: "System",

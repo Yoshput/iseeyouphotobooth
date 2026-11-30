@@ -51,7 +51,7 @@ export default function MarketplaceFooter() {
       </div>
 
       {/* Main Footer Content */}
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 pt-10 pb-24 sm:px-6 sm:py-12 lg:py-16">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand Info */}
           <div className="space-y-4">
@@ -63,7 +63,7 @@ export default function MarketplaceFooter() {
               className="h-9 w-auto object-contain"
             />
             <p className="text-xs leading-relaxed text-isy-text-secondary">
-              Platform e-commerce resmi <strong>Optik I See You</strong>. Temukan frame kacamata trendi, pasang lensa resep berkualitas tinggi, dan nikmati kemudahan transaksi aman langsung ke depan pintu Anda.
+              Platform belanja online resmi <strong>Optik I See You</strong>. Temukan frame kacamata trendi, pasang lensa resep berkualitas tinggi, dan nikmati kemudahan transaksi aman langsung ke depan pintu Anda.
             </p>
             <div className="pt-1">
               <span className="inline-block rounded-lg bg-isy-mist px-2.5 py-1 text-[11px] font-bold text-isy-emerald border border-isy-line">
@@ -72,20 +72,15 @@ export default function MarketplaceFooter() {
             </div>
           </div>
 
-          {/* Navigasi Marketplace */}
+          {/* Navigasi Belanja */}
           <div className="space-y-3">
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-isy-emerald">
-              Marketplace
+              Belanja
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
                 <Link href="/marketplace/katalog" className="text-isy-text-secondary hover:text-isy-emerald transition-colors">
                   Katalog Frame Kacamata
-                </Link>
-              </li>
-              <li>
-                <Link href="/marketplace/request-frame" className="text-isy-text-secondary hover:text-isy-emerald transition-colors">
-                  Request Model Frame Khusus
                 </Link>
               </li>
               <li>
@@ -109,16 +104,11 @@ export default function MarketplaceFooter() {
           {/* Layanan Pembayaran & CS */}
           <div className="space-y-3">
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-isy-emerald">
-              Pembayaran &amp; CS
+              Layanan &amp; CS
             </h4>
             <p className="text-xs text-isy-text-secondary leading-relaxed">
-              Mendukung QRIS Resmi (Semua Bank &amp; E-Wallet) serta Transfer Bank BCA:
+              Mendukung pembayaran aman melalui QRIS Resmi &amp; Transfer Bank (informasi rekening ditampilkan saat proses pembayaran).
             </p>
-            <div className="rounded-xl border border-isy-line bg-white p-3 text-xs">
-              <p className="font-bold text-isy-emerald">Bank BCA</p>
-              <p className="font-mono text-sm font-extrabold text-isy-ink tracking-wide">0462207903</p>
-              <p className="text-[11px] text-stone-500">a.n. ERLINA SETIANI</p>
-            </div>
             <div className="pt-1">
               <a
                 href="https://wa.me/628214601328"

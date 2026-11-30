@@ -7,5 +7,41 @@
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
     "expiresAt": "2026-10-28T04:24:24.302Z",
     "createdAt": "2026-10-21T04:24:24.302Z"
+  },
+  {
+    "id": "ses-1795576172984-658dabe1",
+    "userId": "usr-marketplace-cs",
+    "token": "5a12d36bc8a9e74a2d1cdab5655e80e4f7cd46728258ab5600ec76d65eeccbad",
+    "ipAddress": "::ffff:127.0.0.1",
+    "userAgent": "",
+    "expiresAt": "2026-12-02T03:09:32.984Z",
+    "createdAt": "2026-11-25T03:09:32.984Z"
+  },
+  {
+    "id": "ses-1795586918462-9e70a0d0",
+    "userId": "usr-marketplace-cs",
+    "token": "c794e345cb133cb84fe9cdd772ce22f7bca34926ee6463311df8be0b22ad6810",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "expiresAt": "2026-12-02T06:08:38.462Z",
+    "createdAt": "2026-11-25T06:08:38.463Z"
+  },
+  {
+    "id": "ses-1795844969746-d3a925b3",
+    "userId": "usr-owner-initial",
+    "token": "bed666d19fd56439faea0345f688c9de881839a9cd28eb8405ecec922f00ff3f",
+    "ipAddress": "162.158.106.168",
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+    "expiresAt": "2026-12-05T05:49:29.746Z",
+    "createdAt": "2026-11-28T05:49:29.746Z"
+  },
+  {
+    "id": "ses-1796022273927-068c9ec9",
+    "userId": "usr-marketplace-cs",
+    "token": "7d41b10525689173612de755b07efe9d53e0221e0b8307ea23da3d45842d1ded",
+    "ipAddress": "::1",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1",
+    "expiresAt": "2026-12-07T07:04:33.926Z",
+    "createdAt": "2026-11-30T07:04:33.927Z"
   }
 ]

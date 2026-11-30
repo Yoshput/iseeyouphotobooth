@@ -95,7 +95,7 @@ export default function AdminEntryLoader() {
               <div className="flex items-center justify-center gap-2 text-amber-700 mb-2">
                 <AlertCircle className="h-5 w-5 text-amber-600 shrink-0" aria-hidden="true" />
                 <span className="text-xs font-bold uppercase tracking-wider">
-                  Koneksi Membutuhkan Waktu
+                  Kendala Akses Masuk
                 </span>
               </div>
 

@@ -9,6 +9,7 @@ export const DEFAULT_PROMO_POPUP_SETTINGS: PromoPopupSettings = {
 };
 
 export const PROMO_CATEGORIES: { id: PromoCategory; label: string; desc: string }[] = [
+  { id: "daily", label: "Promo Harian", desc: "Penawaran kilat eksklusif 1–3 hari" },
   { id: "weekly", label: "Promo Mingguan", desc: "Penawaran terbatas yang berganti setiap minggu" },
   { id: "monthly", label: "Promo Bulanan", desc: "Program promo utama untuk bulan berjalan" },
   { id: "special", label: "Promo Spesial", desc: "Promo event khusus, hari raya, dan kolaborasi" },
@@ -16,6 +17,8 @@ export const PROMO_CATEGORIES: { id: PromoCategory; label: string; desc: string 
 
 export function getCategoryLabel(category: PromoCategory): string {
   switch (category) {
+    case "daily":
+      return "Promo Harian";
     case "weekly":
       return "Promo Mingguan";
     case "monthly":

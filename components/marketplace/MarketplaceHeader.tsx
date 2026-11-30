@@ -3,29 +3,27 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
-  ShoppingBag,
-  Search,
-  Glasses,
-  SearchCode,
-  Sparkles,
+  ShoppingCart,
   Menu,
   X,
   ArrowLeft,
-  HelpCircle,
+  Home,
 } from "lucide-react";
 import { useMarketplaceCart } from "@/hooks/useMarketplaceCart";
 
 export default function MarketplaceHeader() {
   const pathname = usePathname();
+  const router = useRouter();
   const { totalItems, openCart } = useMarketplaceCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const isMarketplaceHome = pathname === "/marketplace";
 
   const navLinks = [
     { href: "/marketplace", label: "Beranda", exact: true },
     { href: "/marketplace/katalog", label: "Katalog Frame", badge: "Koleksi" },
-    { href: "/marketplace/request-frame", label: "Request Frame" },
     { href: "/marketplace/lacak", label: "Lacak Pesanan" },
   ];
 
@@ -37,20 +35,43 @@ export default function MarketplaceHeader() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-isy-line bg-[#FAF6EC]/95 backdrop-blur-md transition-all">
       {/* Main Navigation Bar */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        {/* Brand Logo & Marketplace Badge */}
-        <div className="flex items-center gap-3">
-          <Link href="/marketplace" className="flex items-center gap-2 group">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 py-2.5 sm:py-3">
+        {/* Left: Pinned Back / Home Button + Brand Logo */}
+        <div className="flex items-center gap-2 min-w-0">
+          {isMarketplaceHome ? (
+            <Link
+              href="/"
+              aria-label="Kembali ke Beranda Utama"
+              title="Beranda Utama"
+              className="inline-flex items-center justify-center gap-1 h-9 px-2.5 rounded-xl border border-isy-line bg-white text-isy-emerald hover:bg-isy-mist transition-all active:scale-95 touch-manipulation shrink-0 text-xs font-bold"
+            >
+              <Home className="h-4 w-4 shrink-0" />
+              <span className="hidden xs:inline">Beranda</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => router.back()}
+              aria-label="Kembali ke halaman sebelumnya"
+              title="Kembali"
+              className="inline-flex items-center justify-center gap-1 h-9 px-2.5 rounded-xl border border-isy-line bg-white text-isy-emerald hover:bg-isy-mist transition-all active:scale-95 touch-manipulation cursor-pointer shrink-0 text-xs font-bold"
+            >
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              <span className="hidden xs:inline">Kembali</span>
+            </button>
+          )}
+
+          <Link href="/marketplace" className="flex items-center gap-2 group min-w-0">
             <Image
               src="/logo.webp"
               alt="Optik I See You"
               width={140}
               height={42}
-              className="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-102"
+              className="h-7 sm:h-9 w-auto object-contain transition-transform group-hover:scale-102 shrink-0"
               priority
             />
-            <span className="rounded-md bg-isy-mist px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wider text-isy-emerald border border-isy-line shadow-2xs">
-              Marketplace
+            <span className="hidden sm:inline-block rounded-md bg-isy-mist px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wider text-isy-emerald border border-isy-line shadow-2xs shrink-0">
+              Belanja
             </span>
           </Link>
         </div>
@@ -80,30 +101,21 @@ export default function MarketplaceHeader() {
           })}
         </nav>
 
-        {/* Right Actions: Search Shortcut, Try-On Link & Cart Pill */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Quick link to AR Try On */}
-          <Link
-            href="/try-on"
-            className="hidden md:flex items-center gap-1.5 rounded-xl border border-isy-emerald/30 bg-isy-mist/80 px-3 py-2 text-xs font-bold text-isy-emerald hover:bg-isy-emerald hover:text-white transition-all shadow-2xs"
-            title="Coba kacamata langsung di wajahmu dengan AR"
-          >
-            <Glasses className="h-4 w-4 text-isy-green-bright" />
-            <span>Try-On AR</span>
-          </Link>
-
-          {/* Cart Drawer Trigger Button */}
+        {/* Right Actions: Plain Trolley Cart Icon & Mobile Menu */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {/* Plain Trolley Cart Trigger Button (No green pill shape) */}
           <button
             type="button"
             onClick={openCart}
             aria-label={`Buka keranjang (${totalItems} item)`}
-            className="relative flex items-center gap-2 rounded-xl bg-isy-emerald px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-isy-emerald-hover transition-all active:scale-95 touch-manipulation min-h-[40px]"
+            className="relative flex items-center justify-center h-10 w-10 rounded-full text-[#104735] hover:bg-isy-mist/80 transition-all active:scale-95 touch-manipulation cursor-pointer"
           >
-            <ShoppingBag className="h-4 w-4" />
-            <span className="hidden sm:inline">Keranjang</span>
-            <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-isy-green-bright px-1 text-[11px] font-black text-white shadow-xs">
-              {totalItems}
-            </span>
+            <ShoppingCart className="h-5 w-5" />
+            {totalItems > 0 && (
+              <span className="absolute top-0.5 right-0.5 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-[#104735] px-1 text-[10px] font-black text-white ring-2 ring-[#FAF6EC]">
+                {totalItems}
+              </span>
+            )}
           </button>
 
           {/* Mobile Menu Toggle */}
@@ -111,7 +123,7 @@ export default function MarketplaceHeader() {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle menu"
-            className="rounded-xl border border-isy-line p-2 text-isy-emerald hover:bg-isy-mist lg:hidden min-h-[40px] min-w-[40px] flex items-center justify-center touch-manipulation"
+            className="rounded-xl border border-isy-line bg-white p-2 text-isy-emerald hover:bg-isy-mist lg:hidden min-h-[40px] min-w-[40px] flex items-center justify-center touch-manipulation cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -155,21 +167,13 @@ export default function MarketplaceHeader() {
                 className="flex w-full items-center justify-between rounded-xl bg-isy-emerald px-4 py-2.5 text-xs font-bold text-white shadow-xs cursor-pointer"
               >
                 <div className="flex items-center gap-2">
-                  <ShoppingBag className="h-4 w-4" />
+                  <ShoppingCart className="h-4 w-4" />
                   <span>Buka Keranjang Belanja</span>
                 </div>
                 <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-isy-green-bright px-1 text-[11px] font-black text-white">
                   {totalItems}
                 </span>
               </button>
-              <Link
-                href="/try-on"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl bg-isy-mist px-4 py-2.5 text-xs font-bold text-isy-emerald border border-isy-line"
-              >
-                <Glasses className="h-4 w-4 text-isy-green-bright" />
-                <span>Coba Kacamata Virtual (AR Try-On)</span>
-              </Link>
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}

@@ -21,7 +21,6 @@ import {
   Camera,
   Upload,
   MessageCircle,
-  Sparkles,
   RotateCcw,
   RotateCw,
   Maximize,
@@ -42,7 +41,6 @@ import {
   X,
   Compass,
   LayoutGrid,
-  Box,
   Layers,
   Scale,
   MapPin,
@@ -80,59 +78,6 @@ interface GlassesMeta {
   isRealPhoto?: boolean;
   excludeFromAiMatch?: boolean;
 }
-
-interface Model3DMeta {
-  glbFile: string;
-  fitWidthRatio: number;
-  name: string;
-  style?: string;
-}
-
-// Verified 3D GLB mapping on Cloudflare R2 for Hybrid 2D/3D Try-On
-const FRAME_3D_MAP: Record<string, Model3DMeta> = {
-  "clubmaster-real": {
-    glbFile: "https://pub-07b182ccb29d4da0be42051ce2b54afa.r2.dev/static/models3D/glasses1/glasses01.glb",
-    fitWidthRatio: 3.32,
-    name: "Clubmaster 3D",
-    style: "Browline",
-  },
-  "cateye-pastel": {
-    glbFile: "https://pub-07b182ccb29d4da0be42051ce2b54afa.r2.dev/static/models3D/sunglasses_v2.glb",
-    fitWidthRatio: 2.8,
-    name: "Cat-Eye 3D",
-    style: "Cat-Eye",
-  },
-  "cateye-lebar-real": {
-    glbFile: "https://pub-07b182ccb29d4da0be42051ce2b54afa.r2.dev/static/models3D/sunglasses_v2.glb",
-    fitWidthRatio: 2.8,
-    name: "Cat-Eye 3D",
-    style: "Cat-Eye",
-  },
-  "square-plastik-real": {
-    glbFile: "https://pub-07b182ccb29d4da0be42051ce2b54afa.r2.dev/static/models3D/glasses_kotak_frame_coklat.glb",
-    fitWidthRatio: 2.8,
-    name: "Kotak 3D",
-    style: "Square",
-  },
-  "oval-kecil-real": {
-    glbFile: "https://pub-07b182ccb29d4da0be42051ce2b54afa.r2.dev/static/models3D/metal_round_glasses.glb",
-    fitWidthRatio: 2.8,
-    name: "Oval Metal 3D",
-    style: "Oval",
-  },
-  "hexagonal-rose-gold": {
-    glbFile: "https://pub-07b182ccb29d4da0be42051ce2b54afa.r2.dev/static/models3D/glasses_transparan.glb",
-    fitWidthRatio: 2.8,
-    name: "Hexagonal 3D",
-    style: "Hexagonal",
-  },
-  "aviator-real": {
-    glbFile: "https://pub-07b182ccb29d4da0be42051ce2b54afa.r2.dev/static/models3D/cyberpunk_johnny_silverhand_glasses.glb",
-    fitWidthRatio: 2.8,
-    name: "Aviator 3D",
-    style: "Aviator",
-  },
-};
 
 // Strictly include the real product photo frames (+ Tanpa Kacamata)
 const tryOnManifest = (manifestRaw as GlassesMeta[]).filter(
@@ -176,9 +121,6 @@ export default function TryOnExperience() {
   const [capturedPhoto, setCapturedPhoto] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Hybrid 2D / 3D Virtual Try-On
-  const [renderMode, setRenderMode] = useState<"2d" | "3d">("2d");
-
   // Frame Comparison State
   const [isComparing, setIsComparing] = useState<boolean>(false);
   const [compareTargetIndex, setCompareTargetIndex] = useState<number>(() => {
@@ -195,8 +137,6 @@ export default function TryOnExperience() {
 
   const activeGlasses = tryOnManifest[selectedIndex] || tryOnManifest[0];
   const activeCalibration = useMemo(() => getFrameCalibration(activeGlasses.id), [activeGlasses.id]);
-  const active3DMeta = FRAME_3D_MAP[activeGlasses.id];
-  const has3DSupport = Boolean(active3DMeta);
 
   // Combined scale factor & fine-tuned offsets
   const effectiveFitWidthRatio = (activeGlasses.fitWidthRatio || 1.45) * activeCalibration.scaleMultiplier;
@@ -573,44 +513,6 @@ export default function TryOnExperience() {
               </button>
             </div>
 
-            {/* Hybrid 2D / 3D Dimension Toggle (When in Camera mode and frame has 3D asset) */}
-            {tryOnMode === "camera" && (
-              <div className="inline-flex p-1 bg-[#F7F8F5] border border-[#E5E9E4] rounded-xl text-xs font-medium">
-                <button
-                  type="button"
-                  onClick={() => setRenderMode("2d")}
-                  className={`flex items-center gap-1 px-3 py-1.5 rounded-lg transition-all ${
-                    renderMode === "2d"
-                      ? "bg-white text-[#104D37] shadow-xs border border-[#E5E9E4] font-bold"
-                      : "text-[#68756D] hover:text-[#18251F]"
-                  }`}
-                >
-                  <Layers className="w-3.5 h-3.5" />
-                  <span>2D Real</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!has3DSupport) {
-                      showToast(`Model 3D interaktif sedang disiapkan untuk ${activeGlasses.name}. Menampilkan simulasi 3D AR.`);
-                    }
-                    setRenderMode("3d");
-                  }}
-                  className={`flex items-center gap-1 px-3 py-1.5 rounded-lg transition-all ${
-                    renderMode === "3d"
-                      ? "bg-[#104D37] text-white shadow-xs font-bold"
-                      : "text-[#68756D] hover:text-[#18251F]"
-                  }`}
-                >
-                  <Box className="w-3.5 h-3.5" />
-                  <span>3D AR</span>
-                  {has3DSupport && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 ml-0.5 animate-pulse" />
-                  )}
-                </button>
-              </div>
-            )}
-
             {/* Re-pick photo button if in photo mode */}
             {tryOnMode === "photo" && uploadedPhotoUrl && (
               <button
@@ -639,11 +541,7 @@ export default function TryOnExperience() {
               <FaceTracker
                 ref={faceTrackerRef}
                 glassesSrc={activeGlasses.file ? `/glasses/${activeGlasses.file}?v=5` : ""}
-                fitWidthRatio={
-                  renderMode === "3d" && active3DMeta
-                    ? active3DMeta.fitWidthRatio
-                    : effectiveFitWidthRatio
-                }
+                fitWidthRatio={effectiveFitWidthRatio}
                 ipdScaleRef={(activeGlasses as any).ipdScaleRef ?? 1.0}
                 manualOffsetX={effectiveOffsetX}
                 manualOffsetY={effectiveOffsetY}
@@ -652,8 +550,7 @@ export default function TryOnExperience() {
                 numFaces={1}
                 beautyMode={beautyMode}
                 facingMode={cameraFacing}
-                renderMode={renderMode === "3d" && active3DMeta ? "3d" : "2d"}
-                model3DSrc={renderMode === "3d" && active3DMeta ? active3DMeta.glbFile : undefined}
+                renderMode="2d"
                 scanIntro={false}
                 showFaceGuide={false}
                 trackingEnabled={true}
@@ -736,7 +633,7 @@ export default function TryOnExperience() {
                           : "bg-[#18251F]/60 text-white/70 border-white/10 hover:bg-[#18251F]/80"
                       }`}
                     >
-                      <Sparkles className="w-3 h-3" />
+                      <SlidersHorizontal className="w-3 h-3" />
                       <span className="hidden sm:inline">Penghalus</span>
                     </button>
                     <button
@@ -908,7 +805,7 @@ export default function TryOnExperience() {
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <div className="h-7 w-7 rounded-lg bg-[#104D37] text-white flex items-center justify-center shrink-0 shadow-2xs">
-                  <Sparkles className="w-3.5 h-3.5 text-[#86EFAC]" />
+                  <ScanFace className="w-3.5 h-3.5 text-[#86EFAC]" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold text-[#104D37] uppercase tracking-wider">
@@ -974,7 +871,7 @@ export default function TryOnExperience() {
               <div className="rounded-xl bg-white p-3 border border-[#E5E9E4] space-y-1.5 shadow-2xs">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#104D37] flex items-center gap-1">
-                    <Sparkles className="w-3 h-3 text-[#16835B]" />
+                    <Check className="w-3 h-3 text-[#16835B]" />
                     <span>Kecocokan Frame Aktif</span>
                   </span>
                   <span className="text-xs font-black text-[#16835B] bg-[#16835B]/10 px-2 py-0.5 rounded-md">
@@ -1003,7 +900,7 @@ export default function TryOnExperience() {
                   className="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-[#104D37] hover:bg-[#0B3B2A] py-2 px-3 rounded-xl shadow-xs transition-all active:scale-95 cursor-pointer"
                   title={`Pakai frame rekomendasi untuk wajah ${activeFaceShape}`}
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#86EFAC]" />
+                  <Check className="w-3.5 h-3.5 text-[#86EFAC]" />
                   <span>
                     Pakai Rekomendasi {activeFaceShape}
                   </span>
@@ -1037,11 +934,6 @@ export default function TryOnExperience() {
                   {activeGlasses.material && (
                     <span className="text-[11px] text-[#68756D]">
                       {activeGlasses.material}
-                    </span>
-                  )}
-                  {has3DSupport && (
-                    <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
-                      3D AR Ready
                     </span>
                   )}
                 </div>
@@ -1191,7 +1083,7 @@ export default function TryOnExperience() {
                       )}
                       {activeFaceShape && g.recommendedFor && g.recommendedFor.includes(activeFaceShape) && (
                         <span className="text-[9px] font-bold text-[#104D37] bg-[#104D37]/10 px-1.5 py-0.2 rounded border border-[#104D37]/20 flex items-center gap-0.5">
-                          <Sparkles className="w-2.5 h-2.5 text-[#16835B]" />
+                          <Check className="w-2.5 h-2.5 text-[#16835B]" />
                           <span>Cocok {activeFaceShape}</span>
                         </span>
                       )}
@@ -1490,11 +1382,6 @@ export default function TryOnExperience() {
                     <span className="font-medium text-slate-800">Bentuk Wajah Ideal</span>
                     <span className="text-[11px]">{activeGlasses.recommendedFor?.slice(0, 3).join(", ") || "Semua"}</span>
                     <span className="text-[11px]">{compareTargetGlasses.recommendedFor?.slice(0, 3).join(", ") || "Semua"}</span>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 text-slate-600">
-                    <span className="font-medium text-slate-800">Dukungan 3D AR</span>
-                    <span>{FRAME_3D_MAP[activeGlasses.id] ? "Tersedia (GLB)" : "2D Real"}</span>
-                    <span>{FRAME_3D_MAP[compareTargetGlasses.id] ? "Tersedia (GLB)" : "2D Real"}</span>
                   </div>
                 </div>
               </div>
