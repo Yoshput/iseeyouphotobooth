@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/ui/Navbar";
+import SiteFooter from "@/components/ui/SiteFooter";
 import {
   ArrowLeft,
   Send,
@@ -844,6 +845,7 @@ Mohon kesediaan waktu Kak Yossika untuk berdiskusi lebih lanjut mengenai bentuk 
         </div>
       </div>
       <SponsorQRModal isOpen={isQRModalOpen} onClose={() => setIsQRModalOpen(false)} />
+      <SiteFooter />
     </main>
   );
 }

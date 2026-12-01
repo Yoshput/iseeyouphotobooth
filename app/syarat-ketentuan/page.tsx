@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import SiteFooter from "@/components/ui/SiteFooter";
 
 export const metadata: Metadata = {
   title: "Syarat dan Ketentuan | Optik I See You",
@@ -179,19 +180,7 @@ export default function SyaratKetentuanPage() {
         </div>
       </main>
 
-      {/* ── Footer ──────────────────────────────────────────────────────── */}
-      <footer className="border-t border-slate-200 bg-white py-8 px-6 text-center text-xs text-slate-500">
-        <div className="mx-auto max-w-4xl space-y-2">
-          <p>&copy; 2019 &ndash; 2026 Optik I See You. All Rights Reserved.</p>
-          <div className="flex items-center justify-center gap-4 text-xs font-medium text-slate-700">
-            <Link href="/" className="hover:text-emerald-700 transition-colors">Beranda</Link>
-            <span>&bull;</span>
-            <Link href="/kebijakan-privasi" className="hover:text-emerald-700 transition-colors">Kebijakan Privasi</Link>
-            <span>&bull;</span>
-            <Link href="/syarat-ketentuan" className="font-semibold text-emerald-800 hover:underline">Syarat dan Ketentuan</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

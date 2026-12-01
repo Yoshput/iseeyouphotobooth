@@ -22,7 +22,7 @@ export const FRAME_CALIBRATIONS: Record<string, FrameCalibration> = {
   "cateye-pastel": {
     id: "cateye-pastel",
     name: "Cateye Pastel",
-    asset: "/glasses/cateye-pastel.png",
+    asset: "/glasses/cateye-pastel.webp",
     scaleMultiplier: 1.16,
     offsetX: 0,
     offsetY: 0,
@@ -48,7 +48,7 @@ export const FRAME_CALIBRATIONS: Record<string, FrameCalibration> = {
   "cateye-pastel-real": {
     id: "cateye-pastel-real",
     name: "Cateye Pastel",
-    asset: "/glasses/cateye-pastel.png",
+    asset: "/glasses/cateye-pastel.webp",
     scaleMultiplier: 1.16,
     offsetX: 0,
     offsetY: 0,

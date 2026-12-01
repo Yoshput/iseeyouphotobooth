@@ -32098,5 +32098,887 @@
       "screenHeight": 768
     },
     "occurredAt": "2026-11-30T10:11:45.650Z"
+  },
+  {
+    "eventId": "ev_1796035995249_yjwce8",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "page_view",
+    "pagePath": "/",
+    "metadata": {
+      "queryString": "",
+      "referrer": "http://localhost:3000/",
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T10:53:15.249Z"
+  },
+  {
+    "eventId": "ev_1796035995250_1qzsrx",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/",
+    "scrollDepth": 100,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T10:53:15.250Z"
+  },
+  {
+    "eventId": "ev_1796035995250_aktz7h",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/",
+    "scrollDepth": 90,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T10:53:15.250Z"
+  },
+  {
+    "eventId": "ev_1796035995250_0o1mhi",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/",
+    "scrollDepth": 75,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T10:53:15.250Z"
+  },
+  {
+    "eventId": "ev_1796035995250_cizxt0",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/",
+    "scrollDepth": 25,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T10:53:15.250Z"
+  },
+  {
+    "eventId": "ev_1796036055256_br68hc",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T10:54:15.256Z"
+  },
+  {
+    "eventId": "ev_1796036085251_v5fe55",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T10:54:45.251Z"
+  },
+  {
+    "eventId": "ev_1796036270442_vju1x9",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T10:57:50.442Z"
+  },
+  {
+    "eventId": "ev_1796055726483_nlz7vl",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:22:06.483Z"
+  },
+  {
+    "eventId": "ev_1796055735255_r7ubxl",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:22:15.255Z"
+  },
+  {
+    "eventId": "ev_1796055765265_wgxxdj",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:22:45.265Z"
+  },
+  {
+    "eventId": "ev_1796055795250_zp279d",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:23:15.250Z"
+  },
+  {
+    "eventId": "ev_1796055855264_l77pfq",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:24:15.264Z"
+  },
+  {
+    "eventId": "ev_1796055885257_chaai7",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:24:45.257Z"
+  },
+  {
+    "eventId": "ev_1796055908195_vvmjbt",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "photobooth_click",
+    "pagePath": "/",
+    "elementId": "nav-photobooth",
+    "elementText": "Photobooth",
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:08.196Z"
+  },
+  {
+    "eventId": "ev_1796055913439_7j53iy",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/photobooth",
+    "scrollDepth": 75,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:13.439Z"
+  },
+  {
+    "eventId": "ev_1796055913436_zs3ovk",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "tryon_frame_selected",
+    "pagePath": "/try-on",
+    "elementId": "frame-Hexagonal Plastik Pastel",
+    "metadata": {
+      "frameId": "Hexagonal Plastik Pastel",
+      "frameName": "Model Standar",
+      "faceShape": "normal",
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:13.436Z"
+  },
+  {
+    "eventId": "ev_1796055913439_hr2dm9",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/photobooth",
+    "scrollDepth": 50,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:13.439Z"
+  },
+  {
+    "eventId": "ev_1796055913439_xm1hxp",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/photobooth",
+    "scrollDepth": 100,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:13.439Z"
+  },
+  {
+    "eventId": "ev_1796055913447_7ayyjz",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "tryon_frame_selected",
+    "pagePath": "/try-on",
+    "elementId": "frame-Hexagonal Plastik Pastel",
+    "metadata": {
+      "frameId": "Hexagonal Plastik Pastel",
+      "frameName": "Model Standar",
+      "faceShape": "normal",
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:13.447Z"
+  },
+  {
+    "eventId": "ev_1796055913438_dgtzvj",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/photobooth",
+    "scrollDepth": 25,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:13.438Z"
+  },
+  {
+    "eventId": "ev_1796055913439_uitmyh",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/photobooth",
+    "scrollDepth": 90,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:13.439Z"
+  },
+  {
+    "eventId": "ev_1796055923516_1u4hqx",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "page_view",
+    "pagePath": "/start",
+    "metadata": {
+      "queryString": "",
+      "referrer": "http://localhost:3000/",
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:23.516Z"
+  },
+  {
+    "eventId": "ev_1796055929248_0ckxaf",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "section_view",
+    "pagePath": "/",
+    "sectionId": "promo-penawaran",
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:29.248Z"
+  },
+  {
+    "eventId": "ev_1796055941061_nnuwzq",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "page_view",
+    "pagePath": "/blog",
+    "metadata": {
+      "queryString": "",
+      "referrer": "http://localhost:3000/",
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:41.061Z"
+  },
+  {
+    "eventId": "ev_1796055941764_948fgv",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/blog",
+    "scrollDepth": 25,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:41.764Z"
+  },
+  {
+    "eventId": "ev_1796055942332_kbf9h3",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/blog",
+    "scrollDepth": 50,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:42.332Z"
+  },
+  {
+    "eventId": "ev_1796055943767_ft2pcy",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/blog",
+    "scrollDepth": 100,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:43.767Z"
+  },
+  {
+    "eventId": "ev_1796055943104_obw4vm",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/blog",
+    "scrollDepth": 75,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:43.104Z"
+  },
+  {
+    "eventId": "ev_1796055946440_ufv7qe",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "page_view",
+    "pagePath": "/",
+    "metadata": {
+      "queryString": "",
+      "referrer": "http://localhost:3000/",
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:46.440Z"
+  },
+  {
+    "eventId": "ev_1796055946212_xialf7",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "click",
+    "pagePath": "/blog",
+    "elementId": "nav-home",
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:46.212Z"
+  },
+  {
+    "eventId": "ev_1796055943468_y9z2nd",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/blog",
+    "scrollDepth": 90,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:25:43.468Z"
+  },
+  {
+    "eventId": "ev_1796055972240_nlr4u8",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "click",
+    "pagePath": "/",
+    "elementId": "Buka menu navigasi",
+    "metadata": {
+      "device": "mobile",
+      "trafficSource": "internal",
+      "screenWidth": 440,
+      "screenHeight": 956
+    },
+    "occurredAt": "2026-11-30T16:26:12.240Z"
+  },
+  {
+    "eventId": "ev_1796055973652_ox8slh",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "click",
+    "pagePath": "/",
+    "elementId": "Tutup menu navigasi",
+    "metadata": {
+      "device": "mobile",
+      "trafficSource": "internal",
+      "screenWidth": 440,
+      "screenHeight": 956
+    },
+    "occurredAt": "2026-11-30T16:26:13.652Z"
+  },
+  {
+    "eventId": "ev_1796055976448_93a5wj",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "mobile",
+      "trafficSource": "internal",
+      "screenWidth": 440,
+      "screenHeight": 956
+    },
+    "occurredAt": "2026-11-30T16:26:16.449Z"
+  },
+  {
+    "eventId": "ev_1796056251872_7m579q",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:30:51.872Z"
+  },
+  {
+    "eventId": "ev_1796056253173_hq4j29",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "section_view",
+    "pagePath": "/",
+    "sectionId": "promo-penawaran",
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:30:53.173Z"
+  },
+  {
+    "eventId": "ev_1796056253453_jeyjgw",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/",
+    "scrollDepth": 25,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:30:53.453Z"
+  },
+  {
+    "eventId": "ev_1796056254869_5ajix6",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "section_view",
+    "pagePath": "/",
+    "sectionId": "fasilitas",
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:30:54.869Z"
+  },
+  {
+    "eventId": "ev_1796056254384_j6uc75",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "section_view",
+    "pagePath": "/",
+    "sectionId": "antrian-cek-mata",
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:30:54.384Z"
+  },
+  {
+    "eventId": "ev_1796056256035_cf2bzf",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "section_view",
+    "pagePath": "/",
+    "sectionId": "testimoni",
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:30:56.035Z"
+  },
+  {
+    "eventId": "ev_1796056257419_1yk5p4",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/",
+    "scrollDepth": 75,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:30:57.419Z"
+  },
+  {
+    "eventId": "ev_1796056257438_841gm4",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "section_view",
+    "pagePath": "/",
+    "sectionId": "lokasi",
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:30:57.438Z"
+  },
+  {
+    "eventId": "ev_1796056259039_w6388f",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/",
+    "scrollDepth": 90,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:30:59.039Z"
+  },
+  {
+    "eventId": "ev_1796056263810_788z6o",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/",
+    "scrollDepth": 100,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:31:03.810Z"
+  },
+  {
+    "eventId": "ev_1796056255114_hs9wcs",
+    "sessionId": "s_25b583a422364dc3",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/",
+    "scrollDepth": 50,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-11-30T16:30:55.114Z"
+  },
+  {
+    "eventId": "ev_1796091649581_eyjc4v",
+    "sessionId": "s_df8bedf482d64432",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "section_view",
+    "pagePath": "/",
+    "sectionId": "antrian-cek-mata",
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "direct",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-12-01T02:20:49.581Z"
+  },
+  {
+    "eventId": "ev_1796091648516_eqyq84",
+    "sessionId": "s_df8bedf482d64432",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "section_view",
+    "pagePath": "/",
+    "sectionId": "promo-penawaran",
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "direct",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-12-01T02:20:48.516Z"
+  },
+  {
+    "eventId": "ev_1796091648597_bpy1kr",
+    "sessionId": "s_df8bedf482d64432",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "scroll_milestone",
+    "pagePath": "/",
+    "scrollDepth": 25,
+    "metadata": {
+      "device": "desktop",
+      "trafficSource": "direct",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-12-01T02:20:48.597Z"
+  },
+  {
+    "eventId": "ev_1796091707969_7w9x5t",
+    "sessionId": "s_df8bedf482d64432",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "direct",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-12-01T02:21:47.969Z"
+  },
+  {
+    "eventId": "ev_1796092038831_byeuui",
+    "sessionId": "s_df8bedf482d64432",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "direct",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-12-01T02:27:18.831Z"
+  },
+  {
+    "eventId": "ev_1796092458325_e98wx7",
+    "sessionId": "s_df8bedf482d64432",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "page_view",
+    "pagePath": "/",
+    "metadata": {
+      "queryString": "",
+      "referrer": "http://localhost:3000/",
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-12-01T02:34:18.325Z"
+  },
+  {
+    "eventId": "ev_1796092488892_to6a1j",
+    "sessionId": "s_df8bedf482d64432",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-12-01T02:34:48.892Z"
+  },
+  {
+    "eventId": "ev_1796092518893_yissiy",
+    "sessionId": "s_df8bedf482d64432",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-12-01T02:35:18.893Z"
+  },
+  {
+    "eventId": "ev_1796092548880_p0dwa8",
+    "sessionId": "s_df8bedf482d64432",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-12-01T02:35:48.880Z"
+  },
+  {
+    "eventId": "ev_1796092578888_7a4vyx",
+    "sessionId": "s_df8bedf482d64432",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-12-01T02:36:18.888Z"
+  },
+  {
+    "eventId": "ev_1796092608885_3ajr2s",
+    "sessionId": "s_df8bedf482d64432",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-12-01T02:36:48.885Z"
+  },
+  {
+    "eventId": "ev_1796092638881_vsncvv",
+    "sessionId": "s_df8bedf482d64432",
+    "visitorId": "usr-1794805354517-itqy1z",
+    "eventName": "heartbeat",
+    "pagePath": "/",
+    "metadata": {
+      "activeSeconds": 30,
+      "device": "desktop",
+      "trafficSource": "internal",
+      "screenWidth": 1536,
+      "screenHeight": 776
+    },
+    "occurredAt": "2026-12-01T02:37:18.881Z"
   }
 ]

@@ -1,5 +1,6 @@
 import TestimoniClient from "./TestimoniClient";
 import Navbar from "@/components/ui/Navbar";
+import SiteFooter from "@/components/ui/SiteFooter";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -67,15 +68,18 @@ export default function TestimoniPage() {
   };
 
   return (
-    <main className="relative w-full min-h-screen bg-[#FAF6EC] pb-20">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
-      <Navbar />
-      <div className="pt-24 sm:pt-32">
-        <TestimoniClient />
-      </div>
-    </main>
+    <>
+      <main className="relative w-full min-h-screen bg-[#FAF6EC] pb-20">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+        <Navbar />
+        <div className="pt-24 sm:pt-32">
+          <TestimoniClient />
+        </div>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

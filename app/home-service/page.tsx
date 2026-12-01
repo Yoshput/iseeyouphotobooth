@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/ui/Navbar";
+import SiteFooter from "@/components/ui/SiteFooter";
 import {
   ArrowLeft,
   Calendar,
@@ -620,6 +621,7 @@ Mohon konfirmasi ketersediaan jadwal tim refraksionis ke lokasi saya. Terima kas
           </div>
         </div>
       )}
+      <SiteFooter />
     </main>
   );
 }

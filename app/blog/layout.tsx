@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import SiteFooter from '@/components/ui/SiteFooter';
 
 export const metadata: Metadata = {
   title: 'Blog Kacamata dan Tips Kesehatan Mata | Optik I See You',
@@ -61,6 +62,7 @@ export default function BlogLayout({ children }: { children: React.ReactNode }) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       {children}
+      <SiteFooter />
     </>
   );
 }

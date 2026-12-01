@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import SiteFooter from "@/components/ui/SiteFooter";
 import {
   MapPin,
   Clock,
@@ -685,32 +686,7 @@ export default async function BranchDetailPage({ params }: BranchPageProps) {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="w-full bg-[#183C30] text-white px-4 sm:px-6 lg:px-8 py-8 text-xs">
-        <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <p className="font-bold text-white text-sm">Optik I See You {branch.city}</p>
-            <p className="text-white/60 text-[11px] mt-0.5">{branch.address}</p>
-          </div>
-          <div className="flex items-center gap-4 text-[11px] text-white/70 flex-wrap justify-center">
-            <Link href="/" className="hover:text-white transition-colors">
-              Beranda
-            </Link>
-            <span>•</span>
-            <Link href="/katalog" className="hover:text-white transition-colors">
-              Katalog Frame
-            </Link>
-            <span>•</span>
-            <Link href="/softlens" className="hover:text-white transition-colors">
-              Katalog Softlens
-            </Link>
-            <span>•</span>
-            <Link href="/cabang" className="hover:text-white transition-colors">
-              Semua Cabang
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

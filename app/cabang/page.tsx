@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Clock, Phone, Navigation, ArrowRight, MessageCircle } from "lucide-react";
 import Navbar from "@/components/ui/Navbar";
+import SiteFooter from "@/components/ui/SiteFooter";
 import { BRANCHES, mapsDirectionsUrl, branchWhatsappUrl } from "@/lib/branches";
 
 export const dynamic = "force-static";
@@ -218,6 +219,7 @@ export default function CabangIndexPage() {
           })}
         </div>
       </section>
+      <SiteFooter />
     </main>
   );
 }

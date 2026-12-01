@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { SOFTLENS_PRODUCTS, SOFTLENS_FAQ } from '@/lib/softlens';
+import SiteFooter from '@/components/ui/SiteFooter';
 
 export const metadata: Metadata = {
   title: 'Katalog Softlens Murah dan Original Kemenkes — Normal dan Minus | Optik I See You',
@@ -99,6 +100,7 @@ export default function SoftlensLayout({ children }: { children: React.ReactNode
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softlensSchema) }}
       />
       {children}
+      <SiteFooter />
     </>
   );
 }

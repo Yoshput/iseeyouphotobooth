@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import SiteFooter from '@/components/ui/SiteFooter';
 
 export const metadata: Metadata = {
   title: 'Katalog Kacamata Minus dan Lensa — Frame Pria dan Wanita | Optik I See You',
@@ -58,6 +59,7 @@ export default function KatalogLayout({ children }: { children: React.ReactNode 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       {children}
+      <SiteFooter />
     </>
   );
 }

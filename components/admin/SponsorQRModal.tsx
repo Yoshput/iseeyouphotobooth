@@ -32,19 +32,19 @@ const GLASSES_OPTIONS = [
     id: "champagne",
     name: "Champagne Gold",
     tag: "Luxury Metal",
-    src: "/glasses/hero-glasses-champagne.png",
+    src: "/glasses/hero-glasses-champagne.webp",
   },
   {
     id: "black",
     name: "Obsidian Black",
     tag: "Classic Acetate",
-    src: "/glasses/hero-glasses-black.png",
+    src: "/glasses/hero-glasses-black.webp",
   },
   {
     id: "aviator",
     name: "Aviator Silver",
     tag: "Titanium Frame",
-    src: "/glasses/aviator-silver.png",
+    src: "/glasses/aviator-silver.webp",
   },
   {
     id: "clubmaster",

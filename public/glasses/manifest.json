@@ -86,7 +86,7 @@
   {
     "id": "cateye-pastel",
     "name": "Cateye Pastel",
-    "file": "cateye-pastel.png",
+    "file": "cateye-pastel.webp",
     "fitWidthRatio": 1.50,
     "ipdScaleRef": 1.02,
     "style": "Soft cat-eye",
@@ -142,7 +142,7 @@
   {
     "id": "cateye-pastel-v2",
     "name": "Cat-Eye Pastel",
-    "file": "cateye-pastel-v2.png",
+    "file": "cateye-pastel-v2.webp",
     "fitWidthRatio": 1.44,
     "ipdScaleRef": 1,
     "style": "Cat-Eye",

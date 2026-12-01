@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import SiteFooter from '@/components/ui/SiteFooter';
 
 export const metadata: Metadata = {
   title: 'Quiz dan Skrining Penglihatan Interaktif | Optik I See You',
@@ -17,5 +18,10 @@ export const metadata: Metadata = {
 };
 
 export default function QuizLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      <SiteFooter />
+    </>
+  );
 }
