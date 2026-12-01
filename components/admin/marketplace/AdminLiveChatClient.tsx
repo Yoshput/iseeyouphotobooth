@@ -17,8 +17,12 @@ import {
   Volume2,
   VolumeX,
   ArrowLeft,
+  Archive,
+  ArchiveRestore,
+  Trash2,
 } from "lucide-react";
 import { ChatSession, ChatMessage } from "@/lib/marketplace/chatTypes";
+import ConfirmModal from "@/components/admin/ConfirmModal";
 
 function playAdminNotificationChime() {
   try {
@@ -70,9 +74,12 @@ export default function AdminLiveChatClient({
   const [isSending, setIsSending] = useState(false);
   const [isLoading, setIsLoading] = useState(initialSessions.length === 0);
   const [unreadTotal, setUnreadTotal] = useState(() =>
-    initialSessions.reduce((acc, s) => acc + (s.unreadByCs || 0), 0)
+    initialSessions.reduce((acc, s) => (s.archived ? acc : acc + (s.unreadByCs || 0)), 0)
   );
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [viewTab, setViewTab] = useState<"active" | "archived">("active");
+  const [sessionToDelete, setSessionToDelete] = useState<ChatSession | null>(null);
+  const [isMutating, setIsMutating] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const lastUnreadRef = useRef(0);
@@ -163,8 +170,13 @@ export default function AdminLiveChatClient({
 
   const activeSession = sessions.find((s) => s.id === activeSessionId);
 
-  // Filter sessions
+  const activeCount = sessions.filter((s) => !s.archived).length;
+  const archivedCount = sessions.filter((s) => Boolean(s.archived)).length;
+
+  // Filter sessions by tab & search
   const filteredSessions = sessions.filter((s) => {
+    const matchesTab = viewTab === "archived" ? Boolean(s.archived) : !s.archived;
+    if (!matchesTab) return false;
     if (!searchQuery.trim()) return true;
     const query = searchQuery.toLowerCase();
     return (
@@ -173,6 +185,60 @@ export default function AdminLiveChatClient({
       s.messages.some((m) => m.text.toLowerCase().includes(query))
     );
   });
+
+  // Archive / Unarchive Session
+  const handleToggleArchive = async (session: ChatSession) => {
+    if (isMutating) return;
+    setIsMutating(true);
+    const nextArchived = !session.archived;
+    try {
+      const res = await fetch("/api/admin/marketplace/chat", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionId: session.id,
+          action: nextArchived ? "archive" : "unarchive",
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.session) {
+        setSessions((prev) =>
+          prev.map((s) => (s.id === session.id ? data.session : s))
+        );
+        if (activeSessionId === session.id) {
+          setActiveSessionId("");
+        }
+      }
+    } catch (err) {
+      console.error("Failed to archive chat session:", err);
+    } finally {
+      setIsMutating(false);
+    }
+  };
+
+  // Delete Session Permanently
+  const handleConfirmDelete = async () => {
+    if (!sessionToDelete || isMutating) return;
+    setIsMutating(true);
+    try {
+      const res = await fetch(
+        `/api/admin/marketplace/chat?sessionId=${encodeURIComponent(sessionToDelete.id)}`,
+        { method: "DELETE" }
+      );
+      const data = await res.json();
+      if (data.success) {
+        setSessions((prev) => prev.filter((s) => s.id !== sessionToDelete.id));
+        if (activeSessionId === sessionToDelete.id) {
+          setActiveSessionId("");
+        }
+        setSessionToDelete(null);
+      }
+    } catch (err) {
+      console.error("Failed to delete chat session:", err);
+    } finally {
+      setIsMutating(false);
+    }
+  };
 
   // Handle Send Message from CS (Optimistic UI for instant 0ms feedback)
   const handleSendCsMessage = async (customText?: string) => {
@@ -282,8 +348,8 @@ export default function AdminLiveChatClient({
             </div>
           </div>
 
-          {/* Search Bar */}
-          <div className="p-3 border-b border-stone-100 bg-[#FAF7F0]/40 shrink-0">
+          {/* Search Bar & Active/Archived Tabs */}
+          <div className="p-3 border-b border-stone-100 bg-[#FAF7F0]/40 shrink-0 space-y-2.5">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-stone-400" />
               <input
@@ -294,6 +360,31 @@ export default function AdminLiveChatClient({
                 className="w-full rounded-xl border border-stone-200 bg-white py-1.5 pl-8 pr-3 text-xs text-stone-800 placeholder:text-stone-400 focus:border-[#104735] focus:outline-hidden"
               />
             </div>
+
+            <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-stone-100 p-1">
+              <button
+                type="button"
+                onClick={() => setViewTab("active")}
+                className={`rounded-lg py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                  viewTab === "active"
+                    ? "bg-white text-[#104735] shadow-2xs"
+                    : "text-stone-500 hover:text-stone-800"
+                }`}
+              >
+                Aktif ({activeCount})
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewTab("archived")}
+                className={`rounded-lg py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                  viewTab === "archived"
+                    ? "bg-white text-[#104735] shadow-2xs"
+                    : "text-stone-500 hover:text-stone-800"
+                }`}
+              >
+                Diarsipkan ({archivedCount})
+              </button>
+            </div>
           </div>
 
           {/* Sessions List */}
@@ -301,7 +392,11 @@ export default function AdminLiveChatClient({
             {filteredSessions.length === 0 ? (
               <div className="p-8 text-center text-xs text-stone-500">
                 <MessageSquare className="h-8 w-8 text-stone-300 mx-auto mb-2" />
-                <span>Belum ada percakapan aktif dari pembeli.</span>
+                <span>
+                  {viewTab === "archived"
+                    ? "Belum ada percakapan yang diarsipkan."
+                    : "Belum ada percakapan aktif dari pembeli."}
+                </span>
               </div>
             ) : (
               filteredSessions.map((session) => {
@@ -418,6 +513,37 @@ export default function AdminLiveChatClient({
                     title="Segarkan pesan"
                   >
                     <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`} />
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={isMutating}
+                    onClick={() => handleToggleArchive(activeSession)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-stone-200 bg-white text-stone-700 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-200 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation disabled:opacity-50 text-xs font-semibold"
+                    title={activeSession.archived ? "Kembalikan ke pesan aktif" : "Arsipkan percakapan"}
+                  >
+                    {activeSession.archived ? (
+                      <>
+                        <ArchiveRestore className="h-4 w-4" />
+                        <span className="hidden sm:inline">Pulihkan</span>
+                      </>
+                    ) : (
+                      <>
+                        <Archive className="h-4 w-4" />
+                        <span className="hidden sm:inline">Arsipkan</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={isMutating}
+                    onClick={() => setSessionToDelete(activeSession)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-rose-200 bg-white text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation disabled:opacity-50 text-xs font-semibold"
+                    title="Hapus percakapan permanen"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    <span className="hidden sm:inline">Hapus</span>
                   </button>
                 </div>
               </div>
@@ -565,6 +691,18 @@ export default function AdminLiveChatClient({
           )}
         </div>
       </div>
+
+      <ConfirmModal
+        isOpen={Boolean(sessionToDelete)}
+        onClose={() => setSessionToDelete(null)}
+        onConfirm={handleConfirmDelete}
+        title="Hapus Percakapan Live Chat?"
+        description={`Riwayat chat dengan "${sessionToDelete?.customerName || "Pengunjung"}" akan dihapus secara permanen dan tidak bisa dikembalikan.`}
+        confirmText="Ya, Hapus Chat"
+        cancelText="Batal"
+        confirmVariant="danger"
+        isLoading={isMutating}
+      />
     </div>
   );
 }

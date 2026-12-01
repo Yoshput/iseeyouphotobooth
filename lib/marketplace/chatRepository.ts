@@ -110,6 +110,7 @@ export async function addChatMessage(
 
   if (payload.sender === "customer") {
     session.unreadByCs = (session.unreadByCs || 0) + 1;
+    session.archived = false;
     if (payload.senderName && payload.senderName !== "Pengunjung Tamu") {
       session.customerName = payload.senderName;
     }
@@ -154,5 +155,31 @@ export async function markChatSessionAsRead(
 
 export async function getUnreadChatCountForCs(): Promise<number> {
   const sessions = await readStore<ChatSession[]>(COLLECTION_NAME, []);
-  return sessions.reduce((acc, s) => acc + (s.unreadByCs || 0), 0);
+  return sessions.reduce((acc, s) => (s.archived ? acc : acc + (s.unreadByCs || 0)), 0);
+}
+
+export async function archiveChatSession(
+  sessionId: string,
+  archived: boolean
+): Promise<ChatSession | null> {
+  const sessions = await readStore<ChatSession[]>(COLLECTION_NAME, []);
+  const session = sessions.find((s) => s.id === sessionId);
+  if (!session) return null;
+
+  session.archived = archived;
+  if (archived) {
+    session.unreadByCs = 0;
+  }
+
+  await writeStore(COLLECTION_NAME, sessions);
+  return session;
+}
+
+export async function deleteChatSession(sessionId: string): Promise<boolean> {
+  const sessions = await readStore<ChatSession[]>(COLLECTION_NAME, []);
+  const next = sessions.filter((s) => s.id !== sessionId);
+  if (next.length === sessions.length) return false;
+
+  await writeStore(COLLECTION_NAME, next);
+  return true;
 }

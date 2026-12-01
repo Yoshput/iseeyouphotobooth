@@ -23,6 +23,7 @@ export interface ChatSession {
   currentPage?: string;
   unreadByCs: number;
   unreadByCustomer: number;
+  archived?: boolean;
   createdAt: string;
   updatedAt: string;
   messages: ChatMessage[];
