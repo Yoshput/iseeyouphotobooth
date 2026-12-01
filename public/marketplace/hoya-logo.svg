@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" fill="none" role="img" aria-label="HOYA">
+  <rect width="180" height="48" rx="8" fill="#004C97" />
+  <text
+    x="90"
+    y="32"
+    textAnchor="middle"
+    fill="#FFFFFF"
+    fontFamily="'Plus Jakarta Sans', Arial, Helvetica, sans-serif"
+    fontSize="24"
+    fontWeight="800"
+    letterSpacing="5"
+  >
+    HOYA
+  </text>
+</svg>

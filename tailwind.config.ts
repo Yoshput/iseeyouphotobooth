@@ -33,12 +33,12 @@ const config: Config = {
         "isy-gradient": "linear-gradient(180deg, #F7F4EC 0%, #FFFFFF 100%)",
       },
       fontFamily: {
-        sans:       ["var(--font-pjs)", "var(--font-poppins)", "Plus Jakarta Sans", "Poppins", "system-ui", "sans-serif"],
-        poppins:    ["var(--font-poppins)", "Poppins", "system-ui", "sans-serif"],
-        serif:      ["var(--font-playfair)", "Playfair Display", "Georgia", "serif"],
-        playfair:   ["var(--font-playfair)", "Playfair Display", "Georgia", "serif"],
-        'dm-serif': ["var(--font-playfair)", "Playfair Display", "Georgia", "serif"],
-        pjs:        ["var(--font-pjs)", "Plus Jakarta Sans", "Poppins", "system-ui", "sans-serif"],
+        sans:       ["var(--font-pjs)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
+        poppins:    ["var(--font-pjs)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
+        serif:      ["var(--font-pjs)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
+        playfair:   ["var(--font-pjs)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
+        'dm-serif': ["var(--font-pjs)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
+        pjs:        ["var(--font-pjs)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgba(0, 0, 0, 0.04)",

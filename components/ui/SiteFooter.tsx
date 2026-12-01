@@ -216,8 +216,10 @@ export default function SiteFooter({ onStartPhotobooth }: SiteFooterProps) {
           <Image
             src="/footer-landmarks.webp"
             alt="Panorama Landmark 4 Kota Cabang Resmi Optik I See You – Menara Teratai Purwokerto, Patung Jenderal Soedirman Purbalingga, Patung Biawak Wonosobo, Tugu Lilin Cilacap"
-            width={1024}
-            height={312}
+            width={1920}
+            height={585}
+            sizes="100vw"
+            unoptimized
             className="w-full h-auto block object-cover object-bottom"
             loading="lazy"
             priority={false}

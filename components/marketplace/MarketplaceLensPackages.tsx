@@ -30,7 +30,7 @@ export default function MarketplaceLensPackages({
               <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#104735] border border-[#E6E3D9]">
                 {lens.badge || "Pilihan Lensa"}
               </span>
-              <span className="text-sm font-black text-[#104735] font-mono">
+              <span className="text-sm font-black text-[#104735] tabular-nums">
                 +Rp {lens.price.toLocaleString("id-ID")}
               </span>
             </div>

@@ -116,6 +116,12 @@ export default function AdminSidebar({
       tourId: "sidebar-dashboard",
     },
     {
+      name: "Analitik Website",
+      href: "/admin/analytics",
+      icon: BarChart3,
+      tourId: "sidebar-analytics",
+    },
+    {
       name: "Katalog Frame",
       href: "/admin/katalog-frame",
       icon: Glasses,

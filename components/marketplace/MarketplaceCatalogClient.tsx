@@ -348,7 +348,7 @@ export default function MarketplaceCatalogClient({
               <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500">
                 Batas Harga Maksimal
               </h4>
-              <span className="text-xs font-bold text-isy-emerald font-mono">
+              <span className="text-xs font-bold text-isy-emerald tabular-nums">
                 Rp {maxPrice.toLocaleString("id-ID")}
               </span>
             </div>

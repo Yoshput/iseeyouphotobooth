@@ -125,7 +125,7 @@ export default function MarketplaceProductCard({
         <div className="p-3 sm:p-4.5">
           {/* SKU & Collection */}
           <div className="flex items-center justify-between text-[11px] text-[#68746D] mb-1">
-            <span className="font-mono tracking-tight font-semibold text-[#68746D]">{product.sku}</span>
+            <span className="tabular-nums tracking-tight font-semibold text-[#68746D]">{product.sku}</span>
             {product.collectionName && (
               <span className="truncate max-w-[120px] text-[10px] text-[#68746D]/80 font-medium">
                 {product.collectionName}

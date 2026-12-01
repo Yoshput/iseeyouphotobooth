@@ -107,20 +107,20 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
       <header className="sticky top-0 z-30 flex h-16 sm:h-20 w-full shrink-0 items-center justify-between border-b border-isy-line bg-white/95 px-3 sm:px-8 backdrop-blur-md">
         {/* Left: Desktop Hamburger / Mobile Brand Logo */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          {/* Desktop Only: Collapsible Sidebar Hamburger */}
+          {/* Responsive Sidebar Hamburger (Mobile & Desktop) */}
           <button
             type="button"
             onClick={onMenuClick}
-            className="hidden lg:flex rounded-xl border border-isy-line p-2 text-isy-emerald hover:bg-isy-mist shrink-0 touch-manipulation min-h-[40px] min-w-[40px] items-center justify-center transition-all active:scale-95 cursor-pointer shadow-2xs"
+            className="flex rounded-xl border border-isy-line p-2 text-isy-emerald hover:bg-isy-mist shrink-0 touch-manipulation min-h-[40px] min-w-[40px] items-center justify-center transition-all active:scale-95 cursor-pointer shadow-2xs"
             aria-label="Toggle menu sidebar"
-            title="Buka / Tutup Sidebar"
+            title="Buka / Tutup Menu"
           >
             <Menu className="h-5 w-5" />
           </button>
 
           {/* Mobile Only: Brand Logo (strictly constrained height, no blowout) */}
           <Link
-            href="/admin/marketplace"
+            href={user?.role === "marketplace_cs" ? "/admin/marketplace" : "/admin"}
             className="flex lg:hidden items-center shrink-0 h-8 max-w-[120px] overflow-hidden"
             title="Pusat Kendali Optik I See You"
           >

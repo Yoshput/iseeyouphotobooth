@@ -10,7 +10,6 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
-  Sparkles,
   Truck,
   MessageSquare,
   Share2,
@@ -20,6 +19,19 @@ import {
 import { MarketplaceProduct, LensOption, MarketplaceSettings } from "@/lib/marketplace/types";
 import { useMarketplaceCart } from "@/hooks/useMarketplaceCart";
 import MarketplaceProductCard from "./MarketplaceProductCard";
+
+const LENS_FOCUS_OPTIONS = [
+  { id: "sv", label: "Single Vision" },
+  { id: "dv", label: "Dual Vision" },
+] as const;
+
+const LENS_COATING_OPTIONS = [
+  { id: "crmc", label: "CRMC", svPrice: 150000, dvPrice: 350000 },
+  { id: "blueray", label: "Blue Ray", svPrice: 250000, dvPrice: 450000 },
+  { id: "photochromic", label: "Photochromic", svPrice: 300000, dvPrice: 500000 },
+  { id: "bluechromic", label: "BlueChromic", svPrice: 450000, dvPrice: 650000 },
+  { id: "bluechromic-drive", label: "BlueChromic Drive", svPrice: 550000, dvPrice: 750000 },
+] as const;
 
 interface ProductDetailClientProps {
   product: MarketplaceProduct;
@@ -40,7 +52,8 @@ export default function ProductDetailClient({
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [purchaseType, setPurchaseType] = useState<"frame_only" | "frame_and_lens">("frame_only");
-  const [selectedLensId, setSelectedLensId] = useState<string>("lens-single-vision-crmc");
+  const [lensFocus, setLensFocus] = useState<"sv" | "dv">("sv");
+  const [lensCoating, setLensCoating] = useState<string>("crmc");
   const [quantity, setQuantity] = useState(1);
   const [copiedLink, setCopiedLink] = useState(false);
 
@@ -67,9 +80,16 @@ export default function ProductDetailClient({
 
   // Pricing
   const framePrice = product.promotionalPrice || product.basePrice;
+  const targetLensId = `lens-${lensFocus}-${lensCoating}`;
+  const coatingMeta = LENS_COATING_OPTIONS.find((c) => c.id === lensCoating) || LENS_COATING_OPTIONS[0];
+  const matchedLens = lensOptions.find((l) => l.id === targetLensId);
   const selectedLens =
     purchaseType === "frame_and_lens"
-      ? lensOptions.find((l) => l.id === selectedLensId)
+      ? matchedLens || {
+          id: targetLensId,
+          name: `${lensFocus === "sv" ? "Single Vision" : "Dual Vision"} - ${coatingMeta.label} (HOYA Stellify)`,
+          price: lensFocus === "sv" ? coatingMeta.svPrice : coatingMeta.dvPrice,
+        }
       : null;
   const lensPrice = selectedLens ? selectedLens.price : 0;
   const totalPricePerUnit = framePrice + lensPrice;
@@ -99,7 +119,7 @@ Link: ${productUrl}`;
     if (isOutOfStock) return;
 
     addToCart({
-      id: `${product.id}-${activeVariant?.id || "default"}-${purchaseType === "frame_and_lens" ? selectedLensId : "frame-only"}`,
+      id: `${product.id}-${activeVariant?.id || "default"}-${purchaseType === "frame_and_lens" ? targetLensId : "frame-only"}`,
       productId: product.id,
       productSlug: product.slug,
       productName: product.name,
@@ -207,7 +227,7 @@ Link: ${productUrl}`;
           {/* Header Info */}
           <div>
             <div className="flex items-center justify-between text-xs text-isy-text-secondary mb-1">
-              <span className="font-mono font-bold tracking-wide">{activeVariant?.variantSku || product.sku}</span>
+              <span className="tabular-nums font-bold tracking-wide">{activeVariant?.variantSku || product.sku}</span>
               <button
                 type="button"
                 onClick={handleShare}
@@ -343,54 +363,108 @@ Link: ${productUrl}`;
             </div>
           </div>
 
-          {/* Lens Options Dropdown / Radios (Shown when purchaseType === 'frame_and_lens') */}
+          {/* Simple 3-Step Lens Package Selector (Heykama-style: Clean Title Only + HOYA Brand) */}
           {purchaseType === "frame_and_lens" && (
-            <div className="rounded-2xl border border-isy-line bg-[#FAF7F0] p-4 space-y-3 animate-in fade-in duration-200">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-isy-emerald uppercase tracking-wider">
-                  Pilih Paket Lensa
-                </span>
-                <span className="text-[11px] text-stone-500">Katalog Resmi Lab Optik</span>
-              </div>
-
+            <div className="rounded-2xl border border-isy-line bg-[#FAF7F0] p-4 space-y-4 animate-in fade-in duration-200">
+              {/* Step 1: Focus Category (2 options) */}
               <div className="space-y-2">
-                {lensOptions.slice(1).map((lens) => {
-                  const isSelected = lens.id === selectedLensId;
-                  return (
-                    <label
-                      key={lens.id}
-                      onClick={() => setSelectedLensId(lens.id)}
-                      className={`flex items-start gap-3 rounded-xl border p-3 cursor-pointer transition-all ${
-                        isSelected
-                          ? "border-isy-emerald bg-white shadow-2xs ring-1 ring-isy-emerald"
-                          : "border-isy-line/80 bg-white/60 hover:bg-white"
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="lensOption"
-                        checked={isSelected}
-                        onChange={() => setSelectedLensId(lens.id)}
-                        className="mt-0.5 h-4 w-4 text-isy-emerald focus:ring-isy-emerald"
-                      />
-                      <div className="flex-1 text-xs">
-                        <div className="flex items-center justify-between">
-                          <span className="font-bold text-isy-ink">{lens.name}</span>
-                          <span className="font-extrabold text-isy-emerald font-mono">
-                            +Rp {lens.price.toLocaleString("id-ID")}
-                          </span>
-                        </div>
-                        <p className="mt-0.5 text-[11px] text-stone-500 leading-snug">
-                          {lens.description}
-                        </p>
-                      </div>
-                    </label>
-                  );
-                })}
+                <span className="block text-[11px] font-bold text-stone-600 uppercase tracking-wider">
+                  1. Kategori Fokus Lensa
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  {LENS_FOCUS_OPTIONS.map((focus) => {
+                    const isSelected = lensFocus === focus.id;
+                    return (
+                      <button
+                        key={focus.id}
+                        type="button"
+                        onClick={() => setLensFocus(focus.id)}
+                        className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-all cursor-pointer ${
+                          isSelected
+                            ? "border-isy-emerald bg-white text-isy-emerald ring-1 ring-isy-emerald shadow-2xs"
+                            : "border-isy-line/80 bg-white/70 text-isy-ink hover:bg-white"
+                        }`}
+                      >
+                        <span>{focus.label}</span>
+                        {isSelected && <Check className="h-3.5 w-3.5 text-isy-emerald shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              <p className="text-[11px] text-stone-500 italic pt-1">
-                * Ukuran minus, silinder, atau upload foto resep dokter dapat diisi pada tahap Checkout.
+              {/* Step 2: Lens Coating / Feature Type (5 options, title + price only) */}
+              <div className="space-y-2">
+                <span className="block text-[11px] font-bold text-stone-600 uppercase tracking-wider">
+                  2. Pilihan Lensa
+                </span>
+                <div className="space-y-1.5">
+                  {LENS_COATING_OPTIONS.map((coating) => {
+                    const isSelected = lensCoating === coating.id;
+                    const optionId = `lens-${lensFocus}-${coating.id}`;
+                    const liveOption = lensOptions.find((l) => l.id === optionId);
+                    const optionPrice =
+                      liveOption?.price ?? (lensFocus === "sv" ? coating.svPrice : coating.dvPrice);
+
+                    return (
+                      <button
+                        key={coating.id}
+                        type="button"
+                        onClick={() => setLensCoating(coating.id)}
+                        className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs transition-all cursor-pointer ${
+                          isSelected
+                            ? "border-isy-emerald bg-white ring-1 ring-isy-emerald shadow-2xs"
+                            : "border-isy-line/80 bg-white/70 hover:bg-white"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className={`flex h-4 w-4 items-center justify-center rounded-full border ${
+                              isSelected
+                                ? "border-isy-emerald bg-isy-emerald text-white"
+                                : "border-stone-300 bg-white"
+                            }`}
+                          >
+                            {isSelected && <Check className="h-2.5 w-2.5" />}
+                          </span>
+                          <span className="font-bold text-isy-ink">{coating.label}</span>
+                        </div>
+                        <span className="font-bold text-isy-emerald tabular-nums">
+                          +Rp {optionPrice.toLocaleString("id-ID")}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Step 3: Lens Brand (Single Official Brand: HOYA Stellify with Logo) */}
+              <div className="space-y-2">
+                <span className="block text-[11px] font-bold text-stone-600 uppercase tracking-wider">
+                  3. Merek Lensa
+                </span>
+                <div className="flex items-center justify-between rounded-xl border border-isy-emerald bg-white px-3.5 py-2.5 ring-1 ring-isy-emerald shadow-2xs">
+                  <div className="flex items-center gap-3">
+                    <Image
+                      src="/marketplace/hoya-logo.svg"
+                      alt="HOYA"
+                      width={68}
+                      height={20}
+                      className="h-5 w-auto object-contain rounded"
+                    />
+                    <span className="text-xs font-bold text-isy-ink">
+                      HOYA Stellify
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-isy-emerald">
+                    <Check className="h-3.5 w-3.5" />
+                    Resmi
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-[11px] text-stone-500 pt-0.5">
+                * Ukuran minus, silinder, atau foto resep dokter diisi saat Checkout.
               </p>
             </div>
           )}
@@ -409,7 +483,7 @@ Link: ${productUrl}`;
                 >
                   -
                 </button>
-                <span className="w-9 text-center text-xs font-bold text-isy-emerald font-mono">
+                <span className="w-9 text-center text-xs font-bold text-isy-emerald tabular-nums">
                   {quantity}
                 </span>
                 <button
@@ -551,7 +625,7 @@ Link: ${productUrl}`;
             </p>
           </div>
           <div className="flex items-center gap-2.5">
-            <span className="text-2xl font-black text-[#104735] font-mono">5.0</span>
+            <span className="text-2xl font-black text-[#104735] tabular-nums">5.0</span>
             <div>
               <div className="flex items-center gap-0.5 text-amber-500 text-sm leading-none">
                 <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>

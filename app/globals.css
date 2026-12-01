@@ -5,9 +5,9 @@
 /* ── Design System Variables (Optik I See You Master Luxury Theme) ───────────── */
 :root {
   --font-pjs: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-poppins: "Plus Jakarta Sans", "Poppins", sans-serif;
-  --font-playfair: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-dm-serif: var(--font-playfair);
+  --font-poppins: var(--font-pjs);
+  --font-playfair: var(--font-pjs);
+  --font-dm-serif: var(--font-pjs);
   --font-inter: var(--font-pjs);
 
   /* Primary Tokens */

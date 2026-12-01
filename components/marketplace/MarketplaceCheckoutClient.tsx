@@ -1025,7 +1025,7 @@ export default function MarketplaceCheckoutClient({
                           <button
                             type="button"
                             onClick={() => {
-                              const defaultLens = lensOptions[0];
+                              const defaultLens = lensOptions.find((l) => l.id !== "lens-frame-only") || lensOptions[0];
                               setItemRxConfig((prev) => ({
                                 ...prev,
                                 [item.variantId]: {
@@ -1074,11 +1074,13 @@ export default function MarketplaceCheckoutClient({
                                 }}
                                 className="w-full max-w-full truncate rounded-xl border border-[#E6E3D9] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#263B32] focus:border-[#104735] focus:outline-none cursor-pointer"
                               >
-                                {lensOptions.map((lens) => (
-                                  <option key={lens.id} value={lens.id}>
-                                    {lens.name} (+Rp {lens.price.toLocaleString("id-ID")})
-                                  </option>
-                                ))}
+                                {lensOptions
+                                  .filter((lens) => lens.id !== "lens-frame-only")
+                                  .map((lens) => (
+                                    <option key={lens.id} value={lens.id}>
+                                      {lens.name} (+Rp {lens.price.toLocaleString("id-ID")})
+                                    </option>
+                                  ))}
                               </select>
                             </div>
                           </div>
