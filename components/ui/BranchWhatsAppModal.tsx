@@ -13,6 +13,7 @@
  */
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { BRANCHES, type Branch, branchWhatsappUrl, mapsDirectionsUrl } from "@/lib/branches";
 
@@ -78,9 +79,9 @@ export default function BranchWhatsAppModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[80] flex items-end justify-center p-0 sm:items-center sm:p-4"
       style={{ background: "rgba(0, 0, 0, 0.65)", backdropFilter: "blur(8px)" }}
@@ -231,6 +232,7 @@ export default function BranchWhatsAppModal({
           </p>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

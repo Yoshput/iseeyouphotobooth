@@ -18,7 +18,8 @@ export default function PromoMicrositeHeader({
   const [isBranchModalOpen, setIsBranchModalOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E3E7DF] shadow-xs">
+    <>
+      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E3E7DF] shadow-xs">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
         {/* Left: Brand Identity */}
         <div className="flex items-center gap-4">
@@ -158,6 +159,7 @@ export default function PromoMicrositeHeader({
           </div>
         </div>
       )}
+      </header>
 
       {/* 4-Branch WhatsApp Modal */}
       <BranchWhatsAppModal
@@ -169,6 +171,6 @@ export default function PromoMicrositeHeader({
           `Halo Optik I See You cabang ${branch.city}, saya ingin tanya info promo kacamata & periksa mata.`
         }
       />
-    </header>
+    </>
   );
 }
