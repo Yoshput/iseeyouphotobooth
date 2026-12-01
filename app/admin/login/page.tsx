@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Lock,
-  Mail,
+  User,
   Eye,
   EyeOff,
   Loader2,
@@ -51,7 +51,7 @@ function LoginForm() {
     e.preventDefault();
 
     if (!email.trim() || !password) {
-      setErrorMessage("Email dan password wajib diisi.");
+      setErrorMessage("Username / email dan password wajib diisi.");
       return;
     }
 
@@ -68,6 +68,7 @@ function LoginForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          identifier: email.trim(),
           email: email.trim(),
           password,
           captchaAnswer: captchaData.answer.trim(),
@@ -172,16 +173,17 @@ function LoginForm() {
           />
         </div>
 
-        {/* Email Field */}
+        {/* Username or Email Field */}
         <div className="space-y-1.5">
           <label className="text-[11px] font-bold text-isy-emerald uppercase tracking-wider pl-1">
-            Email Administrator *
+            Username atau Email *
           </label>
           <div className="relative">
             <input
-              type="email"
+              type="text"
               required
-              placeholder="admin@optikiseeyou.com"
+              autoComplete="username"
+              placeholder="Username (misal: cms / cs) atau email..."
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
@@ -191,7 +193,7 @@ function LoginForm() {
               className="w-full rounded-2xl border border-isy-line bg-isy-ivory/40 pl-10 pr-4 py-2.5 text-xs sm:text-sm text-isy-ink focus:border-isy-emerald focus:bg-white focus:outline-none transition-all placeholder:text-isy-text-secondary/50"
               autoFocus
             />
-            <Mail className="absolute left-3.5 top-3 h-4 w-4 text-isy-text-secondary" />
+            <User className="absolute left-3.5 top-3 h-4 w-4 text-isy-text-secondary" />
           </div>
         </div>
 

@@ -25,6 +25,7 @@ import {
   Sliders,
   MessageSquare,
 } from "lucide-react";
+import { usePublicUrl } from "@/lib/publicUrl";
 
 interface AdminSidebarProps {
   isOpen: boolean;
@@ -40,6 +41,7 @@ export default function AdminSidebar({
   userRole,
 }: AdminSidebarProps) {
   const pathname = usePathname();
+  const publicHomeUrl = usePublicUrl("/");
   const isMarketplaceRoute = pathname.startsWith("/admin/marketplace");
   const [ownerPortal, setOwnerPortal] = useState<"marketplace" | "cms">(
     isMarketplaceRoute ? "marketplace" : "cms"
@@ -368,15 +370,15 @@ export default function AdminSidebar({
 
         {/* Footer Shortcut to Public Site */}
         <div className="shrink-0 border-t border-isy-line p-4">
-          <Link
-            href="/"
+          <a
+            href={publicHomeUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-between rounded-xl border border-isy-line bg-isy-mist/60 px-4 py-2.5 text-xs font-semibold text-isy-emerald hover:border-isy-green-bright hover:bg-isy-mist transition-all"
           >
             <span>Kunjungi Website Publik</span>
             <ExternalLink className="h-4 w-4" />
-          </Link>
+          </a>
         </div>
       </aside>
     </>

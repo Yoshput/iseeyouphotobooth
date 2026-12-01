@@ -31,6 +31,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { MarketplaceOrder, OrderStatus } from "@/lib/marketplace/types";
+import { usePublicUrl } from "@/lib/publicUrl";
 
 interface AdminOrdersClientProps {
   initialOrders?: MarketplaceOrder[];
@@ -48,6 +49,8 @@ function ModalPortal({ children }: { children: React.ReactNode }) {
 export default function AdminOrdersClient({
   initialOrders = [],
 }: AdminOrdersClientProps) {
+  const publicLacakUrl = usePublicUrl("/marketplace/lacak");
+  const publicShopUrl = usePublicUrl("/marketplace");
   const [orders, setOrders] = useState<MarketplaceOrder[]>(initialOrders);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -380,15 +383,16 @@ export default function AdminOrdersClient({
               <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
               <span className="hidden sm:inline">{isRefreshing ? "Sinkron..." : "Refresh"}</span>
             </button>
-            <Link
-              href="/marketplace/lacak"
+            <a
+              href={publicLacakUrl}
               target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#104735] px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold text-white hover:bg-[#167B48] transition shadow-xs active:scale-95 touch-manipulation"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               <span>Lacak</span>
               <span className="hidden sm:inline">Publik</span>
-            </Link>
+            </a>
           </div>
         </div>
 
@@ -482,14 +486,15 @@ export default function AdminOrdersClient({
               : "Pesanan baru dari etalase kacamata & lensa resep akan otomatis muncul di sini secara real-time."}
           </p>
           {!searchQuery && (
-            <Link
-              href="/marketplace"
+            <a
+              href={publicShopUrl}
               target="_blank"
+              rel="noopener noreferrer"
               className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#104735] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#167B48] transition shadow-xs"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               <span>Buka Etalase Marketplace</span>
-            </Link>
+            </a>
           )}
         </div>
       ) : (

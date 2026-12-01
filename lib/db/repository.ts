@@ -177,10 +177,10 @@ export async function seedInitialDataIfNeeded() {
   let usersToUpdate = Array.isArray(existingUsers) ? [...existingUsers] : [];
   let usersChanged = false;
 
-  // 5a. Ensure Owner account exists
+  // 5a. Ensure Owner account exists (and has username)
   const ownerEmail = (process.env.INITIAL_ADMIN_EMAIL || "admin@optikiseeyou.com").toLowerCase().trim();
-  const hasOwner = usersToUpdate.some((u) => u.email.toLowerCase() === ownerEmail);
-  if (!hasOwner) {
+  const ownerUser = usersToUpdate.find((u) => u.email.toLowerCase() === ownerEmail);
+  if (!ownerUser) {
     const plainPassword =
       process.env.INITIAL_ADMIN_PASSWORD ||
       process.env.ADMIN_SPONSOR_PIN ||
@@ -188,6 +188,7 @@ export async function seedInitialDataIfNeeded() {
     const { hash, salt } = hashPassword(plainPassword);
     usersToUpdate.unshift({
       id: "usr-owner-initial",
+      username: "owner",
       email: ownerEmail,
       name: "Owner Optik I See You",
       passwordHash: hash,
@@ -198,20 +199,51 @@ export async function seedInitialDataIfNeeded() {
       updatedAt: new Date().toISOString(),
     });
     usersChanged = true;
+  } else if (!ownerUser.username) {
+    ownerUser.username = "owner";
+    usersChanged = true;
   }
 
-  // 5b. Ensure Marketplace CS account exists
+  // 5b. Ensure Marketplace CS account exists (login username: "cs" or email)
   const csEmail = "cs.marketplace@optikiseeyou.com";
-  const hasCs = usersToUpdate.some((u) => u.email.toLowerCase() === csEmail);
-  if (!hasCs) {
+  const csUser = usersToUpdate.find(
+    (u) => u.email.toLowerCase() === csEmail || u.username?.toLowerCase() === "cs"
+  );
+  if (!csUser) {
     const { hash, salt } = hashPassword("ISeeYou@CS2026!");
     usersToUpdate.push({
       id: "usr-marketplace-cs",
+      username: "cs",
       email: csEmail,
       name: "Admin CS Marketplace",
       passwordHash: hash,
       salt,
       role: "marketplace_cs",
+      isActive: true,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
+    usersChanged = true;
+  } else if (!csUser.username) {
+    csUser.username = "cs";
+    usersChanged = true;
+  }
+
+  // 5c. Ensure dedicated CMS Admin account exists (login username: "cms")
+  const cmsEmail = "cms@optikiseeyou.com";
+  const cmsUser = usersToUpdate.find(
+    (u) => u.username?.toLowerCase() === "cms" || u.email.toLowerCase() === cmsEmail
+  );
+  if (!cmsUser) {
+    const { hash, salt } = hashPassword("ISeeYou@CMS2026!");
+    usersToUpdate.push({
+      id: "usr-cms-admin",
+      username: "cms",
+      email: cmsEmail,
+      name: "Admin CMS Konten",
+      passwordHash: hash,
+      salt,
+      role: "admin",
       isActive: true,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -1102,11 +1134,15 @@ export async function getAdminUsers(): Promise<Omit<AdminUser, "passwordHash" | 
   return users.map(({ passwordHash, salt, ...safeUser }) => safeUser);
 }
 
-export async function getAdminUserByEmailWithAuth(email: string): Promise<AdminUser | null> {
+export async function getAdminUserByEmailWithAuth(identifier: string): Promise<AdminUser | null> {
   await seedInitialDataIfNeeded();
-  const cleanEmail = email.toLowerCase().trim();
+  const cleanId = identifier.toLowerCase().trim().replace(/^@/, "");
+  const matches = (u: AdminUser) =>
+    u.email.toLowerCase() === cleanId ||
+    (Boolean(u.username) && u.username!.toLowerCase() === cleanId);
+
   const users = await readStore<AdminUser[]>("users", []);
-  const found = users.find((u) => u.email.toLowerCase() === cleanEmail);
+  const found = users.find(matches);
   if (found) return found;
 
   // Local fallback if R2 store was desynced
@@ -1114,7 +1150,7 @@ export async function getAdminUserByEmailWithAuth(email: string): Promise<AdminU
     const localFile = path.join(STORE_DIR, "users.json");
     if (fs.existsSync(localFile)) {
       const localUsers: AdminUser[] = JSON.parse(fs.readFileSync(localFile, "utf-8"));
-      const localFound = localUsers.find((u) => u.email.toLowerCase() === cleanEmail);
+      const localFound = localUsers.find(matches);
       if (localFound) {
         users.push(localFound);
         await writeStore("users", users);

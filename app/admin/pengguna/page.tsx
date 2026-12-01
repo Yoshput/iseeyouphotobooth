@@ -35,9 +35,10 @@ export default function AdminUsersPage() {
   // Create User Modal
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<"owner" | "admin">("admin");
+  const [role, setRole] = useState<"owner" | "admin" | "marketplace_cs">("admin");
   const [isSavingUser, setIsSavingUser] = useState(false);
   const [modalError, setModalError] = useState("");
 
@@ -78,8 +79,8 @@ export default function AdminUsersPage() {
 
   const handleCreateUser = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !password) {
-      setModalError("Nama, email, dan password wajib diisi.");
+    if (!name.trim() || !username.trim() || !password) {
+      setModalError("Nama lengkap, username, dan password wajib diisi.");
       return;
     }
 
@@ -95,7 +96,13 @@ export default function AdminUsersPage() {
       const res = await fetch("/api/admin/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password, role }),
+        body: JSON.stringify({
+          name,
+          username: username.trim().toLowerCase(),
+          email: email.trim() || undefined,
+          password,
+          role,
+        }),
       });
 
       const json = await res.json();
@@ -103,9 +110,10 @@ export default function AdminUsersPage() {
         throw new Error(json.error || "Gagal membuat akun.");
       }
 
-      showToast(`Akun admin "${name}" berhasil dibuat.`, "success");
+      showToast(`Akun "${name}" (@${username.trim().toLowerCase()}) berhasil dibuat.`, "success");
       setIsCreateOpen(false);
       setName("");
+      setUsername("");
       setEmail("");
       setPassword("");
       loadData();
@@ -214,7 +222,7 @@ export default function AdminUsersPage() {
                 <thead className="sticky top-0 z-10 border-b border-isy-line bg-[#FAF7F0] text-[11px] font-bold uppercase tracking-wider text-isy-text-secondary backdrop-blur-xs shadow-2xs">
                   <tr>
                     <th className="px-4 py-3.5">Nama & Profil</th>
-                    <th className="px-4 py-3.5">Email Akses</th>
+                    <th className="px-4 py-3.5">Username / Email</th>
                     <th className="px-4 py-3.5">Peran (Role)</th>
                     <th className="px-4 py-3.5">Login Terakhir</th>
                     <th className="px-4 py-3.5">Status</th>
@@ -232,16 +240,29 @@ export default function AdminUsersPage() {
                           <div className="font-bold text-isy-emerald">{u.name}</div>
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 font-mono text-isy-text-primary">{u.email}</td>
+                      <td className="px-4 py-3.5 text-isy-text-primary">
+                        {u.username && (
+                          <div className="inline-flex items-center rounded-lg bg-isy-mist px-2 py-0.5 text-xs font-bold text-isy-emerald border border-isy-line mb-0.5">
+                            @{u.username}
+                          </div>
+                        )}
+                        <div className="text-[11px] text-isy-text-secondary font-mono">{u.email}</div>
+                      </td>
                       <td className="px-4 py-3.5">
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
                             u.role === "owner"
                               ? "bg-amber-100 text-amber-900 border border-amber-300"
+                              : u.role === "marketplace_cs"
+                              ? "bg-blue-100 text-blue-900 border border-blue-300"
                               : "bg-emerald-100 text-emerald-900 border border-emerald-300"
                           }`}
                         >
-                          {u.role}
+                          {u.role === "marketplace_cs"
+                            ? "Admin CS Toko"
+                            : u.role === "owner"
+                            ? "Owner"
+                            : "Admin CMS"}
                         </span>
                       </td>
                       <td className="px-4 py-3.5 text-isy-text-secondary text-xs">
@@ -419,21 +440,37 @@ export default function AdminUsersPage() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Contoh: Rian Staff Marketing"
+                  placeholder="Contoh: Budi Staff Konten"
                   className="w-full rounded-xl border border-isy-line bg-white px-3.5 py-2 text-xs sm:text-sm text-isy-ink"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-isy-emerald mb-1">
-                  Email Login *
+                  Username Login *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, ""))}
+                  placeholder="Contoh: cms_budi atau cs_purwokerto"
+                  className="w-full rounded-xl border border-isy-line bg-white px-3.5 py-2 text-xs sm:text-sm text-isy-ink"
+                />
+                <p className="text-[11px] text-isy-text-secondary mt-1">
+                  Huruf kecil, angka, titik, atau underscore tanpa spasi (minimal 3 karakter).
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-isy-emerald mb-1">
+                  Email (Opsional)
                 </label>
                 <input
                   type="email"
-                  required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="rian@optikiseeyou.com"
+                  placeholder="Kosongkan jika cukup login pakai username"
                   className="w-full rounded-xl border border-isy-line bg-white px-3.5 py-2 text-xs sm:text-sm text-isy-ink"
                 />
               </div>
@@ -461,7 +498,8 @@ export default function AdminUsersPage() {
                   onChange={(e) => setRole(e.target.value as any)}
                   className="w-full rounded-xl border border-isy-line bg-white px-3 py-2 text-xs sm:text-sm text-isy-ink"
                 >
-                  <option value="admin">Admin (Kelola Katalog & Konten)</option>
+                  <option value="admin">Admin CMS (Katalog, Blog, Promo &amp; Konten)</option>
+                  <option value="marketplace_cs">Admin Marketplace &amp; CS (Pesanan, Chat &amp; Stok)</option>
                   <option value="owner">Owner (Kelola Semua + Pengguna)</option>
                 </select>
               </div>

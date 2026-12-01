@@ -4,6 +4,7 @@ import { Branch } from "@/lib/branches";
 
 export interface AdminUser {
   id: string;
+  username?: string;
   email: string;
   name: string;
   passwordHash: string;

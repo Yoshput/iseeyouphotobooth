@@ -40,12 +40,13 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
-    const { email, password, captchaAnswer, captchaToken, admin_trap_code } = body;
+    const { identifier, email, password, captchaAnswer, captchaToken, admin_trap_code } = body;
+    const loginId = String(identifier || email || "").trim();
 
     // 1. Honeypot check for bots
     if (admin_trap_code) {
       await addAuditLog({
-        userEmail: String(email || "unknown_bot"),
+        userEmail: loginId || "unknown_bot",
         action: "bot_honeypot_triggered",
         module: "auth",
         ipAddress: ip,
@@ -59,9 +60,9 @@ export async function POST(req: Request) {
       );
     }
 
-    if (!email || !password) {
+    if (!loginId || !password) {
       return NextResponse.json(
-        { success: false, error: "Email dan password wajib diisi." },
+        { success: false, error: "Username atau email dan password wajib diisi." },
         { status: 400 }
       );
     }
@@ -79,7 +80,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const user = await getAdminUserByEmailWithAuth(String(email).trim());
+    const user = await getAdminUserByEmailWithAuth(loginId);
     if (!user || !user.isActive) {
       // Record failed attempt
       const currentCount = (attempt ? attempt.count : 0) + 1;
@@ -92,7 +93,7 @@ export async function POST(req: Request) {
       return NextResponse.json(
         {
           success: false,
-          error: "Email atau password tidak sesuai.",
+          error: "Username / email atau password tidak sesuai.",
           attemptsLeft: Math.max(0, MAX_ATTEMPTS - currentCount),
         },
         { status: 401 }

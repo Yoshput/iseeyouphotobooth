@@ -18,18 +18,21 @@ import {
 } from "lucide-react";
 import ConfirmModal from "./ConfirmModal";
 import { MarketplaceOrder } from "@/lib/marketplace/types";
+import { usePublicUrl } from "@/lib/publicUrl";
 
 interface AdminHeaderProps {
   onMenuClick: () => void;
   user?: {
     name: string;
     email: string;
+    username?: string;
     role: "owner" | "admin" | "marketplace_cs";
   };
 }
 
 export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
   const router = useRouter();
+  const publicHomeUrl = usePublicUrl("/");
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
@@ -164,9 +167,9 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
               )}
             </button>
 
-            {/* Notification Dropdown Popover */}
+            {/* Notification Dropdown Popover (Full-width inset on mobile, anchored right on sm+) */}
             {showNotificationDropdown && (
-              <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-stone-200 bg-white p-3 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-150">
+              <div className="fixed inset-x-3 top-[68px] sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-96 rounded-2xl border border-stone-200 bg-white p-3 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-150">
                 <div className="flex items-center justify-between border-b border-stone-100 pb-2.5 px-1">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-stone-900">
@@ -291,7 +294,9 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
                   <div className="text-xs font-bold text-stone-900 leading-tight">
                     {user.name}
                   </div>
-                  <div className="text-[10px] text-stone-500 font-mono">{user.email}</div>
+                  <div className="text-[10px] text-stone-500 font-mono">
+                    {user.username ? `@${user.username}` : user.email}
+                  </div>
                 </div>
                 <span
                   className={`hidden xs:inline-block rounded-full px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider ${
@@ -309,7 +314,7 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
 
               {/* User Dropdown Menu Popover */}
               {showUserDropdown && (
-                <div className="absolute right-0 mt-2 w-72 sm:w-80 rounded-2xl border border-stone-200 bg-white p-3 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-150">
+                <div className="fixed inset-x-3 top-[68px] sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80 rounded-2xl border border-stone-200 bg-white p-3 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-150">
                   {/* User Profile Header */}
                   <div className="p-2.5 border-b border-stone-100">
                     <div className="flex items-center gap-3">
@@ -321,7 +326,7 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
                           {user.name}
                         </div>
                         <div className="text-[11px] text-stone-500 font-mono truncate">
-                          {user.email}
+                          {user.username ? `@${user.username}` : user.email}
                         </div>
                         <div className="mt-1">
                           <span
@@ -360,9 +365,10 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
                       </Link>
                     )}
 
-                    <Link
-                      href="/"
+                    <a
+                      href={publicHomeUrl}
                       target="_blank"
+                      rel="noopener noreferrer"
                       onClick={() => setShowUserDropdown(false)}
                       className="flex items-center justify-between rounded-xl p-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-50 transition"
                     >
@@ -371,7 +377,7 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
                         <span>Kunjungi Website Publik</span>
                       </div>
                       <ChevronRight className="h-3.5 w-3.5 text-stone-400" />
-                    </Link>
+                    </a>
 
                     <button
                       type="button"

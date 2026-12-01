@@ -33,11 +33,27 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
-    const { email, name, password, role } = body;
+    const { username, email, name, password, role } = body;
 
-    if (!email || !name || !password) {
+    const cleanUsername = String(username || "")
+      .toLowerCase()
+      .trim()
+      .replace(/^@/, "");
+    const cleanEmailInput = String(email || "").toLowerCase().trim();
+
+    if (!name || !password || (!cleanUsername && !cleanEmailInput)) {
       return NextResponse.json(
-        { success: false, error: "Email, nama lengkap, dan password wajib diisi." },
+        { success: false, error: "Username, nama lengkap, dan password wajib diisi." },
+        { status: 400 }
+      );
+    }
+
+    if (cleanUsername && !/^[a-z0-9._-]{3,32}$/.test(cleanUsername)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Username minimal 3 karakter (huruf kecil, angka, titik, atau underscore tanpa spasi).",
+        },
         { status: 400 }
       );
     }
@@ -49,11 +65,15 @@ export async function POST(req: Request) {
       );
     }
 
-    const cleanEmail = String(email).toLowerCase().trim();
-    const existing = await getAdminUserByEmailWithAuth(cleanEmail);
-    if (existing) {
+    const cleanEmail = cleanEmailInput || `${cleanUsername}@optikiseeyou.com`;
+
+    const existingByUsername = cleanUsername
+      ? await getAdminUserByEmailWithAuth(cleanUsername)
+      : null;
+    const existingByEmail = await getAdminUserByEmailWithAuth(cleanEmail);
+    if (existingByUsername || existingByEmail) {
       return NextResponse.json(
-        { success: false, error: "Email ini sudah terdaftar sebagai akun admin." },
+        { success: false, error: "Username atau email ini sudah terdaftar sebagai akun admin." },
         { status: 409 }
       );
     }
@@ -63,6 +83,7 @@ export async function POST(req: Request) {
 
     const newUser: AdminUser = {
       id: newId,
+      ...(cleanUsername ? { username: cleanUsername } : {}),
       email: cleanEmail,
       name: String(name).trim(),
       passwordHash: hash,
@@ -81,7 +102,7 @@ export async function POST(req: Request) {
       action: "create",
       module: "users",
       targetId: newId,
-      details: { createdUserEmail: cleanEmail, role: newUser.role },
+      details: { createdUsername: cleanUsername || undefined, createdUserEmail: cleanEmail, role: newUser.role },
     });
 
     const { passwordHash: _, salt: __, ...safeUser } = newUser;

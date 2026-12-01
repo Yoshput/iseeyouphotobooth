@@ -139,6 +139,7 @@ export default function AdminLayoutClient({
                   ? {
                       name: currentUser.name,
                       email: currentUser.email,
+                      username: currentUser.username,
                       role: currentUser.role,
                     }
                   : undefined

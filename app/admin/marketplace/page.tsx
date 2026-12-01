@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -34,6 +35,14 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminMarketplaceOverviewPage() {
+  const reqHeaders = await headers();
+  const host = (reqHeaders.get("x-forwarded-host") || reqHeaders.get("host") || "").toLowerCase();
+  const shopHref = host.startsWith("admin.")
+    ? host.includes("localhost")
+      ? "http://localhost:3000/marketplace"
+      : "https://optikiseeyou.com/marketplace"
+    : "/marketplace";
+
   const [{ products }, ledger, lenses, settings, orders] = await Promise.all([
     getMarketplaceProducts(),
     getInventoryLedger(),
@@ -123,15 +132,16 @@ export default async function AdminMarketplaceOverviewPage() {
                 <span>Live Chat CS</span>
               </Link>
 
-              <Link
-                href="/marketplace"
+              <a
+                href={shopHref}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-xs sm:text-sm font-bold text-white hover:bg-white/20 border border-white/15 transition-all shadow-2xs active:scale-95 touch-manipulation ios-tap-bounce min-h-[38px] text-center"
                 title="Buka Website Etalase Toko"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span>Kunjungi Toko</span>
-              </Link>
+              </a>
             </div>
           </div>
         </div>
