@@ -90,7 +90,7 @@ function LoginForm() {
       // Login Successful — Hand off smoothly to Admin Entry Loader & Dashboard
       const targetUrl =
         data.user?.role === "marketplace_cs"
-          ? "/admin/marketplace/pesanan"
+          ? "/admin/marketplace"
           : "/admin";
       markRedirecting(targetUrl, "Mempersiapkan dashboard admin...");
       window.location.href = targetUrl;

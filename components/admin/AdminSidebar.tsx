@@ -219,7 +219,7 @@ export default function AdminSidebar({
         {/* Brand Header with dynamic Portal Branding */}
         <div className="flex h-16 sm:h-20 shrink-0 items-center justify-between border-b border-isy-line px-5 sm:px-6">
           <Link
-            href={activePortal === "marketplace" ? "/admin/marketplace/pesanan" : "/admin"}
+            href={activePortal === "marketplace" ? "/admin/marketplace" : "/admin"}
             className="flex items-center gap-2.5 group"
           >
             <Image
@@ -258,7 +258,7 @@ export default function AdminSidebar({
             <div className="mb-3">
               <div className="flex rounded-2xl bg-[#FAF7F0] p-1 border border-isy-line shadow-2xs">
                 <Link
-                  href="/admin/marketplace/pesanan"
+                  href="/admin/marketplace"
                   onClick={() => setOwnerPortal("marketplace")}
                   className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition-all ${
                     activePortal === "marketplace"

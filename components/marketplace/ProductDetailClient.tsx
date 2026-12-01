@@ -444,14 +444,16 @@ Link: ${productUrl}`;
                   3. Merek Lensa
                 </span>
                 <div className="flex items-center justify-between rounded-xl border border-isy-emerald bg-white px-3.5 py-2.5 ring-1 ring-isy-emerald shadow-2xs">
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5">
                     <Image
                       src="/marketplace/hoya-logo.svg"
                       alt="HOYA"
-                      width={68}
+                      width={76}
                       height={20}
-                      className="h-5 w-auto object-contain rounded"
+                      unoptimized
+                      className="h-5 w-auto object-contain shrink-0"
                     />
+                    <span className="h-4 w-px bg-stone-200" aria-hidden="true" />
                     <span className="text-xs font-bold text-isy-ink">
                       HOYA Stellify
                     </span>

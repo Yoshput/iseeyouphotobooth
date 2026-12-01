@@ -120,6 +120,7 @@ export default function TryOnExperience() {
   const [isCapturing, setIsCapturing] = useState<boolean>(false);
   const [capturedPhoto, setCapturedPhoto] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [showFineTune, setShowFineTune] = useState<boolean>(false);
 
   // Frame Comparison State
   const [isComparing, setIsComparing] = useState<boolean>(false);
@@ -246,7 +247,7 @@ export default function TryOnExperience() {
       ).length;
       baseCats.push({
         id: "recommended",
-        label: `★ Rekomendasi (${activeFaceShape} - ${matchCount})`,
+        label: `Rekomendasi (${activeFaceShape} - ${matchCount})`,
       });
     }
     return [
@@ -274,6 +275,15 @@ export default function TryOnExperience() {
       return g.style === selectedCategory;
     });
   }, [selectedCategory, activeFaceShape]);
+
+  const topRecommendedFrames = useMemo(() => {
+    const realFrames = tryOnManifest.filter((g) => g.isRealPhoto && g.id !== "none");
+    if (!activeFaceShape) return realFrames.slice(0, 2);
+    const matching = realFrames.filter(
+      (g) => g.recommendedFor && g.recommendedFor.includes(activeFaceShape)
+    );
+    return (matching.length >= 2 ? matching : realFrames).slice(0, 2);
+  }, [activeFaceShape]);
 
   // Select frame
   const handleSelectGlasses = useCallback(
@@ -428,11 +438,11 @@ export default function TryOnExperience() {
       )}
 
       {/* ══ HEADER BAR ═══════════════════════════════════════════════════ */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E9E4] px-4 lg:px-8 py-3 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E9E4] px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="flex items-center gap-1.5 text-xs font-medium text-[#68756D] hover:text-[#104D37] transition-colors py-1.5 px-3 rounded-lg border border-[#E5E9E4] bg-[#F7F8F5] hover:bg-white"
+            className="flex items-center gap-1.5 text-xs font-medium text-[#68756D] hover:text-[#104D37] transition-colors py-1.5 px-2.5 rounded-lg border border-[#E5E9E4] bg-[#F7F8F5] hover:bg-white"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Kembali</span>
@@ -440,410 +450,400 @@ export default function TryOnExperience() {
 
           <Link href="/" className="inline-block">
             <Image
-              src="/logo.png"
+              src="/logo.webp"
               alt="Optik I See You"
               width={105}
               height={36}
               priority
-              className="h-6 w-auto object-contain"
+              className="h-7 w-auto object-contain"
             />
           </Link>
-
-          <div className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-[#104D37] bg-[#104D37]/5 border border-[#104D37]/15 rounded-md px-2.5 py-0.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#16835B]" />
-            <span>Virtual Try-On 2D</span>
-          </div>
         </div>
 
         <div className="flex items-center gap-2">
           <Link
+            href="/katalog"
+            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-[#18251F] hover:text-[#104D37] py-1.5 px-3 rounded-lg border border-[#E5E9E4] bg-white transition-all hover:bg-[#F7F8F5]"
+          >
+            <span>Koleksi Frame</span>
+          </Link>
+          <Link
             href="/quiz"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-[#18251F] hover:text-[#104D37] py-1.5 px-3 rounded-lg border border-[#E5E9E4] bg-white transition-all hover:bg-[#F7F8F5] shadow-xs"
+            className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-[#18251F] hover:text-[#104D37] py-1.5 px-3 rounded-lg border border-[#E5E9E4] bg-white transition-all hover:bg-[#F7F8F5]"
           >
             <Compass className="w-3.5 h-3.5 text-[#68756D]" />
-            <span>Quiz Bentuk Wajah</span>
+            <span>Quiz Wajah</span>
           </Link>
           <Link
             href="/photobooth"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-white bg-[#104D37] hover:bg-[#0B3B2A] py-1.5 px-3.5 rounded-lg shadow-xs transition-all active:scale-95"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-[#104D37] hover:bg-[#0B3B2A] py-1.5 px-3.5 rounded-lg shadow-xs transition-all active:scale-95"
           >
             <LayoutGrid className="w-3.5 h-3.5" />
-            <span>Photobooth 4-Grid</span>
-            <ArrowRight className="w-3.5 h-3.5 ml-0.5" />
+            <span>Photobooth</span>
           </Link>
         </div>
       </header>
 
-      {/* ══ MAIN BODY (SPLIT VIEW ON DESKTOP, STACK ON MOBILE) ════════════ */}
-      <main className="flex-1 flex flex-col lg:flex-row max-w-7xl w-full mx-auto p-3 sm:p-4 lg:p-6 gap-4 lg:gap-6 min-w-0 overflow-x-hidden">
-        {/* ── LEFT: CAMERA / PHOTO TRY-ON VIEWPORT ───────────────────────── */}
-        <section className="flex-1 flex flex-col min-w-0">
-          {/* Mode Switcher Tabs */}
-          <div className="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
-            <div className="inline-flex p-1 bg-[#F7F8F5] border border-[#E5E9E4] rounded-xl">
-              <button
-                type="button"
-                onClick={() => setTryOnMode("camera")}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                  tryOnMode === "camera"
-                    ? "bg-white text-[#104D37] shadow-xs border border-[#E5E9E4]"
-                    : "text-[#68756D] hover:text-[#18251F]"
-                }`}
-              >
-                <Camera className="w-3.5 h-3.5" />
-                <span>Kamera Langsung</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  if (!uploadedPhotoUrl) {
-                    fileInputRef.current?.click();
-                  } else {
-                    setTryOnMode("photo");
-                  }
-                }}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                  tryOnMode === "photo"
-                    ? "bg-white text-[#104D37] shadow-xs border border-[#E5E9E4]"
-                    : "text-[#68756D] hover:text-[#18251F]"
-                }`}
-              >
-                <Upload className="w-3.5 h-3.5" />
-                <span>Unggah Foto</span>
-              </button>
-            </div>
-
-            {/* Re-pick photo button if in photo mode */}
-            {tryOnMode === "photo" && uploadedPhotoUrl && (
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="flex items-center gap-1.5 text-xs font-medium text-[#104D37] hover:text-[#0B3B2A] bg-white border border-[#E5E9E4] px-3 py-1.5 rounded-lg transition-all hover:bg-[#F7F8F5] shadow-xs"
-              >
-                <RotateCcw className="w-3 h-3" />
-                <span>Ganti Foto</span>
-              </button>
-            )}
+      {/* ══ MAIN CONTENT (CLEAN 2-COL EDITORIAL LAYOUT LIKE MOCKUP) ═══════ */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 min-w-0">
+        {/* Breadcrumb & Hero Heading */}
+        <div className="mb-4 sm:mb-6">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#68756D] mb-1">
+            <Link href="/" className="hover:text-[#104D37] transition-colors">
+              Beranda
+            </Link>
+            <ChevronRight className="w-3 h-3" />
+            <span className="text-[#18251F]">Virtual Try-On</span>
           </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#104D37] tracking-tight">
+            Virtual Try-On
+          </h1>
+          <p className="text-xs sm:text-sm text-[#68756D] mt-1">
+            Coba berbagai frame langsung di wajahmu dan temukan yang paling cocok.
+          </p>
+        </div>
 
-          {/* Viewport Frame */}
-          <div
-            ref={cameraContainerRef}
-            className="relative w-full aspect-[3/4] sm:aspect-[4/3] lg:aspect-[16/11] bg-[#18251F] rounded-2xl overflow-hidden shadow-md border border-[#E5E9E4] flex items-center justify-center group"
-          >
-            {/* Shutter flash effect */}
-            {isCapturing && (
-              <div className="absolute inset-0 bg-white z-50 animate-out fade-out duration-300 pointer-events-none" />
-            )}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+          {/* ── LEFT: CLEAN CAMERA / PHOTO PREVIEW + 3-BUTTON ACTION BAR ─── */}
+          <section className="lg:col-span-7 flex flex-col min-w-0">
+            <div className="rounded-2xl border border-[#E5E9E4] bg-white overflow-hidden shadow-xs">
+              {/* Viewport Frame */}
+              <div
+                ref={cameraContainerRef}
+                className="relative w-full aspect-[4/5] sm:aspect-[4/3] bg-[#18251F] overflow-hidden flex items-center justify-center"
+              >
+                {/* Shutter flash effect */}
+                {isCapturing && (
+                  <div className="absolute inset-0 bg-white z-50 animate-out fade-out duration-300 pointer-events-none" />
+                )}
 
-            {/* Mode 1: Live Camera Mode */}
-            {tryOnMode === "camera" && (
-              <FaceTracker
-                ref={faceTrackerRef}
-                glassesSrc={activeGlasses.file ? `/glasses/${activeGlasses.file}?v=5` : ""}
-                fitWidthRatio={effectiveFitWidthRatio}
-                ipdScaleRef={(activeGlasses as any).ipdScaleRef ?? 1.0}
-                manualOffsetX={effectiveOffsetX}
-                manualOffsetY={effectiveOffsetY}
-                manualScale={manualScale}
-                manualRotation={manualRotation}
-                numFaces={1}
-                beautyMode={beautyMode}
-                facingMode={cameraFacing}
-                renderMode="2d"
-                scanIntro={false}
-                showFaceGuide={false}
-                trackingEnabled={true}
-                onFaceCountChange={(count) => setFaceDetected(count > 0)}
-                onLandmarksChange={handleLiveLandmarks}
-                className="w-full h-full object-cover"
-              />
-            )}
+                {/* Mode 1: Live Camera Mode */}
+                {tryOnMode === "camera" && (
+                  <FaceTracker
+                    ref={faceTrackerRef}
+                    glassesSrc={activeGlasses.file ? `/glasses/${activeGlasses.file}?v=5` : ""}
+                    fitWidthRatio={effectiveFitWidthRatio}
+                    ipdScaleRef={(activeGlasses as any).ipdScaleRef ?? 1.0}
+                    manualOffsetX={effectiveOffsetX}
+                    manualOffsetY={effectiveOffsetY}
+                    manualScale={manualScale}
+                    manualRotation={manualRotation}
+                    numFaces={1}
+                    beautyMode={beautyMode}
+                    facingMode={cameraFacing}
+                    renderMode="2d"
+                    scanIntro={false}
+                    showFaceGuide={false}
+                    trackingEnabled={true}
+                    onFaceCountChange={(count) => setFaceDetected(count > 0)}
+                    onLandmarksChange={handleLiveLandmarks}
+                    className="w-full h-full object-cover"
+                  />
+                )}
 
-            {/* Mode 2: Photo Upload Mode */}
-            {tryOnMode === "photo" && (
-              uploadedPhotoUrl ? (
-                <PhotoTryOnCanvas
-                  ref={photoCanvasRef}
-                  imageSrc={uploadedPhotoUrl}
-                  glassesSrc={activeGlasses.file ? `/glasses/${activeGlasses.file}?v=5` : ""}
-                  fitWidthRatio={effectiveFitWidthRatio}
-                  manualScale={manualScale}
-                  manualOffsetX={effectiveOffsetX}
-                  manualOffsetY={effectiveOffsetY}
-                  manualRotation={manualRotation}
-                  onFaceDetected={(detected) => setFaceDetected(detected)}
-                  onLandmarksDetected={handlePhotoLandmarks}
-                  onError={(err) => showToast(err)}
-                  className="w-full h-full"
-                />
-              ) : (
-                <div
-                  onClick={() => fileInputRef.current?.click()}
-                  className="w-full h-full flex flex-col items-center justify-center text-white/80 p-6 text-center cursor-pointer hover:bg-white/5 transition-colors"
-                >
-                  <div className="h-14 w-14 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center text-white/70 mb-3 shadow-inner">
-                    <Upload className="w-6 h-6" />
+                {/* Mode 2: Photo Upload Mode */}
+                {tryOnMode === "photo" &&
+                  (uploadedPhotoUrl ? (
+                    <PhotoTryOnCanvas
+                      ref={photoCanvasRef}
+                      imageSrc={uploadedPhotoUrl}
+                      glassesSrc={activeGlasses.file ? `/glasses/${activeGlasses.file}?v=5` : ""}
+                      fitWidthRatio={effectiveFitWidthRatio}
+                      manualScale={manualScale}
+                      manualOffsetX={effectiveOffsetX}
+                      manualOffsetY={effectiveOffsetY}
+                      manualRotation={manualRotation}
+                      onFaceDetected={(detected) => setFaceDetected(detected)}
+                      onLandmarksDetected={handlePhotoLandmarks}
+                      onError={(err) => showToast(err)}
+                      className="w-full h-full"
+                    />
+                  ) : (
+                    <div
+                      onClick={() => fileInputRef.current?.click()}
+                      className="w-full h-full flex flex-col items-center justify-center text-white/80 p-6 text-center cursor-pointer hover:bg-white/5 transition-colors"
+                    >
+                      <div className="h-14 w-14 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center text-white/70 mb-3">
+                        <Upload className="w-6 h-6" />
+                      </div>
+                      <h3 className="text-sm font-semibold text-white mb-1">
+                        Pilih Foto Wajah untuk Dicoba
+                      </h3>
+                      <p className="text-xs text-white/60 max-w-sm mb-4">
+                        Gunakan foto wajah tampak depan dengan pencahayaan memadai (JPG, PNG, atau WebP).
+                      </p>
+                      <button
+                        type="button"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-[#104D37] text-xs font-semibold shadow-sm"
+                      >
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>Pilih Berkas Foto</span>
+                      </button>
+                    </div>
+                  ))}
+
+                {/* Top Overlay: Clean Status Pill (Left) + Mode & Utility Pills (Right) */}
+                <div className="absolute top-3 inset-x-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
+                  <div className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-md px-3 py-1 text-[11px] font-semibold text-[#18251F] shadow-xs border border-black/5">
+                    <span
+                      className={`h-2 w-2 rounded-full ${
+                        faceDetected ? "bg-[#16835B]" : "bg-amber-400"
+                      }`}
+                    />
+                    <span>
+                      {faceDetected
+                        ? "Kamera siap"
+                        : tryOnMode === "camera"
+                        ? "Arahkan wajah ke kamera"
+                        : "Memproses foto"}
+                    </span>
                   </div>
-                  <h3 className="text-sm font-semibold text-white mb-1">Pilih Foto Wajah untuk Dicoba</h3>
-                  <p className="text-xs text-white/60 max-w-sm mb-4">
-                    Gunakan foto wajah tampak depan dengan pencahayaan memadai (format JPG, PNG, atau WebP).
-                  </p>
-                  <button
-                    type="button"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-[#104D37] text-xs font-medium shadow-sm hover:bg-[#F7F8F5] transition-all"
-                  >
-                    <Upload className="w-3.5 h-3.5" />
-                    <span>Pilih Berkas Foto</span>
-                  </button>
-                </div>
-              )
-            )}
 
-            {/* Top Bar Floating Status & Utility Controls */}
-            <div className="absolute top-3 inset-x-3 z-30 flex items-center justify-between pointer-events-none">
-              {/* Face Status Pill */}
-              <div className="pointer-events-auto flex items-center gap-1.5 rounded-lg bg-[#18251F]/80 backdrop-blur-md px-2.5 py-1 text-[11px] font-medium text-white/90 border border-white/10 shadow-xs">
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    faceDetected ? "bg-[#16835B]" : "bg-amber-400"
-                  }`}
-                />
-                <ScanFace className="w-3 h-3 text-white/60" />
-                <span>
-                  {faceDetected
-                    ? "Wajah Terdeteksi"
-                    : tryOnMode === "camera"
-                    ? "Posisikan Wajah di Depan Kamera"
-                    : "Wajah Belum Terdeteksi"}
-                </span>
+                  <div className="pointer-events-auto flex items-center gap-1.5">
+                    <div className="inline-flex rounded-full bg-white/90 backdrop-blur-md p-0.5 shadow-xs border border-black/5">
+                      <button
+                        type="button"
+                        onClick={() => setTryOnMode("camera")}
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                          tryOnMode === "camera"
+                            ? "bg-[#104D37] text-white"
+                            : "text-[#18251F]/70 hover:text-[#18251F]"
+                        }`}
+                      >
+                        Kamera
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!uploadedPhotoUrl) {
+                            fileInputRef.current?.click();
+                          } else {
+                            setTryOnMode("photo");
+                          }
+                        }}
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                          tryOnMode === "photo"
+                            ? "bg-[#104D37] text-white"
+                            : "text-[#18251F]/70 hover:text-[#18251F]"
+                        }`}
+                      >
+                        Unggah Foto
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowFineTune((prev) => !prev)}
+                      title="Sesuaikan ukuran & posisi frame"
+                      className={`h-7 w-7 rounded-full backdrop-blur-md border flex items-center justify-center transition-all shadow-xs cursor-pointer ${
+                        showFineTune || hasAdjustments
+                          ? "bg-[#104D37] text-white border-[#104D37]"
+                          : "bg-white/90 text-[#18251F] border-black/5 hover:bg-white"
+                      }`}
+                    >
+                      <SlidersHorizontal className="w-3.5 h-3.5" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleToggleFullscreen}
+                      title="Layar Penuh"
+                      className="hidden sm:flex h-7 w-7 rounded-full bg-white/90 hover:bg-white text-[#18251F] backdrop-blur-md border border-black/5 items-center justify-center transition-all shadow-xs cursor-pointer"
+                    >
+                      {isFullscreen ? (
+                        <Minimize className="w-3.5 h-3.5" />
+                      ) : (
+                        <Maximize className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Debug AR info */}
+                {isDebugAR && (
+                  <div className="absolute bottom-3 left-3 z-40 bg-[#18251F]/90 text-[10px] text-emerald-300 font-mono p-2 rounded-md border border-white/10">
+                    <p>DEBUG AR MODE</p>
+                    <p>Frame: {activeGlasses.id}</p>
+                    <p>Scale: {manualScale.toFixed(2)}x</p>
+                    <p>Offset: ({manualOffsetX}, {manualOffsetY})</p>
+                    <p>Rot: {manualRotation.toFixed(2)} rad</p>
+                  </div>
+                )}
               </div>
 
-              {/* Utility buttons */}
-              <div className="pointer-events-auto flex items-center gap-1.5">
-                {tryOnMode === "camera" && (
-                  <>
+              {/* Collapsible Fine-Tune Bar (Clean, off-video) */}
+              {showFineTune && (
+                <div className="flex flex-wrap items-center justify-center gap-2 px-3 py-2.5 bg-[#F7F8F5] border-t border-[#E5E9E4] text-xs">
+                  <div className="flex items-center gap-1 pr-2 border-r border-[#E5E9E4]">
+                    <button
+                      type="button"
+                      onClick={() => setManualScale((prev) => Math.max(0.7, parseFloat((prev - 0.05).toFixed(2))))}
+                      className="h-7 w-7 rounded-lg bg-white border border-[#E5E9E4] hover:bg-[#FAF7F0] flex items-center justify-center cursor-pointer"
+                      aria-label="Kecilkan Frame"
+                    >
+                      <Minus className="w-3 h-3" />
+                    </button>
+                    <span className="text-[11px] font-bold tabular-nums min-w-[38px] text-center">
+                      {Math.round(manualScale * 100)}%
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setManualScale((prev) => Math.min(1.4, parseFloat((prev + 0.05).toFixed(2))))}
+                      className="h-7 w-7 rounded-lg bg-white border border-[#E5E9E4] hover:bg-[#FAF7F0] flex items-center justify-center cursor-pointer"
+                      aria-label="Besarkan Frame"
+                    >
+                      <Plus className="w-3 h-3" />
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-1 pr-2 border-r border-[#E5E9E4]">
+                    <button
+                      type="button"
+                      onClick={() => setManualOffsetX((prev) => prev - 4)}
+                      className="h-7 w-7 rounded-lg bg-white border border-[#E5E9E4] hover:bg-[#FAF7F0] flex items-center justify-center cursor-pointer"
+                      aria-label="Geser Kiri"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setManualOffsetY((prev) => prev + 4)}
+                      className="h-7 w-7 rounded-lg bg-white border border-[#E5E9E4] hover:bg-[#FAF7F0] flex items-center justify-center cursor-pointer"
+                      aria-label="Geser Atas"
+                    >
+                      <ChevronUp className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setManualOffsetY((prev) => prev - 4)}
+                      className="h-7 w-7 rounded-lg bg-white border border-[#E5E9E4] hover:bg-[#FAF7F0] flex items-center justify-center cursor-pointer"
+                      aria-label="Geser Bawah"
+                    >
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setManualOffsetX((prev) => prev + 4)}
+                      className="h-7 w-7 rounded-lg bg-white border border-[#E5E9E4] hover:bg-[#FAF7F0] flex items-center justify-center cursor-pointer"
+                      aria-label="Geser Kanan"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setManualRotation((prev) => prev - 0.03)}
+                      className="h-7 w-7 rounded-lg bg-white border border-[#E5E9E4] hover:bg-[#FAF7F0] flex items-center justify-center cursor-pointer"
+                      aria-label="Putar Kiri"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setManualRotation((prev) => prev + 0.03)}
+                      className="h-7 w-7 rounded-lg bg-white border border-[#E5E9E4] hover:bg-[#FAF7F0] flex items-center justify-center cursor-pointer"
+                      aria-label="Putar Kanan"
+                    >
+                      <RotateCw className="w-3 h-3" />
+                    </button>
                     <button
                       type="button"
                       onClick={() => setBeautyMode((prev) => !prev)}
-                      title="Penghalus Kulit Halus"
-                      className={`h-7 px-2 rounded-lg text-xs font-medium backdrop-blur-md border transition-all flex items-center gap-1 ${
+                      className={`h-7 px-2.5 rounded-lg border text-[11px] font-semibold cursor-pointer ${
                         beautyMode
-                          ? "bg-[#104D37]/90 text-white border-white/20 shadow-xs"
-                          : "bg-[#18251F]/60 text-white/70 border-white/10 hover:bg-[#18251F]/80"
+                          ? "bg-[#104D37] text-white border-[#104D37]"
+                          : "bg-white text-[#18251F] border-[#E5E9E4]"
                       }`}
                     >
-                      <SlidersHorizontal className="w-3 h-3" />
-                      <span className="hidden sm:inline">Penghalus</span>
+                      Soft Skin
                     </button>
-                    <button
-                      type="button"
-                      onClick={handleToggleCamera}
-                      title="Ganti Kamera Depan / Belakang"
-                      className="h-7 w-7 rounded-lg bg-[#18251F]/60 hover:bg-[#18251F]/80 text-white/80 backdrop-blur-md border border-white/10 flex items-center justify-center transition-all shadow-xs"
-                    >
-                      <RefreshCw className="w-3 h-3" />
-                    </button>
-                  </>
-                )}
+                  </div>
+                </div>
+              )}
+
+              {/* Bottom Action Bar: 3 Circular Controls Matching Reference */}
+              <div className="bg-white border-t border-[#E5E9E4] px-4 py-3.5 sm:py-4 flex items-center justify-center gap-8 sm:gap-14">
                 <button
                   type="button"
-                  onClick={handleToggleFullscreen}
-                  title="Layar Penuh"
-                  className="h-7 w-7 rounded-lg bg-[#18251F]/60 hover:bg-[#18251F]/80 text-white/80 backdrop-blur-md border border-white/10 flex items-center justify-center transition-all shadow-xs"
+                  onClick={
+                    tryOnMode === "camera"
+                      ? handleToggleCamera
+                      : () => fileInputRef.current?.click()
+                  }
+                  className="flex flex-col items-center gap-1.5 group cursor-pointer active:scale-95 transition-transform"
                 >
-                  {isFullscreen ? (
-                    <Minimize className="w-3 h-3" />
-                  ) : (
-                    <Maximize className="w-3 h-3" />
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {/* Bottom Floating Toolbar: Compact Fitting Controls & Shutter */}
-            <div className="absolute bottom-3 inset-x-3 z-30 flex flex-col items-center gap-2 pointer-events-none">
-              {/* Compact Professional Adjustment Toolbar */}
-              <div className="pointer-events-auto flex items-center gap-1 bg-[#18251F]/85 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15 text-white shadow-md max-w-full overflow-x-auto scrollbar-none text-xs">
-                {/* Size Controls */}
-                <div className="flex items-center gap-1 pr-1.5 border-r border-white/15">
-                  <SlidersHorizontal className="w-3 h-3 text-white/50 hidden sm:inline" />
-                  <button
-                    type="button"
-                    onClick={() => setManualScale((prev) => Math.max(0.7, parseFloat((prev - 0.05).toFixed(2))))}
-                    className="h-6 w-6 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all active:scale-95"
-                    title="Kecilkan Frame"
-                    aria-label="Kecilkan Frame"
-                  >
-                    <Minus className="w-3 h-3" />
-                  </button>
-                  <span className="text-xs font-medium tabular-nums min-w-[34px] text-center text-white/95">
-                    {Math.round(manualScale * 100)}%
+                  <span className="h-11 w-11 rounded-full bg-[#F4F6F3] border border-[#E5E9E4] text-[#18251F] group-hover:border-[#104D37] group-hover:text-[#104D37] flex items-center justify-center transition-colors">
+                    {tryOnMode === "camera" ? (
+                      <RefreshCw className="w-4.5 h-4.5" />
+                    ) : (
+                      <Upload className="w-4.5 h-4.5" />
+                    )}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setManualScale((prev) => Math.min(1.4, parseFloat((prev + 0.05).toFixed(2))))}
-                    className="h-6 w-6 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all active:scale-95"
-                    title="Besarkan Frame"
-                    aria-label="Besarkan Frame"
-                  >
-                    <Plus className="w-3 h-3" />
-                  </button>
-                </div>
+                  <span className="text-[11px] sm:text-xs font-medium text-[#18251F]">
+                    {tryOnMode === "camera" ? "Ganti Kamera" : "Ganti Foto"}
+                  </span>
+                </button>
 
-                {/* Position Controls */}
-                <div className="flex items-center gap-0.5 px-1 border-r border-white/15">
-                  <button
-                    type="button"
-                    onClick={() => setManualOffsetX((prev) => prev - 4)}
-                    className="h-6 w-6 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all active:scale-95"
-                    title="Geser Kiri"
-                    aria-label="Geser Kiri"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setManualOffsetY((prev) => prev + 4)}
-                    className="h-6 w-6 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all active:scale-95"
-                    title="Geser Atas"
-                    aria-label="Geser Atas"
-                  >
-                    <ChevronUp className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setManualOffsetY((prev) => prev - 4)}
-                    className="h-6 w-6 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all active:scale-95"
-                    title="Geser Bawah"
-                    aria-label="Geser Bawah"
-                  >
-                    <ChevronDown className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setManualOffsetX((prev) => prev + 4)}
-                    className="h-6 w-6 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all active:scale-95"
-                    title="Geser Kanan"
-                    aria-label="Geser Kanan"
-                  >
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-
-                {/* Rotation Controls */}
-                <div className="flex items-center gap-0.5 px-1">
-                  <button
-                    type="button"
-                    onClick={() => setManualRotation((prev) => prev - 0.03)}
-                    className="h-6 w-6 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all active:scale-95"
-                    title="Putar Berlawanan Jarum Jam"
-                    aria-label="Putar Berlawanan Jarum Jam"
-                  >
-                    <RotateCcw className="w-3 h-3" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setManualRotation((prev) => prev + 0.03)}
-                    className="h-6 w-6 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all active:scale-95"
-                    title="Putar Searah Jarum Jam"
-                    aria-label="Putar Searah Jarum Jam"
-                  >
-                    <RotateCw className="w-3 h-3" />
-                  </button>
-                </div>
-
-                {/* Reset Action */}
-                {hasAdjustments && (
-                  <button
-                    type="button"
-                    onClick={handleResetFitting}
-                    className="flex items-center gap-1 text-[11px] font-medium text-white/70 hover:text-white pl-1.5 ml-0.5 border-l border-white/15 transition-colors"
-                    title="Kembalikan ke posisi awal"
-                  >
-                    <RotateCcw className="w-2.5 h-2.5" />
-                    <span>Reset</span>
-                  </button>
-                )}
-              </div>
-
-              {/* Shutter / Capture Button */}
-              <div className="pointer-events-auto flex items-center gap-3">
                 <button
                   type="button"
                   onClick={handleCapture}
-                  className="flex items-center gap-2 rounded-xl bg-[#104D37] hover:bg-[#0B3B2A] px-5 py-2.5 text-xs font-medium text-white shadow-md active:scale-95 transition-all"
+                  className="flex flex-col items-center gap-1.5 group cursor-pointer active:scale-95 transition-transform"
                 >
-                  <Camera className="w-3.5 h-3.5" />
-                  <span>Ambil Foto Try-On</span>
+                  <span className="h-12 w-12 rounded-full bg-[#104D37] hover:bg-[#0B3B2A] text-white shadow-md flex items-center justify-center transition-colors">
+                    <Camera className="w-5 h-5" />
+                  </span>
+                  <span className="text-[11px] sm:text-xs font-bold text-[#104D37]">
+                    Ambil Foto
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleResetFitting}
+                  className="flex flex-col items-center gap-1.5 group cursor-pointer active:scale-95 transition-transform"
+                >
+                  <span className="h-11 w-11 rounded-full bg-[#F4F6F3] border border-[#E5E9E4] text-[#18251F] group-hover:border-[#104D37] group-hover:text-[#104D37] flex items-center justify-center transition-colors">
+                    <RotateCcw className="w-4.5 h-4.5" />
+                  </span>
+                  <span className="text-[11px] sm:text-xs font-medium text-[#18251F]">
+                    Reset
+                  </span>
                 </button>
               </div>
             </div>
+          </section>
 
-            {/* Debug AR info */}
-            {isDebugAR && (
-              <div className="absolute top-14 left-3 z-40 bg-[#18251F]/90 text-[10px] text-emerald-300 font-mono p-2 rounded-md border border-white/10">
-                <p>DEBUG AR MODE</p>
-                <p>Frame: {activeGlasses.id}</p>
-                <p>Scale: {manualScale.toFixed(2)}x</p>
-                <p>Offset: ({manualOffsetX}, {manualOffsetY})</p>
-                <p>Rot: {manualRotation.toFixed(2)} rad</p>
-              </div>
-            )}
-          </div>
-
-          {/* Subtitle notice below camera */}
-          <p className="mt-2 text-center text-[11px] text-[#68756D]">
-            Ukuran dan posisi kacamata dapat disesuaikan melalui toolbar di bawah preview.
-          </p>
-        </section>
-
-        {/* ── RIGHT: PRODUCT CAROUSEL & FRAME DETAILS ───────────────────── */}
-        <section className="w-full lg:w-[380px] xl:w-[420px] shrink-0 flex flex-col gap-3.5 min-w-0">
-          {/* ══ AI FACE SHAPE RECOMMENDATION BOX ══════════════════════════ */}
-          <div className="bg-gradient-to-br from-[#104D37]/5 via-[#F7F8F5] to-white rounded-2xl p-4 border border-[#104D37]/20 shadow-xs flex flex-col gap-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="h-7 w-7 rounded-lg bg-[#104D37] text-white flex items-center justify-center shrink-0 shadow-2xs">
-                  <ScanFace className="w-3.5 h-3.5 text-[#86EFAC]" />
+          {/* ── RIGHT: REKOMENDASI + 2-COL FRAME GRID (CLEAN REFERENCE LAYOUT) ─ */}
+          <section className="lg:col-span-5 flex flex-col gap-4 min-w-0">
+            {/* Card 1: Rekomendasi untukmu */}
+            <div className="rounded-2xl bg-[#F2F7F3] border border-[#DCE8DF] p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-sm sm:text-base font-bold text-[#104D37]">
+                    Rekomendasi untukmu
+                  </h2>
+                  {activeFaceShape && (
+                    <p className="text-[11px] text-[#68756D]">
+                      Wajah terdeteksi: <span className="font-semibold text-[#104D37]">{activeFaceShape}</span>
+                    </p>
+                  )}
                 </div>
-                <div className="min-w-0">
-                  <p className="text-[10px] font-semibold text-[#104D37] uppercase tracking-wider">
-                    Rekomendasi Bentuk Wajah
-                  </p>
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-xs font-bold text-[#18251F]">
-                      {activeFaceShape ? `Wajah ${activeFaceShape}` : "Menganalisis Bentuk Wajah..."}
-                    </span>
-                    {detectedFaceShape && !manualFaceShape && (
-                      <span className="text-[9px] font-semibold text-[#16835B] bg-[#16835B]/10 px-1.5 py-0.2 rounded border border-[#16835B]/20">
-                        AI Auto
-                      </span>
-                    )}
-                    {manualFaceShape && (
-                      <span className="text-[9px] font-medium text-[#68756D] bg-[#18251F]/5 px-1.5 py-0.2 rounded">
-                        Manual
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
 
-              {/* Quick Face Shape Selector */}
-              <div className="relative shrink-0">
                 <select
                   value={manualFaceShape || (detectedFaceShape ? "auto" : "Diamond")}
                   onChange={(e) => {
                     const val = e.target.value;
                     if (val === "auto") {
                       setManualFaceShape(null);
-                      showToast("Bentuk wajah kembali ke deteksi AI otomatis");
+                      showToast("Deteksi bentuk wajah AI otomatis");
                     } else if (val) {
                       setManualFaceShape(val as FaceShape);
-                      showToast(`Bentuk wajah disetel ke: ${val}`);
+                      showToast(`Bentuk wajah: ${val}`);
                     }
                   }}
-                  className="text-[11px] font-medium text-[#104D37] bg-white border border-[#E5E9E4] rounded-lg px-2 py-1 cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-[#104D37] shadow-2xs"
+                  className="text-[11px] font-semibold text-[#104D37] bg-white border border-[#DCE8DF] rounded-lg px-2.5 py-1 cursor-pointer focus:outline-hidden"
                   aria-label="Pilih Bentuk Wajah"
                 >
                   <option value="auto">
@@ -851,284 +851,192 @@ export default function TryOnExperience() {
                   </option>
                   <option value="Diamond">Diamond</option>
                   <option value="Oval">Oval</option>
-                  <option value="Round">Round (Bulat)</option>
-                  <option value="Square">Square (Kotak)</option>
-                  <option value="Heart">Heart (Hati)</option>
-                  <option value="Oblong">Oblong (Panjang)</option>
+                  <option value="Round">Round</option>
+                  <option value="Square">Square</option>
+                  <option value="Heart">Heart</option>
+                  <option value="Oblong">Oblong</option>
                 </select>
               </div>
-            </div>
 
-            {/* Optical Tip / Style Advice */}
-            <p className="text-[11px] text-[#68756D] leading-relaxed">
-              {activeFaceShape && SHAPE_META[activeFaceShape]
-                ? SHAPE_META[activeFaceShape].tip
-                : "Arahkan wajah ke kamera atau pilih bentuk wajah di atas untuk melihat frame paling cocok."}
-            </p>
-
-            {/* AI Compatibility Analysis for Current Frame */}
-            {activeMatch && (
-              <div className="rounded-xl bg-white p-3 border border-[#E5E9E4] space-y-1.5 shadow-2xs">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#104D37] flex items-center gap-1">
-                    <Check className="w-3 h-3 text-[#16835B]" />
-                    <span>Kecocokan Frame Aktif</span>
-                  </span>
-                  <span className="text-xs font-black text-[#16835B] bg-[#16835B]/10 px-2 py-0.5 rounded-md">
-                    {activeMatch.score}% Match
-                  </span>
-                </div>
-                {activeMatch.reasons.length > 0 && (
-                  <ul className="space-y-1 text-[11px] text-[#18251F] leading-snug">
-                    {activeMatch.reasons.slice(0, 2).map((reason, idx) => (
-                      <li key={idx} className="flex items-start gap-1.5">
-                        <span className="h-1 w-1 rounded-full bg-[#16835B] mt-1.5 shrink-0" />
-                        <span className="text-slate-600">{reason}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            )}
-
-            {/* Quick Action Button to Immediately Apply Recommendation */}
-            {activeFaceShape && (
-              <div className="flex items-center gap-2 pt-1 border-t border-[#E5E9E4]/60">
-                <button
-                  type="button"
-                  onClick={() => handleApplyRecommendation(activeFaceShape)}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-[#104D37] hover:bg-[#0B3B2A] py-2 px-3 rounded-xl shadow-xs transition-all active:scale-95 cursor-pointer"
-                  title={`Pakai frame rekomendasi untuk wajah ${activeFaceShape}`}
-                >
-                  <Check className="w-3.5 h-3.5 text-[#86EFAC]" />
-                  <span>
-                    Pakai Rekomendasi {activeFaceShape}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedCategory(selectedCategory === "recommended" ? "all" : "recommended");
-                  }}
-                  className={`px-3 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer whitespace-nowrap ${
-                    selectedCategory === "recommended"
-                      ? "bg-white text-[#104D37] border-[#104D37] font-semibold"
-                      : "bg-white text-[#18251F] border-[#E5E9E4] hover:bg-[#F7F8F5]"
-                  }`}
-                  title={`Filter katalog frame untuk wajah ${activeFaceShape}`}
-                >
-                  {selectedCategory === "recommended" ? "Semua" : `Koleksi ${activeFaceShape}`}
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* Active Product Info Card */}
-          <div className="bg-white rounded-2xl p-4 border border-[#E5E9E4] shadow-xs space-y-3">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[11px] font-medium text-[#104D37] bg-[#104D37]/5 px-2 py-0.5 rounded-md border border-[#104D37]/15">
-                    {activeGlasses.style || "Frame Kacamata"}
-                  </span>
-                  {activeGlasses.material && (
-                    <span className="text-[11px] text-[#68756D]">
-                      {activeGlasses.material}
-                    </span>
-                  )}
-                </div>
-                <h2 className="text-base font-semibold text-[#18251F] leading-snug">
-                  {activeGlasses.name}
-                </h2>
-              </div>
-              <div
-                className="h-5 w-5 rounded-full border border-black/10 shrink-0 shadow-xs"
-                style={{ backgroundColor: activeGlasses.color || "#104D37" }}
-                title={`Warna: ${activeGlasses.color}`}
-              />
-            </div>
-
-            {/* Face Shape Compatibility */}
-            {activeGlasses.recommendedFor && activeGlasses.recommendedFor.length > 0 && (
-              <div className="pt-2 border-t border-[#E5E9E4]">
-                <p className="text-[11px] text-[#68756D] mb-1.5">Bentuk wajah yang sesuai:</p>
-                <div className="flex flex-wrap gap-1">
-                  {activeGlasses.recommendedFor.map((shape) => (
-                    <span
-                      key={shape}
-                      className="text-[10px] font-medium text-[#18251F] bg-[#F7F8F5] px-2 py-0.5 rounded-md border border-[#E5E9E4]"
+              <div className="space-y-2">
+                {topRecommendedFrames.map((g) => {
+                  const isSelected = activeGlasses.id === g.id;
+                  const globalIndex = tryOnManifest.findIndex((m) => m.id === g.id);
+                  return (
+                    <button
+                      key={`rec-${g.id}`}
+                      type="button"
+                      onClick={() => handleSelectGlasses(globalIndex)}
+                      className={`w-full rounded-xl bg-white p-2.5 border text-left flex items-center gap-3 transition-all cursor-pointer ${
+                        isSelected
+                          ? "border-[#104D37] ring-1 ring-[#104D37] shadow-2xs"
+                          : "border-[#E5E9E4] hover:border-[#104D37]/50"
+                      }`}
                     >
-                      {shape}
-                    </span>
-                  ))}
-                </div>
+                      <div className="relative h-10 w-16 shrink-0 bg-[#FAFAF8] rounded-lg flex items-center justify-center p-1">
+                        {g.file && (
+                          <Image
+                            src={`/glasses/${g.file}?v=5`}
+                            alt={g.name}
+                            fill
+                            sizes="64px"
+                            className="object-contain"
+                          />
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-bold text-[#18251F] truncate">
+                          {g.name}
+                        </p>
+                        <p className="text-[11px] text-[#68756D] truncate">
+                          {g.style} {g.material ? `• ${g.material}` : ""}
+                        </p>
+                      </div>
+                      <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#E7F4EC] px-2.5 py-1 text-[11px] font-bold text-[#104D37]">
+                        <Check className="w-3 h-3" />
+                        Cocok
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
-            )}
+            </div>
 
-            {/* Branch Selection & WhatsApp Stock Inquiry */}
-            <div className="pt-2 border-t border-[#E5E9E4] space-y-2">
-              <div className="flex items-center justify-between text-[11px] text-[#68756D]">
-                <span className="flex items-center gap-1 font-medium">
-                  <MapPin className="w-3 h-3 text-[#104D37]" />
-                  <span>Cabang Tujuan:</span>
-                </span>
+            {/* Card 2: Pilih frame (2-Column Grid) */}
+            <div className="rounded-2xl bg-white border border-[#E5E9E4] p-4 space-y-3 shadow-2xs">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-sm sm:text-base font-bold text-[#104D37]">
+                  Pilih frame
+                </h2>
+                <Link
+                  href="/katalog"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#18251F] hover:text-[#104D37] transition-colors"
+                >
+                  <span>Lihat semua</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              {/* Compact Category Pills */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+                {categories.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat.id)}
+                    className={`shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
+                      selectedCategory === cat.id
+                        ? "bg-[#104D37] text-white"
+                        : "bg-[#F7F8F5] text-[#68756D] hover:text-[#18251F]"
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* 2-Column Frame Selection Grid */}
+              <div className="grid grid-cols-2 gap-2.5 max-h-[380px] overflow-y-auto pr-0.5 admin-scrollbar">
+                {filteredGlasses.map((g) => {
+                  const isSelected = activeGlasses.id === g.id;
+                  const globalIndex = tryOnManifest.findIndex((m) => m.id === g.id);
+                  return (
+                    <button
+                      key={g.id}
+                      type="button"
+                      onClick={() => handleSelectGlasses(globalIndex)}
+                      className={`relative rounded-xl border p-3 text-center transition-all cursor-pointer flex flex-col items-center justify-center ${
+                        isSelected
+                          ? "border-[#104D37] ring-1 ring-[#104D37] bg-[#F7FAF8] shadow-2xs"
+                          : "border-[#E5E9E4] bg-white hover:border-[#104D37]/40 hover:bg-[#FAFAF8]"
+                      }`}
+                    >
+                      {isSelected && (
+                        <span className="absolute top-2 right-2 h-5 w-5 rounded-full bg-[#104D37] text-white flex items-center justify-center shadow-2xs">
+                          <Check className="w-3 h-3 stroke-[3]" />
+                        </span>
+                      )}
+
+                      <div className="relative h-14 w-full flex items-center justify-center my-1">
+                        {g.file ? (
+                          <Image
+                            src={`/glasses/${g.file}?v=5`}
+                            alt={g.name}
+                            fill
+                            sizes="(max-width: 640px) 140px, 180px"
+                            className="object-contain"
+                          />
+                        ) : (
+                          <span className="text-xs font-medium text-[#68756D]">Polos</span>
+                        )}
+                      </div>
+
+                      <h3 className="text-xs font-bold text-[#18251F] truncate w-full mt-1">
+                        {g.name}
+                      </h3>
+                      <p className="text-[11px] text-[#68756D] truncate w-full">
+                        {g.style || "Frame"}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Active Frame Actions: WhatsApp Branch + Compare + Detail */}
+            <div className="rounded-2xl bg-white border border-[#E5E9E4] p-3.5 space-y-2.5 shadow-2xs">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <div className="min-w-0">
+                  <span className="text-[11px] text-[#68756D] block">Frame aktif:</span>
+                  <span className="font-bold text-[#18251F] truncate block">
+                    {activeGlasses.name}
+                  </span>
+                </div>
                 <select
                   value={selectedBranchId}
                   onChange={(e) => setSelectedBranchId(e.target.value)}
-                  className="bg-[#F7F8F5] border border-[#E5E9E4] rounded-lg px-2 py-0.5 text-[11px] font-semibold text-[#104D37] cursor-pointer focus:outline-hidden"
+                  className="bg-[#F7F8F5] border border-[#E5E9E4] rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[#104D37] cursor-pointer shrink-0"
                   aria-label="Pilih Cabang Optik I See You"
                 >
                   {BRANCHES.map((b) => (
                     <option key={b.id} value={b.id}>
-                      {b.city}
+                      Cabang {b.city}
                     </option>
                   ))}
                 </select>
               </div>
 
-              <div className="flex gap-2">
+              <div className="flex items-center gap-2">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleOpenWhatsApp}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#104D37] hover:bg-[#0B3B2A] text-white text-xs font-semibold py-2.5 transition-all shadow-xs active:scale-95"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#104D37] hover:bg-[#0B3B2A] text-white text-xs font-semibold py-2.5 px-3 transition-all shadow-xs active:scale-95"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span>Tanya Stok ({selectedBranch.city})</span>
                 </a>
-
                 <button
                   type="button"
                   onClick={() => setIsComparing(true)}
-                  className="inline-flex items-center justify-center gap-1 px-3 rounded-xl border border-[#104D37]/30 bg-white hover:bg-[#FAF8F5] text-[#104D37] text-xs font-semibold py-2.5 transition-all shadow-2xs"
-                  title="Bandingkan spesifikasi frame ini dengan model lain"
+                  className="inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl border border-[#E5E9E4] bg-white hover:bg-[#F7F8F5] text-[#18251F] text-xs font-semibold transition-all cursor-pointer"
+                  title="Bandingkan dengan frame lain"
                 >
                   <Scale className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Bandingkan</span>
                 </button>
-
                 <Link
                   href={`/katalog?frame=${encodeURIComponent(activeGlasses.id)}`}
-                  className="inline-flex items-center justify-center gap-1 px-2.5 rounded-xl border border-[#E5E9E4] text-[#18251F] hover:bg-[#F7F8F5] text-xs font-medium py-2.5 transition-all"
+                  className="inline-flex items-center justify-center px-2.5 py-2.5 rounded-xl border border-[#E5E9E4] bg-white hover:bg-[#F7F8F5] text-[#18251F] transition-all"
                   title="Lihat Detail di Katalog"
                 >
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
-          </div>
-
-          {/* Category Filter Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-medium transition-all ${
-                  selectedCategory === cat.id
-                    ? "bg-[#104D37] text-white shadow-xs"
-                    : "bg-white text-[#68756D] border border-[#E5E9E4] hover:text-[#18251F] hover:border-[#104D37]/40"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Product Cards Grid / Scroll Area */}
-          <div className="flex-1 max-h-[420px] lg:max-h-[500px] overflow-y-auto space-y-2 pr-1">
-            {filteredGlasses.map((g) => {
-              const isSelected = activeGlasses.id === g.id;
-              const globalIndex = tryOnManifest.findIndex((m) => m.id === g.id);
-              return (
-                <button
-                  key={g.id}
-                  type="button"
-                  onClick={() => handleSelectGlasses(globalIndex)}
-                  className={`w-full text-left p-2.5 sm:p-3 rounded-2xl border transition-all cursor-pointer flex items-center gap-3 min-w-0 ${
-                    isSelected
-                      ? "bg-[#104D37]/5 border-[#104D37] shadow-xs ring-1 ring-[#104D37]/20"
-                      : "bg-white border-[#E5E9E4] hover:border-[#104D37]/40 hover:bg-[#F7F8F5]"
-                  }`}
-                >
-                  {/* Thumbnail: Explicit 96x72 (Desktop) / 80x56 (Mobile) container with contained Image */}
-                  <div className="relative w-20 h-14 sm:w-24 sm:h-[72px] shrink-0 bg-[#F7F8F5] rounded-xl overflow-hidden border border-[#E5E9E4] flex items-center justify-center p-1.5">
-                    {g.file ? (
-                      <div className="relative w-full h-full flex items-center justify-center">
-                        <Image
-                          src={`/glasses/${g.file}?v=5`}
-                          alt={g.name}
-                          fill
-                          sizes="(max-width: 640px) 80px, 96px"
-                          className="object-contain object-center"
-                        />
-                      </div>
-                    ) : (
-                      <span className="text-[10px] font-medium text-[#68756D]">Polos</span>
-                    )}
-                  </div>
-
-                  {/* Info */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                      <p className="text-[10px] font-medium text-[#104D37] truncate uppercase tracking-wider">
-                        {g.style || "Frame"}
-                      </p>
-                      {g.isRealPhoto && (
-                        <span className="text-[9px] font-bold text-[#16835B] bg-[#16835B]/10 px-1.5 py-0.2 rounded border border-[#16835B]/20">
-                          REAL
-                        </span>
-                      )}
-                      {activeFaceShape && g.recommendedFor && g.recommendedFor.includes(activeFaceShape) && (
-                        <span className="text-[9px] font-bold text-[#104D37] bg-[#104D37]/10 px-1.5 py-0.2 rounded border border-[#104D37]/20 flex items-center gap-0.5">
-                          <Check className="w-2.5 h-2.5 text-[#16835B]" />
-                          <span>Cocok {activeFaceShape}</span>
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="text-xs sm:text-sm font-semibold text-[#18251F] truncate leading-tight">
-                      {g.name}
-                    </h3>
-                    <p className="text-[11px] text-[#68756D] truncate mt-0.5">
-                      {g.material ? `${g.material} • ` : ""}
-                      {g.recommendedFor?.length ? `Cocok: ${g.recommendedFor.slice(0, 2).join(", ")}` : "Universal fit"}
-                    </p>
-                  </div>
-
-                  {/* Radio / Selection Circle */}
-                  <div
-                    className={`h-5 w-5 rounded-full border flex items-center justify-center shrink-0 transition-all ${
-                      isSelected
-                        ? "border-[#104D37] bg-[#104D37] text-white shadow-xs"
-                        : "border-[#CCD3CA] bg-[#F7F8F5]"
-                    }`}
-                  >
-                    {isSelected && (
-                      <Check className="w-3 h-3 stroke-[3]" />
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Cross Promotion Callout */}
-          <div className="bg-[#F7F8F5] border border-[#E5E9E4] p-3.5 rounded-xl flex items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold text-[#18251F]">Coba Photobooth 4-Grid</p>
-              <p className="text-[11px] text-[#68756D] mt-0.5">Cetak strip foto dengan template estetik Optik I See You.</p>
-            </div>
-            <Link
-              href="/photobooth"
-              className="shrink-0 bg-white hover:bg-[#104D37] hover:text-white text-[#104D37] border border-[#E5E9E4] hover:border-[#104D37] px-3 py-1.5 rounded-lg text-xs font-medium transition-all shadow-xs flex items-center gap-1"
-            >
-              <span>Buka</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
-          </div>
-        </section>
+          </section>
+        </div>
       </main>
 
       {/* ══ CAPTURED PHOTO PREVIEW MODAL ══════════════════════════════════ */}

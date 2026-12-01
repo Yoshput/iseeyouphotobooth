@@ -357,41 +357,43 @@ export default function AdminOrdersClient({
       )}
 
       {/* ═══ STICKY TOP CONTROL BAR (Title, 1-Screen Tabs, Search) ═══ */}
-      <div className="sticky top-0 z-20 bg-isy-ivory pt-3 sm:pt-5 pb-3 -mx-3.5 sm:-mx-6 lg:-mx-8 px-3.5 sm:px-6 lg:px-8 border-b border-stone-200/80 shadow-2xs space-y-3">
+      <div className="sticky top-0 z-20 bg-isy-ivory pt-3 sm:pt-5 pb-3 -mx-3.5 sm:-mx-6 lg:-mx-8 px-3.5 sm:px-6 lg:px-8 border-b border-stone-200/80 shadow-2xs space-y-2.5 sm:space-y-3">
         {/* Title Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div>
-            <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-stone-900 leading-snug">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-base sm:text-2xl font-bold tracking-tight text-stone-900 leading-snug truncate">
               Pesanan &amp; Verifikasi CS
             </h1>
-            <p className="text-[11px] sm:text-xs text-stone-600 mt-0.5 line-clamp-1 sm:line-clamp-none">
+            <p className="hidden sm:block text-xs text-stone-600 mt-0.5">
               Pantau pesanan masuk secara aktual, ACC pembayaran, dan kelola pengiriman lab lensa.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={fetchOrders}
               disabled={isRefreshing}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-bold text-stone-700 hover:bg-stone-50 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-2.5 sm:px-3 py-2 text-[11px] sm:text-xs font-bold text-stone-700 hover:bg-stone-50 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation"
+              title="Segarkan pesanan"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
-              <span>{isRefreshing ? "Sinkron..." : "Refresh"}</span>
+              <span className="hidden sm:inline">{isRefreshing ? "Sinkron..." : "Refresh"}</span>
             </button>
             <Link
               href="/marketplace/lacak"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#104735] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#167B48] transition shadow-xs active:scale-95 touch-manipulation"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#104735] px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold text-white hover:bg-[#167B48] transition shadow-xs active:scale-95 touch-manipulation"
             >
               <ExternalLink className="h-3.5 w-3.5" />
-              <span>Cek Lacak Publik</span>
+              <span>Lacak</span>
+              <span className="hidden sm:inline">Publik</span>
             </Link>
           </div>
         </div>
 
-        {/* 1-Screen Shopee-Style Status Tabs (No horizontal swipe needed on mobile) */}
-        <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+        {/* Single-Row Scrollable Status Pills on Mobile + Wrapped on Desktop */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:flex-wrap sm:gap-2">
           {[
             { id: "ALL", label: "Semua", count: counts.all },
             {
@@ -415,15 +417,15 @@ export default function AdminOrdersClient({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center justify-between sm:justify-center gap-1.5 rounded-xl px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold transition-all cursor-pointer active:scale-95 touch-manipulation ios-tap-bounce min-h-[36px] ${
+                className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold transition-all cursor-pointer active:scale-95 touch-manipulation min-h-[34px] ${
                   isActive
                     ? "bg-[#104735] text-white shadow-xs"
                     : "bg-white text-stone-700 border border-stone-200/90 hover:bg-stone-50 shadow-2xs"
                 }`}
               >
-                <span className="truncate">{tab.label}</span>
+                <span>{tab.label}</span>
                 <span
-                  className={`shrink-0 rounded-full px-1.5 py-0.2 text-[9.5px] sm:text-[10px] font-extrabold font-mono ${
+                  className={`shrink-0 rounded-full px-1.5 py-0.2 text-[9.5px] sm:text-[10px] font-extrabold tabular-nums ${
                     isActive
                       ? "bg-white/25 text-white"
                       : tab.urgent
@@ -445,8 +447,8 @@ export default function AdminOrdersClient({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari Kode Pesanan (e.g. ISY-261124), Nama Pembeli, No. WhatsApp, atau Model Frame..."
-            className="w-full rounded-xl border border-stone-200 bg-white py-2.5 pl-10 pr-10 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#104735] focus:outline-hidden focus:ring-1 focus:ring-[#104735] shadow-2xs"
+            placeholder="Cari kode pesanan, nama pembeli, atau no. WA..."
+            className="w-full rounded-xl border border-stone-200 bg-white py-2 sm:py-2.5 pl-10 pr-10 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#104735] focus:outline-hidden focus:ring-1 focus:ring-[#104735] shadow-2xs"
           />
           {searchQuery && (
             <button
@@ -508,95 +510,109 @@ export default function AdminOrdersClient({
                     : "border-stone-200"
                 }`}
               >
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 lg:gap-4">
                   {/* Left Column: Order Code, Date & Customer */}
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2.5 flex-wrap">
-                      <span className="font-mono text-sm sm:text-base font-extrabold text-[#104735] tracking-tight">
-                        {order.orderCode}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => copyToClipboard(order.orderCode, order.orderCode)}
-                        className="text-stone-400 hover:text-stone-700 transition cursor-pointer"
-                        title="Salin Kode Pesanan"
-                      >
-                        {copiedCode === order.orderCode ? (
-                          <Check className="h-3.5 w-3.5 text-emerald-600" />
-                        ) : (
-                          <Copy className="h-3.5 w-3.5" />
-                        )}
-                      </button>
-                      {getStatusBadge(order)}
-                      <span className="text-[11px] text-stone-500 flex items-center gap-1">
-                        <Calendar className="h-3 w-3" />
+                  <div className="space-y-2.5 flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="tabular-nums text-sm sm:text-base font-extrabold text-[#104735] tracking-tight truncate">
+                          {order.orderCode}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => copyToClipboard(order.orderCode, order.orderCode)}
+                          className="text-stone-400 hover:text-stone-700 transition cursor-pointer shrink-0 p-1"
+                          title="Salin Kode Pesanan"
+                        >
+                          {copiedCode === order.orderCode ? (
+                            <Check className="h-3.5 w-3.5 text-emerald-600" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5" />
+                          )}
+                        </button>
+                      </div>
+
+                      <span className="text-[11px] text-stone-500 flex items-center gap-1 shrink-0">
+                        <Calendar className="h-3 w-3 hidden sm:inline" />
                         {new Date(order.createdAt).toLocaleString("id-ID", {
                           day: "numeric",
                           month: "short",
-                          year: "numeric",
                           hour: "2-digit",
                           minute: "2-digit",
                         })}
                       </span>
                     </div>
 
+                    <div>{getStatusBadge(order)}</div>
+
                     {/* Customer Info */}
-                    <div className="flex items-center gap-3 text-xs sm:text-sm text-stone-700 flex-wrap">
-                      <span className="font-bold text-stone-900">{order.customer.fullName}</span>
-                      <span className="text-stone-300">•</span>
-                      <a
-                        href={`https://wa.me/${cleanPhone}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-emerald-700 hover:underline font-semibold"
-                        title="Buka WhatsApp Pembeli"
-                      >
-                        <Image
-                          src="/logo/Logo-Whatsapp.webp"
-                          alt="WA"
-                          width={14}
-                          height={14}
-                          className="h-3.5 w-3.5 object-contain"
-                        />
-                        <span>{order.customer.phone}</span>
-                      </a>
-                      <span className="text-stone-300">•</span>
-                      <span className="text-stone-500 text-xs">
-                        {order.customer.district}, {order.customer.city}
-                      </span>
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-700 flex-wrap">
+                        <span className="font-bold text-stone-900">{order.customer.fullName}</span>
+                        <a
+                          href={`https://wa.me/${cleanPhone}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] text-emerald-800 hover:bg-emerald-100 font-semibold transition-colors"
+                          title="Buka WhatsApp Pembeli"
+                        >
+                          <Image
+                            src="/logo/Logo-Whatsapp.webp"
+                            alt="WA"
+                            width={12}
+                            height={12}
+                            className="h-3 w-3 object-contain"
+                          />
+                          <span className="tabular-nums">{order.customer.phone}</span>
+                        </a>
+                      </div>
+                      {(order.customer.district || order.customer.city) && (
+                        <p className="text-[11px] text-stone-500 truncate capitalize">
+                          {[order.customer.district, order.customer.city]
+                            .filter(Boolean)
+                            .join(", ")
+                            .toLowerCase()}
+                        </p>
+                      )}
                     </div>
 
                     {/* Items Summary preview */}
-                    <div className="flex items-center gap-2 pt-1 text-xs text-stone-600">
+                    <div className="flex items-center gap-2 rounded-xl bg-[#FAF7F0] px-2.5 py-2 border border-stone-100 text-xs text-stone-600">
                       <Package className="h-3.5 w-3.5 text-stone-400 shrink-0" />
                       <span className="line-clamp-1">
                         {order.items.length} item:{" "}
                         <strong className="text-stone-800">{firstItem?.productName}</strong>
                         {firstItem?.variantColor && ` (${firstItem.variantColor})`}
                         {firstItem?.lensOptionName && ` + ${firstItem.lensOptionName}`}
-                        {order.items.length > 1 && ` (+${order.items.length - 1} item lainnya)`}
+                        {order.items.length > 1 && ` (+${order.items.length - 1} lainnya)`}
                       </span>
                     </div>
                   </div>
 
                   {/* Right Column: Pricing & Quick Actions */}
-                  <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-stone-100">
-                    <div className="text-left sm:text-right">
+                  <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-2.5 pt-2.5 lg:pt-0 border-t lg:border-t-0 border-stone-100 shrink-0">
+                    <div className="flex items-center justify-between sm:block text-left lg:text-right">
                       <div className="text-[11px] text-stone-500">
-                        Total Tagihan ({order.paymentMethod === "QRIS" ? "QRIS Statis" : "Transfer BCA"}):
+                        Total ({order.paymentMethod === "QRIS" ? "QRIS" : "Transfer BCA"})
                       </div>
-                      <div className="text-base sm:text-lg font-black text-[#104735]">
+                      <div className="text-base sm:text-lg font-black text-[#104735] tabular-nums">
                         Rp {order.grandTotal.toLocaleString("id-ID")}
                       </div>
                       {order.trackingNumber && (
-                        <div className="text-[11px] font-mono text-blue-700 font-semibold mt-0.5">
+                        <div className="hidden sm:block text-[11px] text-blue-700 font-semibold mt-0.5 tabular-nums">
                           Resi: {order.trackingNumber} ({order.courierName})
                         </div>
                       )}
                     </div>
 
-                    {/* Action Buttons: Responsive Flex Row with Brand Palette */}
-                    <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto pt-2 sm:pt-0">
+                    {order.trackingNumber && (
+                      <div className="sm:hidden text-[11px] text-blue-700 font-semibold tabular-nums -mt-1">
+                        Resi: {order.trackingNumber} ({order.courierName})
+                      </div>
+                    )}
+
+                    {/* Action Buttons: Clean Mobile Row */}
+                    <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
                       {/* ACC Button */}
                       {isWaitingPayment && (
                         <button
@@ -637,7 +653,7 @@ export default function AdminOrdersClient({
                       <button
                         type="button"
                         onClick={() => setSelectedOrder(order)}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-xs font-bold text-stone-800 hover:bg-stone-50 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation"
+                        className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-xs font-bold text-stone-800 hover:bg-stone-50 transition shadow-2xs cursor-pointer active:scale-95 touch-manipulation"
                       >
                         <Eye className="h-3.5 w-3.5 text-stone-500" />
                         <span>Detail</span>
