@@ -95,15 +95,20 @@ export default function CustomerLiveChat({ currentProduct }: CustomerLiveChatPro
     if (storedName) setCustomerName(storedName);
   }, []);
 
-  // Poll for messages
+  // Poll for messages (ultra-fast 1s when open, 4s when closed, 15s when tab hidden)
   useEffect(() => {
     if (!sessionId) return;
 
     let isMounted = true;
+    let inFlight = false;
 
     const fetchSession = async () => {
+      if (inFlight) return;
+      inFlight = true;
       try {
-        const res = await fetch(`/api/marketplace/chat?sessionId=${sessionId}`);
+        const res = await fetch(`/api/marketplace/chat?sessionId=${sessionId}`, {
+          cache: "no-store",
+        });
         if (!res.ok) return;
         const data = await res.json();
         if (data.success && data.session && isMounted) {
@@ -135,18 +140,36 @@ export default function CustomerLiveChat({ currentProduct }: CustomerLiveChatPro
         }
       } catch {
         // Silently continue polling
+      } finally {
+        inFlight = false;
       }
     };
 
     fetchSession();
 
-    // Fast polling when chat open (3s), slower when closed (12s)
-    const intervalTime = isOpen ? 3000 : 12000;
-    const interval = setInterval(fetchSession, intervalTime);
+    const getIntervalMs = () => {
+      if (typeof document !== "undefined" && document.hidden) return 15000;
+      return isOpen ? 1000 : 4000;
+    };
+
+    let interval = setInterval(fetchSession, getIntervalMs());
+
+    const handleVisibilityOrFocus = () => {
+      clearInterval(interval);
+      if (typeof document === "undefined" || !document.hidden) {
+        fetchSession();
+      }
+      interval = setInterval(fetchSession, getIntervalMs());
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityOrFocus);
+    window.addEventListener("focus", handleVisibilityOrFocus);
 
     return () => {
       isMounted = false;
       clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
+      window.removeEventListener("focus", handleVisibilityOrFocus);
     };
   }, [sessionId, isOpen]);
 

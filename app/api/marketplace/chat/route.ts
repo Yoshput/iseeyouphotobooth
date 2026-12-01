@@ -28,10 +28,10 @@ export async function GET(req: Request) {
       });
     }
 
-    return NextResponse.json({
-      success: true,
-      session,
-    });
+    return NextResponse.json(
+      { success: true, session },
+      { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
+    );
   } catch (error: any) {
     return NextResponse.json(
       { success: false, error: error.message },
@@ -88,10 +88,10 @@ export async function PATCH(req: Request) {
     }
 
     const session = await markChatSessionAsRead(sessionId, "customer");
-    return NextResponse.json({
-      success: true,
-      session,
-    });
+    return NextResponse.json(
+      { success: true, session },
+      { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
+    );
   } catch (error: any) {
     return NextResponse.json(
       { success: false, error: error.message },

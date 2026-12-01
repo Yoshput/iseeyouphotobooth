@@ -76,12 +76,17 @@ export default function AdminLiveChatClient({
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const lastUnreadRef = useRef(0);
+  const isFetchingRef = useRef(false);
 
   // Fetch all chat sessions
   const fetchSessions = async (silent = false) => {
+    if (silent && isFetchingRef.current) return;
+    isFetchingRef.current = true;
     if (!silent) setIsLoading(true);
     try {
-      const res = await fetch("/api/admin/marketplace/chat");
+      const res = await fetch("/api/admin/marketplace/chat", {
+        cache: "no-store",
+      });
       if (!res.ok) return;
       const data = await res.json();
       if (data.success && Array.isArray(data.sessions)) {
@@ -97,6 +102,7 @@ export default function AdminLiveChatClient({
     } catch (err) {
       console.error("Failed to load chat sessions:", err);
     } finally {
+      isFetchingRef.current = false;
       if (!silent) setIsLoading(false);
     }
   };
@@ -105,8 +111,28 @@ export default function AdminLiveChatClient({
     if (initialSessions.length === 0) {
       fetchSessions();
     }
-    const interval = setInterval(() => fetchSessions(true), 3500);
-    return () => clearInterval(interval);
+
+    const getIntervalMs = () =>
+      typeof document !== "undefined" && document.hidden ? 12000 : 1000;
+
+    let interval = setInterval(() => fetchSessions(true), getIntervalMs());
+
+    const handleVisibilityOrFocus = () => {
+      clearInterval(interval);
+      if (typeof document === "undefined" || !document.hidden) {
+        fetchSessions(true);
+      }
+      interval = setInterval(() => fetchSessions(true), getIntervalMs());
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityOrFocus);
+    window.addEventListener("focus", handleVisibilityOrFocus);
+
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
+      window.removeEventListener("focus", handleVisibilityOrFocus);
+    };
   }, [activeSessionId, soundEnabled]);
 
   // Mark active session as read
@@ -148,13 +174,34 @@ export default function AdminLiveChatClient({
     );
   });
 
-  // Handle Send Message from CS
+  // Handle Send Message from CS (Optimistic UI for instant 0ms feedback)
   const handleSendCsMessage = async (customText?: string) => {
     const text = (customText || inputText).trim();
     if (!text || isSending || !activeSessionId) return;
 
     setIsSending(true);
     setInputText("");
+
+    const optimisticMsg: ChatMessage = {
+      id: `temp-cs-${Date.now()}`,
+      sender: "cs",
+      senderName: "CS Optik I See You",
+      text,
+      createdAt: new Date().toISOString(),
+      read: true,
+    };
+
+    setSessions((prev) =>
+      prev.map((s) =>
+        s.id === activeSessionId
+          ? {
+              ...s,
+              updatedAt: optimisticMsg.createdAt,
+              messages: [...s.messages, optimisticMsg],
+            }
+          : s
+      )
+    );
 
     try {
       const res = await fetch("/api/admin/marketplace/chat", {

@@ -26,11 +26,14 @@ export async function GET(req: Request) {
     const sessions = await getChatSessions();
     const unreadCount = sessions.reduce((acc, s) => acc + (s.unreadByCs || 0), 0);
 
-    return NextResponse.json({
-      success: true,
-      sessions,
-      unreadCount,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        sessions,
+        unreadCount,
+      },
+      { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
+    );
   } catch (error: any) {
     return NextResponse.json(
       { success: false, error: error.message },

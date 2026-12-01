@@ -143,6 +143,11 @@ export function middleware(req: NextRequest) {
       hostname === "optikiseeyou.com" ||
       hostname === "www.optikiseeyou.com";
 
+    // Optional maximum stealth: return 404 on main domain /admin so outsiders cannot probe or discover admin URL
+    if (isMainProduction && process.env.BLOCK_MAIN_DOMAIN_ADMIN === "true") {
+      return NextResponse.rewrite(new URL("/_not-found", req.url), { status: 404 });
+    }
+
     // If explicit subdomain enforcement is enabled in production, redirect /admin to admin.optikiseeyou.com
     if (isMainProduction && process.env.ENFORCE_ADMIN_SUBDOMAIN === "true") {
       const targetPath = pathname.replace(/^\/admin/, "") || "/";
