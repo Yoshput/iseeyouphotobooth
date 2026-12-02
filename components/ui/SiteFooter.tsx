@@ -25,31 +25,31 @@ export default function SiteFooter({ onStartPhotobooth }: SiteFooterProps) {
 
   return (
     <>
-      <footer className="w-full bg-[#0D2F1D] text-white border-t border-[#167B48]/25">
+      <footer className="w-full bg-[#FFFFFF] text-[#263B32] border-t border-[#E6EFE9]">
         {/* Main 4-Column Footer Content */}
-        <div className="mx-auto max-w-6xl px-6 sm:px-10 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="mx-auto max-w-6xl px-6 sm:px-10 py-14 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* Col 1: Brand & Identity */}
           <div className="space-y-4">
             <div className="space-y-2">
               <Link href="/" className="inline-block group focus:outline-none">
                 <Image
-                  src="/logo/logo-isy-putih-cropped.png"
+                  src="/logo.png"
                   alt="Optik I See You"
                   width={220}
-                  height={75}
+                  height={74}
                   className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                   loading="lazy"
                 />
               </Link>
               <p
-                className="text-[12px] tracking-[0.22em] text-white/70 font-medium italic select-none"
+                className="text-[12px] tracking-[0.22em] text-[#174C35]/75 font-medium italic select-none"
                 style={{ fontFamily: "var(--font-playfair)" }}
               >
                 for every you
               </p>
             </div>
 
-            <p className="text-xs text-white/65 leading-relaxed">
+            <p className="text-xs text-[#66756B] leading-relaxed">
               Optik kacamata dan softlens estetik modern terpercaya sejak 2019 dengan 4 cabang resmi di Purwokerto, Purbalingga, Wonosobo, dan Cilacap.
             </p>
 
@@ -57,38 +57,38 @@ export default function SiteFooter({ onStartPhotobooth }: SiteFooterProps) {
               <button
                 type="button"
                 onClick={() => setIsBranchWAModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-isy-green-bright/35 px-3 py-1 text-[11px] font-semibold text-teal-300 transition-all hover:bg-isy-green-bright/20 active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#176B43]/25 bg-[#F3F8F4] px-3.5 py-1.5 text-[11px] font-semibold text-[#174C35] shadow-xs transition-all hover:bg-[#E7F5EB] hover:border-[#176B43]/45 hover:text-[#176B43] active:scale-95 cursor-pointer"
               >
-                <Image src="/logo/Logo-Whatsapp.png" alt="WhatsApp" width={12} height={12} className="h-3 w-3 object-contain" />
+                <Image src="/logo/Logo-Whatsapp.png" alt="WhatsApp" width={14} height={14} className="h-3.5 w-3.5 object-contain shrink-0" />
                 WhatsApp 4 Cabang
               </button>
             </div>
           </div>
 
           {/* Col 2: Navigasi Layanan & Produk */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-[0.2em] text-[#5ec97a]">
+          <div className="space-y-3.5">
+            <h4 className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#174C35]">
               Layanan dan Produk
             </h4>
-            <ul className="space-y-2.5 text-xs text-white/70">
+            <ul className="space-y-2.5 text-xs text-[#263B32]">
               <li>
-                <Link href="/try-on" className="transition-colors hover:text-white flex items-center gap-1.5">
-                  <span className="text-emerald-400">›</span> Coba AR Try-On Kacamata
+                <Link href="/try-on" className="transition-colors text-[#263B32] hover:text-[#176B43] flex items-center gap-1.5">
+                  <span className="text-[#176B43]/75 font-semibold">›</span> Coba AR Try-On Kacamata
                 </Link>
               </li>
               <li>
-                <Link href="/katalog" className="transition-colors hover:text-white flex items-center gap-1.5">
-                  <span className="text-emerald-400">›</span> Katalog Frame Kacamata
+                <Link href="/katalog" className="transition-colors text-[#263B32] hover:text-[#176B43] flex items-center gap-1.5">
+                  <span className="text-[#176B43]/75 font-semibold">›</span> Katalog Frame Kacamata
                 </Link>
               </li>
               <li>
-                <Link href="/softlens" className="transition-colors hover:text-white flex items-center gap-1.5">
-                  <span className="text-emerald-400">›</span> Katalog Softlens dan Aksesoris
+                <Link href="/softlens" className="transition-colors text-[#263B32] hover:text-[#176B43] flex items-center gap-1.5">
+                  <span className="text-[#176B43]/75 font-semibold">›</span> Katalog Softlens dan Aksesoris
                 </Link>
               </li>
               <li>
-                <Link href="/photobooth" className="transition-colors hover:text-white flex items-center gap-1.5">
-                  <span className="text-emerald-400">›</span> AR Photobooth dan Cetak Instan
+                <Link href="/photobooth" className="transition-colors text-[#263B32] hover:text-[#176B43] flex items-center gap-1.5">
+                  <span className="text-[#176B43]/75 font-semibold">›</span> AR Photobooth dan Cetak Instan
                 </Link>
               </li>
               <li>
@@ -96,46 +96,46 @@ export default function SiteFooter({ onStartPhotobooth }: SiteFooterProps) {
                   href={PRICE_LIST_LENSA_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-white flex items-center gap-1.5"
+                  className="transition-colors text-[#263B32] hover:text-[#176B43] flex items-center gap-1.5"
                 >
-                  <span className="text-emerald-400">›</span> Daftar Harga dan Jenis Lensa ↗
+                  <span className="text-[#176B43]/75 font-semibold">›</span> Daftar Harga dan Jenis Lensa ↗
                 </a>
               </li>
               <li>
-                <Link href="/#fasilitas" className="transition-colors hover:text-white flex items-center gap-1.5">
-                  <span className="text-emerald-400">›</span> Fasilitas Mesin Potong Lensa
+                <Link href="/#fasilitas" className="transition-colors text-[#263B32] hover:text-[#176B43] flex items-center gap-1.5">
+                  <span className="text-[#176B43]/75 font-semibold">›</span> Fasilitas Mesin Potong Lensa
                 </Link>
               </li>
               <li>
-                <Link href="/home-service" className="transition-colors hover:text-white flex items-center gap-1.5">
-                  <span className="text-emerald-400">›</span> Layanan Home Service (Ke Rumah)
+                <Link href="/home-service" className="transition-colors text-[#263B32] hover:text-[#176B43] flex items-center gap-1.5">
+                  <span className="text-[#176B43]/75 font-semibold">›</span> Layanan Home Service (Ke Rumah)
                 </Link>
               </li>
               <li>
-                <Link href="/sponsor" className="transition-colors hover:text-white flex items-center gap-1.5">
-                  <span className="text-emerald-400">›</span> Pengajuan Sponsor Event / Komunitas
+                <Link href="/sponsor" className="transition-colors text-[#263B32] hover:text-[#176B43] flex items-center gap-1.5">
+                  <span className="text-[#176B43]/75 font-semibold">›</span> Pengajuan Sponsor Event / Komunitas
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="transition-colors hover:text-white flex items-center gap-1.5">
-                  <span className="text-emerald-400">›</span> Blog dan Edukasi Kacamata
+                <Link href="/blog" className="transition-colors text-[#263B32] hover:text-[#176B43] flex items-center gap-1.5">
+                  <span className="text-[#176B43]/75 font-semibold">›</span> Blog dan Edukasi Kacamata
                 </Link>
               </li>
             </ul>
           </div>
 
           {/* Col 3: Cabang Resmi & Alamat */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-[0.2em] text-[#5ec97a]">
+          <div className="space-y-3.5">
+            <h4 className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#174C35]">
               Cabang Resmi
             </h4>
             <div className="space-y-3 text-xs">
               {BRANCHES.map((b) => (
-                <div key={b.id} className="border-b border-white/5 pb-2 last:border-0 last:pb-0">
-                  <div className="flex items-center justify-between">
+                <div key={b.id} className="border-b border-[#EAF1EC] pb-2.5 last:border-0 last:pb-0">
+                  <div className="flex items-center justify-between gap-2">
                     <Link
                       href={`/cabang/${b.id}`}
-                      className="font-bold text-white hover:text-emerald-400 transition-colors"
+                      className="font-bold text-[#174C35] hover:text-[#176B43] transition-colors"
                     >
                       Optik I See You {b.city}
                     </Link>
@@ -143,35 +143,37 @@ export default function SiteFooter({ onStartPhotobooth }: SiteFooterProps) {
                       href={mapsDirectionsUrl(b)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[10px] text-emerald-300 hover:underline"
+                      className="text-[10.5px] font-medium text-[#176B43] hover:text-[#174C35] hover:underline shrink-0"
                     >
                       Rute Maps ↗
                     </a>
                   </div>
-                  <p className="text-[11px] text-white/55 line-clamp-1 mt-0.5">{b.address}</p>
+                  <p className="text-[11px] text-[#66756B] line-clamp-1 mt-0.5">{b.address}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Col 4: Instagram & Photobooth CTA */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-[0.2em] text-[#5ec97a]">
+          <div className="space-y-3.5">
+            <h4 className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#174C35]">
               Social Media Official
             </h4>
-            <p className="text-xs text-white/60">Ikuti info promo dan katalog terbaru di cabang terdekat:</p>
+            <p className="text-xs text-[#66756B] leading-relaxed">
+              Ikuti info promo dan katalog terbaru di cabang terdekat:
+            </p>
 
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-2 gap-2">
               {BRANCHES.map((b) => (
                 <a
                   key={b.id}
                   href={b.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-2 transition-all hover:bg-white/10 hover:border-white/20 active:scale-95"
+                  className="rounded-xl border border-[#E3ECE6] bg-[#FAFDFB] px-2.5 py-2 transition-all hover:bg-[#E7F5EB]/70 hover:border-[#176B43]/35 hover:shadow-xs active:scale-95"
                 >
-                  <p className="text-[11px] font-bold text-white">{b.city}</p>
-                  <p className="text-[9.5px] text-emerald-300 truncate">{b.handle}</p>
+                  <p className="text-[11px] font-bold text-[#174C35]">{b.city}</p>
+                  <p className="text-[9px] font-medium text-[#176B43] truncate">{b.handle}</p>
                 </a>
               ))}
             </div>
@@ -179,60 +181,79 @@ export default function SiteFooter({ onStartPhotobooth }: SiteFooterProps) {
             <button
               type="button"
               onClick={handleStartPhotobooth}
-              className="mt-2 w-full rounded-xl bg-[#2FA84F] hover:bg-[#258e42] py-3 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-[#2FA84F]/30 transition-all active:scale-95 cursor-pointer"
+              className="mt-2 w-full rounded-xl bg-[#176B43] hover:bg-[#135937] py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-[#176B43]/20 transition-all active:scale-95 cursor-pointer"
             >
               Mulai Photobooth AR →
             </button>
           </div>
         </div>
 
-        {/* Bottom Legal & Copyright Bar - Unified Emerald Green */}
-        <div className="border-t border-white/10 px-6 sm:px-10 py-5 text-xs text-white/60">
+        {/* Bottom Legal & Copyright Bar */}
+        <div className="border-t border-[#E6EFE9] bg-[#FFFFFF] px-6 sm:px-10 py-5">
           <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div>
-              <p className="text-xs font-medium text-white/70">
+              <p className="text-xs font-medium text-neutral-600">
                 &copy; 2019 &ndash; 2026 Optik I See You. All Rights Reserved.
               </p>
-              <p className="text-[10px] text-white/40 mt-0.5">
+              <p className="text-[11px] text-neutral-500 mt-0.5">
                 Layanan optik terpercaya, periksa mata digital, faset presisi CNC, dan AR Try-On interaktif.
               </p>
             </div>
 
             {/* Legal & Developer Links */}
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11px] text-white/60">
-              <Link href="/kebijakan-privasi" className="hover:text-white transition-colors">
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11px] font-medium text-neutral-600">
+              <Link href="/kebijakan-privasi" className="hover:text-[#176B43] transition-colors">
                 Kebijakan Privasi
               </Link>
-              <span className="text-white/20">&bull;</span>
-              <Link href="/syarat-ketentuan" className="hover:text-white transition-colors">
+              <span className="text-neutral-300">&bull;</span>
+              <Link href="/syarat-ketentuan" className="hover:text-[#176B43] transition-colors">
                 Syarat dan Ketentuan
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Panorama Landmark 4 Kota Cabang Resmi (Seamless Gradient Blending) */}
-        <div className="relative w-full overflow-hidden select-none pointer-events-none">
+        {/* Panorama Landmark 4 Kota Cabang Resmi (Original HD PNG, Natural Colors) */}
+        <div className="relative w-full bg-[#FFFFFF] overflow-hidden select-none pointer-events-none">
           <Image
-            src="/footer-landmarks.webp"
+            src="/footer-landmarks.png"
             alt="Panorama Landmark 4 Kota Cabang Resmi Optik I See You – Menara Teratai Purwokerto, Patung Jenderal Soedirman Purbalingga, Patung Biawak Wonosobo, Tugu Lilin Cilacap"
-            width={1920}
-            height={585}
+            width={2172}
+            height={724}
             sizes="100vw"
             unoptimized
-            className="w-full h-auto block object-cover object-bottom"
+            className="w-full h-auto block"
             loading="lazy"
             priority={false}
           />
+          {/* Subtle white edge feathering only at extreme top & bottom margins (zero landmark coverage) */}
           <div
             aria-hidden="true"
-            className="absolute inset-0"
+            className="absolute inset-x-0 top-0 h-[4.5%]"
             style={{
               background:
-                "linear-gradient(to bottom, #0D2F1D 0%, rgba(13, 47, 29, 0.92) 16%, rgba(13, 47, 29, 0.65) 34%, rgba(13, 47, 29, 0.25) 54%, rgba(13, 47, 29, 0) 74%)",
+                "linear-gradient(to bottom, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-[3.5%]"
+            style={{
+              background:
+                "linear-gradient(to top, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%)",
             }}
           />
         </div>
+
+        {/* Green Gradient Bottom Accent */}
+        <div
+          aria-hidden="true"
+          className="w-full h-14 sm:h-20 md:h-24"
+          style={{
+            background:
+              "linear-gradient(180deg, #FFFFFF 0%, #E7F5EB 36%, #B8E2C5 70%, #176B43 100%)",
+          }}
+        />
       </footer>
 
       <BranchWhatsAppModal
