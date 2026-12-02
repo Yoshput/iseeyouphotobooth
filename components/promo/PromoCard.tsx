@@ -1,8 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Calendar, ArrowRight, Tag } from "lucide-react";
+import { ArrowRight, Tag } from "lucide-react";
 import { PromoItem } from "@/lib/db/types";
-import { formatPromoPeriod, getCategoryLabel } from "@/lib/promo";
+import {
+  formatPromoPeriod,
+  getCategoryLabel,
+  getPromoRetailStatus,
+  getPromoRetailStatusLabel,
+  formatBrandText,
+} from "@/lib/promo";
 
 interface PromoCardProps {
   promo: PromoItem;
@@ -12,72 +18,91 @@ interface PromoCardProps {
 export default function PromoCard({ promo, featured = false }: PromoCardProps) {
   const period = formatPromoPeriod(promo.startAt, promo.endAt);
   const categoryLabel = getCategoryLabel(promo.category);
+  const retailStatus = getPromoRetailStatus(promo);
+  const statusLabel = getPromoRetailStatusLabel(retailStatus);
+  const isExpired = retailStatus === "expired";
+
+  const statusStyles =
+    retailStatus === "active"
+      ? "text-[#10432F] border-[#10432F]/25 bg-[#10432F]/5"
+      : retailStatus === "ending-soon"
+      ? "text-[#8A6732] border-[#C5A36B]/50 bg-[#C5A36B]/12"
+      : "text-[#747B75] border-[#E3DED2] bg-[#F4F0E6]";
 
   return (
     <article
-      className={`group relative flex flex-col justify-between rounded-3xl border border-[#E3E7DF] bg-white overflow-hidden shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#2FA84F]/40 hover:shadow-xl hover:shadow-[#2FA84F]/5 ${
+      className={`group flex flex-col justify-between rounded-lg border border-[#E3DED2] bg-white overflow-hidden transition-colors duration-200 hover:border-[#10432F]/50 ${
         featured ? "md:col-span-2" : ""
       }`}
     >
       <div>
-        {/* Thumbnail Hero Image */}
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#FAF8F3] p-2">
+        {/* Poster / Thumbnail (Original 4:5 Ratio, No Cropping) */}
+        <Link
+          href={`/${promo.slug}`}
+          className="block relative aspect-[4/5] w-full overflow-hidden bg-[#F4F0E6]/60 border-b border-[#E3DED2]"
+        >
           {promo.heroImageUrl ? (
             <Image
               src={promo.heroImageUrl}
               alt={promo.heroImageAlt || promo.title}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-contain transition-transform duration-500 group-hover:scale-103 rounded-2xl"
+              className={`object-contain p-3 transition-transform duration-300 group-hover:scale-[1.02] ${
+                isExpired ? "grayscale-[35%] opacity-85" : ""
+              }`}
             />
           ) : (
-            <div className="flex flex-col items-center justify-center h-full text-slate-300">
-              <Tag className="h-8 w-8 stroke-[1.5]" />
-              <span className="text-[11px] mt-1">Optik I See You</span>
+            <div className="flex flex-col items-center justify-center h-full text-[#747B75]">
+              <Tag className="h-7 w-7 stroke-[1.5]" />
+              <span className="text-xs mt-1.5">Optik I See You</span>
             </div>
           )}
-
-          {/* Badges on image */}
-          <div className="absolute top-3 left-3 flex items-center gap-2 z-10">
-            <span className="rounded-full bg-[#124734]/90 backdrop-blur-xs px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-xs">
-              {categoryLabel}
-            </span>
-            {featured && (
-              <span className="rounded-full bg-[#2FA84F] px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-xs">
-                Unggulan
-              </span>
-            )}
-          </div>
-        </div>
+        </Link>
 
         {/* Content Details */}
         <div className="p-5 sm:p-6 space-y-3">
-          {/* Period Badge */}
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-            <Calendar className="h-3 w-3 text-[#2FA84F]" />
-            <span>{period}</span>
+          {/* Status & Category Row */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span
+              className={`inline-block rounded-sm border px-2 py-0.5 text-[11px] font-semibold tracking-wide ${statusStyles}`}
+            >
+              {statusLabel}
+            </span>
+            <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#747B75]">
+              {categoryLabel}
+            </span>
           </div>
 
+          {/* Period */}
+          <p className="text-xs font-medium text-[#747B75]">{period}</p>
+
           {/* Title */}
-          <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-[#124734] transition-colors leading-snug line-clamp-2">
-            {promo.title}
+          <h3
+            className="text-xl font-semibold text-[#202923] group-hover:text-[#10432F] transition-colors leading-snug line-clamp-2"
+            style={{ fontFamily: "var(--font-editorial)" }}
+          >
+            <Link href={`/${promo.slug}`}>{formatBrandText(promo.title)}</Link>
           </h3>
 
           {/* Excerpt */}
-          <p className="text-xs sm:text-sm text-slate-500 leading-relaxed line-clamp-3 font-normal">
+          <p className="text-xs sm:text-[13px] text-[#747B75] leading-relaxed line-clamp-3">
             {promo.excerpt || promo.description}
           </p>
         </div>
       </div>
 
       {/* Card Footer / CTA */}
-      <div className="p-5 sm:p-6 pt-0">
+      <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1">
         <Link
           href={`/${promo.slug}`}
-          className="w-full inline-flex items-center justify-between rounded-2xl border border-[#E3E7DF] bg-[#F8F5ED] px-4 py-3 text-xs font-bold text-[#124734] group-hover:border-[#124734] group-hover:bg-[#124734] group-hover:text-white transition-all duration-300"
+          className={`w-full inline-flex items-center justify-between rounded-md border px-4 py-2.5 text-xs font-semibold transition-colors ${
+            isExpired
+              ? "border-[#E3DED2] bg-[#F4F0E6]/60 text-[#747B75] hover:text-[#202923] hover:border-[#747B75]"
+              : "border-[#10432F] bg-white text-[#10432F] group-hover:bg-[#10432F] group-hover:text-white"
+          }`}
         >
-          <span>{promo.ctaLabel || "Lihat Detail Promo"}</span>
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          <span>{isExpired ? "Lihat Arsip Promo" : "Lihat Detail"}</span>
+          <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
         </Link>
       </div>
     </article>

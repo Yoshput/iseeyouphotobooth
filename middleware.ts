@@ -137,6 +137,11 @@ export function middleware(req: NextRequest) {
     }
   }
 
+  // 4.5. Temporary Marketplace Takedown: return 404 for public /marketplace routes
+  if (pathname === "/marketplace" || pathname.startsWith("/marketplace/")) {
+    return NextResponse.rewrite(new URL("/_not-found", req.url), { status: 404 });
+  }
+
   // 5. Handle Main Domain: Admin Route Handling
   if (pathname.startsWith("/admin")) {
     const isMainProduction =

@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, ArrowLeft, MessageCircle } from "lucide-react";
-import { BRANCHES } from "@/lib/branches";
 import BranchWhatsAppModal from "@/components/ui/BranchWhatsAppModal";
 
 interface PromoMicrositeHeaderProps {
@@ -17,151 +16,142 @@ export default function PromoMicrositeHeader({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isBranchModalOpen, setIsBranchModalOpen] = useState(false);
 
+  const navLinkClass =
+    "relative py-1 text-[13px] font-medium text-[#202923] transition-colors hover:text-[#10432F] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#10432F] after:transition-all after:duration-200 hover:after:w-full";
+
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E3E7DF] shadow-xs">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-        {/* Left: Brand Identity */}
-        <div className="flex items-center gap-4">
-          {showBackToAll && (
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E3E7DF] bg-[#FAF8F3] px-3 py-1.5 text-xs font-bold text-[#124734] hover:bg-white transition-colors"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Semua Promo</span>
+      <header className="sticky top-0 z-40 w-full bg-white border-b border-[#E3DED2]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+          {/* Left: Official Logo */}
+          <div className="flex items-center gap-3.5">
+            {showBackToAll && (
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#747B75] hover:text-[#10432F] transition-colors pr-2 border-r border-[#E3DED2]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+                <span className="hidden sm:inline">Semua Promo</span>
+              </Link>
+            )}
+
+            <Link href="/" className="flex items-center focus:outline-none">
+              <Image
+                src="/logo.webp"
+                alt="Optik I See You"
+                width={140}
+                height={48}
+                className="h-9 sm:h-10 w-auto object-contain"
+                priority
+              />
             </Link>
-          )}
+          </div>
 
-          <Link href="/" className="flex items-center gap-3 group">
-            <Image
-              src="/logo.webp"
-              alt="Optik I See You"
-              width={130}
-              height={45}
-              className="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105"
-              priority
-            />
-          </Link>
-        </div>
-
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6 text-xs font-bold text-[#124734]">
-          <Link
-            href="/"
-            className="hover:text-[#2FA84F] transition-colors"
+          {/* Center: Editorial Navigation */}
+          <nav
+            aria-label="Navigasi Utama"
+            className="hidden lg:flex items-center gap-7"
           >
-            Daftar Promo
-          </Link>
-          <a
-            href="https://optikiseeyou.com"
-            className="hover:text-[#2FA84F] transition-colors"
-          >
-            Website Utama
-          </a>
-          <a
-            href="https://optikiseeyou.com/katalog"
-            className="hover:text-[#2FA84F] transition-colors"
-          >
-            Katalog Frame
-          </a>
-          <a
-            href="https://optikiseeyou.com/softlens"
-            className="hover:text-[#2FA84F] transition-colors"
-          >
-            Softlens
-          </a>
-          <button
-            type="button"
-            onClick={() => setIsBranchModalOpen(true)}
-            className="hover:text-[#2FA84F] transition-colors cursor-pointer"
-          >
-            4 Cabang
-          </button>
-        </nav>
-
-        {/* Right CTA */}
-        <div className="hidden sm:flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setIsBranchModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#208c49] to-[#124734] px-4 py-2 text-xs font-bold text-white shadow-sm hover:opacity-95 transition-all cursor-pointer"
-          >
-            <MessageCircle className="h-3.5 w-3.5" />
-            <span>Tanya Promo ke CS</span>
-          </button>
-        </div>
-
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Buka navigasi"
-          className="md:hidden p-2 rounded-xl text-[#124734] hover:bg-slate-100"
-        >
-          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
-
-      {/* Mobile drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#E3E7DF] bg-white px-4 py-4 space-y-3 animate-in slide-in-from-top-2 duration-150">
-          <div className="flex flex-col space-y-2.5 text-xs font-bold text-[#124734]">
-            <Link
-              href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1.5 hover:text-[#2FA84F]"
-            >
-              Daftar Promo & Campaign
+            <Link href="/#daftar-promo" className={navLinkClass}>
+              Daftar Promo
             </Link>
-            <a
-              href="https://optikiseeyou.com"
-              className="py-1.5 hover:text-[#2FA84F]"
-            >
-              Kembali ke Website Utama
+            <a href="https://optikiseeyou.com" className={navLinkClass}>
+              Website Utama
             </a>
-            <a
-              href="https://optikiseeyou.com/katalog"
-              className="py-1.5 hover:text-[#2FA84F]"
-            >
-              Katalog Frame Kacamata
+            <a href="https://optikiseeyou.com/katalog" className={navLinkClass}>
+              Katalog Frame
             </a>
-            <a
-              href="https://optikiseeyou.com/softlens"
-              className="py-1.5 hover:text-[#2FA84F]"
-            >
-              Katalog Softlens
+            <a href="https://optikiseeyou.com/softlens" className={navLinkClass}>
+              Softlens
             </a>
+            <Link href="/#cabang" className={navLinkClass}>
+              4 Cabang
+            </Link>
+          </nav>
+
+          {/* Right: CS WhatsApp CTA */}
+          <div className="hidden lg:flex items-center">
             <button
               type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setIsBranchModalOpen(true);
-              }}
-              className="py-1.5 text-left hover:text-[#2FA84F] cursor-pointer"
+              onClick={() => setIsBranchModalOpen(true)}
+              className="inline-flex items-center gap-2 rounded-md bg-[#10432F] hover:bg-[#0B3527] px-4 py-2.5 text-xs font-semibold tracking-wide text-white transition-colors cursor-pointer"
             >
-              Info 4 Cabang Resmi
+              <MessageCircle className="h-4 w-4 shrink-0" />
+              <span>Tanya Promo ke CS</span>
             </button>
           </div>
 
-          <div className="pt-2 border-t border-slate-100">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setIsBranchModalOpen(true);
-              }}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#208c49] to-[#124734] py-3 text-xs font-bold text-white shadow-sm cursor-pointer"
-            >
-              <MessageCircle className="h-4 w-4" />
-              <span>Pilih WhatsApp 4 Cabang</span>
-            </button>
-          </div>
+          {/* Mobile / Tablet Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Tutup navigasi" : "Buka navigasi"}
+            aria-expanded={mobileMenuOpen}
+            className="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-md text-[#202923] hover:bg-[#F4F0E6] transition-colors"
+          >
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
         </div>
-      )}
+
+        {/* Mobile Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-[#E3DED2] bg-white px-4 py-5 space-y-4">
+            <nav className="flex flex-col space-y-3 text-sm font-medium text-[#202923]">
+              <Link
+                href="/#daftar-promo"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 hover:text-[#10432F] transition-colors"
+              >
+                Daftar Promo
+              </Link>
+              <a
+                href="https://optikiseeyou.com"
+                className="py-1.5 hover:text-[#10432F] transition-colors"
+              >
+                Website Utama
+              </a>
+              <a
+                href="https://optikiseeyou.com/katalog"
+                className="py-1.5 hover:text-[#10432F] transition-colors"
+              >
+                Katalog Frame
+              </a>
+              <a
+                href="https://optikiseeyou.com/softlens"
+                className="py-1.5 hover:text-[#10432F] transition-colors"
+              >
+                Softlens
+              </a>
+              <Link
+                href="/#cabang"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 hover:text-[#10432F] transition-colors"
+              >
+                4 Cabang
+              </Link>
+            </nav>
+
+            <div className="pt-3 border-t border-[#E3DED2]">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setIsBranchModalOpen(true);
+                }}
+                className="w-full flex items-center justify-center gap-2 rounded-md bg-[#10432F] hover:bg-[#0B3527] py-3 text-xs font-semibold tracking-wide text-white transition-colors cursor-pointer"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" />
+                <span>Tanya Promo ke CS</span>
+              </button>
+            </div>
+          </div>
+        )}
       </header>
 
-      {/* 4-Branch WhatsApp Modal */}
       <BranchWhatsAppModal
         isOpen={isBranchModalOpen}
         onClose={() => setIsBranchModalOpen(false)}

@@ -19,7 +19,6 @@ export default function PromoDetailActionButtons({
 }: PromoDetailActionButtonsProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // If ctaUrl is an explicit non-whatsapp web address (e.g. google forms, blog, app)
   const isExternalNonWa =
     Boolean(ctaUrl) &&
     !ctaUrl?.includes("wa.me") &&
@@ -32,38 +31,37 @@ export default function PromoDetailActionButtons({
 
   return (
     <>
-      <div className="pt-4 flex flex-wrap items-center gap-3">
+      <div className="pt-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
         {isExternalNonWa && ctaUrl ? (
           <a
             href={ctaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#208c49] via-[#1b703e] to-[#124734] py-3.5 px-7 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-lg shadow-[#208c49]/25 hover:scale-102 hover:shadow-xl active:scale-98 transition-all"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-[#10432F] hover:bg-[#0B3527] py-3.5 px-6 text-xs sm:text-sm font-semibold tracking-wide text-white transition-colors"
           >
             <span>{ctaLabel || "Klaim Promo di Cabang"}</span>
-            <ExternalLink className="h-4 w-4" />
+            <ExternalLink className="h-4 w-4 shrink-0" />
           </a>
         ) : (
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#208c49] via-[#1b703e] to-[#124734] py-3.5 px-7 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-lg shadow-[#208c49]/25 hover:scale-102 hover:shadow-xl active:scale-98 transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-[#10432F] hover:bg-[#0B3527] py-3.5 px-6 text-xs sm:text-sm font-semibold tracking-wide text-white transition-colors cursor-pointer"
           >
-            <MessageCircle className="h-4 w-4" />
-            <span>{ctaLabel || "KLAIM UNDIAN DI CABANG"}</span>
+            <MessageCircle className="h-4 w-4 shrink-0" />
+            <span>{ctaLabel || "Ikuti Promo di Cabang"}</span>
           </button>
         )}
 
         <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 rounded-2xl border border-[#E3E7DF] bg-white px-5 py-3.5 text-xs sm:text-sm font-bold text-[#124734] hover:bg-[#FAF8F3] transition-colors"
+          href="/#daftar-promo"
+          className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E3DED2] bg-white hover:border-[#10432F] px-5 py-3.5 text-xs sm:text-sm font-semibold text-[#10432F] transition-colors"
         >
           <span>Lihat Promo Lainnya</span>
-          <ArrowRight className="h-3.5 w-3.5" />
+          <ArrowRight className="h-3.5 w-3.5 shrink-0" />
         </Link>
       </div>
 
-      {/* 4-Branch WhatsApp Selection Modal (Matches Screenshot 2) */}
       <BranchWhatsAppModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}

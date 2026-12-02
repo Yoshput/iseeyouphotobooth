@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  ShoppingCart,
   Sparkles,
   Menu,
   X,
@@ -23,10 +22,8 @@ import {
   Clock,
   ArrowRight,
   Home,
-  Store,
 } from "lucide-react";
 import { getPromoSubdomainUrl } from "@/lib/promo";
-import { useMarketplaceCart } from "@/hooks/useMarketplaceCart";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -39,8 +36,6 @@ export default function Navbar() {
   const katalogDropdownRef = useRef<HTMLDivElement>(null);
   const lainnyaDropdownRef = useRef<HTMLDivElement>(null);
   const lastScrollY = useRef(0);
-
-  const { totalItems, openCart } = useMarketplaceCart();
 
   // Close dropdowns on outside click
   useEffect(() => {
@@ -112,7 +107,6 @@ export default function Navbar() {
   const isKatalogActive = Boolean(
     pathname?.startsWith("/katalog") || pathname?.startsWith("/softlens")
   );
-  const isMarketplaceActive = Boolean(pathname?.startsWith("/marketplace"));
   const isPromoActive = Boolean(pathname?.startsWith("/promo"));
   const isTryOnActive = Boolean(pathname?.startsWith("/try-on"));
 
@@ -130,13 +124,6 @@ export default function Navbar() {
       desc: "Softlens warna natural, bening dan cairan Kemenkes RI",
       badge: "Kemenkes RI",
       icon: Eye,
-    },
-    {
-      href: "/marketplace",
-      title: "Belanja Online",
-      desc: "Belanja frame & pasang lensa resep resmi tanpa ribet",
-      badge: "Online Shop",
-      icon: ShoppingCart,
     },
   ];
 
@@ -385,41 +372,8 @@ export default function Navbar() {
             </Link>
           </nav>
 
-          {/* ── Right: Belanja CTA, Shopping Cart Icon & Try On AR CTA ── */}
+          {/* ── Right: Try On AR CTA & Mobile Drawer Trigger ── */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Belanja (Online Store) Button */}
-            <Link
-              href="/marketplace"
-              aria-label="Belanja Online Optik I See You"
-              title="Belanja Online"
-              data-analytics-id="nav-marketplace-icon"
-              className={`inline-flex items-center justify-center gap-1.5 h-10 px-3 sm:px-3.5 rounded-full border text-xs font-bold transition-all duration-200 shrink-0 active:scale-95 touch-manipulation ${
-                isMarketplaceActive
-                  ? "bg-[#124734] text-white shadow-xs border-transparent"
-                  : "border-[#E3E7DF] bg-white text-[#124734] hover:bg-[#F2ECE0] shadow-2xs"
-              }`}
-            >
-              <Store className="h-4 w-4 shrink-0" />
-              <span>Belanja</span>
-            </Link>
-
-            {/* Cart Trigger Button (Plain Trolley Icon) */}
-            <button
-              type="button"
-              onClick={openCart}
-              aria-label={`Buka Keranjang Belanja (${totalItems} item)`}
-              title="Keranjang Belanja"
-              data-analytics-id="nav-cart-btn"
-              className="relative flex items-center justify-center h-10 w-10 rounded-full text-[#124734] hover:bg-[#F2ECE0]/70 transition-all active:scale-95 cursor-pointer shrink-0 touch-manipulation"
-            >
-              <ShoppingCart className="h-5 w-5" />
-              {totalItems > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-[#124734] px-1 text-[10px] font-black text-white shadow-xs ring-2 ring-white">
-                  {totalItems}
-                </span>
-              )}
-            </button>
-
             {/* Try On AR CTA Button */}
             <Link
               href="/try-on"
@@ -507,14 +461,14 @@ export default function Navbar() {
                 </Link>
 
                 <Link
-                  href="/marketplace"
+                  href="/katalog"
                   onClick={() => setIsMobileDrawerOpen(false)}
                   className="flex flex-col justify-between rounded-2xl bg-white border border-[#E6E3D9] p-3.5 text-[#104735] shadow-xs hover:bg-[#F3F8F4] transition-all"
                 >
-                  <ShoppingCart className="h-5 w-5 text-[#167B48] mb-2" />
+                  <Glasses className="h-5 w-5 text-[#167B48] mb-2" />
                   <div>
-                    <span className="text-xs font-bold block">Belanja</span>
-                    <span className="text-[10px] text-[#68746D]">Toko online</span>
+                    <span className="text-xs font-bold block">Katalog Frame</span>
+                    <span className="text-[10px] text-[#68746D]">100+ Model</span>
                   </div>
                 </Link>
               </div>
@@ -522,11 +476,10 @@ export default function Navbar() {
               {/* Group 1: Produk & Katalog */}
               <div className="space-y-2">
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#68746D] px-1">
-                  Katalog &amp; Belanja
+                  Katalog &amp; Promo
                 </span>
                 <nav className="space-y-1">
                   {[
-                    { href: "/marketplace", label: "Belanja Online", icon: ShoppingCart, badge: "Online" },
                     { href: "/katalog", label: "Katalog Frame Kacamata", icon: Glasses, badge: "100+ Model" },
                     { href: "/softlens", label: "Katalog Softlens & Cairan", icon: Eye, badge: "Kemenkes RI" },
                     { href: getPromoSubdomainUrl(), label: "Promo & Campaign", icon: Tag, badge: "Hemat" },

@@ -85,6 +85,73 @@ export function getPromoDisplayStatus(
   return "active";
 }
 
+export type PromoRetailStatus = "active" | "ending-soon" | "expired" | "scheduled";
+
+/**
+ * Converts a Date to YYYY-MM-DD in Asia/Jakarta timezone for accurate day-level comparison.
+ */
+function toJakartaDateKey(date: Date): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+  const year = parts.find((p) => p.type === "year")?.value ?? "1970";
+  const month = parts.find((p) => p.type === "month")?.value ?? "01";
+  const day = parts.find((p) => p.type === "day")?.value ?? "01";
+  return `${year}-${month}-${day}`;
+}
+
+/**
+ * Determines retail display status ("Promo Aktif", "Segera Berakhir", "Promo Berakhir")
+ * based on startAt and endAt in Asia/Jakarta timezone.
+ */
+export function getPromoRetailStatus(
+  promo: PromoItem,
+  refDate: Date = new Date()
+): PromoRetailStatus {
+  if (promo.status !== "published") return "expired";
+
+  const nowKey = toJakartaDateKey(refDate);
+  const startDate = new Date(promo.startAt);
+  if (!isNaN(startDate.getTime())) {
+    const startKey = toJakartaDateKey(startDate);
+    if (nowKey < startKey) return "scheduled";
+  }
+
+  if (promo.endAt) {
+    const endDate = new Date(promo.endAt);
+    if (!isNaN(endDate.getTime())) {
+      const endKey = toJakartaDateKey(endDate);
+      if (nowKey > endKey) return "expired";
+
+      // Check if ending within 3 days (inclusive of today) in Asia/Jakarta
+      const nowMidnightUtc = Date.parse(`${nowKey}T00:00:00Z`);
+      const endMidnightUtc = Date.parse(`${endKey}T00:00:00Z`);
+      const diffDays = Math.round((endMidnightUtc - nowMidnightUtc) / (1000 * 60 * 60 * 24));
+      if (diffDays >= 0 && diffDays <= 3) {
+        return "ending-soon";
+      }
+    }
+  }
+
+  return "active";
+}
+
+export function getPromoRetailStatusLabel(status: PromoRetailStatus): string {
+  switch (status) {
+    case "active":
+      return "Promo Aktif";
+    case "ending-soon":
+      return "Segera Berakhir";
+    case "expired":
+      return "Promo Berakhir";
+    case "scheduled":
+      return "Akan Datang";
+  }
+}
+
 export function formatPromoDate(dateString: string): string {
   if (!dateString) return "";
   try {
