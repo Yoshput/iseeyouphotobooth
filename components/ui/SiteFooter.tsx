@@ -42,7 +42,7 @@ export default function SiteFooter({ onStartPhotobooth }: SiteFooterProps) {
                 />
               </Link>
               <p
-                className="text-[12px] tracking-[0.22em] text-[#174C35]/75 font-medium italic select-none"
+                className="text-base sm:text-lg tracking-[0.18em] text-[#174C35]/85 font-medium italic select-none"
                 style={{ fontFamily: "var(--font-playfair)" }}
               >
                 for every you
@@ -213,7 +213,7 @@ export default function SiteFooter({ onStartPhotobooth }: SiteFooterProps) {
           </div>
         </div>
 
-        {/* Panorama Landmark 4 Kota Cabang Resmi (Original HD PNG, Natural Colors) */}
+        {/* Panorama Landmark 4 Kota Cabang Resmi (Original HD PNG, Flush Bottom, Wave Cropped) */}
         <div className="relative w-full bg-[#FFFFFF] overflow-hidden select-none pointer-events-none">
           <Image
             src="/footer-landmarks.png"
@@ -222,38 +222,20 @@ export default function SiteFooter({ onStartPhotobooth }: SiteFooterProps) {
             height={724}
             sizes="100vw"
             unoptimized
-            className="w-full h-auto block"
+            className="w-full h-auto block -mb-[4.8%]"
             loading="lazy"
             priority={false}
           />
-          {/* Subtle white edge feathering only at extreme top & bottom margins (zero landmark coverage) */}
+          {/* Long, ultra-smooth multi-stop white top blend into the sky */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[4.5%]"
+            className="absolute inset-x-0 top-0 h-[28%]"
             style={{
               background:
-                "linear-gradient(to bottom, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%)",
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-[3.5%]"
-            style={{
-              background:
-                "linear-gradient(to top, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%)",
+                "linear-gradient(to bottom, #FFFFFF 0%, rgba(255, 255, 255, 0.92) 14%, rgba(255, 255, 255, 0.72) 32%, rgba(255, 255, 255, 0.44) 52%, rgba(255, 255, 255, 0.18) 74%, rgba(255, 255, 255, 0.04) 90%, rgba(255, 255, 255, 0) 100%)",
             }}
           />
         </div>
-
-        {/* Green Gradient Bottom Accent */}
-        <div
-          aria-hidden="true"
-          className="w-full h-14 sm:h-20 md:h-24"
-          style={{
-            background:
-              "linear-gradient(180deg, #FFFFFF 0%, #E7F5EB 36%, #B8E2C5 70%, #176B43 100%)",
-          }}
-        />
       </footer>
 
       <BranchWhatsAppModal

@@ -143,6 +143,11 @@ export default function LocalFaqSection() {
             return (
               <div
                 key={idx}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === "mouse") {
+                    setOpenIndex(idx);
+                  }
+                }}
                 className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
                   isOpen
                     ? "border-isy-green-bright/40 bg-white shadow-lg shadow-isy-green-bright/5"
@@ -151,8 +156,9 @@ export default function LocalFaqSection() {
               >
                 {/* Question Header */}
                 <button
+                  type="button"
                   onClick={() => toggleFaq(idx)}
-                  className="w-full flex items-center justify-between p-5 sm:p-6 text-left transition-colors focus:outline-none"
+                  className="w-full flex items-center justify-between p-5 sm:p-6 text-left transition-colors focus:outline-none cursor-pointer"
                   aria-expanded={isOpen}
                 >
                   <div className="space-y-1 pr-4">

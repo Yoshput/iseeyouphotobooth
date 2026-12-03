@@ -171,7 +171,7 @@ export default function Navbar() {
             <Link
               href="/"
               data-analytics-id="navbar-logo"
-              className="flex items-center gap-3 group shrink-0"
+              className="flex flex-col items-center group shrink-0"
               aria-label="Beranda Optik I See You"
             >
               <Image
@@ -179,9 +179,15 @@ export default function Navbar() {
                 alt="Optik I See You"
                 width={130}
                 height={42}
-                className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-102"
+                className="h-7 sm:h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-102"
                 priority
               />
+              <span
+                className="text-[11px] sm:text-xs tracking-[0.18em] text-[#174C35]/85 font-medium italic leading-none mt-0.5 select-none"
+                style={{ fontFamily: "var(--font-playfair)" }}
+              >
+                for every you
+              </span>
             </Link>
           </div>
 

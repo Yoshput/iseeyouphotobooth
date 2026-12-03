@@ -18,6 +18,7 @@ export default function FeaturedPromoPopup() {
 
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const animFrameRef = useRef<number | null>(null);
+  const scrollCleanupRef = useRef<(() => void) | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -71,18 +72,42 @@ export default function FeaturedPromoPopup() {
         setPromo(candidatePromo);
         setSettings(currentSettings);
 
-        // Optik Melawai style swift entrance: mount and animate in smoothly
-        const delay = Math.min(currentSettings.delayMs ?? 100, 150);
-        timerRef.current = setTimeout(() => {
-          if (isMounted) {
-            setIsRendered(true);
-            // Frame-synced trigger for buttery smooth CSS entrance animation
+        // Require at least 30 seconds on page AND user scroll before showing popup
+        const MIN_DELAY_MS = 30000;
+        const delay = Math.max(currentSettings.delayMs ?? MIN_DELAY_MS, MIN_DELAY_MS);
+
+        let hasElapsed = false;
+        let hasScrolled = typeof window !== "undefined" && window.scrollY >= 80;
+        let hasTriggered = false;
+
+        const tryShowPopup = () => {
+          if (!isMounted || hasTriggered || !hasElapsed || !hasScrolled) return;
+          hasTriggered = true;
+          window.removeEventListener("scroll", onScroll);
+          setIsRendered(true);
+          // Frame-synced trigger for smooth CSS entrance animation
+          animFrameRef.current = requestAnimationFrame(() => {
             animFrameRef.current = requestAnimationFrame(() => {
-              animFrameRef.current = requestAnimationFrame(() => {
-                setIsVisible(true);
-              });
+              setIsVisible(true);
             });
+          });
+        };
+
+        const onScroll = () => {
+          if (window.scrollY >= 80) {
+            hasScrolled = true;
+            tryShowPopup();
           }
+        };
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        scrollCleanupRef.current = () => {
+          window.removeEventListener("scroll", onScroll);
+        };
+
+        timerRef.current = setTimeout(() => {
+          hasElapsed = true;
+          tryShowPopup();
         }, delay);
       } catch (err) {
         console.warn("Featured promo popup check skipped:", err);
@@ -95,6 +120,7 @@ export default function FeaturedPromoPopup() {
       isMounted = false;
       if (timerRef.current) clearTimeout(timerRef.current);
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+      if (scrollCleanupRef.current) scrollCleanupRef.current();
     };
   }, []);
 
