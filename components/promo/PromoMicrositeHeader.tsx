@@ -35,7 +35,11 @@ export default function PromoMicrositeHeader({
               </Link>
             )}
 
-            <Link href="/" className="flex items-center focus:outline-none">
+            <a
+              href="https://optikiseeyou.com"
+              aria-label="Kembali ke Beranda Optik I See You"
+              className="flex items-center focus:outline-none transition-opacity hover:opacity-85"
+            >
               <Image
                 src="/logo.webp"
                 alt="Optik I See You"
@@ -44,7 +48,7 @@ export default function PromoMicrositeHeader({
                 className="h-9 sm:h-10 w-auto object-contain"
                 priority
               />
-            </Link>
+            </a>
           </div>
 
           {/* Center: Editorial Navigation */}

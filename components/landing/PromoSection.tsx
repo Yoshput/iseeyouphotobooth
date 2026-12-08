@@ -16,7 +16,7 @@ export default function PromoSection() {
     let isMounted = true;
     async function fetchHomepagePromos() {
       try {
-        const res = await fetch("/api/promos?homepage=true&limit=6", {
+        const res = await fetch("/api/promos?homepage=true&limit=50", {
           cache: "no-store",
         });
         const json = await res.json();
@@ -139,7 +139,7 @@ export default function PromoSection() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filtered.slice(0, 3).map((promo) => {
+            {(selectedCategory === "all" ? filtered.slice(0, 6) : filtered).map((promo) => {
               const period = formatPromoPeriod(promo.startAt, promo.endAt);
               const categoryLabel = getCategoryLabel(promo.category);
 
