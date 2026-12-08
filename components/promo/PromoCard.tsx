@@ -77,10 +77,7 @@ export default function PromoCard({ promo, featured = false }: PromoCardProps) {
           <p className="text-xs font-medium text-[#747B75]">{period}</p>
 
           {/* Title */}
-          <h3
-            className="text-xl font-semibold text-[#202923] group-hover:text-[#10432F] transition-colors leading-snug line-clamp-2"
-            style={{ fontFamily: "var(--font-editorial)" }}
-          >
+          <h3 className="text-lg sm:text-xl font-bold text-[#202923] group-hover:text-[#10432F] transition-colors leading-snug line-clamp-2">
             <Link href={`/${promo.slug}`}>{formatBrandText(promo.title)}</Link>
           </h3>
 

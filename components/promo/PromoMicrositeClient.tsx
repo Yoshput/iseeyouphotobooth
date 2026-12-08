@@ -160,7 +160,6 @@ export default function PromoMicrositeClient({
 
                 <h1
                   className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#10432F] tracking-tight leading-[1.08]"
-                  style={{ fontFamily: "var(--font-editorial)" }}
                 >
                   {undianPromo
                     ? formatBrandText(undianPromo.title)
@@ -285,7 +284,6 @@ export default function PromoMicrositeClient({
             </p>
             <h2
               className="text-3xl sm:text-4xl font-semibold text-[#10432F] tracking-tight"
-              style={{ fontFamily: "var(--font-editorial)" }}
             >
               Hadiah Menarik Menantimu
             </h2>
@@ -304,7 +302,6 @@ export default function PromoMicrositeClient({
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className="text-2xl sm:text-3xl font-semibold text-[#C5A36B] leading-none"
-                    style={{ fontFamily: "var(--font-editorial)" }}
                   >
                     {prize.number}
                   </span>
@@ -343,7 +340,6 @@ export default function PromoMicrositeClient({
               </p>
               <h2
                 className="text-3xl sm:text-4xl font-semibold text-[#10432F] tracking-tight"
-                style={{ fontFamily: "var(--font-editorial)" }}
               >
                 Temukan Promo Spesial Kami
               </h2>
@@ -380,7 +376,6 @@ export default function PromoMicrositeClient({
                 </p>
                 <h3
                   className="text-2xl font-semibold text-[#202923]"
-                  style={{ fontFamily: "var(--font-editorial)" }}
                 >
                   Promo yang Telah Berakhir
                 </h3>
@@ -408,7 +403,6 @@ export default function PromoMicrositeClient({
               </p>
               <h2
                 className="text-3xl sm:text-4xl font-semibold text-[#10432F] tracking-tight"
-                style={{ fontFamily: "var(--font-editorial)" }}
               >
                 Kunjungi Optik I See You Terdekat
               </h2>
@@ -492,7 +486,6 @@ export default function PromoMicrositeClient({
             <div className="space-y-2 max-w-xl">
               <h2
                 className="text-2xl sm:text-3xl font-semibold text-[#10432F] tracking-tight"
-                style={{ fontFamily: "var(--font-editorial)" }}
               >
                 Butuh Informasi Lebih Lanjut?
               </h2>

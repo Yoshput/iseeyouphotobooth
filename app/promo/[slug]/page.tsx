@@ -239,7 +239,6 @@ export default async function PromoDetailPage({
             <div className="space-y-2.5">
               <h1
                 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#10432F] tracking-tight leading-[1.12]"
-                style={{ fontFamily: "var(--font-editorial)" }}
               >
                 {formatBrandText(promo.title)}
               </h1>
@@ -282,7 +281,6 @@ export default async function PromoDetailPage({
             </p>
             <h2
               className="text-2xl sm:text-3xl font-semibold text-[#10432F]"
-              style={{ fontFamily: "var(--font-editorial)" }}
             >
               Cara Mengikuti Promo
             </h2>
@@ -292,7 +290,6 @@ export default async function PromoDetailPage({
             <div className="rounded-md border border-[#E3DED2] bg-white p-6 space-y-2.5">
               <span
                 className="text-2xl font-semibold text-[#C5A36B]"
-                style={{ fontFamily: "var(--font-editorial)" }}
               >
                 01
               </span>
@@ -308,7 +305,6 @@ export default async function PromoDetailPage({
             <div className="rounded-md border border-[#E3DED2] bg-white p-6 space-y-2.5">
               <span
                 className="text-2xl font-semibold text-[#C5A36B]"
-                style={{ fontFamily: "var(--font-editorial)" }}
               >
                 02
               </span>
@@ -324,7 +320,6 @@ export default async function PromoDetailPage({
             <div className="rounded-md border border-[#E3DED2] bg-white p-6 space-y-2.5">
               <span
                 className="text-2xl font-semibold text-[#C5A36B]"
-                style={{ fontFamily: "var(--font-editorial)" }}
               >
                 03
               </span>
@@ -378,7 +373,6 @@ export default async function PromoDetailPage({
             </p>
             <h2
               className="text-2xl sm:text-3xl font-semibold text-[#10432F]"
-              style={{ fontFamily: "var(--font-editorial)" }}
             >
               Kunjungi Optik I See You Terdekat
             </h2>
@@ -445,7 +439,6 @@ export default async function PromoDetailPage({
               <div>
                 <h2
                   className="text-2xl sm:text-3xl font-semibold text-[#10432F]"
-                  style={{ fontFamily: "var(--font-editorial)" }}
                 >
                   Promo Lainnya yang Sedang Berlangsung
                 </h2>
