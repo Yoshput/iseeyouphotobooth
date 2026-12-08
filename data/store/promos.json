@@ -234,5 +234,141 @@
     "createdAt": "2026-11-30T16:28:00+07:00",
     "updatedAt": "2026-11-30T16:28:00+07:00",
     "createdBy": "Owner Optik I See You"
+  },
+  {
+    "id": "promo-desember-untung-2026",
+    "slug": "promo-desember-untung",
+    "title": "Promo Desember Untung — Diskon & Undian Menarik",
+    "subtitle": "Berlaku 7–10 Desember 2026 | Potongan 20rb & 30rb + Diskon 20% Frame & 10% Lensa",
+    "excerpt": "Promo Desember Untung berlaku terbatas 7–10 Desember 2026! Dapatkan potongan Rp20.000, Rp30.000, diskon 20% frame, diskon 10% lensa, serta kesempatan ikut undian merchandise menarik.",
+    "description": "Nikmati keseruan Promo Desember Untung dari Optik I See You pada tanggal 7–10 Desember 2026:\n\n• Potongan harga Rp20.000 & Rp30.000\n• Diskon 20% untuk pembelian Frame\n• Diskon 10% untuk pembelian Lensa\n• Kesempatan mengikuti undian merchandise menarik (Payung, Lens Cleaner, & Hardcase Optik I See You)\n\nBerlaku di seluruh 4 cabang resmi Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap).",
+    "category": "daily",
+    "status": "published",
+    "startAt": "2026-12-07T00:00:00+07:00",
+    "endAt": "2026-12-10T23:59:59+07:00",
+    "heroImageUrl": "/PROMO/Harian/promo-desember-untung-display.webp",
+    "heroImageAlt": "Poster Promo Desember Untung 7-10 Desember 2026 Optik I See You",
+    "galleryImages": [
+      {
+        "url": "/PROMO/Harian/promo-desember-untung.webp",
+        "alt": "Promo Desember Untung 7-10 Desember 2026 - Potongan 20rb, 30rb, Diskon 20% Frame, 10% Lensa"
+      }
+    ],
+    "detailLayout": "image-left",
+    "collageLayout": "grid-2",
+    "ctaLabel": "Klaim Promo Desember Untung",
+    "ctaUrl": "",
+    "termsAndConditions": "1. Promo berlaku terbatas mulai tanggal 7 hingga 10 Desember 2026.\n2. Tersedia potongan harga Rp20.000, Rp30.000, diskon 20% frame, dan diskon 10% lensa.\n3. Pembeli berkesempatan mengikuti undian merchandise menarik selama persediaan masih ada.\n4. Berlaku di 4 cabang resmi Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap).\n5. Syarat dan ketentuan berlaku.",
+    "showOnHomepage": true,
+    "showInPopup": false,
+    "popupPriority": 9,
+    "sortOrder": 1,
+    "seoTitle": "Promo Desember Untung 7-10 Des 2026 | Optik I See You",
+    "seoDescription": "Promo Desember Untung Optik I See You 7-10 Desember 2026: Potongan 20rb & 30rb, diskon 20% frame, diskon 10% lensa, dan undian merchandise menarik.",
+    "createdAt": "2026-12-07T08:00:00+07:00",
+    "updatedAt": "2026-12-08T09:28:00+07:00",
+    "createdBy": "Owner Optik I See You"
+  },
+  {
+    "id": "promo-potongan-800rb-desember-2026",
+    "slug": "promo-potongan-800rb-desember",
+    "title": "Promo Potongan Harga Lensa Hingga Rp800rb",
+    "subtitle": "Ekstra Potongan Hingga Rp800.000 + Free Upgrade Lensa Photochromic Selama Desember 2026",
+    "excerpt": "Dapatkan ekstra potongan harga lensa hingga Rp800.000 dan GRATIS upgrade ke Lensa Photochromic selama bulan Desember 2026 di Optik I See You.",
+    "description": "Khusus selama bulan Desember 2026, nikmati Promo Potongan Harga Lensa terbesar di Optik I See You:\n\n• Ekstra potongan harga lensa hingga Rp800.000\n• Free Upgrade Lensa Photochromic (berubah gelap otomatis saat terkena sinar matahari)\n• Gratis pemeriksaan refraksi mata komputerisasi dan fitting kenyamanan frame\n\nBerlaku di seluruh 4 cabang resmi Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap).",
+    "category": "monthly",
+    "status": "published",
+    "startAt": "2026-12-01T00:00:00+07:00",
+    "endAt": "2026-12-31T23:59:59+07:00",
+    "heroImageUrl": "/PROMO/Bulanan/promo-potongan-800rb-desember-display.webp",
+    "heroImageAlt": "Poster Promo Potongan Harga Lensa Hingga 800rb Desember 2026 Optik I See You",
+    "galleryImages": [
+      {
+        "url": "/PROMO/Bulanan/promo-potongan-800rb-desember.webp",
+        "alt": "Promo Potongan Harga Lensa Hingga Rp800rb + Free Upgrade Photochromic Desember 2026"
+      }
+    ],
+    "detailLayout": "image-left",
+    "collageLayout": "grid-2",
+    "ctaLabel": "Klaim Potongan Rp800rb",
+    "ctaUrl": "",
+    "termsAndConditions": "1. Promo berlaku selama bulan Desember 2026 (1 – 31 Desember 2026).\n2. Ekstra potongan hingga Rp800.000 dan Free Upgrade Lensa Photochromic berlaku sesuai ketentuan tipe lensa yang dipilih.\n3. Sudah termasuk pemeriksaan mata gratis oleh refraksionis resmi.\n4. Berlaku di 4 cabang resmi Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap).\n5. Syarat dan ketentuan berlaku.",
+    "showOnHomepage": true,
+    "showInPopup": false,
+    "popupPriority": 8,
+    "sortOrder": 2,
+    "seoTitle": "Promo Potongan Harga Lensa Hingga 800rb Desember 2026 | Optik I See You",
+    "seoDescription": "Ekstra potongan harga lensa hingga Rp800.000 dan Free Upgrade Lensa Photochromic selama Desember 2026 di Optik I See You.",
+    "createdAt": "2026-12-01T08:00:00+07:00",
+    "updatedAt": "2026-12-08T09:28:00+07:00",
+    "createdBy": "Owner Optik I See You"
+  },
+  {
+    "id": "promo-lensa-antifog-blueray-desember-2026",
+    "slug": "promo-lensa-antifog-blueray-desember",
+    "title": "Promo Lensa Antifog Blueray — Potongan Up to 300rb",
+    "subtitle": "Embun? Ada Antifog! Berlaku Selama Desember 2026",
+    "excerpt": "Embun saat minum kopi atau pakai masker mengganggu? Upgrade ke Lensa Antifog Blueray dengan potongan harga hingga Rp300.000 selama bulan Desember 2026.",
+    "description": "Embun mengganggu aktivitas harian kamu? Atasi dengan Lensa Antifog Blueray dari Optik I See You!\n\n• Lensa Biasa: Cepat berembun saat terkena uap kopi panas, makanan hangat, atau memakai masker\n• Lensa Antifog: Lapisan khusus anti-embun agar pandangan tetap jernih seketika\n• Dilengkapi proteksi Blueray untuk menangkal radiasi sinar biru layar gadget dan komputer\n\nDapatkan POTONGAN UP TO 300rb selama bulan Desember 2026 di seluruh 4 cabang resmi Optik I See You.",
+    "category": "monthly",
+    "status": "published",
+    "startAt": "2026-12-01T00:00:00+07:00",
+    "endAt": "2026-12-31T23:59:59+07:00",
+    "heroImageUrl": "/PROMO/Bulanan/lensa-antifog-blueray-desember-display.webp",
+    "heroImageAlt": "Poster Promo Lensa Antifog Blueray Potongan Up to 300rb Desember 2026 Optik I See You",
+    "galleryImages": [
+      {
+        "url": "/PROMO/Bulanan/lensa-antifog-blueray-desember.webp",
+        "alt": "Promo Lensa Antifog Blueray Potongan Up to 300rb Desember 2026"
+      }
+    ],
+    "detailLayout": "image-left",
+    "collageLayout": "grid-2",
+    "ctaLabel": "Konsultasi Lensa Antifog",
+    "ctaUrl": "",
+    "termsAndConditions": "1. Promo berlaku selama bulan Desember 2026 (1 – 31 Desember 2026).\n2. Potongan harga hingga Rp300.000 berlaku untuk pemesanan paket lensa Antifog Blueray tertentu.\n3. Termasuk pemeriksaan refraksi mata digital gratis dan fitting kenyamanan kacamata.\n4. Berlaku di 4 cabang resmi Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap).\n5. Syarat dan ketentuan berlaku.",
+    "showOnHomepage": true,
+    "showInPopup": false,
+    "popupPriority": 7,
+    "sortOrder": 3,
+    "seoTitle": "Promo Lensa Antifog Blueray Potongan Up to 300rb Desember 2026 | Optik I See You",
+    "seoDescription": "Promo Lensa Antifog Blueray selama Desember 2026 di Optik I See You: Potongan harga hingga Rp300.000, bebas embun dan anti radiasi layar gadget.",
+    "createdAt": "2026-12-01T08:00:00+07:00",
+    "updatedAt": "2026-12-08T09:28:00+07:00",
+    "createdBy": "Owner Optik I See You"
+  },
+  {
+    "id": "promo-mahasiswa-pelajar-2026",
+    "slug": "promo-diskon-mahasiswa-pelajar",
+    "title": "Diskon Spesial Mahasiswa & Pelajar — Diskon 30%",
+    "subtitle": "Potongan Hingga 30% untuk Frame Label Harga Hijau Tua",
+    "excerpt": "Diskon Spesial Mahasiswa & Pelajar! Nikmati potongan hingga 30% untuk frame bertanda label harga hijau tua dengan menunjukkan kartu pelajar atau KTM aktif.",
+    "description": "Apresiasi spesial untuk seluruh Pelajar dan Mahasiswa dari Optik I See You!\n\n• Diskon 30% (potongan hingga label harga hijau tua)\n• Cukup tunjukkan Kartu Pelajar atau Kartu Tanda Mahasiswa (KTM) yang masih aktif saat bertransaksi di kasir\n• Sudah termasuk periksa mata komputerisasi gratis dan fitting kenyamanan frame\n\nPromo berlaku selama poster ini masih tersedia di Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap).",
+    "category": "special",
+    "status": "published",
+    "startAt": "2026-12-01T00:00:00+07:00",
+    "endAt": "",
+    "heroImageUrl": "/PROMO/Selama Poster Masih ada/promo-mahasiswa-pelajar-display.webp",
+    "heroImageAlt": "Poster Diskon Spesial Mahasiswa dan Pelajar 30 Persen Optik I See You",
+    "galleryImages": [
+      {
+        "url": "/PROMO/Selama Poster Masih ada/promo-mahasiswa-pelajar.webp",
+        "alt": "Diskon Spesial Mahasiswa & Pelajar 30% Potongan Hingga Label Harga Hijau Tua"
+      }
+    ],
+    "detailLayout": "image-left",
+    "collageLayout": "grid-2",
+    "ctaLabel": "Klaim Diskon Pelajar 30%",
+    "ctaUrl": "",
+    "termsAndConditions": "1. Promo Diskon 30% (potongan hingga label harga hijau tua) berlaku khusus bagi Pelajar dan Mahasiswa.\n2. Wajib menunjukkan Kartu Pelajar / Kartu Tanda Mahasiswa (KTM) aktif saat transaksi.\n3. Promo berlaku selama poster ini masih tersedia di website & media resmi Optik I See You.\n4. Berlaku di 4 cabang resmi Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap).\n5. Syarat dan ketentuan berlaku.",
+    "showOnHomepage": true,
+    "showInPopup": false,
+    "popupPriority": 7,
+    "sortOrder": 4,
+    "seoTitle": "Diskon Spesial Mahasiswa & Pelajar 30% | Optik I See You",
+    "seoDescription": "Diskon Spesial Mahasiswa & Pelajar hingga 30% (label harga hijau tua) di Optik I See You. Cukup tunjukkan KTM atau kartu pelajar aktif.",
+    "createdAt": "2026-12-01T08:00:00+07:00",
+    "updatedAt": "2026-12-08T09:28:00+07:00",
+    "createdBy": "Owner Optik I See You"
   }
 ]
