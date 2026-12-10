@@ -77,7 +77,7 @@ export default function AdminDataFotoKatalogPage() {
     try {
       const qs = new URLSearchParams({
         search,
-        priceLabelId,
+        priceLabelId: priceFilter,
         status: statusFilter,
       });
       const res = await fetch(`/api/admin/catalog-photos?${qs.toString()}`, {
