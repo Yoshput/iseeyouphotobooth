@@ -25,9 +25,10 @@ const SHAPE_OPTIONS = [
   "Square",
   "Round",
   "Oval",
-  "Geometric",
+  "Hexagonal",
   "Aviator",
   "Browline",
+  "Custom",
 ];
 
 const STATUS_OPTIONS: CatalogPhotoStatus[] = [
@@ -56,6 +57,7 @@ export default function AdminDataFotoKatalogPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [code, setCode] = useState("");
   const [shape, setShape] = useState("Cat Eye");
+  const [customShape, setCustomShape] = useState("");
   const [frameColor, setFrameColor] = useState("");
   const [priceLabelId, setPriceLabelId] = useState(PRICELIST_COLOR_LABELS[0].id);
   const [customPriceInput, setCustomPriceInput] = useState("");
@@ -113,6 +115,7 @@ export default function AdminDataFotoKatalogPage() {
     setEditingId(null);
     setCode("");
     setShape("Cat Eye");
+    setCustomShape("");
     setFrameColor("");
     setPriceLabelId(PRICELIST_COLOR_LABELS[0].id);
     setCustomPriceInput("");
@@ -135,7 +138,14 @@ export default function AdminDataFotoKatalogPage() {
   const openEditModal = (r: CatalogPhotoRecord) => {
     setEditingId(r.id);
     setCode(r.code);
-    setShape(r.shape || "Cat Eye");
+    const presetShapes = SHAPE_OPTIONS.filter((s) => s !== "Custom");
+    if (r.shape && !presetShapes.includes(r.shape)) {
+      setShape("Custom");
+      setCustomShape(r.shape);
+    } else {
+      setShape(r.shape || "Cat Eye");
+      setCustomShape("");
+    }
     setFrameColor(r.frameColor || "");
     setPriceLabelId(r.priceLabelId || PRICELIST_COLOR_LABELS[0].id);
     setCustomPriceInput(
@@ -149,6 +159,36 @@ export default function AdminDataFotoKatalogPage() {
     setJarakHidung(r.dimensionsCm?.jarakHidung || "");
     setPanjangGagang(r.dimensionsCm?.panjangGagang || "");
     setDriveAssetLink(r.driveAssetLink || "");
+    setStatus(r.status || "Belum Difoto");
+    setNotes(r.notes || "");
+    setFormError(null);
+    setIsModalOpen(true);
+  };
+
+  const openDuplicateVariantModal = (r: CatalogPhotoRecord) => {
+    setEditingId(null);
+    setCode(r.code);
+    const presetShapes = SHAPE_OPTIONS.filter((s) => s !== "Custom");
+    if (r.shape && !presetShapes.includes(r.shape)) {
+      setShape("Custom");
+      setCustomShape(r.shape);
+    } else {
+      setShape(r.shape || "Cat Eye");
+      setCustomShape("");
+    }
+    setFrameColor("");
+    setPriceLabelId(r.priceLabelId || PRICELIST_COLOR_LABELS[0].id);
+    setCustomPriceInput(
+      r.priceLabelId === "custom" && r.price
+        ? r.price.toLocaleString("id-ID")
+        : ""
+    );
+    setLebarLensa(r.dimensionsCm?.lebarLensa || "");
+    setLebarFrameDepan(r.dimensionsCm?.lebarFrameDepan || "");
+    setTinggiKacamata(r.dimensionsCm?.tinggiKacamata || "");
+    setJarakHidung(r.dimensionsCm?.jarakHidung || "");
+    setPanjangGagang(r.dimensionsCm?.panjangGagang || "");
+    setDriveAssetLink("");
     setStatus(r.status || "Belum Difoto");
     setNotes(r.notes || "");
     setFormError(null);
@@ -175,13 +215,20 @@ export default function AdminDataFotoKatalogPage() {
         PRICELIST_COLOR_LABELS.find((l) => l.id === priceLabelId) ||
         PRICELIST_COLOR_LABELS[0];
 
+      const finalShape = shape === "Custom" ? customShape.trim() : shape;
+      if (shape === "Custom" && !finalShape) {
+        setFormError("Masukkan nama bentuk frame custom terlebih dahulu.");
+        setSaving(false);
+        return;
+      }
+
       const res = await fetch("/api/admin/catalog-photos", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           id: editingId || undefined,
           code: code.trim().toUpperCase(),
-          shape,
+          shape: finalShape,
           frameColor: frameColor.trim(),
           priceLabelId: isCustom ? "custom" : selectedLabel.id,
           priceLabelName: isCustom ? "Custom" : selectedLabel.labelName,
@@ -468,6 +515,14 @@ export default function AdminDataFotoKatalogPage() {
                 <div className="inline-flex items-center gap-1.5">
                   <button
                     type="button"
+                    onClick={() => openDuplicateVariantModal(r)}
+                    className="rounded-lg border border-isy-emerald/30 bg-isy-emerald/5 px-2.5 py-1.5 text-[11px] font-bold text-isy-emerald hover:bg-isy-emerald/15 cursor-pointer inline-flex items-center gap-1"
+                    title="Tambah varian warna lain dengan kode & ukuran yang sama"
+                  >
+                    <Plus className="h-3 w-3" /> Varian
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => openEditModal(r)}
                     className="rounded-lg border border-isy-line px-2.5 py-1.5 text-[11px] font-bold text-isy-ink hover:bg-isy-mist/40 cursor-pointer inline-flex items-center gap-1"
                   >
@@ -592,6 +647,14 @@ export default function AdminDataFotoKatalogPage() {
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           type="button"
+                          onClick={() => openDuplicateVariantModal(r)}
+                          className="rounded-lg border border-isy-emerald/30 bg-isy-emerald/5 px-2 py-1 text-[11px] font-bold text-isy-emerald hover:bg-isy-emerald/15 cursor-pointer inline-flex items-center gap-1"
+                          title="Tambah varian warna lain dengan kode & ukuran yang sama"
+                        >
+                          <Plus className="h-3 w-3" /> Varian
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => openEditModal(r)}
                           className="rounded-lg border border-isy-line p-1.5 text-isy-ink hover:bg-isy-mist/40 cursor-pointer"
                           title="Edit"
@@ -680,7 +743,7 @@ export default function AdminDataFotoKatalogPage() {
                 </div>
                 <div>
                   <label className="block font-bold text-isy-ink mb-1">
-                    Warna Frame
+                    Warna Frame (Varian)
                   </label>
                   <input
                     type="text"
@@ -691,6 +754,22 @@ export default function AdminDataFotoKatalogPage() {
                   />
                 </div>
               </div>
+
+              {/* Custom Shape Input */}
+              {shape === "Custom" && (
+                <div>
+                  <label className="block font-bold text-isy-ink mb-1">
+                    Nama Bentuk Frame Custom *
+                  </label>
+                  <input
+                    type="text"
+                    value={customShape}
+                    onChange={(e) => setCustomShape(e.target.value)}
+                    placeholder="Contoh: Rimless / Butterfly / Clubmaster"
+                    className="w-full rounded-xl border border-isy-line bg-white px-3 py-2 text-isy-ink placeholder:text-slate-400 focus:border-isy-emerald focus:outline-none"
+                  />
+                </div>
+              )}
 
               {/* Row 2: Color-Coded Price Label Dropdown + Custom Option */}
               <div className="space-y-2">
