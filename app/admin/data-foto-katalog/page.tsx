@@ -31,6 +31,14 @@ const SHAPE_OPTIONS = [
   "Custom",
 ];
 
+const formatCmValue = (v: string) => {
+  const clean = v.trim();
+  if (!clean) return "";
+  return /\bcm$/i.test(clean) ? clean : `${clean} cm`;
+};
+
+const stripCmSuffix = (v?: string) => (v || "").replace(/\s*cm$/i, "").trim();
+
 const STATUS_OPTIONS: CatalogPhotoStatus[] = [
   "Belum Difoto",
   "Sudah Difoto",
@@ -153,11 +161,11 @@ export default function AdminDataFotoKatalogPage() {
         ? r.price.toLocaleString("id-ID")
         : ""
     );
-    setLebarLensa(r.dimensionsCm?.lebarLensa || "");
-    setLebarFrameDepan(r.dimensionsCm?.lebarFrameDepan || "");
-    setTinggiKacamata(r.dimensionsCm?.tinggiKacamata || "");
-    setJarakHidung(r.dimensionsCm?.jarakHidung || "");
-    setPanjangGagang(r.dimensionsCm?.panjangGagang || "");
+    setLebarLensa(stripCmSuffix(r.dimensionsCm?.lebarLensa));
+    setLebarFrameDepan(stripCmSuffix(r.dimensionsCm?.lebarFrameDepan));
+    setTinggiKacamata(stripCmSuffix(r.dimensionsCm?.tinggiKacamata));
+    setJarakHidung(stripCmSuffix(r.dimensionsCm?.jarakHidung));
+    setPanjangGagang(stripCmSuffix(r.dimensionsCm?.panjangGagang));
     setDriveAssetLink(r.driveAssetLink || "");
     setStatus(r.status || "Belum Difoto");
     setNotes(r.notes || "");
@@ -183,11 +191,11 @@ export default function AdminDataFotoKatalogPage() {
         ? r.price.toLocaleString("id-ID")
         : ""
     );
-    setLebarLensa(r.dimensionsCm?.lebarLensa || "");
-    setLebarFrameDepan(r.dimensionsCm?.lebarFrameDepan || "");
-    setTinggiKacamata(r.dimensionsCm?.tinggiKacamata || "");
-    setJarakHidung(r.dimensionsCm?.jarakHidung || "");
-    setPanjangGagang(r.dimensionsCm?.panjangGagang || "");
+    setLebarLensa(stripCmSuffix(r.dimensionsCm?.lebarLensa));
+    setLebarFrameDepan(stripCmSuffix(r.dimensionsCm?.lebarFrameDepan));
+    setTinggiKacamata(stripCmSuffix(r.dimensionsCm?.tinggiKacamata));
+    setJarakHidung(stripCmSuffix(r.dimensionsCm?.jarakHidung));
+    setPanjangGagang(stripCmSuffix(r.dimensionsCm?.panjangGagang));
     setDriveAssetLink("");
     setStatus(r.status || "Belum Difoto");
     setNotes(r.notes || "");
@@ -235,11 +243,11 @@ export default function AdminDataFotoKatalogPage() {
           priceColorHex: isCustom ? "#64748B" : selectedLabel.colorHex,
           price: isCustom ? parsedCustomPrice : selectedLabel.price,
           dimensionsCm: {
-            lebarLensa,
-            lebarFrameDepan,
-            tinggiKacamata,
-            jarakHidung,
-            panjangGagang,
+            lebarLensa: formatCmValue(lebarLensa),
+            lebarFrameDepan: formatCmValue(lebarFrameDepan),
+            tinggiKacamata: formatCmValue(tinggiKacamata),
+            jarakHidung: formatCmValue(jarakHidung),
+            panjangGagang: formatCmValue(panjangGagang),
           },
           driveAssetLink,
           status,
@@ -887,61 +895,91 @@ export default function AdminDataFotoKatalogPage() {
                     <label className="block text-[11px] font-semibold text-isy-text-secondary mb-1">
                       Lebar Lensa
                     </label>
-                    <input
-                      type="text"
-                      value={lebarLensa}
-                      onChange={(e) => setLebarLensa(e.target.value)}
-                      placeholder="4,7 cm"
-                      className="w-full rounded-lg border border-isy-line bg-white px-2.5 py-1.5 text-isy-ink placeholder:text-slate-400 focus:border-isy-emerald focus:outline-none"
-                    />
+                    <div className="relative">
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        value={lebarLensa}
+                        onChange={(e) => setLebarLensa(e.target.value)}
+                        placeholder="5,2"
+                        className="w-full rounded-lg border border-isy-line bg-white pl-2.5 pr-8 py-1.5 text-isy-ink placeholder:text-slate-400 focus:border-isy-emerald focus:outline-none"
+                      />
+                      <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-isy-text-secondary">
+                        cm
+                      </span>
+                    </div>
                   </div>
                   <div>
                     <label className="block text-[11px] font-semibold text-isy-text-secondary mb-1">
                       Lebar Frame Depan
                     </label>
-                    <input
-                      type="text"
-                      value={lebarFrameDepan}
-                      onChange={(e) => setLebarFrameDepan(e.target.value)}
-                      placeholder="11,8 cm"
-                      className="w-full rounded-lg border border-isy-line bg-white px-2.5 py-1.5 text-isy-ink placeholder:text-slate-400 focus:border-isy-emerald focus:outline-none"
-                    />
+                    <div className="relative">
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        value={lebarFrameDepan}
+                        onChange={(e) => setLebarFrameDepan(e.target.value)}
+                        placeholder="13,8"
+                        className="w-full rounded-lg border border-isy-line bg-white pl-2.5 pr-8 py-1.5 text-isy-ink placeholder:text-slate-400 focus:border-isy-emerald focus:outline-none"
+                      />
+                      <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-isy-text-secondary">
+                        cm
+                      </span>
+                    </div>
                   </div>
                   <div>
                     <label className="block text-[11px] font-semibold text-isy-text-secondary mb-1">
                       Tinggi Kacamata
                     </label>
-                    <input
-                      type="text"
-                      value={tinggiKacamata}
-                      onChange={(e) => setTinggiKacamata(e.target.value)}
-                      placeholder="4,1 cm"
-                      className="w-full rounded-lg border border-isy-line bg-white px-2.5 py-1.5 text-isy-ink placeholder:text-slate-400 focus:border-isy-emerald focus:outline-none"
-                    />
+                    <div className="relative">
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        value={tinggiKacamata}
+                        onChange={(e) => setTinggiKacamata(e.target.value)}
+                        placeholder="4,5"
+                        className="w-full rounded-lg border border-isy-line bg-white pl-2.5 pr-8 py-1.5 text-isy-ink placeholder:text-slate-400 focus:border-isy-emerald focus:outline-none"
+                      />
+                      <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-isy-text-secondary">
+                        cm
+                      </span>
+                    </div>
                   </div>
                   <div>
                     <label className="block text-[11px] font-semibold text-isy-text-secondary mb-1">
                       Jarak Hidung
                     </label>
-                    <input
-                      type="text"
-                      value={jarakHidung}
-                      onChange={(e) => setJarakHidung(e.target.value)}
-                      placeholder="2,3 cm"
-                      className="w-full rounded-lg border border-isy-line bg-white px-2.5 py-1.5 text-isy-ink placeholder:text-slate-400 focus:border-isy-emerald focus:outline-none"
-                    />
+                    <div className="relative">
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        value={jarakHidung}
+                        onChange={(e) => setJarakHidung(e.target.value)}
+                        placeholder="2"
+                        className="w-full rounded-lg border border-isy-line bg-white pl-2.5 pr-8 py-1.5 text-isy-ink placeholder:text-slate-400 focus:border-isy-emerald focus:outline-none"
+                      />
+                      <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-isy-text-secondary">
+                        cm
+                      </span>
+                    </div>
                   </div>
                   <div className="col-span-2 sm:col-span-1">
                     <label className="block text-[11px] font-semibold text-isy-text-secondary mb-1">
                       Panjang Gagang
                     </label>
-                    <input
-                      type="text"
-                      value={panjangGagang}
-                      onChange={(e) => setPanjangGagang(e.target.value)}
-                      placeholder="15 cm"
-                      className="w-full rounded-lg border border-isy-line bg-white px-2.5 py-1.5 text-isy-ink placeholder:text-slate-400 focus:border-isy-emerald focus:outline-none"
-                    />
+                    <div className="relative">
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        value={panjangGagang}
+                        onChange={(e) => setPanjangGagang(e.target.value)}
+                        placeholder="14,5"
+                        className="w-full rounded-lg border border-isy-line bg-white pl-2.5 pr-8 py-1.5 text-isy-ink placeholder:text-slate-400 focus:border-isy-emerald focus:outline-none"
+                      />
+                      <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-isy-text-secondary">
+                        cm
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
