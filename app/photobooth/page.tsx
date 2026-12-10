@@ -576,7 +576,7 @@ function QRBox({
 
     return (
 
-      <div className="flex flex-col gap-2 rounded-2xl border border-[#DDE8E1] bg-[#F8F7F3] p-3.5 shadow-2xs">
+      <div className="flex flex-col gap-2 rounded-2xl border border-[#DDE8E1] bg-[#F8F7F3] p-3.5 shadow-2xs animate-in fade-in zoom-in-95 duration-300 ease-out transition-all">
 
         <div className="flex items-center justify-between gap-3">
 
@@ -3214,15 +3214,12 @@ export default function PhotoboothPage() {
 
       setPhase("customize");
 
-      
+      // Defer background GIF encoding slightly so UI transition stays 60fps smooth
+      setTimeout(() => {
+        generateGifForCurrentSession(themeId, colorFilterId);
+      }, 180);
 
     });
-
-
-
-    // Start background GIF encoding (runs uninterrupted through customize & result phases)
-
-    generateGifForCurrentSession(themeId, colorFilterId);
 
   }, [phase, arEnabled, photos, glasses?.name, layout, themeId, colorFilterId, generateGifForCurrentSession]);
 
@@ -3770,9 +3767,9 @@ export default function PhotoboothPage() {
 
     <div className="absolute inset-x-4 top-16 z-30 flex flex-col items-center animate-in fade-in zoom-in-95 duration-200">
 
-      <div className="flex items-center gap-3 rounded-2xl bg-black/85 px-5 py-3 text-white backdrop-blur-md shadow-2xl border border-white/20">
+      <div className="flex items-center gap-3 rounded-2xl bg-black/85 px-5 py-3 text-white shadow-lg border border-white/15">
 
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#103F31] text-white animate-bounce">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#103F31] text-white">
           <Check className="w-4 h-4 text-white" />
         </span>
 
@@ -3820,9 +3817,9 @@ export default function PhotoboothPage() {
 
     {/* Clean Minimalist Instruction Hint with Quick Toggle */}
 
-    <div className="flex items-center gap-2 rounded-full bg-black/60 backdrop-blur-md px-3.5 py-1.5 text-[11px] text-white/90 border border-white/10 shadow-sm animate-in fade-in duration-300">
+    <div className="flex items-center gap-2 rounded-full bg-black/75 px-3.5 py-1.5 text-[11px] text-white/95 border border-white/10 shadow-sm animate-in fade-in duration-300">
 
-      <span className="h-1.5 w-1.5 rounded-full bg-isy-green-bright animate-ping" />
+      <span className="h-1.5 w-1.5 rounded-full bg-isy-green-bright shrink-0" />
 
       <span className="font-medium">
 

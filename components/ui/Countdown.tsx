@@ -34,7 +34,7 @@ export default function Countdown({
     const ring = progressRef.current;
     if (!el) return;
 
-    const holdTime = Math.max(duration - 0.46, 0.2); // visible hold per digit
+    const holdTime = Math.max(duration - 0.42, 0.25); // visible hold per digit
     const digits = Array.from({ length: from }, (_, i) => from - i); // [from, from-1, ..., 1]
 
     const tl = gsap.timeline({ onComplete: () => onCompleteRef.current() });
@@ -55,14 +55,16 @@ export default function Countdown({
       })
         .fromTo(
           el,
-          { scale: 1.4, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(1.8)" }
+          { scale: 1.18, opacity: 0, force3D: true },
+          { scale: 1, opacity: 1, duration: 0.24, ease: "power2.out", force3D: true }
         )
         .to(el, {
+          scale: 0.94,
           opacity: 0,
           duration: 0.18,
-          ease: "power1.in",
+          ease: "power1.inOut",
           delay: holdTime,
+          force3D: true,
         });
     });
 
@@ -72,23 +74,23 @@ export default function Countdown({
   }, [duration, from, soundEnabled]);
 
   return (
-    <div className="absolute inset-0 z-30 flex items-center justify-center">
-      {/* Outer glow ring */}
-      <div className="relative flex h-36 w-36 items-center justify-center">
-        {/* Pulse ring */}
-        <div className="absolute inset-0 animate-ping rounded-full bg-isy-green-bright/20" />
-        {/* White card */}
-        <div className="relative flex h-32 w-32 items-center justify-center rounded-full bg-white/95 shadow-2xl ring-4 ring-isy-green-bright/40 backdrop-blur-sm">
+    <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
+      {/* Lightweight GPU-friendly countdown ring (no backdrop-blur over live video) */}
+      <div className="relative flex h-32 w-32 sm:h-36 sm:w-36 items-center justify-center">
+        {/* Soft outer ring */}
+        <div className="absolute inset-0 rounded-full border-2 border-isy-green-bright/40 bg-isy-green-bright/10" />
+        {/* Crisp white card */}
+        <div className="relative flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-full bg-white/95 shadow-xl ring-4 ring-isy-green-bright/30">
           <span
             ref={digitRef}
             aria-live="assertive"
-            className="select-none font-sans text-7xl font-black tabular-nums text-isy-green-deep"
+            className="select-none will-change-transform font-sans text-6xl sm:text-7xl font-black tabular-nums text-isy-green-deep"
           />
         </div>
-        {/* Small "foto ke" label at bottom */}
+        {/* Small status label at bottom */}
         <div
           ref={progressRef}
-          className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-isy-green-deep/80 px-3 py-0.5 text-[11px] font-bold text-white backdrop-blur-sm"
+          className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-isy-green-deep/90 px-3 py-0.5 text-[11px] font-bold text-white shadow-sm"
         >
           Bersiap…
         </div>
