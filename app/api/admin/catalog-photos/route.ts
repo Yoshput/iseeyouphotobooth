@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
     const status = searchParams.get("status") || "all";
     const isExport = searchParams.get("export") === "csv";
 
-    let records = await getCatalogPhotoRecords();
+    let records = await getCatalogPhotoRecords(true);
 
     if (priceLabelId !== "all") {
       records = records.filter((r) => r.priceLabelId === priceLabelId);

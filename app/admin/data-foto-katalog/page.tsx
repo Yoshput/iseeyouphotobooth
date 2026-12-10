@@ -78,7 +78,9 @@ export default function AdminDataFotoKatalogPage() {
         priceLabelId,
         status: statusFilter,
       });
-      const res = await fetch(`/api/admin/catalog-photos?${qs.toString()}`);
+      const res = await fetch(`/api/admin/catalog-photos?${qs.toString()}`, {
+        cache: "no-store",
+      });
       if (res.ok) {
         const json = await res.json();
         if (json.ok) setRecords(json.records || []);
@@ -418,7 +420,7 @@ export default function AdminDataFotoKatalogPage() {
               </div>
 
               <div className="flex items-center justify-between gap-2 pt-1 border-t border-isy-line">
-                {r.driveAssetLink ? (
+                {r.driveAssetLink && /^https?:\/\//i.test(r.driveAssetLink) ? (
                   <a
                     href={r.driveAssetLink}
                     target="_blank"
@@ -532,7 +534,7 @@ export default function AdminDataFotoKatalogPage() {
                       </div>
                     </td>
                     <td className="px-4 py-3.5 whitespace-nowrap">
-                      {r.driveAssetLink ? (
+                      {r.driveAssetLink && /^https?:\/\//i.test(r.driveAssetLink) ? (
                         <a
                           href={r.driveAssetLink}
                           target="_blank"

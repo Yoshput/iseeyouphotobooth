@@ -6,7 +6,7 @@
  * cm dimensions, Google Drive asset links for photos & Try-On, and workflow status.
  */
 
-import { readStore, writeStore } from "@/lib/db/storage";
+import { readStore, writeStore, invalidateStoreCache } from "@/lib/db/storage";
 import {
   PRICELIST_COLOR_LABELS,
   CatalogPhotoStatus,
@@ -19,7 +19,10 @@ export type { CatalogPhotoStatus, CatalogPhotoRecord, PriceColorLabel };
 
 const STORE_KEY = "catalog_photo_records";
 
-export async function getCatalogPhotoRecords(): Promise<CatalogPhotoRecord[]> {
+export async function getCatalogPhotoRecords(fresh = false): Promise<CatalogPhotoRecord[]> {
+  if (fresh) {
+    invalidateStoreCache(STORE_KEY);
+  }
   return readStore<CatalogPhotoRecord[]>(STORE_KEY, []);
 }
 
