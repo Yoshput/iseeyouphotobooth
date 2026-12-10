@@ -138,7 +138,11 @@ export default function AdminDataFotoKatalogPage() {
     setShape(r.shape || "Cat Eye");
     setFrameColor(r.frameColor || "");
     setPriceLabelId(r.priceLabelId || PRICELIST_COLOR_LABELS[0].id);
-    setCustomPriceInput(r.priceLabelId === "custom" ? String(r.price || "") : "");
+    setCustomPriceInput(
+      r.priceLabelId === "custom" && r.price
+        ? r.price.toLocaleString("id-ID")
+        : ""
+    );
     setLebarLensa(r.dimensionsCm?.lebarLensa || "");
     setLebarFrameDepan(r.dimensionsCm?.lebarFrameDepan || "");
     setTinggiKacamata(r.dimensionsCm?.tinggiKacamata || "");
@@ -762,18 +766,31 @@ export default function AdminDataFotoKatalogPage() {
                       Nominal Harga Custom (Rp) *
                     </label>
                     <input
-                      type="number"
-                      min={1000}
-                      step={1000}
+                      type="text"
                       inputMode="numeric"
                       value={customPriceInput}
                       onChange={(e) => setCustomPriceInput(e.target.value)}
-                      placeholder="Contoh: 450000"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          const rawDigits = customPriceInput.replace(/\D/g, "");
+                          if (!rawDigits) return;
+                          let num = Number(rawDigits);
+                          if (num > 0 && num < 10000) {
+                            num = num * 1000;
+                          }
+                          setCustomPriceInput(num.toLocaleString("id-ID"));
+                        }
+                      }}
+                      placeholder="Contoh: 1.050 (tekan Enter → 1.050.000)"
                       className="w-full rounded-xl border border-isy-line bg-white px-3 py-2 font-bold text-isy-ink placeholder:text-slate-400 focus:border-isy-emerald focus:outline-none"
                     />
-                    {customPriceInput && Number(customPriceInput) > 0 && (
+                    <p className="text-[10.5px] text-isy-text-secondary">
+                      Ketik singkat (misal <code className="font-bold">1.050</code> atau <code className="font-bold">200</code>) lalu tekan <strong>Enter</strong> untuk otomatis menambah <code className="font-bold">000</code>.
+                    </p>
+                    {customPriceInput && Number(customPriceInput.replace(/\D/g, "")) > 0 && (
                       <p className="text-[11px] font-semibold text-isy-emerald">
-                        Preview: Rp {Number(customPriceInput).toLocaleString("id-ID")}
+                        Preview: Rp {Number(customPriceInput.replace(/\D/g, "")).toLocaleString("id-ID")}
                       </p>
                     )}
                   </div>

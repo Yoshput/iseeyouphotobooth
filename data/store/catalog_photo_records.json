@@ -1,1 +1,112 @@
-[]
+[
+  {
+    "id": "catphoto-yanuar-1048",
+    "code": "1048 EBCF LEXI M51 18",
+    "shape": "Cat Eye",
+    "frameColor": "Brown & Caramel",
+    "priceLabelId": "custom",
+    "priceLabelName": "Custom",
+    "priceColorHex": "#64748B",
+    "price": 1050000,
+    "dimensionsCm": {
+      "lebarLensa": "5 cm",
+      "lebarFrameDepan": "12,6 cm",
+      "tinggiKacamata": "4,5 cm",
+      "jarakHidung": "2 cm",
+      "panjangGagang": "14 cm"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "Data Mas Yanuar",
+    "createdAt": "2026-12-10T03:51:01.255Z",
+    "updatedAt": "2026-12-10T03:51:01.255Z"
+  },
+  {
+    "id": "catphoto-yanuar-1369",
+    "code": "1369",
+    "shape": "",
+    "frameColor": "Grey, Brown, Black",
+    "priceLabelId": "lbl-129k",
+    "priceLabelName": "Hijau Mint",
+    "priceColorHex": "#C5E3CD",
+    "price": 129000,
+    "dimensionsCm": {
+      "lebarLensa": "5,2 cm",
+      "lebarFrameDepan": "13,9 cm",
+      "tinggiKacamata": "4,5 cm",
+      "jarakHidung": "2 cm",
+      "panjangGagang": "14,5 cm"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "Data Mas Yanuar",
+    "createdAt": "2026-12-10T03:51:01.255Z",
+    "updatedAt": "2026-12-10T03:51:01.255Z"
+  },
+  {
+    "id": "catphoto-yanuar-cz2517",
+    "code": "CZ2517",
+    "shape": "",
+    "frameColor": "Grey, Brown",
+    "priceLabelId": "custom",
+    "priceLabelName": "Custom",
+    "priceColorHex": "#64748B",
+    "price": 200000,
+    "dimensionsCm": {
+      "lebarLensa": "4,8 cm",
+      "lebarFrameDepan": "13,8 cm",
+      "tinggiKacamata": "4,2 cm",
+      "jarakHidung": "2 cm",
+      "panjangGagang": "14,9 cm"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "Data Mas Yanuar",
+    "createdAt": "2026-12-10T03:51:01.255Z",
+    "updatedAt": "2026-12-10T03:51:01.255Z"
+  },
+  {
+    "id": "catphoto-yanuar-cz2557",
+    "code": "CZ2557",
+    "shape": "",
+    "frameColor": "Clear, Black",
+    "priceLabelId": "lbl-159k",
+    "priceLabelName": "Biru Muda",
+    "priceColorHex": "#8CD2EA",
+    "price": 159000,
+    "dimensionsCm": {
+      "lebarLensa": "4,7 cm",
+      "lebarFrameDepan": "14,5 cm",
+      "tinggiKacamata": "4,6 cm",
+      "jarakHidung": "2,2 cm",
+      "panjangGagang": "14,6 cm"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "Data Mas Yanuar",
+    "createdAt": "2026-12-10T03:51:01.255Z",
+    "updatedAt": "2026-12-10T03:51:01.255Z"
+  },
+  {
+    "id": "catphoto-yanuar-1337",
+    "code": "1337",
+    "shape": "",
+    "frameColor": "Caramel, Black, Grey",
+    "priceLabelId": "lbl-129k",
+    "priceLabelName": "Hijau Mint",
+    "priceColorHex": "#C5E3CD",
+    "price": 129000,
+    "dimensionsCm": {
+      "lebarLensa": "4,7 cm",
+      "lebarFrameDepan": "13,5 cm",
+      "tinggiKacamata": "4,7 cm",
+      "jarakHidung": "2 cm",
+      "panjangGagang": "13,5 cm"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "Data Mas Yanuar",
+    "createdAt": "2026-12-10T03:51:01.255Z",
+    "updatedAt": "2026-12-10T03:51:01.255Z"
+  }
+]
