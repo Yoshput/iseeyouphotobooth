@@ -30,9 +30,17 @@ export async function saveCatalogPhotoRecord(
 ): Promise<CatalogPhotoRecord> {
   const all = await getCatalogPhotoRecords();
   const now = new Date().toISOString();
-  const label =
+  const isCustom = input.priceLabelId === "custom";
+  const matchedLabel =
     PRICELIST_COLOR_LABELS.find((l) => l.id === input.priceLabelId) ||
     PRICELIST_COLOR_LABELS[0];
+
+  const resolvedLabelId = isCustom ? "custom" : matchedLabel.id;
+  const resolvedLabelName = isCustom ? "Custom" : matchedLabel.labelName;
+  const resolvedColorHex = isCustom ? "#64748B" : matchedLabel.colorHex;
+  const resolvedPrice = isCustom
+    ? Math.max(0, Number(input.price) || 0)
+    : matchedLabel.price;
 
   if (input.id) {
     const idx = all.findIndex((r) => r.id === input.id);
@@ -41,10 +49,11 @@ export async function saveCatalogPhotoRecord(
         ...all[idx],
         code: input.code.trim().toUpperCase(),
         shape: input.shape?.trim() || "",
-        priceLabelId: label.id,
-        priceLabelName: label.labelName,
-        priceColorHex: label.colorHex,
-        price: label.price,
+        frameColor: input.frameColor?.trim() || "",
+        priceLabelId: resolvedLabelId,
+        priceLabelName: resolvedLabelName,
+        priceColorHex: resolvedColorHex,
+        price: resolvedPrice,
         dimensionsCm: input.dimensionsCm,
         driveAssetLink: input.driveAssetLink?.trim() || "",
         status: input.status || "Belum Difoto",
@@ -61,10 +70,11 @@ export async function saveCatalogPhotoRecord(
     id: `catphoto-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
     code: input.code.trim().toUpperCase(),
     shape: input.shape?.trim() || "",
-    priceLabelId: label.id,
-    priceLabelName: label.labelName,
-    priceColorHex: label.colorHex,
-    price: label.price,
+    frameColor: input.frameColor?.trim() || "",
+    priceLabelId: resolvedLabelId,
+    priceLabelName: resolvedLabelName,
+    priceColorHex: resolvedColorHex,
+    price: resolvedPrice,
     dimensionsCm: input.dimensionsCm,
     driveAssetLink: input.driveAssetLink?.trim() || "",
     status: input.status || "Belum Difoto",

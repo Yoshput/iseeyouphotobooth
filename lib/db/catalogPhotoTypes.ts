@@ -34,6 +34,7 @@ export interface CatalogPhotoRecord {
   id: string;
   code: string;
   shape?: string;
+  frameColor?: string;
   priceLabelId: string;
   priceLabelName: string;
   priceColorHex: string;

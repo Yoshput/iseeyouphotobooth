@@ -339,8 +339,87 @@ export default function AdminAntrianPage() {
         </div>
       </div>
 
-      {/* Clean Structured Template Table */}
-      <div className="rounded-2xl border border-isy-line bg-white overflow-hidden shadow-2xs">
+      {/* Mobile Card List (iOS / Android friendly) */}
+      <div className="space-y-3 md:hidden">
+        {loading ? (
+          <div className="rounded-2xl border border-isy-line bg-white p-8 text-center text-xs text-isy-text-secondary">
+            Memuat data antrian cek mata...
+          </div>
+        ) : bookings.length === 0 ? (
+          <div className="rounded-2xl border border-isy-line bg-white p-8 text-center text-xs text-isy-text-secondary">
+            Belum ada data antrian cek mata pada filter ini.
+          </div>
+        ) : (
+          bookings.map((b) => {
+            const waDigits = b.customerPhone.replace(/\D/g, "");
+            const waHref = waDigits
+              ? `https://wa.me/${waDigits.startsWith("0") ? "62" + waDigits.slice(1) : waDigits}`
+              : null;
+            return (
+              <div
+                key={b.id}
+                className="rounded-2xl border border-isy-line bg-white p-4 space-y-2.5 shadow-2xs text-xs"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="font-bold text-sm text-isy-ink">{b.customerName}</p>
+                    <p className="text-[11px] text-isy-text-secondary tabular-nums">
+                      {b.customerPhone} • <span className="font-mono">{b.queueCode}</span>
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-isy-emerald/10 px-2.5 py-0.5 text-[11px] font-bold text-isy-emerald shrink-0">
+                    <MapPin className="h-3 w-3" />
+                    {b.city}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-isy-text-secondary bg-isy-mist/25 rounded-xl px-3 py-2">
+                  <span>
+                    Jadwal: <strong className="text-isy-ink">{b.bookingDate}</strong> ({b.bookingTime})
+                  </span>
+                  <span className="rounded border border-isy-line bg-white px-2 py-0.5 font-semibold text-isy-ink">
+                    {SOURCE_LABEL[b.source] || b.source}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <select
+                    value={b.status}
+                    disabled={updatingId === b.id}
+                    onChange={(e) =>
+                      handleStatusChange(b.id, e.target.value as AntrianStatus)
+                    }
+                    aria-label={`Status ${b.customerName}`}
+                    className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold cursor-pointer focus:outline-none ${
+                      STATUS_BADGE[b.status]
+                    }`}
+                  >
+                    <option value="Menunggu">Menunggu</option>
+                    <option value="Dikonfirmasi">Dikonfirmasi</option>
+                    <option value="Selesai">Selesai</option>
+                    <option value="Batal">Batal</option>
+                  </select>
+
+                  {waHref && (
+                    <a
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-bold text-emerald-700"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      <span>Chat WA</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Desktop Structured Template Table */}
+      <div className="hidden md:block rounded-2xl border border-isy-line bg-white overflow-hidden shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>

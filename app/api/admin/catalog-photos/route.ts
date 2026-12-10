@@ -41,6 +41,7 @@ export async function GET(req: NextRequest) {
         (r) =>
           r.code.toLowerCase().includes(search) ||
           (r.shape || "").toLowerCase().includes(search) ||
+          (r.frameColor || "").toLowerCase().includes(search) ||
           r.priceLabelName.toLowerCase().includes(search) ||
           (r.notes || "").toLowerCase().includes(search)
       );
@@ -48,9 +49,9 @@ export async function GET(req: NextRequest) {
 
     if (isExport) {
       let csv =
-        "Kode Frame,Bentuk,Label Warna,Harga,Lebar Lensa,Lebar Frame Depan,Tinggi Kacamata,Jarak Hidung,Panjang Gagang,Link Drive Assets,Status,Catatan\n";
+        "Kode Frame,Bentuk,Warna Frame,Label Warna,Harga,Lebar Lensa,Lebar Frame Depan,Tinggi Kacamata,Jarak Hidung,Panjang Gagang,Link Drive Assets,Status,Catatan\n";
       for (const r of records) {
-        csv += `"${r.code}","${r.shape || ""}","${r.priceLabelName}",${r.price},"${r.dimensionsCm.lebarLensa}","${r.dimensionsCm.lebarFrameDepan}","${r.dimensionsCm.tinggiKacamata}","${r.dimensionsCm.jarakHidung}","${r.dimensionsCm.panjangGagang}","${r.driveAssetLink || ""}","${r.status}","${(r.notes || "").replace(/"/g, '""')}"\n`;
+        csv += `"${r.code}","${r.shape || ""}","${(r.frameColor || "").replace(/"/g, '""')}","${r.priceLabelName}",${r.price},"${r.dimensionsCm.lebarLensa}","${r.dimensionsCm.lebarFrameDepan}","${r.dimensionsCm.tinggiKacamata}","${r.dimensionsCm.jarakHidung}","${r.dimensionsCm.panjangGagang}","${r.driveAssetLink || ""}","${r.status}","${(r.notes || "").replace(/"/g, '""')}"\n`;
       }
       return new NextResponse(csv, {
         headers: {
@@ -80,10 +81,18 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (body.priceLabelId === "custom" && (!body.price || Number(body.price) <= 0)) {
+      return NextResponse.json(
+        { ok: false, error: "Nominal harga custom harus lebih dari 0." },
+        { status: 400 }
+      );
+    }
+
     const saved = await saveCatalogPhotoRecord({
       id: body.id,
       code: String(body.code),
       shape: body.shape,
+      frameColor: body.frameColor,
       priceLabelId: body.priceLabelId || "lbl-99k",
       priceLabelName: body.priceLabelName || "",
       priceColorHex: body.priceColorHex || "",
