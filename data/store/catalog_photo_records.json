@@ -18,7 +18,7 @@
     "driveAssetLink": "",
     "status": "Belum Difoto",
     "notes": "Data Mas Yanuar",
-    "createdAt": "2026-12-10T03:51:01.255Z",
+    "createdAt": "2026-12-10T03:50:00.000Z",
     "updatedAt": "2026-12-10T03:51:01.255Z"
   },
   {
@@ -40,7 +40,7 @@
     "driveAssetLink": "",
     "status": "Belum Difoto",
     "notes": "Data Mas Yanuar",
-    "createdAt": "2026-12-10T03:51:01.255Z",
+    "createdAt": "2026-12-10T03:50:01.000Z",
     "updatedAt": "2026-12-10T03:51:01.255Z"
   },
   {
@@ -62,7 +62,7 @@
     "driveAssetLink": "",
     "status": "Belum Difoto",
     "notes": "Data Mas Yanuar",
-    "createdAt": "2026-12-10T03:51:01.255Z",
+    "createdAt": "2026-12-10T03:50:02.000Z",
     "updatedAt": "2026-12-10T03:51:01.255Z"
   },
   {
@@ -84,7 +84,7 @@
     "driveAssetLink": "",
     "status": "Belum Difoto",
     "notes": "Data Mas Yanuar",
-    "createdAt": "2026-12-10T03:51:01.255Z",
+    "createdAt": "2026-12-10T03:50:03.000Z",
     "updatedAt": "2026-12-10T03:51:01.255Z"
   },
   {
@@ -106,7 +106,51 @@
     "driveAssetLink": "",
     "status": "Belum Difoto",
     "notes": "Data Mas Yanuar",
-    "createdAt": "2026-12-10T03:51:01.255Z",
+    "createdAt": "2026-12-10T03:50:04.000Z",
     "updatedAt": "2026-12-10T03:51:01.255Z"
+  },
+  {
+    "id": "catphoto-1796875083150-n3m6",
+    "code": "2875",
+    "shape": "Geometric",
+    "frameColor": "Black, Silver Black, Rosegold",
+    "priceLabelId": "lbl-139k",
+    "priceLabelName": "Hijau Terang",
+    "priceColorHex": "#089E44",
+    "price": 139000,
+    "dimensionsCm": {
+      "lebarLensa": "5,2",
+      "lebarFrameDepan": "13,5",
+      "tinggiKacamata": "4,8",
+      "jarakHidung": "2",
+      "panjangGagang": "13,5"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "",
+    "createdAt": "2026-12-10T03:58:03.150Z",
+    "updatedAt": "2026-12-10T03:58:03.150Z"
+  },
+  {
+    "id": "catphoto-1796875258144-me7i",
+    "code": "YJ81014",
+    "shape": "Geometric",
+    "frameColor": "",
+    "priceLabelId": "lbl-129k",
+    "priceLabelName": "Hijau Mint",
+    "priceColorHex": "#C5E3CD",
+    "price": 129000,
+    "dimensionsCm": {
+      "lebarLensa": "5",
+      "lebarFrameDepan": "13,1",
+      "tinggiKacamata": "4,8",
+      "jarakHidung": "1,8",
+      "panjangGagang": "14"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "",
+    "createdAt": "2026-12-10T04:00:58.144Z",
+    "updatedAt": "2026-12-10T04:00:58.144Z"
   }
 ]

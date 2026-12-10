@@ -59,6 +59,7 @@ export default function AdminDataFotoKatalogPage() {
   const [search, setSearch] = useState("");
   const [priceFilter, setPriceFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [sortBy, setSortBy] = useState<"oldest" | "newest" | "price_desc" | "price_asc">("oldest");
 
   // Modal state
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -89,6 +90,7 @@ export default function AdminDataFotoKatalogPage() {
         search,
         priceLabelId: priceFilter,
         status: statusFilter,
+        sort: sortBy,
       });
       const res = await fetch(`/api/admin/catalog-photos?${qs.toString()}`, {
         cache: "no-store",
@@ -110,7 +112,7 @@ export default function AdminDataFotoKatalogPage() {
     } finally {
       setLoading(false);
     }
-  }, [search, priceFilter, statusFilter]);
+  }, [search, priceFilter, statusFilter, sortBy]);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -287,8 +289,9 @@ export default function AdminDataFotoKatalogPage() {
   const handleExportCsv = () => {
     const qs = new URLSearchParams({
       search,
-      priceLabelId,
+      priceLabelId: priceFilter,
       status: statusFilter,
+      sort: sortBy,
       export: "csv",
     });
     window.open(`/api/admin/catalog-photos?${qs.toString()}`, "_blank");
@@ -433,6 +436,20 @@ export default function AdminDataFotoKatalogPage() {
             </option>
           ))}
         </select>
+
+        <select
+          value={sortBy}
+          onChange={(e) =>
+            setSortBy(e.target.value as "oldest" | "newest" | "price_desc" | "price_asc")
+          }
+          aria-label="Urutkan"
+          className="rounded-xl border border-isy-line bg-white px-3 py-2 text-xs font-semibold text-isy-ink focus:border-isy-emerald focus:outline-none"
+        >
+          <option value="oldest">Urutan Pengisian (1 → Akhir)</option>
+          <option value="newest">Terbaru Diinput</option>
+          <option value="price_desc">Harga Tertinggi</option>
+          <option value="price_asc">Harga Terendah</option>
+        </select>
       </div>
 
       {/* Mobile Card List (iOS / Android friendly, no horizontal cutoff) */}
@@ -446,7 +463,7 @@ export default function AdminDataFotoKatalogPage() {
             Belum ada data frame. Tap <strong>Tambah Data Frame</strong> di atas untuk mulai mendata 10+ katalog.
           </div>
         ) : (
-          records.map((r) => (
+          records.map((r, idx) => (
             <div
               key={r.id}
               className="rounded-2xl border border-isy-line bg-white p-4 space-y-3 shadow-2xs"
@@ -454,6 +471,9 @@ export default function AdminDataFotoKatalogPage() {
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="font-mono font-black text-base text-isy-ink">
+                    <span className="text-xs font-sans font-bold text-isy-text-secondary mr-1.5">
+                      #{idx + 1}
+                    </span>
                     {r.code}
                   </p>
                   {(r.shape || r.frameColor) && (
@@ -579,10 +599,13 @@ export default function AdminDataFotoKatalogPage() {
                   </td>
                 </tr>
               ) : (
-                records.map((r) => (
+                records.map((r, idx) => (
                   <tr key={r.id} className="hover:bg-isy-mist/20 transition-colors">
                     <td className="px-4 py-3.5 whitespace-nowrap">
                       <p className="font-mono font-black text-isy-ink text-sm">
+                        <span className="text-xs font-sans font-bold text-isy-text-secondary mr-1.5">
+                          #{idx + 1}
+                        </span>
                         {r.code}
                       </p>
                       {(r.shape || r.frameColor) && (

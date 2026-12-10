@@ -26,6 +26,7 @@ export async function GET(req: NextRequest) {
     const search = (searchParams.get("search") || "").trim().toLowerCase();
     const priceLabelId = searchParams.get("priceLabelId") || "all";
     const status = searchParams.get("status") || "all";
+    const sort = searchParams.get("sort") || "oldest";
     const isExport = searchParams.get("export") === "csv";
 
     let records = await getCatalogPhotoRecords(true);
@@ -46,6 +47,20 @@ export async function GET(req: NextRequest) {
           (r.notes || "").toLowerCase().includes(search)
       );
     }
+
+    records.sort((a, b) => {
+      if (sort === "newest") {
+        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+      }
+      if (sort === "price_desc") {
+        return (b.price || 0) - (a.price || 0);
+      }
+      if (sort === "price_asc") {
+        return (a.price || 0) - (b.price || 0);
+      }
+      // Default "oldest": chronological order of entry (#1 first entered -> latest)
+      return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+    });
 
     if (isExport) {
       let csv =
