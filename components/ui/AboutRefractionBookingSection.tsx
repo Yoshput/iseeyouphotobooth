@@ -9,7 +9,7 @@
  */
 
 import { useState } from "react";
-import Image from "next/image";
+import { ChevronDown } from "lucide-react";
 import { BRANCHES } from "@/lib/branches";
 import { trackAntrianBooking } from "@/lib/telemetry";
 
@@ -19,6 +19,7 @@ export default function AboutRefractionBookingSection() {
   const [customerPhone, setCustomerPhone] = useState<string>("");
   const [bookingDate, setBookingDate] = useState<string>("");
   const [bookingTime, setBookingTime] = useState<string>("Siang (12.00 - 15.00 WIB)");
+  const [showDetails, setShowDetails] = useState<boolean>(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [confirmedQueue, setConfirmedQueue] = useState<{
@@ -88,53 +89,82 @@ Mohon konfirmasi ketersediaan slotnya ya. Terima kasih!`;
   };
 
   return (
-    <section id="antrian-cek-mata" className="relative w-full overflow-hidden bg-white px-6 py-20 sm:py-28 border-t border-isy-line/60">
-      <div className="mx-auto max-w-6xl relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* LEFT 7-cols: Story & Framing */}
-        <div className="lg:col-span-7 space-y-6">
-          <h2 className="text-3xl sm:text-5xl font-black text-isy-green-deep leading-tight">
-            Cek Mata Gratis
-            <br />
-            <span className="text-isy-green-bright">dan Konsultasi Refraksi Akurat</span>
-          </h2>
-
-          <div className="space-y-4 text-xs sm:text-sm text-isy-ink/75 leading-relaxed">
-            <p>
-              Berdiri sejak tahun 2019, <strong>Optik I See You</strong> hadir dengan dedikasi memberikan solusi penglihatan jernih, nyaman, dan gaya kacamata estetik modern. Kami menyediakan <strong>Layanan Cek Mata Gratis</strong> menggunakan perangkat <em>Autorefractor (Refractometer Digital)</em> komputerisasi terkini serta <em>Trial Lens Set</em> lengkap.
-            </p>
-            <p>
-              Staf refraksionis berpengalaman kami akan membantu mengukur tingkat minus (miopia), silinder (astigmatisme), hingga plus (presbiopia) secara presisi, lalu memberikan rekomendasi lensa dan frame yang paling pas dengan gaya hidup serta bentuk wajahmu.
-            </p>
+    <section
+      id="antrian-cek-mata"
+      className="relative w-full overflow-hidden bg-white px-4 sm:px-6 py-10 sm:py-16 lg:py-20 border-t border-isy-line/60 scroll-mt-16"
+    >
+      <div className="mx-auto max-w-6xl relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start lg:items-center">
+        {/* LEFT 6-cols: Compact Heading + Collapsible Dropdown */}
+        <div className="lg:col-span-6 space-y-3 sm:space-y-4">
+          <div className="space-y-1.5">
+            <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-black text-isy-green-deep leading-tight">
+              Cek Mata Gratis{" "}
+              <span className="text-isy-green-bright">
+                &amp; Konsultasi Refraksi
+              </span>
+            </h2>
           </div>
 
-          {/* 3 Pillars */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-            <div className="rounded-2xl border border-isy-line bg-isy-mist/40 p-4 space-y-1">
-              <h4 className="text-xs font-bold text-isy-green-deep">Refraktometer Digital</h4>
-              <p className="text-[11px] text-isy-ink/60">Pengukuran akurat dalam hitungan detik</p>
-            </div>
-            <div className="rounded-2xl border border-isy-line bg-isy-mist/40 p-4 space-y-1">
-              <h4 className="text-xs font-bold text-isy-green-deep">Trial Lens Fitting</h4>
-              <p className="text-[11px] text-isy-ink/60">Uji coba kenyamanan lensa secara langsung</p>
-            </div>
-            <div className="rounded-2xl border border-isy-line bg-isy-mist/40 p-4 space-y-1">
-              <h4 className="text-xs font-bold text-isy-green-deep">100% Gratis</h4>
-              <p className="text-[11px] text-isy-ink/60">Tanpa biaya dan bebas konsultasi model</p>
-            </div>
+          {/* Minimalist Collapsible Dropdown (default collapsed so Form appears immediately) */}
+          <div className="rounded-2xl border border-isy-line bg-isy-mist/30 overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setShowDetails((prev) => !prev)}
+              aria-expanded={showDetails}
+              className="w-full flex items-center justify-between gap-3 px-4 py-2.5 sm:py-3 text-left text-xs font-bold text-isy-green-deep hover:bg-isy-mist/50 transition-colors cursor-pointer"
+            >
+              <span className="truncate">
+                Detail Layanan &amp; Keunggulan (Refraktometer · Trial Lens · 100% Gratis)
+              </span>
+              <ChevronDown
+                className={`h-4 w-4 shrink-0 text-isy-green-bright transition-transform duration-200 ${
+                  showDetails ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {showDetails && (
+              <div className="px-4 pb-4 pt-2 border-t border-isy-line/70 space-y-3.5 text-xs text-isy-ink/75 leading-relaxed bg-white/70">
+                <p>
+                  Berdiri sejak tahun 2019, <strong>Optik I See You</strong> menyediakan{" "}
+                  <strong>Layanan Cek Mata Gratis</strong> menggunakan perangkat{" "}
+                  <em>Autorefractor (Refractometer Digital)</em> komputerisasi terkini serta{" "}
+                  <em>Trial Lens Set</em> lengkap.
+                </p>
+                <p>
+                  Staf refraksionis berpengalaman kami membantu mengukur minus, silinder, hingga plus secara presisi serta merekomendasikan lensa dan frame yang paling pas.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                  <div className="rounded-xl border border-isy-line bg-isy-mist/40 p-3 space-y-0.5">
+                    <h4 className="text-[11px] font-bold text-isy-green-deep">Refraktometer Digital</h4>
+                    <p className="text-[10.5px] text-isy-ink/60">Pengukuran akurat dalam hitungan detik</p>
+                  </div>
+                  <div className="rounded-xl border border-isy-line bg-isy-mist/40 p-3 space-y-0.5">
+                    <h4 className="text-[11px] font-bold text-isy-green-deep">Trial Lens Fitting</h4>
+                    <p className="text-[10.5px] text-isy-ink/60">Uji coba kenyamanan lensa secara langsung</p>
+                  </div>
+                  <div className="rounded-xl border border-isy-line bg-isy-mist/40 p-3 space-y-0.5">
+                    <h4 className="text-[11px] font-bold text-isy-green-deep">100% Gratis</h4>
+                    <p className="text-[10.5px] text-isy-ink/60">Tanpa biaya &amp; bebas konsultasi model</p>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
-        {/* RIGHT 5-cols: Interactive Quick Booking Widget */}
-        <div className="lg:col-span-5">
-          <div className="rounded-3xl border-2 border-isy-green-bright/30 bg-gradient-to-b from-white to-isy-ivory/50 p-6 sm:p-8 shadow-xl shadow-isy-green-bright/5 space-y-5">
-            <div className="space-y-1">
+        {/* RIGHT 6-cols: Interactive Quick Booking Widget (Visible Immediately) */}
+        <div className="lg:col-span-6">
+          <div className="rounded-3xl border-2 border-isy-green-bright/30 bg-gradient-to-b from-white to-isy-ivory/50 p-4 sm:p-7 shadow-xl shadow-isy-green-bright/5 space-y-4">
+            <div className="space-y-0.5">
               <span className="text-[10px] font-extrabold uppercase tracking-widest text-isy-green-bright">
                 RESERVASI ONLINE CEPAT
               </span>
-              <h3 className="text-xl sm:text-2xl font-black text-isy-green-deep">
+              <h3 className="text-lg sm:text-2xl font-black text-isy-green-deep">
                 Jadwalkan Cek Mata Gratis
               </h3>
-              <p className="text-xs text-isy-ink/60">
+              <p className="text-[11px] sm:text-xs text-isy-ink/60">
                 Pilih cabang dan waktu kunjungan, pesan terkirim otomatis ke WhatsApp cabang:
               </p>
             </div>
