@@ -61,7 +61,7 @@ import {
   type FrameMatchDetail,
   SHAPE_META,
 } from "@/lib/faceShape";
-import { trackTryOn, trackPhotoShare } from "@/lib/telemetry";
+import { trackTryOn, trackPhotoShare, trackArStage } from "@/lib/telemetry";
 import { BRANCHES, CS_WHATSAPP_NUMBER, type Branch } from "@/lib/branches";
 
 interface GlassesMeta {
@@ -391,8 +391,37 @@ export default function TryOnExperience() {
     }, 150);
   }, [tryOnMode, showToast]);
 
+  // Compress any PNG/large dataUrl to lightweight JPEG for fast R2 upload (< 400KB)
+  const compressForUpload = useCallback((dataUrl: string): Promise<string> => {
+    return new Promise((resolve) => {
+      const img = new window.Image();
+      img.onload = () => {
+        const maxDim = 1280;
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > maxDim || h > maxDim) {
+          const ratio = Math.min(maxDim / w, maxDim / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(dataUrl);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", 0.85));
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    });
+  }, []);
+
   // Direct download captured photo
-  const handleDownloadPhoto = useCallback(() => {
+  const handleDownloadPhoto = useCallback(async () => {
     if (!capturedPhoto) return;
     const ts = Date.now();
     const link = document.createElement("a");
@@ -402,21 +431,29 @@ export default function TryOnExperience() {
     link.click();
     document.body.removeChild(link);
 
-    // Save finished Try-On photo to Cloudflare R2 in background (non-blocking)
-    fetch("/api/upload-photo", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        stripDataUrl: capturedPhoto,
-        folder: "tryon-photos",
-        photoId: `tryon-${activeGlasses.id}-${ts}`,
-      }),
-      keepalive: true,
-    }).catch(() => {});
-
     trackPhotoShare(activeGlasses.id);
+    trackArStage("completed", {
+      frameId: activeGlasses.id,
+      frameName: activeGlasses.name,
+    });
     showToast("Foto tersimpan di perangkat Anda");
-  }, [capturedPhoto, activeGlasses, showToast]);
+
+    // Save finished Try-On photo to Cloudflare R2 (must NOT use keepalive:true because browser limit is 64KB)
+    try {
+      const compressedJpeg = await compressForUpload(capturedPhoto);
+      await fetch("/api/upload-photo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          stripDataUrl: compressedJpeg,
+          folder: "tryon-photos",
+          photoId: `tryon-${activeGlasses.id}-${ts}`,
+        }),
+      });
+    } catch {
+      // Non-blocking fallback
+    }
+  }, [capturedPhoto, activeGlasses, showToast, compressForUpload]);
 
   // Branch-specific WhatsApp consultation link with authentic routing
   const whatsappUrl = useMemo(() => {
