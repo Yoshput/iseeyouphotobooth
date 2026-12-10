@@ -5,9 +5,15 @@ import { getR2Client, isR2Configured } from "@/lib/r2Client";
 
 export const STORE_DIR = path.join(process.cwd(), "data", "store");
 
-// Fast in-memory cache to eliminate redundant Cloudflare R2 HTTPS roundtrip latency
+// Fast in-memory cache for read-heavy public collections; bypass for auth/real-time admin collections
 const STORE_MEMORY_CACHE = new Map<string, { data: any; expiresAt: number }>();
 const STORE_CACHE_TTL_MS = 15 * 1000; // 15 seconds cache TTL
+const NO_CACHE_COLLECTIONS = new Set([
+  "sessions",
+  "users",
+  "catalog_photo_records",
+  "antrian_bookings",
+]);
 
 export function invalidateStoreCache(collectionName?: string) {
   if (collectionName) {
@@ -30,11 +36,15 @@ function getStorageBucket(): string {
  * Leverages memory caching for ultra-fast (sub-millisecond) reads.
  */
 export async function readStore<T>(collectionName: string, defaultValue: T): Promise<T> {
-  // 0. Instant in-memory cache check
-  const now = Date.now();
-  const cached = STORE_MEMORY_CACHE.get(collectionName);
-  if (cached && now < cached.expiresAt) {
-    return cached.data as T;
+  const bypassCache = NO_CACHE_COLLECTIONS.has(collectionName);
+
+  // 0. Instant in-memory cache check (skip for auth/real-time admin collections)
+  if (!bypassCache) {
+    const now = Date.now();
+    const cached = STORE_MEMORY_CACHE.get(collectionName);
+    if (cached && now < cached.expiresAt) {
+      return cached.data as T;
+    }
   }
 
   const r2Key = `db/${collectionName}.json`;
@@ -82,8 +92,8 @@ export async function readStore<T>(collectionName: string, defaultValue: T): Pro
     }
   }
 
-  // Cache result in memory for fast subsequent queries
-  if (resultData !== null) {
+  // Cache result in memory only for cacheable collections
+  if (resultData !== null && !bypassCache) {
     STORE_MEMORY_CACHE.set(collectionName, {
       data: resultData,
       expiresAt: Date.now() + STORE_CACHE_TTL_MS,
@@ -97,11 +107,13 @@ export async function readStore<T>(collectionName: string, defaultValue: T): Pro
  * Write persistent JSON data to Cloudflare R2 (production) and local store (development).
  */
 export async function writeStore<T>(collectionName: string, data: T): Promise<void> {
-  // Update memory cache immediately so reads within the same process are instant
-  STORE_MEMORY_CACHE.set(collectionName, {
-    data,
-    expiresAt: Date.now() + STORE_CACHE_TTL_MS,
-  });
+  // Update memory cache immediately only for cacheable collections
+  if (!NO_CACHE_COLLECTIONS.has(collectionName)) {
+    STORE_MEMORY_CACHE.set(collectionName, {
+      data,
+      expiresAt: Date.now() + STORE_CACHE_TTL_MS,
+    });
+  }
 
   const jsonContent = JSON.stringify(data, null, 2);
   const r2Key = `db/${collectionName}.json`;
@@ -118,6 +130,7 @@ export async function writeStore<T>(collectionName: string, data: T): Promise<vo
         Key: r2Key,
         Body: jsonContent,
         ContentType: "application/json",
+        CacheControl: "no-store",
       });
       await client.send(cmd);
     } catch (r2Err: any) {

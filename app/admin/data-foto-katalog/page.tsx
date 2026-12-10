@@ -69,9 +69,11 @@ export default function AdminDataFotoKatalogPage() {
   const [notes, setNotes] = useState("");
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   const fetchRecords = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const qs = new URLSearchParams({
         search,
@@ -81,12 +83,20 @@ export default function AdminDataFotoKatalogPage() {
       const res = await fetch(`/api/admin/catalog-photos?${qs.toString()}`, {
         cache: "no-store",
       });
-      if (res.ok) {
-        const json = await res.json();
-        if (json.ok) setRecords(json.records || []);
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) {
+        setLoadError(
+          json.error ||
+            (res.status === 401
+              ? "Sesi login berakhir. Silakan refresh atau login ulang."
+              : "Gagal memuat data foto katalog.")
+        );
+        return;
       }
+      setRecords(json.records || []);
     } catch (err) {
       console.error("Failed to fetch catalog photo records:", err);
+      setLoadError("Gagal terhubung ke server saat memuat data.");
     } finally {
       setLoading(false);
     }
@@ -272,6 +282,20 @@ export default function AdminDataFotoKatalogPage() {
           </button>
         </div>
       </div>
+
+      {/* Load Error Banner */}
+      {loadError && (
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700 flex items-center justify-between gap-2">
+          <span>{loadError}</span>
+          <button
+            type="button"
+            onClick={fetchRecords}
+            className="rounded-lg bg-rose-600 px-3 py-1 text-[11px] font-bold text-white hover:bg-rose-700 cursor-pointer shrink-0"
+          >
+            Coba Lagi
+          </button>
+        </div>
+      )}
 
       {/* Summary KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
