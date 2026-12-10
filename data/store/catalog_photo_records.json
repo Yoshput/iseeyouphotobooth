@@ -1,6 +1,6 @@
 [
   {
-    "id": "catphoto-yanuar-1048",
+    "id": "catphoto-01-1048-ebcf-lexi-m51-18",
     "code": "1048 EBCF LEXI M51 18",
     "shape": "Cat Eye",
     "frameColor": "Brown & Caramel",
@@ -17,12 +17,12 @@
     },
     "driveAssetLink": "",
     "status": "Belum Difoto",
-    "notes": "Data Mas Yanuar",
-    "createdAt": "2026-12-10T03:50:00.000Z",
-    "updatedAt": "2026-12-10T03:51:01.255Z"
+    "notes": "",
+    "createdAt": "2026-12-10T04:55:00.000Z",
+    "updatedAt": "2026-12-10T04:55:00.000Z"
   },
   {
-    "id": "catphoto-yanuar-1369",
+    "id": "catphoto-02-1369",
     "code": "1369",
     "shape": "",
     "frameColor": "Grey, Brown, Black",
@@ -39,12 +39,12 @@
     },
     "driveAssetLink": "",
     "status": "Belum Difoto",
-    "notes": "Data Mas Yanuar",
-    "createdAt": "2026-12-10T03:50:01.000Z",
-    "updatedAt": "2026-12-10T03:51:01.255Z"
+    "notes": "",
+    "createdAt": "2026-12-10T04:55:01.000Z",
+    "updatedAt": "2026-12-10T04:55:01.000Z"
   },
   {
-    "id": "catphoto-yanuar-cz2517",
+    "id": "catphoto-03-cz2517",
     "code": "CZ2517",
     "shape": "",
     "frameColor": "Grey, Brown",
@@ -61,12 +61,12 @@
     },
     "driveAssetLink": "",
     "status": "Belum Difoto",
-    "notes": "Data Mas Yanuar",
-    "createdAt": "2026-12-10T03:50:02.000Z",
-    "updatedAt": "2026-12-10T03:51:01.255Z"
+    "notes": "",
+    "createdAt": "2026-12-10T04:55:02.000Z",
+    "updatedAt": "2026-12-10T04:55:02.000Z"
   },
   {
-    "id": "catphoto-yanuar-cz2557",
+    "id": "catphoto-04-cz2557",
     "code": "CZ2557",
     "shape": "",
     "frameColor": "Clear, Black",
@@ -83,13 +83,13 @@
     },
     "driveAssetLink": "",
     "status": "Belum Difoto",
-    "notes": "Data Mas Yanuar",
-    "createdAt": "2026-12-10T03:50:03.000Z",
-    "updatedAt": "2026-12-10T03:51:01.255Z"
+    "notes": "",
+    "createdAt": "2026-12-10T04:55:03.000Z",
+    "updatedAt": "2026-12-10T04:55:03.000Z"
   },
   {
-    "id": "catphoto-yanuar-1337",
-    "code": "1337",
+    "id": "catphoto-05-1377",
+    "code": "1377",
     "shape": "",
     "frameColor": "Caramel, Black, Grey",
     "priceLabelId": "lbl-129k",
@@ -105,52 +105,228 @@
     },
     "driveAssetLink": "",
     "status": "Belum Difoto",
-    "notes": "Data Mas Yanuar",
-    "createdAt": "2026-12-10T03:50:04.000Z",
-    "updatedAt": "2026-12-10T03:51:01.255Z"
+    "notes": "",
+    "createdAt": "2026-12-10T04:55:04.000Z",
+    "updatedAt": "2026-12-10T04:55:04.000Z"
   },
   {
-    "id": "catphoto-1796875083150-n3m6",
-    "code": "2875",
-    "shape": "Geometric",
+    "id": "catphoto-06-titan-2875",
+    "code": "TITAN 2875",
+    "shape": "",
     "frameColor": "Black, Silver Black, Rosegold",
     "priceLabelId": "lbl-139k",
     "priceLabelName": "Hijau Terang",
     "priceColorHex": "#089E44",
     "price": 139000,
     "dimensionsCm": {
-      "lebarLensa": "5,2",
-      "lebarFrameDepan": "13,5",
-      "tinggiKacamata": "4,8",
-      "jarakHidung": "2",
-      "panjangGagang": "13,5"
+      "lebarLensa": "5,2 cm",
+      "lebarFrameDepan": "13,5 cm",
+      "tinggiKacamata": "4,8 cm",
+      "jarakHidung": "2 cm",
+      "panjangGagang": "13,5 cm"
     },
     "driveAssetLink": "",
     "status": "Belum Difoto",
     "notes": "",
-    "createdAt": "2026-12-10T03:58:03.150Z",
-    "updatedAt": "2026-12-10T03:58:03.150Z"
+    "createdAt": "2026-12-10T04:55:05.000Z",
+    "updatedAt": "2026-12-10T04:55:05.000Z"
   },
   {
-    "id": "catphoto-1796875258144-me7i",
+    "id": "catphoto-07-yj81014",
     "code": "YJ81014",
-    "shape": "Geometric",
-    "frameColor": "",
+    "shape": "",
+    "frameColor": "Brown, Silver Blue, Rosegold, Silver Deep Blue",
+    "priceLabelId": "lbl-139k",
+    "priceLabelName": "Hijau Terang",
+    "priceColorHex": "#089E44",
+    "price": 139000,
+    "dimensionsCm": {
+      "lebarLensa": "5 cm",
+      "lebarFrameDepan": "13,1 cm",
+      "tinggiKacamata": "4,8 cm",
+      "jarakHidung": "1,8 cm",
+      "panjangGagang": "14 cm"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "",
+    "createdAt": "2026-12-10T04:55:06.000Z",
+    "updatedAt": "2026-12-10T04:55:06.000Z"
+  },
+  {
+    "id": "catphoto-08-8428",
+    "code": "8428",
+    "shape": "",
+    "frameColor": "Caramel, Clear",
     "priceLabelId": "lbl-129k",
     "priceLabelName": "Hijau Mint",
     "priceColorHex": "#C5E3CD",
     "price": 129000,
     "dimensionsCm": {
-      "lebarLensa": "5",
-      "lebarFrameDepan": "13,1",
-      "tinggiKacamata": "4,8",
-      "jarakHidung": "1,8",
-      "panjangGagang": "14"
+      "lebarLensa": "5 cm",
+      "lebarFrameDepan": "13,7 cm",
+      "tinggiKacamata": "4,6 cm",
+      "jarakHidung": "2 cm",
+      "panjangGagang": "14,5 cm"
     },
     "driveAssetLink": "",
     "status": "Belum Difoto",
     "notes": "",
-    "createdAt": "2026-12-10T04:00:58.144Z",
-    "updatedAt": "2026-12-10T04:00:58.144Z"
+    "createdAt": "2026-12-10T04:55:07.000Z",
+    "updatedAt": "2026-12-10T04:55:07.000Z"
+  },
+  {
+    "id": "catphoto-09-titan-2835",
+    "code": "TITAN 2835",
+    "shape": "",
+    "frameColor": "Rosegold Black, Silver, Black",
+    "priceLabelId": "lbl-129k",
+    "priceLabelName": "Hijau Mint",
+    "priceColorHex": "#C5E3CD",
+    "price": 129000,
+    "dimensionsCm": {
+      "lebarLensa": "5 cm",
+      "lebarFrameDepan": "13 cm",
+      "tinggiKacamata": "4,8 cm",
+      "jarakHidung": "2,2 cm",
+      "panjangGagang": "13,3 cm"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "",
+    "createdAt": "2026-12-10T04:55:08.000Z",
+    "updatedAt": "2026-12-10T04:55:08.000Z"
+  },
+  {
+    "id": "catphoto-10-tr-6812",
+    "code": "TR 6812",
+    "shape": "",
+    "frameColor": "Clear Blue, Black",
+    "priceLabelId": "lbl-199k",
+    "priceLabelName": "Biru Navy",
+    "priceColorHex": "#282D78",
+    "price": 199000,
+    "dimensionsCm": {
+      "lebarLensa": "5,3 cm",
+      "lebarFrameDepan": "13,7 cm",
+      "tinggiKacamata": "4,8 cm",
+      "jarakHidung": "1,7 cm",
+      "panjangGagang": "13,6 cm"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "",
+    "createdAt": "2026-12-10T04:55:09.000Z",
+    "updatedAt": "2026-12-10T04:55:09.000Z"
+  },
+  {
+    "id": "catphoto-11-5509",
+    "code": "5509",
+    "shape": "",
+    "frameColor": "Brown, Black",
+    "priceLabelId": "lbl-219k",
+    "priceLabelName": "Pink Muda",
+    "priceColorHex": "#F4A2C4",
+    "price": 219000,
+    "dimensionsCm": {
+      "lebarLensa": "5 cm",
+      "lebarFrameDepan": "14 cm",
+      "tinggiKacamata": "4,8 cm",
+      "jarakHidung": "2 cm",
+      "panjangGagang": "14,8 cm"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "",
+    "createdAt": "2026-12-10T04:55:10.000Z",
+    "updatedAt": "2026-12-10T04:55:10.000Z"
+  },
+  {
+    "id": "catphoto-12-2034",
+    "code": "2034",
+    "shape": "",
+    "frameColor": "Grey, Caramel",
+    "priceLabelId": "lbl-179k",
+    "priceLabelName": "Biru Cerah",
+    "priceColorHex": "#007AC2",
+    "price": 179000,
+    "dimensionsCm": {
+      "lebarLensa": "4,9 cm",
+      "lebarFrameDepan": "14 cm",
+      "tinggiKacamata": "4,5 cm",
+      "jarakHidung": "1,5 cm",
+      "panjangGagang": "14 cm"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "",
+    "createdAt": "2026-12-10T04:55:11.000Z",
+    "updatedAt": "2026-12-10T04:55:11.000Z"
+  },
+  {
+    "id": "catphoto-13-tr8276",
+    "code": "TR8276",
+    "shape": "",
+    "frameColor": "Clear, Caramel",
+    "priceLabelId": "lbl-199k",
+    "priceLabelName": "Biru Navy",
+    "priceColorHex": "#282D78",
+    "price": 199000,
+    "dimensionsCm": {
+      "lebarLensa": "5,1 cm",
+      "lebarFrameDepan": "13,5 cm",
+      "tinggiKacamata": "4,8 cm",
+      "jarakHidung": "1,6 cm",
+      "panjangGagang": "14 cm"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "",
+    "createdAt": "2026-12-10T04:55:12.000Z",
+    "updatedAt": "2026-12-10T04:55:12.000Z"
+  },
+  {
+    "id": "catphoto-14-cz25115",
+    "code": "CZ25115",
+    "shape": "",
+    "frameColor": "Clear Leopard, Black",
+    "priceLabelId": "lbl-199k",
+    "priceLabelName": "Biru Navy",
+    "priceColorHex": "#282D78",
+    "price": 199000,
+    "dimensionsCm": {
+      "lebarLensa": "4,5 cm",
+      "lebarFrameDepan": "14,2 cm",
+      "tinggiKacamata": "4,8 cm",
+      "jarakHidung": "2,2 cm",
+      "panjangGagang": "14,5 cm"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "",
+    "createdAt": "2026-12-10T04:55:13.000Z",
+    "updatedAt": "2026-12-10T04:55:13.000Z"
+  },
+  {
+    "id": "catphoto-15-zb2461",
+    "code": "ZB2461",
+    "shape": "",
+    "frameColor": "Purple, Brown, Grey",
+    "priceLabelId": "lbl-139k",
+    "priceLabelName": "Hijau Terang",
+    "priceColorHex": "#089E44",
+    "price": 139000,
+    "dimensionsCm": {
+      "lebarLensa": "4,9 cm",
+      "lebarFrameDepan": "13,5 cm",
+      "tinggiKacamata": "4,2 cm",
+      "jarakHidung": "1,9 cm",
+      "panjangGagang": "13,6 cm"
+    },
+    "driveAssetLink": "",
+    "status": "Belum Difoto",
+    "notes": "",
+    "createdAt": "2026-12-10T04:55:14.000Z",
+    "updatedAt": "2026-12-10T04:55:14.000Z"
   }
 ]
