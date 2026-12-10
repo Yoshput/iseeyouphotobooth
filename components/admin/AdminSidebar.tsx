@@ -20,6 +20,9 @@ import {
   Megaphone,
   ShoppingBag,
   ClipboardCheck,
+  CalendarCheck,
+  Camera,
+  ClipboardList,
   Boxes,
   Layers,
   Sliders,
@@ -124,10 +127,28 @@ export default function AdminSidebar({
       tourId: "sidebar-analytics",
     },
     {
+      name: "Antrian Cek Mata",
+      href: "/admin/antrian",
+      icon: CalendarCheck,
+      tourId: "sidebar-antrian",
+    },
+    {
+      name: "Photobooth & Try-On",
+      href: "/admin/photobooth-tryon",
+      icon: Camera,
+      tourId: "sidebar-photobooth-tryon",
+    },
+    {
       name: "Katalog Frame",
       href: "/admin/katalog-frame",
       icon: Glasses,
       tourId: "sidebar-frame",
+    },
+    {
+      name: "Data Foto Katalog",
+      href: "/admin/data-foto-katalog",
+      icon: ClipboardList,
+      tourId: "sidebar-data-foto-katalog",
     },
     {
       name: "Katalog Softlens",

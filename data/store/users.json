@@ -8,21 +8,21 @@
     "role": "owner",
     "isActive": true,
     "createdAt": "2026-10-20T19:26:24.416Z",
-    "updatedAt": "2026-12-01T07:47:08.691Z",
-    "lastLoginAt": "2026-12-01T07:47:08.690Z",
+    "updatedAt": "2026-12-10T02:33:46.547Z",
+    "lastLoginAt": "2026-12-10T02:33:46.547Z",
     "username": "owner"
   },
   {
     "id": "usr-marketplace-cs",
     "email": "cs.marketplace@optikiseeyou.com",
     "name": "Admin CS Marketplace",
-    "passwordHash": "982bdd87bcc35f6740b48fc19befbcbb36af8ae68754918f63ebf9c24c62421f7f28209e17c291d2a565d8b6fa4bb0214d3917ae3dc10d4dd3956d842541f4b5",
-    "salt": "daa74ba06eeb1492c375d823b6e987ff",
+    "passwordHash": "c27450121e967ea98a3d4b203416b4f751a5addf79c193dbe3ad0031c879ed4c80c4cf6e9c9e361d4e813e5ba47b656eb3157874b80b7ad03983e8f8714202b4",
+    "salt": "44e1a3db0564b274a6c37ac35985e6b3",
     "role": "marketplace_cs",
     "isActive": true,
     "createdAt": "2026-11-24T17:00:00.000Z",
-    "updatedAt": "2026-12-01T05:55:13.481Z",
-    "lastLoginAt": "2026-12-01T05:55:13.481Z",
+    "updatedAt": "2026-12-10T02:36:44.116Z",
+    "lastLoginAt": "2026-12-08T07:52:43.557Z",
     "username": "cs"
   },
   {
@@ -30,11 +30,12 @@
     "username": "cms",
     "email": "cms@optikiseeyou.com",
     "name": "Admin CMS Konten",
-    "passwordHash": "22d30780d6f8ab4dd659d31606b50bb1331cbda9d1f5623dba10dd87811d9ddfa385284556d58aae57dddf2b7c4799d10e6f5c0f2a5b1deeb3b96855f1374cb7",
-    "salt": "34e9a8faffb608e349d412ded65f5cf3",
+    "passwordHash": "f817082891269ad4cf9612d0f93aee19a60926904b0503d053f9cbd1b6f6dd9233363411859d8fd4382217ab250b86455cf53ad10a9cdb9ac2b997481f78db39",
+    "salt": "f3dcffb1828333563ae2509c4cfc5635",
     "role": "admin",
     "isActive": true,
     "createdAt": "2026-12-01T08:03:38.103Z",
-    "updatedAt": "2026-12-01T08:03:38.103Z"
+    "updatedAt": "2026-12-10T02:36:44.116Z",
+    "lastLoginAt": "2026-12-08T07:54:17.320Z"
   }
 ]

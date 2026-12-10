@@ -109,7 +109,7 @@ export async function GET(req: NextRequest) {
   } catch (err: unknown) {
     const s3Error = err as { $metadata?: { httpStatusCode?: number }; name?: string };
     if (s3Error?.$metadata?.httpStatusCode === 404 || s3Error?.name === "NoSuchKey") {
-      return new NextResponse("Foto tidak ditemukan atau sudah melewati batas 7 hari.", {
+      return new NextResponse("Foto tidak ditemukan atau sudah melewati batas 30 hari.", {
         status: 404,
       });
     }

@@ -13,6 +13,12 @@ import {
   updateMonthlySummary,
   getMonthlySummary,
 } from "@/lib/db/r2Analytics";
+import {
+  createAntrianBooking,
+  updateAntrianSyncStatus,
+  validateAntrianPayload,
+  AntrianSource,
+} from "@/lib/db/antrianRepository";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -57,6 +63,9 @@ export async function POST(req: NextRequest) {
       faceShape,
       channel,
       branch,
+      city,
+      source,
+      notes,
       customerName,
       customerPhone,
       bookingDate,
@@ -65,30 +74,62 @@ export async function POST(req: NextRequest) {
 
     const yearMonth = getCurrentYearMonth();
     const timestamp = new Date().toISOString();
+    let createdBooking: Awaited<ReturnType<typeof createAntrianBooking>> | null = null;
+    let r2Synced = false;
 
-    // 1. Save specific event record into Cloudflare R2 per month
+    // 1. Save specific event record into Admin CMS store & Cloudflare R2 per month
     if (type === "antrian_booking") {
+      const validation = validateAntrianPayload({
+        customerName,
+        customerPhone,
+        branch,
+        city,
+      });
+      if (!validation.valid) {
+        return NextResponse.json(
+          { ok: false, error: validation.error },
+          { status: 400, headers: corsHeaders() }
+        );
+      }
+
       const bookingId = `book-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
-      const bookingRecord = {
-        bookingId,
+      createdBooking = await createAntrianBooking({
+        id: bookingId,
+        branch,
+        city,
+        customerName,
+        customerPhone,
+        bookingDate,
+        bookingTime,
+        source: (source as AntrianSource) || "website",
+        notes,
         sessionId,
         visitorId,
-        branch: branch || "purwokerto",
-        customerName: customerName || "Pelanggan",
-        customerPhone: customerPhone || "-",
-        bookingDate: bookingDate || "Hari Ini",
-        bookingTime: bookingTime || "Siang",
+      });
+
+      const bookingRecord = {
+        bookingId: createdBooking.id,
+        queueCode: createdBooking.queueCode,
+        sessionId,
+        visitorId,
+        branch: createdBooking.branch,
+        city: createdBooking.city,
+        customerName: createdBooking.customerName,
+        customerPhone: createdBooking.customerPhone,
+        bookingDate: createdBooking.bookingDate,
+        bookingTime: createdBooking.bookingTime,
+        source: createdBooking.source,
         timestamp,
         yearMonth,
       };
 
-      // Save to antrian/YYYY-MM/
-      await writeJsonToR2(`antrian/${yearMonth}/${bookingId}.json`, bookingRecord);
+      // Save to antrian/YYYY-MM/ in Cloudflare R2
+      r2Synced = await writeJsonToR2(`antrian/${yearMonth}/${bookingId}.json`, bookingRecord);
 
       // Update monthly summary in R2
       await updateMonthlySummary((prev) => {
         prev.antrianBookings = (prev.antrianBookings || 0) + 1;
-        const b = (branch || "purwokerto").toLowerCase();
+        const b = createdBooking!.branch.toLowerCase();
         if (b.includes("clp") || b.includes("cilacap")) {
           prev.branches.cilacap = (prev.branches.cilacap || 0) + 1;
         } else if (b.includes("pbg") || b.includes("purbalingga")) {
@@ -140,6 +181,7 @@ export async function POST(req: NextRequest) {
     }
 
     // 2. Forward telemetry to IMI (iseeyou-marketing-intelligence)
+    let imiSynced = false;
     try {
       const imiPayload = {
         eventType:
@@ -148,7 +190,9 @@ export async function POST(req: NextRequest) {
             : type === "photo_share"
             ? "photobooth_share"
             : "photobooth_tryon",
-        branch: branch || "pwt",
+        branch: createdBooking?.branch || branch || "pwt",
+        city: createdBooking?.city,
+        queueCode: createdBooking?.queueCode,
         sourceUrl: "https://optikiseeyou.com",
         device: "mobile",
         frameName,
@@ -156,18 +200,37 @@ export async function POST(req: NextRequest) {
         timestamp,
       };
 
-      // Non-blocking fetch with 2.5s timeout to not slow down user
-      fetch(IMI_TRACK_URL, {
+      const imiRes = await fetch(IMI_TRACK_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(imiPayload),
         signal: AbortSignal.timeout(2500),
       }).catch((err) => {
         console.warn("IMI webhook dispatch skipped:", err?.message || err);
+        return null;
       });
+      imiSynced = Boolean(imiRes && imiRes.ok);
     } catch (imiErr) {
       console.warn("IMI sync skipped:", imiErr);
     }
+
+    if (createdBooking) {
+      await updateAntrianSyncStatus(createdBooking.id, {
+        syncedToR2: r2Synced,
+        syncedToImi: imiSynced,
+      });
+    }
+
+    return NextResponse.json(
+      {
+        ok: true,
+        timestamp,
+        bookingId: createdBooking?.id,
+        queueCode: createdBooking?.queueCode,
+        city: createdBooking?.city,
+      },
+      { headers: corsHeaders() }
+    );
 
     return NextResponse.json(
       {

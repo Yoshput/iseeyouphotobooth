@@ -93,11 +93,16 @@ export default function TryOnExperience() {
   const cameraContainerRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Default to first real photo asset
+  // Default to requested ?frame=<id> query param if present, otherwise first real photo asset
   const initialIndex = useMemo(() => {
+    const requestedFrame = searchParams?.get("frame");
+    if (requestedFrame) {
+      const matchedIdx = tryOnManifest.findIndex((g) => g.id === requestedFrame);
+      if (matchedIdx >= 0) return matchedIdx;
+    }
     const realIdx = tryOnManifest.findIndex((g) => g.isRealPhoto);
     return realIdx >= 0 ? realIdx : 0;
-  }, []);
+  }, [searchParams]);
 
   // Mode: Live Camera vs. Uploaded Photo
   const [tryOnMode, setTryOnMode] = useState<"camera" | "photo">("camera");
@@ -389,12 +394,25 @@ export default function TryOnExperience() {
   // Direct download captured photo
   const handleDownloadPhoto = useCallback(() => {
     if (!capturedPhoto) return;
+    const ts = Date.now();
     const link = document.createElement("a");
-    link.download = `isy-tryon-${activeGlasses.id}-${Date.now()}.jpg`;
+    link.download = `isy-tryon-${activeGlasses.id}-${ts}.jpg`;
     link.href = capturedPhoto;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+
+    // Save finished Try-On photo to Cloudflare R2 in background (non-blocking)
+    fetch("/api/upload-photo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        stripDataUrl: capturedPhoto,
+        folder: "tryon-photos",
+        photoId: `tryon-${activeGlasses.id}-${ts}`,
+      }),
+      keepalive: true,
+    }).catch(() => {});
 
     trackPhotoShare(activeGlasses.id);
     showToast("Foto tersimpan di perangkat Anda");
@@ -414,10 +432,35 @@ export default function TryOnExperience() {
     trackPhotoShare(activeGlasses.id);
   }, [activeGlasses]);
 
+  // Sync ?frame=<id> query param when arriving from Marketplace or changing selection
+  useEffect(() => {
+    const requestedFrame = searchParams?.get("frame");
+    if (!requestedFrame) return;
+    const matchedIdx = tryOnManifest.findIndex((g) => g.id === requestedFrame);
+    if (matchedIdx < 0) return;
+
+    setSelectedCategory("all");
+    setSelectedIndex(matchedIdx);
+    const chosen = tryOnManifest[matchedIdx];
+    if (chosen && chosen.id !== "none") {
+      trackTryOn(chosen.id, chosen.name);
+      showToast(`Mencoba ${chosen.name}`);
+    }
+
+    const t = setTimeout(() => {
+      const btn = document.querySelector(`[data-frame-id="${requestedFrame}"]`);
+      if (btn instanceof HTMLElement) {
+        btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
+    }, 180);
+
+    return () => clearTimeout(t);
+  }, [searchParams, showToast]);
+
   const hasAdjustments = manualScale !== 1.0 || manualOffsetX !== 0 || manualOffsetY !== 0 || manualRotation !== 0;
 
   return (
-    <div className="min-h-screen bg-[#FAFAF8] text-[#18251F] flex flex-col font-sans selection:bg-[#104D37] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAF8] text-[#18251F] flex flex-col font-sans selection:bg-[#104D37] selection:text-white animate-in fade-in slide-in-from-bottom-2 duration-300 ease-out">
       {/* Hidden File Input for Photo Upload */}
       <input
         ref={fileInputRef}
@@ -944,6 +987,7 @@ export default function TryOnExperience() {
                     <button
                       key={g.id}
                       type="button"
+                      data-frame-id={g.id}
                       onClick={() => handleSelectGlasses(globalIndex)}
                       className={`relative rounded-xl border p-3 text-center transition-all cursor-pointer flex flex-col items-center justify-center ${
                         isSelected

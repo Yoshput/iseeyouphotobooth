@@ -208,7 +208,7 @@ function DownloadPortalContent() {
               Foto Sudah Tidak Tersedia
             </h2>
             <p className="text-xs text-isy-ink/70 leading-relaxed pt-1">
-              Foto ini sudah melewati batas masa penyimpanan 7 hari atau sudah dihapus otomatis sesuai kebijakan privasi dan pembersihan Cloudflare R2 Optik I See You.
+              Foto ini sudah melewati batas masa penyimpanan 30 hari atau sudah dihapus otomatis sesuai kebijakan privasi dan pembersihan Cloudflare R2 Optik I See You.
             </p>
           </div>
 
@@ -285,13 +285,13 @@ function DownloadPortalContent() {
           </div>
         </div>
 
-        {/* 7 Days Expiry Notice Pill */}
+        {/* 30 Days Expiry Notice Pill */}
         <div className="flex items-center justify-center gap-1.5 rounded-full bg-amber-50 border border-amber-200/80 px-3 py-1 text-[10px] font-semibold text-amber-800">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-amber-700 shrink-0">
             <circle cx="12" cy="12" r="10" />
             <polyline points="12 6 12 12 16 14" />
           </svg>
-          <span>Foto cloud aktif 7 hari. Segera simpan ke galeri!</span>
+          <span>Foto cloud aktif 30 hari. Segera simpan ke galeri!</span>
         </div>
 
 

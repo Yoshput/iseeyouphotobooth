@@ -7,6 +7,7 @@
 
 import { getSupabase, isSupabaseConfigured } from "@/lib/db/supabaseClient";
 import { readStore, writeStore } from "@/lib/db/storage";
+import { syncAntrianFromR2AndEvents, toWibDateStr } from "@/lib/db/antrianRepository";
 import {
   AnalyticsEvent,
   AnalyticsSession,
@@ -796,16 +797,47 @@ export async function getPhotoboothMetrics(filter: AnalyticsDateFilter): Promise
 export async function getBookingConversions(filter: AnalyticsDateFilter): Promise<BookingConversionMetrics> {
   const { startDate, endDate } = getDateRangeFromFilter(filter);
   const allEvents = await readStore<AnalyticsEvent[]>("analytics_events", []);
+  const allAntrian = await syncAntrianFromR2AndEvents();
 
   const rangeEvents = allEvents.filter((e) => {
-    const d = e.occurredAt.split("T")[0];
+    const d = toWibDateStr(e.occurredAt);
+    return d >= startDate && d <= endDate;
+  });
+
+  const rangeAntrian = allAntrian.filter((b) => {
+    const d = toWibDateStr(b.createdAt);
     return d >= startDate && d <= endDate;
   });
 
   const formOpens = rangeEvents.filter((e) => e.eventName === "booking_form_opened").length;
-  const submissions = rangeEvents.filter((e) => e.eventName === "antrian_booking" || e.eventName === "booking_submitted").length;
+  const submissions = rangeAntrian.length;
   const wa = rangeEvents.filter((e) => e.eventName === "whatsapp_click").length;
   const catalogInquiries = rangeEvents.filter((e) => e.eventName === "catalog_inquiry").length;
+  const tryOnSessions = rangeEvents.filter(
+    (e) => e.eventName === "tryon_start" || e.eventName === "tryon_frame_selected"
+  ).length;
+
+  // Real branch breakdown from unified antrian_bookings
+  const branchCounts = { purwokerto: 0, cilacap: 0, purbalingga: 0, wonosobo: 0 };
+  for (const b of rangeAntrian) {
+    const key = (b.branch || b.city || "").toLowerCase();
+    if (key.includes("cilacap") || key.includes("clp")) branchCounts.cilacap += 1;
+    else if (key.includes("purbalingga") || key.includes("pbg")) branchCounts.purbalingga += 1;
+    else if (key.includes("wonosobo") || key.includes("wns")) branchCounts.wonosobo += 1;
+    else branchCounts.purwokerto += 1;
+  }
+
+  const totalBranch =
+    branchCounts.purwokerto +
+    branchCounts.cilacap +
+    branchCounts.purbalingga +
+    branchCounts.wonosobo;
+
+  const toPct = (count: number) =>
+    totalBranch > 0 ? Math.round((count / totalBranch) * 100) : 0;
+
+  const totalVisits = rangeEvents.filter((e) => e.eventName === "page_view").length;
+  const totalBookingsAndWa = submissions + wa;
 
   return {
     totalInteractions: formOpens + submissions + wa + catalogInquiries,
@@ -813,17 +845,26 @@ export async function getBookingConversions(filter: AnalyticsDateFilter): Promis
     bookingSubmissions: submissions,
     whatsappConsultations: wa,
     catalogInquiries: catalogInquiries,
-    tryOnToInquiryRate: 6.4,
+    tryOnToInquiryRate:
+      tryOnSessions > 0 ? Number(((totalBookingsAndWa / tryOnSessions) * 100).toFixed(1)) : 0,
     funnelSteps: [
-      { name: "Kunjungi Halaman Layanan/Katalog", count: 100, dropRate: 0 },
-      { name: "Buka Form Booking / Konsultasi", count: Math.max(formOpens, 24), dropRate: 45 },
-      { name: "Submit Booking / Kontak CS", count: Math.max(submissions + wa, 15), dropRate: 37.5 },
+      { name: "Kunjungi Halaman Layanan/Katalog", count: totalVisits, dropRate: 0 },
+      {
+        name: "Buka Form Booking / Konsultasi",
+        count: formOpens,
+        dropRate: totalVisits > 0 ? Number((((totalVisits - formOpens) / totalVisits) * 100).toFixed(1)) : 0,
+      },
+      {
+        name: "Submit Booking / Kontak CS",
+        count: totalBookingsAndWa,
+        dropRate: formOpens > 0 ? Number((((formOpens - totalBookingsAndWa) / formOpens) * 100).toFixed(1)) : 0,
+      },
     ],
     branchBreakdown: {
-      purwokerto: 42,
-      cilacap: 28,
-      purbalingga: 18,
-      wonosobo: 12,
+      purwokerto: toPct(branchCounts.purwokerto),
+      cilacap: toPct(branchCounts.cilacap),
+      purbalingga: toPct(branchCounts.purbalingga),
+      wonosobo: toPct(branchCounts.wonosobo),
     },
   };
 }

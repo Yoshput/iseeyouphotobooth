@@ -25,11 +25,13 @@ function detectChannel(): string {
  */
 export async function trackAntrianBooking(data: {
   branch: string;
+  city?: string;
+  source?: string;
   customerName: string;
   customerPhone?: string;
   bookingDate?: string;
   bookingTime?: string;
-}): Promise<void> {
+}): Promise<{ ok: boolean; queueCode?: string; city?: string; error?: string }> {
   const visitorId = getOrCreateVisitorId();
   const { sessionId } = getOrCreateSessionId();
 
@@ -40,15 +42,18 @@ export async function trackAntrianBooking(data: {
     elementId: "form-antrian-submit",
     metadata: {
       branch: data.branch,
+      city: data.city,
+      source: data.source || "website",
       customerName: data.customerName,
+      customerPhone: data.customerPhone,
       bookingDate: data.bookingDate,
       bookingTime: data.bookingTime,
     },
   });
 
-  // 2. Dispatch to /api/track (Cloudflare R2 partition)
+  // 2. Dispatch to /api/track (Admin CMS Store + Cloudflare R2 + IMI)
   try {
-    fetch("/api/track", {
+    const res = await fetch("/api/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -59,8 +64,15 @@ export async function trackAntrianBooking(data: {
         ...data,
       }),
       keepalive: true,
-    }).catch(() => {});
-  } catch {}
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.ok) {
+      return { ok: false, error: json.error || "Gagal menyimpan antrian." };
+    }
+    return { ok: true, queueCode: json.queueCode, city: json.city };
+  } catch {
+    return { ok: false, error: "Koneksi gagal saat menyimpan antrian." };
+  }
 }
 
 /**

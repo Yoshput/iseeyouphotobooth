@@ -47,6 +47,29 @@ export async function GET(req: NextRequest) {
       case "traffic": {
         const overview = await getOverviewAnalytics(filter);
         const activeNow = await getActiveVisitorsCount();
+        const { readStore } = await import("@/lib/db/storage");
+        const { getDateRangeFromFilter, toWibDateStr } = await (async () => {
+          const s = await import("@/lib/analytics/store");
+          const a = await import("@/lib/db/antrianRepository");
+          return { getDateRangeFromFilter: s.getDateRangeFromFilter, toWibDateStr: a.toWibDateStr };
+        })();
+        const { startDate, endDate } = getDateRangeFromFilter(filter);
+        const sessions = await readStore<Array<{ startedAt: string; deviceType?: string; source?: string }>>("analytics_sessions", []);
+        const inRange = sessions.filter((s) => {
+          const d = toWibDateStr(s.startedAt);
+          return d >= startDate && d <= endDate;
+        });
+        const total = inRange.length;
+        const dev = { mobile: 0, desktop: 0, tablet: 0 };
+        const srcMap: Record<string, number> = {};
+        for (const s of inRange) {
+          const dt = (s.deviceType || "mobile").toLowerCase();
+          if (dt === "desktop") dev.desktop += 1;
+          else if (dt === "tablet") dev.tablet += 1;
+          else dev.mobile += 1;
+          const src = s.source || "Direct";
+          srcMap[src] = (srcMap[src] || 0) + 1;
+        }
         return NextResponse.json({
           ok: true,
           data: {
@@ -56,14 +79,18 @@ export async function GET(req: NextRequest) {
             bounceRate: overview.bounceRatePct,
             avgActiveTimeMinutes: overview.avgActiveTimeMinutes,
             trafficHistory: overview.sevenDaysTraffic,
-            deviceBreakdown: { mobile: 72, desktop: 23, tablet: 5 },
-            trafficSources: [
-              { source: "Direct", count: 42, pct: 42 },
-              { source: "Google Organic", count: 28, pct: 28 },
-              { source: "Instagram", count: 18, pct: 18 },
-              { source: "WhatsApp", count: 8, pct: 8 },
-              { source: "TikTok", count: 4, pct: 4 },
-            ],
+            deviceBreakdown: {
+              mobile: total > 0 ? Math.round((dev.mobile / total) * 100) : 0,
+              desktop: total > 0 ? Math.round((dev.desktop / total) * 100) : 0,
+              tablet: total > 0 ? Math.round((dev.tablet / total) * 100) : 0,
+            },
+            trafficSources: Object.entries(srcMap)
+              .sort((a, b) => b[1] - a[1])
+              .map(([source, count]) => ({
+                source,
+                count,
+                pct: total > 0 ? Math.round((count / total) * 100) : 0,
+              })),
           },
         });
       }

@@ -95,13 +95,13 @@ export default function PhotoboothAnalyticsPage() {
 
           <div className="space-y-3.5 pt-1">
             {[
-              { label: "1. Membuka Halaman Photobooth", count: metrics?.pageViews || 140, pct: 100 },
-              { label: "2. Kamera Siap (Feed Aktif)", count: metrics?.cameraReady || 115, pct: 82 },
-              { label: "3. Jepretan Foto (Captured)", count: metrics?.capturedCount || 98, pct: 70 },
-              { label: "4. Komposit Kolase Frame Selesai", count: metrics?.compositesCompleted || 85, pct: 60.7 },
-              { label: "5. Upload Foto ke Cloud Selesai", count: metrics?.uploadsCompleted || 84, pct: 60 },
-              { label: "6. QR Code Tampil di Layar", count: metrics?.qrGenerated || 84, pct: 60 },
-              { label: "7. Download File oleh Pengunjung", count: metrics?.downloadsCompleted || 52, pct: 37.1 },
+              { label: "1. Membuka Halaman Photobooth", count: metrics?.pageViews ?? 0, pct: 100 },
+              { label: "2. Kamera Siap (Feed Aktif)", count: metrics?.cameraReady ?? 0, pct: metrics?.pageViews ? Math.round(((metrics?.cameraReady ?? 0) / metrics.pageViews) * 100) : 0 },
+              { label: "3. Jepretan Foto (Captured)", count: metrics?.capturedCount ?? 0, pct: metrics?.pageViews ? Math.round(((metrics?.capturedCount ?? 0) / metrics.pageViews) * 100) : 0 },
+              { label: "4. Komposit Kolase Frame Selesai", count: metrics?.compositesCompleted ?? 0, pct: metrics?.pageViews ? Math.round(((metrics?.compositesCompleted ?? 0) / metrics.pageViews) * 100) : 0 },
+              { label: "5. Upload Foto ke Cloud Selesai", count: metrics?.uploadsCompleted ?? 0, pct: metrics?.pageViews ? Math.round(((metrics?.uploadsCompleted ?? 0) / metrics.pageViews) * 100) : 0 },
+              { label: "6. QR Code Tampil di Layar", count: metrics?.qrGenerated ?? 0, pct: metrics?.pageViews ? Math.round(((metrics?.qrGenerated ?? 0) / metrics.pageViews) * 100) : 0 },
+              { label: "7. Download File oleh Pengunjung", count: metrics?.downloadsCompleted ?? 0, pct: metrics?.pageViews ? Math.round(((metrics?.downloadsCompleted ?? 0) / metrics.pageViews) * 100) : 0 },
             ].map((step, idx) => (
               <div key={idx} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">

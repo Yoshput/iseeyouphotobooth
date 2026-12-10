@@ -43,27 +43,31 @@ const UNDIAN_PRIZES = [
     name: "TV Android",
     category: "Hadiah Utama",
     highlight: true,
-    note: "Televisi pintar untuk hiburan keluarga di rumah.",
+    image: "/PROMO/prizes/tv-android.webp",
+    note: "Televisi pintar 43 inch untuk hiburan keluarga di rumah.",
   },
   {
     number: "02",
     name: "Tiket Hotel Liburan",
     category: "Hadiah Utama",
     highlight: true,
-    note: "Voucher menginap untuk momen berlibur bersama keluarga.",
+    image: "/PROMO/prizes/tiket-hotel.webp",
+    note: "Voucher menginap eksklusif untuk momen berlibur bersama keluarga.",
   },
   {
     number: "03",
     name: "Kompor Gas 2 Tungku",
     category: "Perlengkapan Rumah",
     highlight: false,
-    note: "Perangkat dapur modern untuk kebutuhan rumah tangga.",
+    image: "/PROMO/prizes/kompor-gas.webp",
+    note: "Perangkat dapur modern tempered glass untuk kebutuhan rumah tangga.",
   },
   {
     number: "04",
     name: "Magiccom Digital",
     category: "Perlengkapan Rumah",
     highlight: false,
+    image: "/PROMO/prizes/magiccom-digital.webp",
     note: "Penanak nasi digital praktis dengan pemanasan merata.",
   },
   {
@@ -71,6 +75,7 @@ const UNDIAN_PRIZES = [
     name: "Voucher Kacamata Rp250.000",
     category: "Voucher Belanja",
     highlight: true,
+    image: "/PROMO/prizes/voucher-kacamata.webp",
     note: "Potongan belanja frame atau lensa di seluruh cabang resmi.",
   },
 ];
@@ -274,51 +279,67 @@ export default function PromoMicrositeClient({
       </section>
 
       {/* =====================================================================
-          2. SECTION HADIAH — WHAT YOU CAN WIN
+          2. SECTION HADIAH — WHAT YOU CAN WIN (SPECIAL SHOWCASE)
          ===================================================================== */}
       <section className="bg-white border-b border-[#E3DED2]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
-          <div className="max-w-2xl space-y-2.5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C5A36B]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10">
+          <div className="max-w-2xl space-y-3">
+            <span className="inline-flex items-center rounded-full bg-[#10432F]/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#10432F]">
               Undian Akhir Tahun 2026
-            </p>
-            <h2
-              className="text-3xl sm:text-4xl font-semibold text-[#10432F] tracking-tight"
-            >
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-[#10432F] tracking-tight leading-tight">
               Hadiah Menarik Menantimu
             </h2>
-            <p className="text-sm text-[#747B75] leading-relaxed">
+            <p className="text-sm sm:text-base font-medium text-[#525A54] leading-relaxed">
               Berbagai hadiah spesial yang bisa kamu bawa pulang melalui undian
-              akhir tahun Optik I See You.
+              akhir tahun resmi Optik I See You.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
             {UNDIAN_PRIZES.map((prize) => (
               <div
                 key={prize.number}
-                className="flex flex-col justify-between rounded-md border border-[#E3DED2] bg-[#F4F0E6]/30 p-5 sm:p-6 space-y-4"
+                className={`group relative flex flex-col justify-between rounded-2xl border-2 p-5 sm:p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl ${
+                  prize.highlight
+                    ? "border-[#C5A36B]/50 bg-gradient-to-b from-[#FAF8F3] to-white hover:border-[#10432F]/60 hover:shadow-[#10432F]/10"
+                    : "border-[#E3DED2] bg-[#FAF8F3]/60 hover:border-[#10432F]/40 hover:shadow-black/5"
+                }`}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className="text-2xl sm:text-3xl font-semibold text-[#C5A36B] leading-none"
-                  >
+                {/* Header Badge Row */}
+                <div className="flex items-center justify-between gap-2 pb-3">
+                  <span className="text-3xl font-black text-[#C5A36B] leading-none tabular-nums">
                     {prize.number}
                   </span>
                   <span
-                    className={`text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] ${
-                      prize.highlight ? "text-[#10432F]" : "text-[#747B75]"
+                    className={`rounded-full px-2.5 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] ${
+                      prize.highlight
+                        ? "bg-[#10432F] text-white"
+                        : "bg-[#E3DED2]/70 text-[#202923]"
                     }`}
                   >
                     {prize.category}
                   </span>
                 </div>
 
-                <div className="space-y-1.5">
-                  <h3 className="text-sm sm:text-base font-semibold text-[#202923] leading-snug">
+                {/* Fixed Studio Prize Mockup Stage with Floating Hover Animation */}
+                <div className="relative my-2 flex h-44 sm:h-48 w-full items-center justify-center overflow-hidden rounded-xl bg-white border border-[#ECE8DE] p-3">
+                  <Image
+                    src={prize.image}
+                    alt={prize.name}
+                    width={360}
+                    height={260}
+                    className="h-full w-full object-contain transition-all duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-105 [filter:drop-shadow(0_10px_14px_rgba(16,67,47,0.12))]"
+                    loading="lazy"
+                  />
+                </div>
+
+                {/* Bold Prize Typography */}
+                <div className="space-y-1.5 pt-3">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#10432F] leading-snug tracking-tight">
                     {prize.name}
                   </h3>
-                  <p className="text-xs text-[#747B75] leading-relaxed">
+                  <p className="text-xs sm:text-[13px] font-medium text-[#525A54] leading-relaxed">
                     {prize.note}
                   </p>
                 </div>
@@ -367,27 +388,6 @@ export default function PromoMicrositeClient({
             </div>
           )}
 
-          {/* Expired Promos Archive */}
-          {expiredPromos.length > 0 && (
-            <div className="pt-8 border-t border-[#E3DED2] space-y-6">
-              <div className="space-y-1">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#747B75]">
-                  Arsip Promo
-                </p>
-                <h3
-                  className="text-2xl font-semibold text-[#202923]"
-                >
-                  Promo yang Telah Berakhir
-                </h3>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {expiredPromos.map((promo) => (
-                  <PromoCard key={promo.id} promo={promo} />
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </section>
 

@@ -69,7 +69,7 @@ export default function ArTryOnAnalyticsPage() {
         />
         <MetricCard
           title="Tingkat Penyelesaian"
-          value={`${metrics?.completionRate || 82.5}%`}
+          value={`${metrics?.completionRate ?? 0}%`}
           subtitle="Sesi berhasil uji coba"
           icon={CheckCircle2}
         />

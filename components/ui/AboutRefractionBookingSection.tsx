@@ -19,33 +19,65 @@ export default function AboutRefractionBookingSection() {
   const [customerPhone, setCustomerPhone] = useState<string>("");
   const [bookingDate, setBookingDate] = useState<string>("");
   const [bookingTime, setBookingTime] = useState<string>("Siang (12.00 - 15.00 WIB)");
+  const [formError, setFormError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [confirmedQueue, setConfirmedQueue] = useState<{
+    queueCode: string;
+    city: string;
+  } | null>(null);
 
   const selectedBranch =
     BRANCHES.find((b) => b.id === selectedBranchId) || BRANCHES[0];
 
-  const handleBookingSubmit = (e: React.FormEvent) => {
+  const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!customerName.trim()) {
-      alert("Mohon masukkan nama Anda.");
+    if (submitting) return;
+    setFormError(null);
+
+    const trimmedName = customerName.trim();
+    const phoneDigits = customerPhone.replace(/\D/g, "");
+
+    if (trimmedName.length < 2) {
+      setFormError("Mohon masukkan nama lengkap Anda (minimal 2 karakter).");
+      return;
+    }
+    if (phoneDigits.length < 9 || phoneDigits.length > 15) {
+      setFormError("Mohon masukkan nomor WhatsApp yang valid (9–15 digit angka).");
       return;
     }
 
-    // Rekam event antrian cek mata riil ke Cloudflare R2 & Marketing Intelligence
-    trackAntrianBooking({
+    setSubmitting(true);
+    const result = await trackAntrianBooking({
       branch: selectedBranch.id,
-      customerName: customerName.trim(),
+      city: selectedBranch.city,
+      source: "website",
+      customerName: trimmedName,
       customerPhone: customerPhone.trim(),
-      bookingDate: bookingDate || "Hari Ini",
+      bookingDate: bookingDate || new Date().toISOString().split("T")[0],
       bookingTime: bookingTime,
     });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setFormError(result.error || "Gagal menyimpan antrian. Silakan coba lagi.");
+      return;
+    }
+
+    if (result.queueCode) {
+      setConfirmedQueue({
+        queueCode: result.queueCode,
+        city: result.city || selectedBranch.city,
+      });
+    }
 
     const message = `Halo Optik I See You Cabang ${selectedBranch.city},
 
 Saya ingin reservasi Cek Mata Gratis dan Konsultasi Kacamata:
-- *Nama:* ${customerName.trim()}
-- *No. WhatsApp:* ${customerPhone.trim() || "-"}
-- *Cabang Tujuan:* ${selectedBranch.city}
-- *Rencana Tanggal:* ${bookingDate || "Hari ini / Besok"}
+- *Kode Antrian:* ${result.queueCode || "-"}
+- *Nama:* ${trimmedName}
+- *No. WhatsApp:* ${customerPhone.trim()}
+- *Cabang / Kota:* ${selectedBranch.city}
+- *Rencana Tanggal:* ${bookingDate || "Hari ini"}
 - *Waktu Kunjungan:* ${bookingTime}
 
 Mohon konfirmasi ketersediaan slotnya ya. Terima kasih!`;
@@ -107,7 +139,18 @@ Mohon konfirmasi ketersediaan slotnya ya. Terima kasih!`;
               </p>
             </div>
 
-            <form onSubmit={handleBookingSubmit} className="space-y-4">
+              <form onSubmit={handleBookingSubmit} className="space-y-4">
+              {formError && (
+                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+                  {formError}
+                </div>
+              )}
+              {confirmedQueue && (
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-900">
+                  <span className="font-bold">Antrian Tercatat ({confirmedQueue.queueCode})</span>{" "}
+                  untuk cabang <span className="font-semibold">{confirmedQueue.city}</span>. Mengarahkan ke WhatsApp...
+                </div>
+              )}
               {/* Branch Selection Cards */}
               <div>
                 <label className="block text-[11px] font-bold text-isy-ink/70 mb-1.5">
@@ -215,7 +258,8 @@ Mohon konfirmasi ketersediaan slotnya ya. Terima kasih!`;
               <div className="space-y-1.5 pt-1">
                 <button
                   type="submit"
-                  className="w-full rounded-2xl bg-isy-green-bright py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-isy-green-bright/25 transition-all hover:bg-emerald-600 active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer"
+                  disabled={submitting}
+                  className="w-full rounded-2xl bg-isy-green-bright py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-isy-green-bright/25 transition-all hover:bg-emerald-600 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2.5 cursor-pointer"
                 >
                   <svg
                     width="18"
@@ -226,7 +270,7 @@ Mohon konfirmasi ketersediaan slotnya ya. Terima kasih!`;
                   >
                     <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c4.54 0 8.24 3.7 8.24 8.24 0 2.2-.86 4.28-2.42 5.83a8.212 8.212 0 0 1-5.82 2.41h-.01c-1.38 0-2.73-.35-3.92-1.02l-.28-.16-2.9.76.77-2.83-.18-.29a8.196 8.196 0 0 1-1.25-4.39c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.78.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.3z"/>
                   </svg>
-                  <span>Kirim Reservasi ke Cabang {selectedBranch.city} →</span>
+                  <span>{submitting ? "Menyimpan Antrian..." : `Kirim Reservasi ke Cabang ${selectedBranch.city} →`}</span>
                 </button>
                 <p className="text-[10px] text-center text-isy-ink/50">
                   Pesan otomatis terkirim ke CS WhatsApp Cabang {selectedBranch.city} ({selectedBranch.phone})

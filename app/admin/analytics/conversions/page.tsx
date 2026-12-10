@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import Link from "next/link";
 import {
   CalendarCheck,
   MessageCircle,
   FileCheck,
-  Building,
   TrendingUp,
-  HelpCircle,
-  CheckCircle,
+  ArrowRight,
 } from "lucide-react";
 import AnalyticsHeader from "@/components/admin/analytics/AnalyticsHeader";
 import MetricCard from "@/components/admin/analytics/MetricCard";
@@ -71,7 +70,7 @@ export default function BookingConversionsPage() {
         />
         <MetricCard
           title="Rasio Uji Coba -> Tanya"
-          value={`${metrics?.tryOnToInquiryRate || 6.4}%`}
+          value={`${metrics?.tryOnToInquiryRate ?? 0}%`}
           subtitle="Dari AR lanjut ke konsultasi"
           icon={TrendingUp}
         />
@@ -136,10 +135,10 @@ export default function BookingConversionsPage() {
 
           <div className="space-y-3 pt-1">
             {[
-              { name: "Cabang 1: Purwokerto (Pusat)", key: "purwokerto", pct: 42, color: "bg-isy-emerald" },
-              { name: "Cabang 2: Cilacap", key: "cilacap", pct: 28, color: "bg-emerald-600" },
-              { name: "Cabang 3: Purbalingga", key: "purbalingga", pct: 18, color: "bg-emerald-500" },
-              { name: "Cabang 4: Wonosobo", key: "wonosobo", pct: 12, color: "bg-emerald-400" },
+              { name: "Cabang 1: Purwokerto (Pusat)", pct: metrics?.branchBreakdown?.purwokerto ?? 0, color: "bg-isy-emerald" },
+              { name: "Cabang 2: Cilacap", pct: metrics?.branchBreakdown?.cilacap ?? 0, color: "bg-emerald-600" },
+              { name: "Cabang 3: Purbalingga", pct: metrics?.branchBreakdown?.purbalingga ?? 0, color: "bg-emerald-500" },
+              { name: "Cabang 4: Wonosobo", pct: metrics?.branchBreakdown?.wonosobo ?? 0, color: "bg-emerald-400" },
             ].map((branch, idx) => (
               <div key={idx} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
@@ -156,11 +155,18 @@ export default function BookingConversionsPage() {
             ))}
           </div>
 
-          <div className="mt-4 rounded-xl border border-isy-line p-4 space-y-2 text-xs bg-white">
-            <p className="font-bold text-isy-ink">Akses Cepat Pengelolaan Antrian:</p>
+          <div className="mt-4 rounded-xl border border-isy-line p-4 space-y-2.5 text-xs bg-white">
+            <p className="font-bold text-isy-ink">Data Antrian Cek Mata Riil &amp; Per Kota:</p>
             <p className="text-isy-text-secondary">
-              Data booking tersimpan rapi dan dapat disinkronkan ke Google Calendar staff serta dashboard WhatsApp CS masing-masing cabang.
+              Lihat daftar pelanggan yang sudah mendaftar antrian cek mata (termasuk dari Website, Shopee, Marketplace &amp; Promo) lengkap dengan filter kota dan periode.
             </p>
+            <Link
+              href="/admin/antrian"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-isy-emerald px-3 py-1.5 text-xs font-bold text-white hover:bg-isy-emerald/90 transition-colors"
+            >
+              <span>Kelola Antrian Cek Mata</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
       </div>

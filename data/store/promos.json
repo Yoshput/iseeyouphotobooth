@@ -18,12 +18,20 @@
         "alt": "Undian Akhir Tahun 2026 - TV Android, Tiket Hotel, Kompor, Magiccom, Voucher"
       },
       {
-        "url": "/PROMO/promo-hari-guru.webp",
-        "alt": "Special Hari Guru Diskon Pelajar & Mahasiswa"
+        "url": "/PROMO/Bulanan/lensa-antifog-blueray-desember.webp",
+        "alt": "Promo Lensa Antifog Blueray Desember 2026 Potongan Up to 300rb"
       },
       {
-        "url": "/PROMO/lensa-antifog-blueray.webp",
-        "alt": "Promo Lensa Antifog Blueray Potongan Up to 300rb"
+        "url": "/PROMO/Bulanan/promo-potongan-800rb-desember.webp",
+        "alt": "Promo Potongan Harga Lensa Hingga Rp800rb Selama Desember 2026"
+      },
+      {
+        "url": "/PROMO/Harian/promo-desember-untung.webp",
+        "alt": "Promo Desember Untung — Diskon & Undian Menarik"
+      },
+      {
+        "url": "/PROMO/Mingguan/b1g1-premium-frame.webp",
+        "alt": "Buy 1 Get 1 Premium Frame Gratis Label Hijau"
       }
     ],
     "detailLayout": "image-left",
@@ -49,7 +57,7 @@
     "excerpt": "Spesial Hari Guru! Dapatkan potongan diskon hingga 20% untuk frame kacamata 1 Fokus dan 15% untuk 2 Fokus bagi seluruh Guru, Pelajar, dan Mahasiswa.",
     "description": "Dalam rangka memperingati Hari Guru Nasional, Optik I See You mempersembahkan apresiasi spesial berupa diskon frame kacamata untuk seluruh Pahlawan Tanpa Tanda Jasa, Dosen, Pelajar, dan Mahasiswa:\n\n• Potongan 20% Frame untuk pembelian paket lensa 1 Fokus (Single Vision)\n• Potongan 15% Frame untuk pembelian paket lensa 2 Fokus (Bifokal / Progresif)\n• Gratis Pemeriksaan Refraksi Mata Digital secara lengkap dan akurat\n\nCukup tunjukkan kartu identitas pelajar/mahasiswa atau kartu pengajar saat bertransaksi di kasir cabang resmi Optik I See You.",
     "category": "weekly",
-    "status": "published",
+    "status": "archived",
     "startAt": "2026-11-23T00:00:00+07:00",
     "endAt": "2026-11-26T23:59:59+07:00",
     "heroImageUrl": "/PROMO/promo-hari-guru-display.webp",
@@ -91,7 +99,7 @@
     "excerpt": "Embun saat minum kopi atau pakai masker? Upgrade ke Lensa Antifog Blueray dengan potongan harga hingga Rp300.000 selama bulan November 2026.",
     "description": "Embun mengganggu aktivitas harian kamu? Atasi dengan Lensa Antifog Blueray dari Optik I See You!\n\nPerbedaan nyata Lensa Biasa vs Lensa Antifog:\n• Lensa Biasa: Cepat berembun pekat saat terkena uap panas kopi, masker, atau perubahan suhu ruangan ber-AC.\n• Lensa Antifog: Lapisan hidrofobik mutakhir yang mencegah kondensasi tetesan air sehingga pandangan tetap jernih seketika.\n• Dilengkapi proteksi Blueray untuk menangkal radiasi sinar biru monitor komputer dan gadget.\n\nDapatkan POTONGAN UP TO 300rb khusus selama bulan November 2026 di seluruh cabang Optik I See You.",
     "category": "monthly",
-    "status": "published",
+    "status": "archived",
     "startAt": "2026-11-01T00:00:00+07:00",
     "endAt": "2026-11-30T23:59:59+07:00",
     "heroImageUrl": "/PROMO/lensa-antifog-blueray-display.webp",
@@ -209,7 +217,7 @@
     "excerpt": "Promo Harian Exclusive 1–3 Desember 2026! Paket Premium Bundling Frame + Lensa mulai Rp420.000 saja (Element UV 420, Night Protect, Photogrey, hingga Single Fokus Vision Drive).",
     "description": "Penawaran kilat eksklusif hanya 3 hari (1–3 Desember 2026): Promo Bundling Happy Optik I See You!\n\nPilihan Paket Premium Bundling Frame + Lensa:\n• Paket Element UV 420: Rp430.000 (harga normal Rp470.000)\n• Paket Element Night Protect: Rp490.000 (harga normal Rp530.000)\n• Paket Photogrey: Rp710.000 (harga normal Rp750.000)\n• Single Fokus FSV 1.56 HVP XP UV 420: Rp420.000 (harga normal Rp450.000)\n• Single Fokus FSV ASP 1.56 HVP SPF Blue XP UV 420 Photogrey: Rp750.000 (harga normal Rp790.000)\n• Single Fokus FSV ASP 1.56 HVP Vision Drive ST Drive Photogrey: Rp960.000 (harga normal Rp1.000.000)\n\nBerlaku terbatas selama 1–3 Desember 2026 di 4 cabang resmi Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap).",
     "category": "daily",
-    "status": "published",
+    "status": "archived",
     "startAt": "2026-12-01T00:00:00+07:00",
     "endAt": "2026-12-03T23:59:59+07:00",
     "heroImageUrl": "/PROMO/Harian/promo-bundling-happy-display.webp",

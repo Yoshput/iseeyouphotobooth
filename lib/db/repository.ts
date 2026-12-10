@@ -210,7 +210,7 @@ export async function seedInitialDataIfNeeded() {
     (u) => u.email.toLowerCase() === csEmail || u.username?.toLowerCase() === "cs"
   );
   if (!csUser) {
-    const { hash, salt } = hashPassword("ISeeYou@CS2026!");
+    const { hash, salt } = hashPassword("csiseeyou2026");
     usersToUpdate.push({
       id: "usr-marketplace-cs",
       username: "cs",
@@ -235,7 +235,7 @@ export async function seedInitialDataIfNeeded() {
     (u) => u.username?.toLowerCase() === "cms" || u.email.toLowerCase() === cmsEmail
   );
   if (!cmsUser) {
-    const { hash, salt } = hashPassword("ISeeYou@CMS2026!");
+    const { hash, salt } = hashPassword("cmsiseeyou2026");
     usersToUpdate.push({
       id: "usr-cms-admin",
       username: "cms",

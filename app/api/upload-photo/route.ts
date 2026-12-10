@@ -15,6 +15,7 @@ interface UploadPayload {
   stripDataUrl: string;
   gifDataUrl?: string | null;
   photoId?: string;
+  folder?: "photos" | "tryon-photos";
 }
 
 export async function POST(req: NextRequest) {
@@ -31,7 +32,8 @@ export async function POST(req: NextRequest) {
     }
 
     const body: UploadPayload = await req.json();
-    const { stripDataUrl, gifDataUrl, photoId } = body;
+    const { stripDataUrl, gifDataUrl, photoId, folder = "photos" } = body;
+    const targetPrefix = folder === "tryon-photos" ? "tryon-photos" : "photos";
 
     if (!stripDataUrl && !gifDataUrl) {
       return NextResponse.json(
@@ -59,7 +61,7 @@ export async function POST(req: NextRequest) {
       try {
         const stripBase64 = stripDataUrl.replace(/^data:image\/\w+;base64,/, "");
         const stripBuffer = Buffer.from(stripBase64, "base64");
-        const stripKey = `photos/${fullPhotoId}.jpg`;
+        const stripKey = `${targetPrefix}/${fullPhotoId}.jpg`;
         stripResult = await uploadBufferToR2(stripBuffer, stripKey, "image/jpeg");
       } catch (stripErr) {
         console.error("Upload strip ke R2 gagal:", stripErr);
@@ -75,7 +77,7 @@ export async function POST(req: NextRequest) {
       try {
         const gifBase64 = gifDataUrl.replace(/^data:image\/\w+;base64,/, "");
         const gifBuffer = Buffer.from(gifBase64, "base64");
-        const gifKey = `photos/${fullPhotoId}.gif`;
+        const gifKey = `${targetPrefix}/${fullPhotoId}.gif`;
         gifResult = await uploadBufferToR2(gifBuffer, gifKey, "image/gif");
       } catch (gifErr) {
         console.warn("Upload GIF ke R2 gagal (melanjutkan tanpa GIF):", gifErr);
