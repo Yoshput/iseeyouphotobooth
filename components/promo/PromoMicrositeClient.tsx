@@ -37,7 +37,14 @@ interface PromoMicrositeClientProps {
   featuredPromo: PromoItem | null;
 }
 
-const UNDIAN_PRIZES = [
+const UNDIAN_PRIZES: Array<{
+  number: string;
+  name: string;
+  category: string;
+  highlight: boolean;
+  image?: string;
+  note: string;
+}> = [
   {
     number: "01",
     name: "TV Android",
@@ -56,6 +63,13 @@ const UNDIAN_PRIZES = [
   },
   {
     number: "03",
+    name: "5 Hadiah Lensa (Rp 5.740.000)",
+    category: "Hadiah Spesial",
+    highlight: true,
+    note: "5 paket hadiah lensa kacamata berkualitas senilai total Rp 5.740.000.",
+  },
+  {
+    number: "04",
     name: "Kompor Gas 2 Tungku",
     category: "Perlengkapan Rumah",
     highlight: false,
@@ -63,7 +77,7 @@ const UNDIAN_PRIZES = [
     note: "Perangkat dapur modern tempered glass untuk kebutuhan rumah tangga.",
   },
   {
-    number: "04",
+    number: "05",
     name: "Magiccom Digital",
     category: "Perlengkapan Rumah",
     highlight: false,
@@ -71,7 +85,7 @@ const UNDIAN_PRIZES = [
     note: "Penanak nasi digital praktis dengan pemanasan merata.",
   },
   {
-    number: "05",
+    number: "06",
     name: "Voucher Kacamata Rp250.000",
     category: "Voucher Belanja",
     highlight: true,
@@ -324,14 +338,28 @@ export default function PromoMicrositeClient({
 
                 {/* Fixed Studio Prize Mockup Stage with Floating Hover Animation */}
                 <div className="relative my-2 flex h-44 sm:h-48 w-full items-center justify-center overflow-hidden rounded-xl bg-white border border-[#ECE8DE] p-3">
-                  <Image
-                    src={prize.image}
-                    alt={prize.name}
-                    width={360}
-                    height={260}
-                    className="h-full w-full object-contain transition-all duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-105 [filter:drop-shadow(0_10px_14px_rgba(16,67,47,0.12))]"
-                    loading="lazy"
-                  />
+                  {prize.image ? (
+                    <Image
+                      src={prize.image}
+                      alt={prize.name}
+                      width={360}
+                      height={260}
+                      className="h-full w-full object-contain transition-all duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-105 [filter:drop-shadow(0_10px_14px_rgba(16,67,47,0.12))]"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center text-center px-4 py-5 rounded-xl border border-[#C5A36B]/50 bg-[#FAF8F3] w-full h-full">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#747B75]">
+                        5 Hadiah Lensa
+                      </span>
+                      <span className="mt-1.5 text-2xl sm:text-3xl font-black text-[#10432F] tabular-nums">
+                        Rp 5.740.000
+                      </span>
+                      <span className="mt-2 inline-block rounded-full bg-[#C5A36B]/15 px-3 py-0.5 text-[10px] font-bold text-[#8A6732]">
+                        Total Nilai Hadiah Lensa
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Bold Prize Typography */}
