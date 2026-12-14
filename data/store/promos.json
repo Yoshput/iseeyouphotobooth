@@ -378,5 +378,39 @@
     "createdAt": "2026-12-01T08:00:00+07:00",
     "updatedAt": "2026-12-08T09:28:00+07:00",
     "createdBy": "Owner Optik I See You"
+  },
+  {
+    "id": "promo-buy-1-get-2-desember-2026",
+    "slug": "promo-buy-1-get-2-gratis-lensa-antiradiasi",
+    "title": "Promo Buy 1 Get 2 — Gratis Lensa Antiradiasi",
+    "subtitle": "Setiap Pembelian Lensa, Gratis 1 Lensa Antiradiasi (14–17 Desember 2026)",
+    "excerpt": "Promo Spesial 14–17 Desember 2026! Setiap pembelian lensa di Optik I See You langsung dapatkan GRATIS 1 Lensa Antiradiasi.",
+    "description": "Manfaatkan Promo Spesial Buy 1 Get 2 dari Optik I See You khusus pada tanggal 14–17 Desember 2026:\n\n• Setiap pembelian lensa kacamata berhak mendapatkan GRATIS 1 Lensa Antiradiasi\n• Cocok untuk kacamata cadangan atau dipakai bergantian dengan keluarga/pasangan\n• Gratis pemeriksaan refraksi mata komputerisasi oleh refraksionis resmi\n\nBerlaku di seluruh 4 cabang resmi Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap).",
+    "category": "daily",
+    "status": "published",
+    "startAt": "2026-12-14T00:00:00+07:00",
+    "endAt": "2026-12-17T23:59:59+07:00",
+    "heroImageUrl": "/PROMO/Harian/promo-buy-1-get-2-desember-display.webp",
+    "heroImageAlt": "Poster Promo Buy 1 Get 2 Gratis Lensa Antiradiasi 14-17 Desember 2026 Optik I See You",
+    "galleryImages": [
+      {
+        "url": "/PROMO/Harian/promo-buy-1-get-2-desember.webp",
+        "alt": "Promo Buy 1 Get 2 — Setiap Pembelian Lensa Gratis 1 Lensa Antiradiasi 14-17 Desember 2026"
+      }
+    ],
+    "detailLayout": "image-left",
+    "collageLayout": "grid-2",
+    "ctaLabel": "Klaim Promo Buy 1 Get 2",
+    "ctaUrl": "",
+    "termsAndConditions": "1. Promo berlaku terbatas mulai tanggal 14 hingga 17 Desember 2026.\n2. Setiap pembelian lensa berhak mendapatkan gratis 1 lensa antiradiasi sesuai ketentuan yang berlaku.\n3. Sudah termasuk fasilitas pemeriksaan mata digital gratis.\n4. Berlaku di 4 cabang resmi Optik I See You (Purwokerto, Purbalingga, Wonosobo, Cilacap).\n5. Syarat dan ketentuan berlaku.",
+    "showOnHomepage": true,
+    "showInPopup": false,
+    "popupPriority": 9,
+    "sortOrder": 1,
+    "seoTitle": "Promo Buy 1 Get 2 Gratis Lensa Antiradiasi 14-17 Des 2026 | Optik I See You",
+    "seoDescription": "Promo Spesial 14–17 Desember 2026 di Optik I See You: Buy 1 Get 2, setiap pembelian lensa langsung gratis 1 lensa antiradiasi.",
+    "createdAt": "2026-12-14T08:00:00+07:00",
+    "updatedAt": "2026-12-14T12:39:00+07:00",
+    "createdBy": "Owner Optik I See You"
   }
 ]
