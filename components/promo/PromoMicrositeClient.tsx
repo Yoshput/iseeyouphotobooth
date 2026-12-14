@@ -279,6 +279,7 @@ export default function PromoMicrositeClient({
                   width={1200}
                   height={1500}
                   priority
+                  unoptimized
                   sizes="(max-width: 768px) 100vw, 420px"
                   className="w-full h-auto object-contain block transition-opacity duration-200 group-hover:opacity-95"
                 />

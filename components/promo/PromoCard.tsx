@@ -46,6 +46,7 @@ export default function PromoCard({ promo, featured = false }: PromoCardProps) {
               src={promo.heroImageUrl}
               alt={promo.heroImageAlt || promo.title}
               fill
+              unoptimized
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className={`object-contain p-3 transition-transform duration-300 group-hover:scale-[1.02] ${
                 isExpired ? "grayscale-[35%] opacity-85" : ""

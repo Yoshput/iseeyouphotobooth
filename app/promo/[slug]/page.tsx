@@ -210,6 +210,7 @@ export default async function PromoDetailPage({
                   width={1200}
                   height={1500}
                   priority
+                  unoptimized
                   sizes="(max-width: 768px) 100vw, 420px"
                   className={`w-full h-auto object-contain block ${
                     isExpired ? "grayscale-[30%] opacity-90" : ""
