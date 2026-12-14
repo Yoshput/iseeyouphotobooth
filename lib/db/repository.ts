@@ -745,12 +745,13 @@ export async function seedInitialDataIfNeeded() {
       needsUpdate = true;
     }
 
-    // 7. Auto-sync December 2026 promos & Undian 5 Hadiah Lensa update from bundled promos.json to R2
+    // 7. Auto-sync December 2026 promos & Undian v2 poster/5 Hadiah Lensa update from bundled promos.json to R2
     const undianRecord = updatedList.find((p) => p.id === "promo-undian-akhir-tahun-2026");
     const hasBuy1Get2 = updatedList.some((p) => p.id === "promo-buy-1-get-2-desember-2026");
     const has5HadiahLensa = Boolean(undianRecord?.description?.includes("5 Hadiah Lensa"));
+    const hasUndianV2Image = Boolean(undianRecord?.heroImageUrl?.includes("undian-akhir-tahun-v2"));
 
-    if (!hasBuy1Get2 || !has5HadiahLensa) {
+    if (!hasBuy1Get2 || !has5HadiahLensa || !hasUndianV2Image) {
       try {
         const fs = await import("fs");
         const path = await import("path");
@@ -762,7 +763,10 @@ export async function seedInitialDataIfNeeded() {
             if (idx === -1) {
               updatedList.push(localItem);
               needsUpdate = true;
-            } else if (localItem.id === "promo-undian-akhir-tahun-2026" && !has5HadiahLensa) {
+            } else if (
+              localItem.id === "promo-undian-akhir-tahun-2026" &&
+              (!has5HadiahLensa || !hasUndianV2Image)
+            ) {
               updatedList[idx] = localItem;
               needsUpdate = true;
             }

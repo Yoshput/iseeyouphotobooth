@@ -159,8 +159,8 @@ export default function PromoMicrositeClient({
     : "PROMO AKHIR TAHUN | 1 NOVEMBER – 31 DESEMBER 2026";
 
   const heroPosterUrl =
-    undianPromo?.heroImageUrl || "/PROMO/undian-akhir-tahun-display.webp";
-  const heroZoomUrl = "/PROMO/undian-akhir-tahun.webp";
+    undianPromo?.heroImageUrl || "/PROMO/undian-akhir-tahun-v2-display.webp";
+  const heroZoomUrl = "/PROMO/undian-akhir-tahun-v2.webp";
 
   return (
     <div className="w-full">
