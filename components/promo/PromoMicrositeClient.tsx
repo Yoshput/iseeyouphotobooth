@@ -66,6 +66,7 @@ const UNDIAN_PRIZES: Array<{
     name: "5 Hadiah Lensa (Rp 5.740.000)",
     category: "Hadiah Spesial",
     highlight: true,
+    image: "/PROMO/prizes/hadiah-lensa.webp",
     note: "5 paket hadiah lensa kacamata berkualitas senilai total Rp 5.740.000.",
   },
   {
