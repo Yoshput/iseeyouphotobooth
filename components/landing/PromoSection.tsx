@@ -144,9 +144,10 @@ export default function PromoSection() {
               const categoryLabel = getCategoryLabel(promo.category);
 
               return (
-                <div
+                <a
                   key={promo.id}
-                  className="group relative flex flex-col justify-between rounded-3xl border border-[#E3E7DF] bg-white overflow-hidden shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#2FA84F]/40 hover:shadow-xl hover:shadow-[#2FA84F]/5"
+                  href={getPromoSubdomainUrl(promo.slug)}
+                  className="group relative flex flex-col justify-between rounded-3xl border border-[#E3E7DF] bg-white overflow-hidden shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#2FA84F]/40 hover:shadow-xl hover:shadow-[#2FA84F]/5 cursor-pointer"
                 >
                   <div>
                     {/* Thumbnail */}
@@ -192,15 +193,12 @@ export default function PromoSection() {
 
                   {/* Card Footer */}
                   <div className="p-5 sm:p-6 pt-0">
-                    <a
-                      href={getPromoSubdomainUrl(promo.slug)}
-                      className="w-full inline-flex items-center justify-between rounded-2xl border border-[#E3E7DF] bg-[#F8F5ED] px-4 py-3 text-xs font-bold text-[#124734] group-hover:border-[#124734] group-hover:bg-[#124734] group-hover:text-white transition-all duration-300"
-                    >
+                    <span className="w-full inline-flex items-center justify-between rounded-2xl border border-[#E3E7DF] bg-[#F8F5ED] px-4 py-3 text-xs font-bold text-[#124734] group-hover:border-[#124734] group-hover:bg-[#124734] group-hover:text-white transition-all duration-300">
                       <span>Lihat Promo</span>
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </a>
+                    </span>
                   </div>
-                </div>
+                </a>
               );
             })}
           </div>
