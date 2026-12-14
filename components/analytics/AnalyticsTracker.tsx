@@ -62,7 +62,7 @@ function AnalyticsTrackerInner() {
       isTabActiveRef.current = false;
     });
 
-    // Start 30-second heartbeat interval
+    // Start 2-minute heartbeat interval (reduces serverless CPU load while keeping active session tracking)
     activeTimerRef.current = setInterval(() => {
       if (isTabActiveRef.current) {
         try {
@@ -73,11 +73,11 @@ function AnalyticsTrackerInner() {
           eventName: "heartbeat",
           pagePath: pathname,
           metadata: {
-            activeSeconds: 30,
+            activeSeconds: 120,
           },
         });
       }
-    }, 30000);
+    }, 120000);
 
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);

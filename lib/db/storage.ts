@@ -7,7 +7,7 @@ export const STORE_DIR = path.join(process.cwd(), "data", "store");
 
 // Fast in-memory cache for read-heavy public collections; bypass for auth/real-time admin collections
 const STORE_MEMORY_CACHE = new Map<string, { data: any; expiresAt: number }>();
-const STORE_CACHE_TTL_MS = 15 * 1000; // 15 seconds cache TTL
+const STORE_CACHE_TTL_MS = 60 * 1000; // 60 seconds cache TTL (reduces R2 & Fluid CPU usage)
 const NO_CACHE_COLLECTIONS = new Set([
   "sessions",
   "users",

@@ -745,6 +745,34 @@ export async function seedInitialDataIfNeeded() {
       needsUpdate = true;
     }
 
+    // 7. Auto-sync December 2026 promos & Undian 5 Hadiah Lensa update from bundled promos.json to R2
+    const undianRecord = updatedList.find((p) => p.id === "promo-undian-akhir-tahun-2026");
+    const hasBuy1Get2 = updatedList.some((p) => p.id === "promo-buy-1-get-2-desember-2026");
+    const has5HadiahLensa = Boolean(undianRecord?.description?.includes("5 Hadiah Lensa"));
+
+    if (!hasBuy1Get2 || !has5HadiahLensa) {
+      try {
+        const fs = await import("fs");
+        const path = await import("path");
+        const localPromosPath = path.join(process.cwd(), "data", "store", "promos.json");
+        if (fs.existsSync(localPromosPath)) {
+          const localPromos = JSON.parse(fs.readFileSync(localPromosPath, "utf-8")) as PromoItem[];
+          for (const localItem of localPromos) {
+            const idx = updatedList.findIndex((p) => p.id === localItem.id);
+            if (idx === -1) {
+              updatedList.push(localItem);
+              needsUpdate = true;
+            } else if (localItem.id === "promo-undian-akhir-tahun-2026" && !has5HadiahLensa) {
+              updatedList[idx] = localItem;
+              needsUpdate = true;
+            }
+          }
+        }
+      } catch (syncErr) {
+        console.warn("Promo JSON -> R2 sync skipped:", syncErr);
+      }
+    }
+
     if (needsUpdate) {
       await writeStore("promos", updatedList);
     }
