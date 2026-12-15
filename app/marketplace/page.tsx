@@ -93,11 +93,11 @@ export default async function MarketplaceLandingPage() {
               Pilihan Paket Lensa Resep Digital
             </h2>
             <p className="text-xs sm:text-sm text-[#68746D] mt-1.5">
-              Klik &ldquo;Detail&rdquo; pada masing-masing paket untuk melihat keunggulan lengkapnya.
+              Arahkan kursor pada paket (atau ketuk di HP) untuk melihat rincian &amp; keunggulannya.
             </p>
           </div>
 
-          <MarketplaceLensPackages lensOptions={lensOptions.slice(1, 7)} />
+          <MarketplaceLensPackages lensOptions={lensOptions.filter((l) => l.id !== "lens-frame-only")} />
         </div>
       </section>
 

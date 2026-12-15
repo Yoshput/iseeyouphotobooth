@@ -10,6 +10,13 @@
   "freeShippingThreshold": 500000,
   "supportedCouriers": [
     {
+      "id": "jnt",
+      "name": "J&T Express",
+      "services": [
+        "EZ / Reguler (1-3 hari kerja)"
+      ]
+    },
+    {
       "id": "jne",
       "name": "JNE Express",
       "services": [

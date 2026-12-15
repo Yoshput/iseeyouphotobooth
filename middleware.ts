@@ -137,14 +137,12 @@ export function middleware(req: NextRequest) {
     }
   }
 
-  const isLocalhost =
-    hostname === "localhost" ||
-    hostname === "127.0.0.1" ||
-    hostname.endsWith(".localhost");
-
-  // 4.5. Temporary Marketplace Takedown: allow on localhost for local preview/dev, return 404 in production
-  if (!isLocalhost && (pathname === "/marketplace" || pathname.startsWith("/marketplace/"))) {
-    return NextResponse.rewrite(new URL("/_not-found", req.url), { status: 404 });
+  // 4.5. Marketplace Direct-URL Mode: accessible via direct URL (e.g. optikiseeyou.com/marketplace),
+  // kept unlinked from landing page and marked noindex until official public launch.
+  if (pathname === "/marketplace" || pathname.startsWith("/marketplace/")) {
+    const res = NextResponse.next();
+    res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    return res;
   }
 
   // 5. Handle Main Domain: Admin Route Handling

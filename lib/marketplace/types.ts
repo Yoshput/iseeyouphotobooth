@@ -38,6 +38,7 @@ export interface MarketplaceProduct {
   isMarketplaceEligible: boolean;
   isFeatured: boolean;
   isNewArrival: boolean;
+  soldCount?: number;
   totalStock: number;
   variants: MarketplaceVariant[];
   sortOrder: number;
@@ -61,6 +62,8 @@ export interface LensOption {
   price: number;
   features: string[];
   badge?: string;
+  tier?: "standard" | "premium";
+  brandLogoUrl?: string;
   isActive: boolean;
   sortOrder: number;
 }

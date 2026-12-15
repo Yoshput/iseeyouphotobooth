@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { useMarketplaceCart } from "@/hooks/useMarketplaceCart";
 import { LensOption, PrescriptionFile, ManualPrescriptionData } from "@/lib/marketplace/types";
+import { calculateShippingQuotes, CourierRate } from "@/lib/marketplace/shipping";
 import { INDONESIA_PROVINCES } from "@/lib/marketplace/indonesia-regions";
 import AddressModal, { SavedAddress } from "@/components/marketplace/AddressModal";
 import OrderDetailModal from "@/components/marketplace/OrderDetailModal";
@@ -40,10 +41,6 @@ interface CheckoutClientProps {
   bcaAccountName: string;
   qrisImageUrl: string;
 }
-
-const COURIER_OPTIONS = [
-  { id: "JNE", name: "JNE Express", service: "Reguler (2-3 Hari Kerja)", fee: 15000 },
-];
 
 const SAVED_ADDRESSES_KEY = "isy_saved_addresses_v1";
 
@@ -93,7 +90,7 @@ export default function MarketplaceCheckoutClient({
   const [gpsError, setGpsError] = useState("");
 
   // Courier & Payment Selection
-  const [selectedCourier, setSelectedCourier] = useState(COURIER_OPTIONS[0]);
+  const [selectedCourierId, setSelectedCourierId] = useState<CourierRate["id"]>("JNT_EZ");
   const [paymentMethod, setPaymentMethod] = useState<"QRIS" | "BCA_TRANSFER">("QRIS");
 
   // Optional Voucher Code
@@ -224,7 +221,7 @@ export default function MarketplaceCheckoutClient({
     setErrorMsg("");
   };
 
-  // GPS Auto-Lokasi Presisi Handlers
+  // GPS Auto-Lokasi Presisi Handlers (with low-accuracy fallback for desktop/indoor browsers)
   const handleRequestGpsLocation = () => {
     if (!navigator.geolocation) {
       setGpsError("Perangkat Anda tidak mendukung fitur lokasi GPS.");
@@ -234,28 +231,42 @@ export default function MarketplaceCheckoutClient({
     setGpsError("");
     setGpsSuccess(false);
 
+    const onGpsSuccess = (pos: GeolocationPosition) => {
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      setCustomer((prev) => ({
+        ...prev,
+        latitude: lat,
+        longitude: lng,
+        mapsUrl: `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`,
+      }));
+      setGpsLoading(false);
+      setGpsSuccess(true);
+    };
+
+    const onGpsFail = (err: GeolocationPositionError) => {
+      setGpsLoading(false);
+      let msg = "Gagal mengambil koordinat lokasi.";
+      if (err.code === 1) msg = "Izin lokasi ditolak di browser/HP.";
+      else if (err.code === 2) msg = "Posisi GPS tidak dapat dideteksi.";
+      else if (err.code === 3) msg = "Waktu deteksi lokasi habis (timeout).";
+      setGpsError(msg);
+    };
+
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const lat = pos.coords.latitude;
-        const lng = pos.coords.longitude;
-        setCustomer((prev) => ({
-          ...prev,
-          latitude: lat,
-          longitude: lng,
-          mapsUrl: `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`,
-        }));
-        setGpsLoading(false);
-        setGpsSuccess(true);
-      },
+      onGpsSuccess,
       (err) => {
-        setGpsLoading(false);
-        let msg = "Gagal mengambil koordinat lokasi.";
-        if (err.code === 1) msg = "Izin lokasi ditolak di browser/HP.";
-        else if (err.code === 2) msg = "Posisi GPS tidak dapat dideteksi.";
-        else if (err.code === 3) msg = "Waktu deteksi lokasi habis (timeout).";
-        setGpsError(msg);
+        if (err.code === 2 || err.code === 3) {
+          navigator.geolocation.getCurrentPosition(onGpsSuccess, onGpsFail, {
+            enableHighAccuracy: false,
+            timeout: 10000,
+            maximumAge: 60000,
+          });
+        } else {
+          onGpsFail(err);
+        }
       },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
     );
   };
 
@@ -365,7 +376,17 @@ export default function MarketplaceCheckoutClient({
     }
   };
 
-  // Order Calculation
+  // Dynamic Shipping & Order Calculation (from Purwokerto)
+  const shippingQuote = calculateShippingQuotes({
+    latitude: customer.latitude,
+    longitude: customer.longitude,
+    province: customer.province,
+    city: customer.city,
+  });
+  const selectedCourier =
+    shippingQuote.rates.find((r) => r.id === selectedCourierId) ||
+    shippingQuote.rates[0];
+
   const FREE_SHIPPING_LIMIT = 500000;
   const rawShipping = subtotal >= FREE_SHIPPING_LIMIT ? 0 : selectedCourier.fee;
   const isFreeVoucher = appliedVoucher?.code === "GRATISONGKIR";
@@ -598,7 +619,7 @@ export default function MarketplaceCheckoutClient({
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
       {/* Header - Editorial Luxury Eyewear Checkout */}
       <div className="mb-8 border-b border-[#E6E3D9] pb-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#104735]">
               Checkout Pesanan Kacamata
@@ -609,7 +630,7 @@ export default function MarketplaceCheckoutClient({
           </div>
           <Link
             href="/marketplace"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-[#68746D] hover:text-[#104735] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#104735]/30 bg-white hover:bg-[#104735] hover:text-white px-4 py-2 text-xs font-bold text-[#104735] shadow-2xs transition-colors"
           >
             <span>Lanjut Belanja</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -847,10 +868,13 @@ export default function MarketplaceCheckoutClient({
                 </div>
 
                 {gpsSuccess && customer.latitude && customer.longitude && (
-                  <div className="mt-3 flex items-center justify-between rounded-xl bg-white border border-[#167B48]/40 p-2.5 text-xs text-[#104735]">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white border border-[#167B48]/40 p-2.5 text-xs text-[#104735]">
                     <span className="flex items-center gap-1.5 font-mono">
                       <CheckCircle2 className="h-4 w-4 text-[#167B48] shrink-0" />
-                      <span>Koordinat: {customer.latitude}, {customer.longitude}</span>
+                      <span>
+                        Koordinat: {customer.latitude}, {customer.longitude}
+                        {shippingQuote.distanceKm !== null && ` (~${shippingQuote.distanceKm} km dari Purwokerto)`}
+                      </span>
                     </span>
                     <a
                       href={customer.mapsUrl}
@@ -871,14 +895,19 @@ export default function MarketplaceCheckoutClient({
                 )}
               </div>
 
-              {/* Courier Selection matching Screenshot 3 */}
+              {/* Courier Selection (J&T & JNE Auto-Calculated from Purwokerto) */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#263B32] mb-2 flex items-center gap-2">
-                  <Truck className="h-4 w-4 text-[#104735]" />
-                  <span>Metode Pengiriman</span>
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {COURIER_OPTIONS.map((c) => (
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#263B32] flex items-center gap-2">
+                    <Truck className="h-4 w-4 text-[#104735]" />
+                    <span>Metode Pengiriman (J&amp;T / JNE)</span>
+                  </label>
+                  <span className="text-[11px] font-medium text-[#167B48]">
+                    Dikirim dari Purwokerto &bull; {shippingQuote.zoneLabel}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {shippingQuote.rates.map((c) => (
                     <label
                       key={c.id}
                       className={`flex items-center justify-between p-3.5 rounded-2xl border cursor-pointer transition-all ${
@@ -887,45 +916,25 @@ export default function MarketplaceCheckoutClient({
                           : "border-[#E6E3D9] bg-white hover:bg-[#F7F4EC]/40"
                       }`}
                     >
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
                         <input
                           type="radio"
                           name="courier"
                           checked={selectedCourier.id === c.id}
-                          onChange={() => setSelectedCourier(c)}
-                          className="text-black focus:ring-black"
+                          onChange={() => setSelectedCourierId(c.id)}
+                          className="text-black focus:ring-black shrink-0"
                         />
-                        <div>
+                        <div className="min-w-0">
                           <p className="text-xs font-bold text-[#263B32]">{c.name}</p>
-                          <p className="text-[11px] text-[#68746D]">{c.service}</p>
+                          <p className="text-[11px] text-[#68746D] truncate">{c.service}</p>
                         </div>
                       </div>
-                      <span className="text-xs font-bold text-[#263B32]">
+                      <span className="text-xs font-bold text-[#263B32] shrink-0 ml-2">
                         {subtotal >= FREE_SHIPPING_LIMIT ? "GRATIS" : `Rp ${c.fee.toLocaleString("id-ID")}`}
                       </span>
                     </label>
                   ))}
                 </div>
-              </div>
-
-              <div className="pt-4 flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const err = validateStep1();
-                    if (err) {
-                      triggerAddressValidation(err);
-                    } else {
-                      setErrorMsg("");
-                      setCurrentStep(2);
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }
-                  }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#104735] hover:bg-[#167B48] text-white px-7 py-3.5 text-sm font-bold shadow-md transition-all active:scale-95 cursor-pointer"
-                >
-                  <span>Lanjut: Konfigurasi Lensa &amp; Resep</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
               </div>
             </div>
           )}
@@ -1049,39 +1058,160 @@ export default function MarketplaceCheckoutClient({
                         </div>
                       </div>
 
-                      {/* If Lens Selected, Choose Lens Option */}
-                      {rx.lensOptionId && (
+                      {/* If Lens Selected, Choose 2-Tier Lens Package (Lensa Standar vs Lensa Premium HOYA) */}
+                      {rx.lensOptionId && (() => {
+                        const standardLenses = lensOptions.filter(
+                          (l) => l.id !== "lens-frame-only" && l.tier !== "premium"
+                        );
+                        const premiumLenses = lensOptions.filter((l) => l.tier === "premium");
+                        const currentLens = lensOptions.find((l) => l.id === rx.lensOptionId);
+                        const activeTier: "standard" | "premium" =
+                          currentLens?.tier === "premium" ? "premium" : "standard";
+                        const activeList = activeTier === "premium" ? premiumLenses : standardLenses;
+
+                        return (
                         <div className="space-y-4 pt-2 border-t border-[#E6E3D9]">
+                          {/* Tier Tabs (2 Pilihan Terpisah) */}
                           <div>
-                            <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
-                              Pilih Paket Lensa Resep <span className="text-rose-500">*</span>
+                            <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                              Pilih Kategori Lensa <span className="text-rose-500">*</span>
                             </label>
-                            <div className="relative">
-                              <select
-                                value={rx.lensOptionId}
-                                onChange={(e) => {
-                                  const selected = lensOptions.find((l) => l.id === e.target.value);
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const firstStd = standardLenses[0];
+                                  if (!firstStd) return;
                                   setItemRxConfig((prev) => ({
                                     ...prev,
                                     [item.variantId]: {
                                       ...prev[item.variantId],
-                                      lensOptionId: e.target.value,
+                                      lensOptionId: firstStd.id,
                                     },
                                   }));
-                                  if (selected) {
-                                    updateLensOption(item.variantId, selected.id, selected.name, selected.price);
-                                  }
+                                  updateLensOption(item.variantId, firstStd.id, firstStd.name, firstStd.price);
                                 }}
-                                className="w-full max-w-full truncate rounded-xl border border-[#E6E3D9] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#263B32] focus:border-[#104735] focus:outline-none cursor-pointer"
+                                className={`flex items-center justify-between rounded-xl border px-3.5 py-3 text-left transition-all cursor-pointer ${
+                                  activeTier === "standard"
+                                    ? "border-[#104735] bg-white text-[#104735] ring-1 ring-[#104735] shadow-2xs"
+                                    : "border-[#E6E3D9] bg-white/60 text-stone-600 hover:bg-white"
+                                }`}
                               >
-                                {lensOptions
-                                  .filter((lens) => lens.id !== "lens-frame-only")
-                                  .map((lens) => (
-                                    <option key={lens.id} value={lens.id}>
-                                      {lens.name} (+Rp {lens.price.toLocaleString("id-ID")})
-                                    </option>
-                                  ))}
-                              </select>
+                                <div className="space-y-0.5">
+                                  <span className="text-xs font-bold block">Lensa Standar</span>
+                                  <span className="text-[10.5px] font-medium text-stone-500 block">
+                                    Mulai Rp 90.000
+                                  </span>
+                                </div>
+                                {activeTier === "standard" && <Check className="h-4 w-4 text-[#104735] shrink-0" />}
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const firstPrem = premiumLenses[0];
+                                  if (!firstPrem) return;
+                                  setItemRxConfig((prev) => ({
+                                    ...prev,
+                                    [item.variantId]: {
+                                      ...prev[item.variantId],
+                                      lensOptionId: firstPrem.id,
+                                    },
+                                  }));
+                                  updateLensOption(item.variantId, firstPrem.id, firstPrem.name, firstPrem.price);
+                                }}
+                                className={`flex items-center justify-between rounded-xl border px-3.5 py-3 text-left transition-all cursor-pointer ${
+                                  activeTier === "premium"
+                                    ? "border-[#104735] bg-white text-[#104735] ring-1 ring-[#104735] shadow-2xs"
+                                    : "border-[#E6E3D9] bg-white/60 text-stone-600 hover:bg-white"
+                                }`}
+                              >
+                                <div className="space-y-0.5">
+                                  <div className="flex items-center gap-2">
+                                    <Image
+                                      src="/marketplace/hoya-logo.svg"
+                                      alt="HOYA"
+                                      width={46}
+                                      height={14}
+                                      unoptimized
+                                      className="h-3.5 w-auto object-contain shrink-0"
+                                    />
+                                    <span className="text-xs font-bold">Lensa Premium</span>
+                                  </div>
+                                  <span className="text-[10.5px] font-medium text-stone-500 block">
+                                    Mulai Rp 350.000
+                                  </span>
+                                </div>
+                                {activeTier === "premium" && <Check className="h-4 w-4 text-[#104735] shrink-0" />}
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Tier Lens Options */}
+                          <div>
+                            <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                              Pilih Paket {activeTier === "premium" ? "Lensa Premium (HOYA)" : "Lensa Standar"} <span className="text-rose-500">*</span>
+                            </label>
+                            <div className="space-y-2">
+                              {activeList.map((lens) => {
+                                const isSelected = rx.lensOptionId === lens.id;
+                                return (
+                                  <button
+                                    key={lens.id}
+                                    type="button"
+                                    onClick={() => {
+                                      setItemRxConfig((prev) => ({
+                                        ...prev,
+                                        [item.variantId]: {
+                                          ...prev[item.variantId],
+                                          lensOptionId: lens.id,
+                                        },
+                                      }));
+                                      updateLensOption(item.variantId, lens.id, lens.name, lens.price);
+                                    }}
+                                    className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-xs transition-all cursor-pointer text-left ${
+                                      isSelected
+                                        ? "border-[#104735] bg-white ring-1 ring-[#104735] shadow-2xs"
+                                        : "border-[#E6E3D9] bg-white/70 hover:bg-white"
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-2.5 min-w-0">
+                                      <span
+                                        className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                                          isSelected
+                                            ? "border-[#104735] bg-[#104735] text-white"
+                                            : "border-stone-300 bg-white"
+                                        }`}
+                                      >
+                                        {isSelected && <Check className="h-2.5 w-2.5" />}
+                                      </span>
+                                      <div className="min-w-0">
+                                        <div className="flex items-center gap-1.5 flex-wrap">
+                                          {lens.brandLogoUrl && (
+                                            <Image
+                                              src={lens.brandLogoUrl}
+                                              alt="HOYA"
+                                              width={48}
+                                              height={14}
+                                              unoptimized
+                                              className="h-3.5 w-auto object-contain shrink-0"
+                                            />
+                                          )}
+                                          <span className="font-bold text-[#263B32]">{lens.name}</span>
+                                        </div>
+                                        {lens.features?.[0] && (
+                                          <p className="text-[10.5px] text-stone-500 truncate mt-0.5">
+                                            {lens.features[0]}
+                                          </p>
+                                        )}
+                                      </div>
+                                    </div>
+                                    <span className="font-bold text-[#104735] tabular-nums shrink-0">
+                                      +Rp {lens.price.toLocaleString("id-ID")}
+                                    </span>
+                                  </button>
+                                );
+                              })}
                             </div>
                           </div>
 
@@ -1313,13 +1443,14 @@ export default function MarketplaceCheckoutClient({
                             </div>
                           )}
                         </div>
-                      )}
+                        );
+                      })()}
                     </div>
                   );
                 })}
               </div>
 
-              <div className="pt-4 flex items-center justify-between">
+              <div className="pt-4 flex items-center justify-start">
                 <button
                   type="button"
                   onClick={() => {
@@ -1330,15 +1461,6 @@ export default function MarketplaceCheckoutClient({
                 >
                   <ArrowLeft className="h-4 w-4" />
                   <span>Kembali ke Alamat</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleProceedToPayment}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#104735] hover:bg-[#167B48] text-white px-6 py-3 text-sm font-bold shadow-md transition-all active:scale-95 cursor-pointer"
-                >
-                  <span>Lanjut: Pilihan Pembayaran</span>
-                  <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
             </div>

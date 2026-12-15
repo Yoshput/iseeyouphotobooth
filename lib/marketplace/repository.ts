@@ -10,6 +10,7 @@ import {
   FrameRequest,
   InventoryLedgerEntry,
 } from "./types";
+import { CLEAN_STUDIO_PRODUCTS } from "./clean-catalog-seed";
 
 export function slugify(text: string): string {
   return text
@@ -38,102 +39,166 @@ export const DEFAULT_LENS_OPTIONS: LensOption[] = [
     sortOrder: 1,
   },
   {
-    id: "lens-sv-crmc",
-    name: "Single Vision - CRMC (HOYA Stellify)",
+    id: "lens-std-crmc",
+    name: "Lensa Standar - CRMC",
     type: "single_vision",
-    description: "Single Vision CRMC HOYA Stellify",
-    price: 150000,
-    features: ["Single Vision", "CRMC", "HOYA Stellify"],
+    tier: "standard",
+    badge: "Lensa Standar",
+    description: "Lensa standar anti radiasi 30%. Harga sudah termasuk paket lengkap hingga Mata Minus dan Silinder.",
+    price: 90000,
+    features: [
+      "Anti radiasi standar 30%",
+      "Mata Normal: Rp70.000 • Minus/Plus: Rp80.000",
+      "Silinder: Rp85.000 • Minus & Silinder: Rp90.000",
+    ],
     isActive: true,
     sortOrder: 2,
   },
   {
-    id: "lens-sv-blueray",
-    name: "Single Vision - Blue Ray (HOYA Stellify)",
+    id: "lens-std-blueray",
+    name: "Lensa Standar - Blueray",
     type: "blueray",
-    description: "Single Vision Blue Ray HOYA Stellify",
-    price: 250000,
-    features: ["Single Vision", "Blue Ray", "HOYA Stellify"],
+    tier: "standard",
+    badge: "Lensa Standar",
+    description: "Lensa anti radiasi 95% + sinar biru, sangat baik dipakai sehari-hari untuk yang sering di depan komputer atau HP.",
+    price: 170000,
+    features: [
+      "Anti radiasi 95% + filter sinar biru",
+      "Mata Normal: Rp150.000 • Minus/Plus: Rp160.000",
+      "Silinder: Rp165.000 • Minus & Silinder: Rp170.000",
+    ],
     isActive: true,
     sortOrder: 3,
   },
   {
-    id: "lens-sv-photochromic",
-    name: "Single Vision - Photochromic (HOYA Stellify)",
+    id: "lens-std-photokromik",
+    name: "Lensa Standar - Photokromik",
     type: "photochromic",
-    description: "Single Vision Photochromic HOYA Stellify",
-    price: 300000,
-    features: ["Single Vision", "Photochromic", "HOYA Stellify"],
+    tier: "standard",
+    badge: "Lensa Standar",
+    description: "Lensa anti radiasi anti UV: dapat berubah menjadi HITAM secara otomatis jika terkena sinar matahari dan kembali jernih di dalam ruangan.",
+    price: 195000,
+    features: [
+      "Anti radiasi UV & berubah gelap otomatis",
+      "Mata Normal: Rp175.000 • Minus: Rp185.000 • Plus: Rp225.000",
+      "Silinder: Rp190.000 • Minus & Silinder: Rp195.000",
+    ],
     isActive: true,
     sortOrder: 4,
   },
   {
-    id: "lens-sv-bluechromic",
-    name: "Single Vision - BlueChromic (HOYA Stellify)",
-    type: "blueray",
-    description: "Single Vision BlueChromic HOYA Stellify",
-    price: 450000,
-    features: ["Single Vision", "BlueChromic", "HOYA Stellify"],
+    id: "lens-std-photobrown",
+    name: "Lensa Standar - Photobrown",
+    type: "photochromic",
+    tier: "standard",
+    badge: "Lensa Standar",
+    description: "Lensa anti radiasi anti UV yang dapat berubah menjadi COKLAT secara otomatis saat terkena sinar matahari.",
+    price: 215000,
+    features: [
+      "Anti radiasi UV & berubah coklat otomatis",
+      "Mata Normal: Rp195.000 • Minus: Rp205.000",
+      "Silinder: Rp210.000 • Minus & Silinder: Rp215.000",
+    ],
     isActive: true,
     sortOrder: 5,
   },
   {
-    id: "lens-sv-bluechromic-drive",
-    name: "Single Vision - BlueChromic Drive (HOYA Stellify)",
+    id: "lens-std-bluekromik",
+    name: "Lensa Standar - Bluekromik",
     type: "blueray",
-    description: "Single Vision BlueChromic Drive HOYA Stellify",
-    price: 550000,
-    features: ["Single Vision", "BlueChromic Drive", "HOYA Stellify"],
+    tier: "standard",
+    badge: "Lensa Standar",
+    description: "Gabungan antara lensa BLUERAY dan PHOTOKROMIK untuk perlindungan layar digital sekaligus sinar matahari.",
+    price: 290000,
+    features: [
+      "2-in-1 Filter Blueray + Photokromik",
+      "Mata Normal: Rp270.000 • Minus: Rp280.000 • Plus: Rp330.000",
+      "Silinder: Rp285.000 • Minus & Silinder: Rp290.000",
+    ],
     isActive: true,
     sortOrder: 6,
   },
   {
-    id: "lens-dv-crmc",
-    name: "Dual Vision - CRMC (HOYA Stellify)",
-    type: "bifocal_progressive",
-    description: "Dual Vision CRMC HOYA Stellify",
-    price: 350000,
-    features: ["Dual Vision", "CRMC", "HOYA Stellify"],
+    id: "lens-std-bluekromik-drive",
+    name: "Lensa Standar - Bluekromik Drive",
+    type: "blueray",
+    tier: "standard",
+    badge: "Lensa Standar",
+    description: "Gabungan antara lensa BLUERAY dan PHOTOKROMIK serta teknologi DRIVE anti silau lampu kendaraan.",
+    price: 360000,
+    features: [
+      "Filter Blueray + Photokromik + Anti Silau Drive",
+      "Mata Normal: Rp320.000 • Minus: Rp340.000 • Plus: Rp460.000",
+      "Silinder: Rp350.000 • Minus & Silinder: Rp360.000",
+    ],
     isActive: true,
     sortOrder: 7,
   },
   {
-    id: "lens-dv-blueray",
-    name: "Dual Vision - Blue Ray (HOYA Stellify)",
-    type: "bifocal_progressive",
-    description: "Dual Vision Blue Ray HOYA Stellify",
-    price: 450000,
-    features: ["Dual Vision", "Blue Ray", "HOYA Stellify"],
+    id: "lens-prem-hoya-crmc",
+    name: "CRMC - PREMIUM - HOYA",
+    type: "single_vision",
+    tier: "premium",
+    badge: "Premium • HOYA",
+    brandLogoUrl: "/marketplace/hoya-logo.svg",
+    description: "Lensa HOYA FSV 1.56 HVP XP UV-420 dengan lapisan jernih, tahan gores, dan proteksi UV-420.",
+    price: 350000,
+    features: [
+      "Seri: FSV 1.56 HVP XP UV-420 (ST)",
+      "Sph: +2.00 s/d -6.00 | +2.25 s/d +4.00",
+      "Cyl: s/d -2.00 (Max kombinasi -8.00)",
+    ],
     isActive: true,
     sortOrder: 8,
   },
   {
-    id: "lens-dv-photochromic",
-    name: "Dual Vision - Photochromic (HOYA Stellify)",
-    type: "bifocal_progressive",
-    description: "Dual Vision Photochromic HOYA Stellify",
-    price: 500000,
-    features: ["Dual Vision", "Photochromic", "HOYA Stellify"],
+    id: "lens-prem-hoya-blueray",
+    name: "Blueray - PREMIUM - HOYA",
+    type: "blueray",
+    tier: "premium",
+    badge: "Premium • HOYA",
+    brandLogoUrl: "/marketplace/hoya-logo.svg",
+    description: "Lensa HOYA FSV 1.55 HVP BP dengan proteksi Blue Control untuk kenyamanan kerja di depan layar.",
+    price: 400000,
+    features: [
+      "Seri: FSV 1.55 HVP BP (ST)",
+      "Sph: +2.00 s/d -6.00 | +2.25 s/d +4.00",
+      "Cyl: s/d -2.00 (Max kombinasi -8.00)",
+    ],
     isActive: true,
     sortOrder: 9,
   },
   {
-    id: "lens-dv-bluechromic",
-    name: "Dual Vision - BlueChromic (HOYA Stellify)",
-    type: "bifocal_progressive",
-    description: "Dual Vision BlueChromic HOYA Stellify",
-    price: 650000,
-    features: ["Dual Vision", "BlueChromic", "HOYA Stellify"],
+    id: "lens-prem-hoya-photochromic",
+    name: "PHOTOCHROMIC - PREMIUM - HOYA",
+    type: "photochromic",
+    tier: "premium",
+    badge: "Premium • HOYA",
+    brandLogoUrl: "/marketplace/hoya-logo.svg",
+    description: "Lensa HOYA FSV 1.56 Asp HVP XP UV-420 Photogrey desain aspheris tipis & adaptif terhadap cahaya matahari.",
+    price: 590000,
+    features: [
+      "Seri: FSV 1.56 Asp HVP XP UV-420 Photogrey (ST)",
+      "Sph: Plano s/d -6.00 | -6.25 s/d -8.00",
+      "Cyl: s/d -2.00 (Max kombinasi -8.00)",
+    ],
     isActive: true,
     sortOrder: 10,
   },
   {
-    id: "lens-dv-bluechromic-drive",
-    name: "Dual Vision - BlueChromic Drive (HOYA Stellify)",
-    type: "bifocal_progressive",
-    description: "Dual Vision BlueChromic Drive HOYA Stellify",
-    price: 750000,
-    features: ["Dual Vision", "BlueChromic Drive", "HOYA Stellify"],
+    id: "lens-prem-hoya-bluechromic",
+    name: "BLUECHROMIC - PREMIUM - HOYA",
+    type: "blueray",
+    tier: "premium",
+    badge: "Premium • HOYA",
+    brandLogoUrl: "/marketplace/hoya-logo.svg",
+    description: "Lensa HOYA FSV Asp 1.56 HVP SPF-BLUE XP UV-420 Photogrey kombinasi perlindungan sinar biru dan photogrey.",
+    price: 690000,
+    features: [
+      "Seri: FSV Asp 1.56 HVP SPF-BLUE XP UV-420 Photogrey (ST)",
+      "Sph: +2.00 s/d -6.00 | +2.25 s/d +4.00",
+      "Cyl: s/d -2.00 (Max kombinasi -8.00)",
+    ],
     isActive: true,
     sortOrder: 11,
   },
@@ -291,6 +356,15 @@ export async function getMarketplaceProducts(
   await seedMarketplaceInitialDataIfNeeded();
   let list = await readStore<MarketplaceProduct[]>("marketplace_products", []);
 
+  // Auto-sync to clean studio white-bg catalog (replaces legacy poster products or missing Try-On links)
+  const hasLegacyProducts = list.some((p) => !p.id.startsWith("clean-frame-"));
+  const missingTryOnLinks = !list.some((p) => p.id === "clean-frame-06" && p.glassesId === "cateye-lebar-real");
+  const missingMlbbNames = !list.some((p) => p.id === "clean-frame-12" && p.name === "Immortality");
+  if (list.length === 0 || hasLegacyProducts || missingTryOnLinks || missingMlbbNames) {
+    list = CLEAN_STUDIO_PRODUCTS;
+    await writeStore("marketplace_products", CLEAN_STUDIO_PRODUCTS);
+  }
+
   // Filter only eligible products
   list = list.filter((p) => p.isMarketplaceEligible);
 
@@ -404,7 +478,16 @@ export async function getNewArrivalProducts(
 
 export async function getLensOptions(): Promise<LensOption[]> {
   await seedMarketplaceInitialDataIfNeeded();
-  const options = await readStore<LensOption[]>("marketplace_lenses", DEFAULT_LENS_OPTIONS);
+  let options = await readStore<LensOption[]>("marketplace_lenses", DEFAULT_LENS_OPTIONS);
+
+  // Auto-sync legacy Single Vision / Dual Vision records to the new Lensa Standar & Lensa Premium (HOYA) pricelist
+  const hasLegacyIds = options.some((l) => l.id === "lens-sv-crmc" || l.id === "lens-dv-crmc");
+  const hasPremiumTier = options.some((l) => l.tier === "premium");
+  if (hasLegacyIds || !hasPremiumTier) {
+    options = DEFAULT_LENS_OPTIONS;
+    await writeStore("marketplace_lenses", DEFAULT_LENS_OPTIONS);
+  }
+
   return options.filter((l) => l.isActive).sort((a, b) => a.sortOrder - b.sortOrder);
 }
 

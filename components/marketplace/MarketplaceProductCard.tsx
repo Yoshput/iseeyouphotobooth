@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingCart, Eye } from "lucide-react";
+import { ShoppingCart, Eye, ScanFace } from "lucide-react";
 import { MarketplaceProduct, MarketplaceVariant } from "@/lib/marketplace/types";
 import { useMarketplaceCart } from "@/hooks/useMarketplaceCart";
 
@@ -17,27 +17,21 @@ export default function MarketplaceProductCard({
   onOpenQuickDetail,
 }: MarketplaceProductCardProps) {
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
   const { addToCart } = useMarketplaceCart();
 
   const variants = product.variants && product.variants.length > 0 ? product.variants : [];
   const activeVariant = variants[selectedVariantIdx];
 
-  const primaryImage =
+  const displayImage =
     (activeVariant && activeVariant.image) ||
     product.coverImage ||
     product.images[0] ||
     "/placeholder-glasses.png";
 
-  const hoverImage =
-    (product.images.length > 1 && product.images[1] !== primaryImage ? product.images[1] : null) ||
-    (product.lifestyleImages && product.lifestyleImages.length > 0 ? product.lifestyleImages[0] : null) ||
-    product.specsImage;
-
-  const displayImage = isHovered && hoverImage ? hoverImage : primaryImage;
-
   const currentPrice = product.promotionalPrice || product.basePrice;
-  const hasDiscount = product.promotionalPrice && product.promotionalPrice < product.basePrice;
+  const hasDiscount = Boolean(
+    product.promotionalPrice && product.promotionalPrice < product.basePrice
+  );
   const discountPercent = hasDiscount
     ? Math.round(((product.basePrice - product.promotionalPrice!) / product.basePrice) * 100)
     : 0;
@@ -55,7 +49,7 @@ export default function MarketplaceProductCard({
       productId: product.id,
       productSlug: product.slug,
       productName: product.name,
-      productImage: primaryImage,
+      productImage: displayImage,
       variantId: activeVariant?.id || "default",
       variantColor: activeVariant?.colorName || "Standard",
       variantSku: activeVariant?.variantSku || product.sku,
@@ -71,144 +65,153 @@ export default function MarketplaceProductCard({
   };
 
   return (
-    <div
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E6E3D9] bg-white shadow-2xs transition-all duration-300 hover:border-[#104735]/40 hover:shadow-lg"
-    >
-      <div>
-        {/* Product Image Canvas (4:5 Aspect Ratio) */}
-        <Link
-          href={`/marketplace/product/${product.slug}`}
-          className="relative block aspect-[4/5] w-full overflow-hidden bg-[#F7F4EC] border-b border-[#E6E3D9]"
-        >
-          {/* Discount / Shape Badges (Clean, no overlap) */}
-          <div className="absolute top-2 left-2 z-10 flex flex-wrap items-center gap-1 max-w-[85%]">
+    <div className="group flex flex-col justify-between bg-white rounded-xl border border-[#ECEAE4] p-3.5 sm:p-4 transition-all duration-200 hover:border-[#104735]/35 hover:shadow-[0_6px_16px_-6px_rgba(20,25,22,0.08)]">
+      {/* Top Info Header (Heykama-style: Name + Swatch left, Price + Discount right) */}
+      <div className="space-y-2 pb-3">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <Link
+              href={`/marketplace/product/${product.slug}`}
+              className="block text-sm font-bold text-[#202923] group-hover:text-[#104735] transition-colors line-clamp-1"
+            >
+              {product.name}
+            </Link>
+            <span className="text-[10px] font-medium uppercase tracking-wider text-[#8A918B]">
+              WARNA
+            </span>
+          </div>
+
+          <div className="text-right shrink-0">
+            <div className="flex items-center justify-end gap-1.5">
+              <span className="text-xs sm:text-sm font-extrabold text-[#202923] tabular-nums">
+                Rp {currentPrice.toLocaleString("id-ID")}
+              </span>
+              {hasDiscount && (
+                <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-bold text-rose-700 tabular-nums">
+                  -{discountPercent}%
+                </span>
+              )}
+            </div>
             {hasDiscount && (
-              <span className="inline-flex items-center rounded-full bg-[#C23A3A] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-white shadow-xs">
-                Hemat {discountPercent}%
-              </span>
-            )}
-            {product.isNewArrival && !hasDiscount && (
-              <span className="inline-flex items-center rounded-full bg-[#104735] px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-white shadow-xs">
-                Baru
-              </span>
-            )}
-            {product.shape && (
-              <span className="inline-flex items-center rounded-full bg-white/95 backdrop-blur-xs px-2 py-0.5 text-[9.5px] font-semibold text-[#104735] border border-[#E6E3D9] shadow-2xs">
-                {product.shape}
+              <span className="block text-[10.5px] text-[#8A918B] line-through tabular-nums">
+                Rp {product.basePrice.toLocaleString("id-ID")}
               </span>
             )}
           </div>
+        </div>
 
-          {/* Main Image */}
+        {/* Square Color Swatches */}
+        {variants.length > 0 && (
+          <div className="flex items-center gap-1.5">
+            {variants.slice(0, 4).map((v, i) => {
+              const isActive = i === selectedVariantIdx;
+              return (
+                <button
+                  key={v.id || i}
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setSelectedVariantIdx(i);
+                  }}
+                  title={v.colorName}
+                  aria-label={`Pilih warna ${v.colorName}`}
+                  className={`h-4 w-4 rounded-[3px] border transition-all cursor-pointer ${
+                    isActive
+                      ? "border-[#104735] ring-1 ring-[#104735] ring-offset-1"
+                      : "border-stone-300 hover:border-stone-500"
+                  }`}
+                  style={{ backgroundColor: v.colorHex || "#1A1A1A" }}
+                />
+              );
+            })}
+            <span className="text-[10.5px] text-[#747B75] truncate ml-1">
+              {activeVariant?.colorName}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Clean White Studio Frame Image Box (1 Clean Cutout Photo Only) */}
+      <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-[#FAF9F6]">
+        <Link
+          href={`/marketplace/product/${product.slug}`}
+          className="relative block h-full w-full"
+        >
           <Image
             src={displayImage}
             alt={product.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-contain p-4 sm:p-5 transition-transform duration-500 ease-out group-hover:scale-105"
+            className="object-contain p-4 sm:p-5 [filter:drop-shadow(0_7px_4px_rgba(20,25,22,0.08))] transition-transform duration-300 ease-out group-hover:scale-105"
             loading="lazy"
           />
 
-          {/* Out of Stock Overlay */}
           {isOutOfStock && (
-            <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/40 backdrop-blur-[2px]">
-              <span className="rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#C23A3A] shadow-md">
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/75">
+              <span className="rounded-md border border-rose-200 bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-rose-700">
                 Stok Habis
               </span>
             </div>
           )}
         </Link>
 
-        {/* Content Info */}
-        <div className="p-3 sm:p-4.5">
-          {/* SKU & Collection */}
-          <div className="flex items-center justify-between text-[11px] text-[#68746D] mb-1">
-            <span className="tabular-nums tracking-tight font-semibold text-[#68746D]">{product.sku}</span>
-            {product.collectionName && (
-              <span className="truncate max-w-[120px] text-[10px] text-[#68746D]/80 font-medium">
-                {product.collectionName}
-              </span>
-            )}
-          </div>
+        {/* Sold Count Badge on Cover */}
+        <span className="absolute bottom-2.5 left-2.5 z-10 inline-flex items-center rounded-md border border-[#E3DED2]/80 bg-white/95 px-2 py-0.5 text-[10.5px] font-semibold text-[#5A625B] tabular-nums">
+          Terjual{" "}
+          {(
+            product.soldCount ??
+            78 +
+              ((product.id
+                .split("")
+                .reduce((acc, ch) => acc + ch.charCodeAt(0), 0) *
+                17) %
+                160)
+          ).toLocaleString("id-ID")}
+        </span>
 
-          {/* Title */}
-          <Link href={`/marketplace/product/${product.slug}`} className="block group-hover:text-[#104735]">
-            <h3 className="text-xs sm:text-sm font-bold text-[#263B32] line-clamp-1 transition-colors leading-snug">
-              {product.name}
-            </h3>
+        {/* Virtual Try-On AR Badge — strictly shown ONLY on frames with an exact AR Try-On match */}
+        {product.glassesId && (
+          <Link
+            href={`/try-on?frame=${product.glassesId}`}
+            title={`Coba ${product.name} di Virtual Try-On AR`}
+            className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-md border border-[#104735]/20 bg-white/95 px-2.5 py-1 text-[10.5px] font-bold text-[#104735] shadow-xs transition-colors hover:bg-[#104735] hover:text-white"
+          >
+            <ScanFace className="h-3.5 w-3.5 shrink-0" />
+            <span>Try-On AR</span>
           </Link>
-
-          {/* Price */}
-          <div className="mt-1.5 flex items-baseline gap-2 flex-wrap">
-            <span className="text-sm sm:text-base font-extrabold text-[#104735]">
-              Rp {currentPrice.toLocaleString("id-ID")}
-            </span>
-            {hasDiscount && (
-              <span className="text-[11px] sm:text-xs text-[#68746D]/70 line-through">
-                Rp {product.basePrice.toLocaleString("id-ID")}
-              </span>
-            )}
-          </div>
-
-          {/* Color Swatches */}
-          {variants.length > 0 && (
-            <div className="mt-3 flex items-center gap-1.5 overflow-x-auto py-0.5 no-scrollbar">
-              {variants.map((v, i) => {
-                const isActive = i === selectedVariantIdx;
-                return (
-                  <button
-                    key={v.id}
-                    type="button"
-                    title={v.colorName}
-                    aria-label={`Pilih warna ${v.colorName}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setSelectedVariantIdx(i);
-                    }}
-                    className={`relative h-4.5 w-4.5 shrink-0 rounded-full border transition-all ${
-                      isActive
-                        ? "border-[#104735] scale-110 ring-2 ring-[#104735]/25"
-                        : "border-[#E6E3D9] hover:scale-105"
-                    }`}
-                    style={{ backgroundColor: v.colorHex || "#555" }}
-                  />
-                );
-              })}
-              <span className="text-[10px] text-[#68746D] ml-1">
-                {variants.length} warna
-              </span>
-            </div>
-          )}
-        </div>
+        )}
       </div>
 
-      {/* Action Footer */}
-      <div className="p-2.5 sm:p-4.5 pt-0">
-        <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+      {/* Bottom Clean Action Row */}
+      <div className="pt-3 flex items-center gap-2">
+        {onOpenQuickDetail ? (
+          <button
+            type="button"
+            onClick={() => onOpenQuickDetail(product, activeVariant)}
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E3DED2] bg-white hover:border-[#104735] py-2 text-xs font-semibold text-[#202923] hover:text-[#104735] transition-colors cursor-pointer"
+          >
+            <Eye className="h-3.5 w-3.5 shrink-0" />
+            <span>Detail</span>
+          </button>
+        ) : (
           <Link
             href={`/marketplace/product/${product.slug}`}
-            className="flex items-center justify-center gap-1 rounded-full border border-[#E6E3D9] bg-[#F7F4EC] px-2 py-2 text-[11px] sm:text-xs font-bold text-[#104735] hover:bg-white hover:border-[#104735] transition-all active:scale-95 touch-manipulation min-h-[36px] sm:min-h-[38px] shadow-2xs"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E3DED2] bg-white hover:border-[#104735] py-2 text-xs font-semibold text-[#202923] hover:text-[#104735] transition-colors"
           >
             <Eye className="h-3.5 w-3.5 shrink-0" />
             <span>Detail</span>
           </Link>
+        )}
 
-          <button
-            type="button"
-            disabled={isOutOfStock}
-            onClick={handleQuickAdd}
-            className={`flex items-center justify-center gap-1 rounded-full px-2 py-2 text-[11px] sm:text-xs font-bold transition-all active:scale-95 touch-manipulation min-h-[36px] sm:min-h-[38px] cursor-pointer ${
-              isOutOfStock
-                ? "bg-stone-200 text-stone-400 cursor-not-allowed"
-                : "bg-[#104735] text-white hover:bg-[#167B48] shadow-xs hover:shadow-md"
-            }`}
-          >
-            <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
-            <span>Beli</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={handleQuickAdd}
+          disabled={isOutOfStock}
+          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#104735] hover:bg-[#0B3527] py-2 text-xs font-semibold text-white transition-colors disabled:opacity-50 cursor-pointer"
+        >
+          <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
+          <span>Beli</span>
+        </button>
       </div>
     </div>
   );

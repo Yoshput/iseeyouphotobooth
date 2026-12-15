@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import MarketplaceHeader from "@/components/marketplace/MarketplaceHeader";
 import MarketplaceFooter from "@/components/marketplace/MarketplaceFooter";
 import CustomerLiveChat from "@/components/marketplace/CustomerLiveChat";
+import MarketplaceCartDrawer from "@/components/marketplace/MarketplaceCartDrawer";
 
 export const metadata: Metadata = {
   title: "Optik I See You | Marketplace",
@@ -26,6 +27,7 @@ export default function MarketplaceLayout({
       <MarketplaceHeader />
       <main className="flex-1 w-full">{children}</main>
       <CustomerLiveChat />
+      <MarketplaceCartDrawer />
       <MarketplaceFooter />
     </div>
   );
