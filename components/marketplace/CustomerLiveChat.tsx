@@ -147,19 +147,30 @@ export default function CustomerLiveChat({ currentProduct }: CustomerLiveChatPro
 
     fetchSession();
 
-    const getIntervalMs = () => {
-      if (typeof document !== "undefined" && document.hidden) return 15000;
-      return isOpen ? 1000 : 4000;
+    // Only poll while chat drawer is open and tab is visible (prevents idle background Lambda calls)
+    if (!isOpen) {
+      return () => {
+        isMounted = false;
+      };
+    }
+
+    let interval: ReturnType<typeof setInterval> | null = null;
+    const startPolling = () => {
+      if (interval) clearInterval(interval);
+      if (typeof document !== "undefined" && document.hidden) return;
+      interval = setInterval(fetchSession, 5000);
     };
 
-    let interval = setInterval(fetchSession, getIntervalMs());
+    startPolling();
 
     const handleVisibilityOrFocus = () => {
-      clearInterval(interval);
       if (typeof document === "undefined" || !document.hidden) {
         fetchSession();
+        startPolling();
+      } else if (interval) {
+        clearInterval(interval);
+        interval = null;
       }
-      interval = setInterval(fetchSession, getIntervalMs());
     };
 
     document.addEventListener("visibilitychange", handleVisibilityOrFocus);
@@ -167,7 +178,7 @@ export default function CustomerLiveChat({ currentProduct }: CustomerLiveChatPro
 
     return () => {
       isMounted = false;
-      clearInterval(interval);
+      if (interval) clearInterval(interval);
       document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
       window.removeEventListener("focus", handleVisibilityOrFocus);
     };

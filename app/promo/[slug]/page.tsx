@@ -31,7 +31,7 @@ import PromoGalleryCollage from "@/components/promo/PromoGalleryCollage";
 import PromoCard from "@/components/promo/PromoCard";
 import PromoDetailActionButtons from "@/components/promo/PromoDetailActionButtons";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 interface PromoDetailPageProps {
   params: Promise<{ slug: string }>;

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getPromoBySlug } from "@/lib/db/repository";
 import { isPromoActive } from "@/lib/promo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function GET(
   req: Request,
@@ -26,7 +26,14 @@ export async function GET(
       );
     }
 
-    return NextResponse.json({ success: true, data: promo });
+    return NextResponse.json(
+      { success: true, data: promo },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+        },
+      }
+    );
   } catch (err: any) {
     console.error("Error in GET /api/promos/[slug]:", err);
     return NextResponse.json(

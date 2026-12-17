@@ -105,20 +105,74 @@ export interface TrackPayload {
   metadata?: Record<string, unknown>;
 }
 
+// In-memory batch queue to coalesce multiple events into a single serverless call
+let eventQueue: Record<string, unknown>[] = [];
+let flushTimer: ReturnType<typeof setTimeout> | null = null;
+let unloadListenersAttached = false;
+const BATCH_FLUSH_DELAY_MS = 5000;
+const MAX_BATCH_SIZE = 10;
+
+export function flushAnalyticsQueue(useBeacon = false): void {
+  if (typeof window === "undefined" || eventQueue.length === 0) return;
+
+  if (flushTimer) {
+    clearTimeout(flushTimer);
+    flushTimer = null;
+  }
+
+  const batch = eventQueue.splice(0, eventQueue.length);
+  const body = JSON.stringify(batch.length === 1 ? batch[0] : batch);
+
+  if (useBeacon && navigator.sendBeacon) {
+    try {
+      const blob = new Blob([body], { type: "application/json" });
+      navigator.sendBeacon("/api/analytics/collect", blob);
+      return;
+    } catch {
+      // Fall through to fetch
+    }
+  }
+
+  fetch("/api/analytics/collect", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
+    keepalive: true,
+  }).catch(() => {
+    // Gracefully handle offline or network hiccups without UI error
+  });
+}
+
+function ensureUnloadFlushListeners(): void {
+  if (typeof window === "undefined" || unloadListenersAttached) return;
+  unloadListenersAttached = true;
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      flushAnalyticsQueue(true);
+    }
+  });
+  window.addEventListener("pagehide", () => {
+    flushAnalyticsQueue(true);
+  });
+}
+
 /**
- * Dispatch analytics event to /api/analytics/collect
+ * Dispatch analytics event to /api/analytics/collect (batched to minimize Fluid CPU)
  */
 export async function sendAnalyticsEvent(payload: TrackPayload): Promise<void> {
   if (typeof window === "undefined") return;
 
   try {
+    ensureUnloadFlushListeners();
+
     const visitorId = getOrCreateVisitorId();
     const { sessionId } = getOrCreateSessionId();
     const device = detectDevice();
     const source = detectTrafficSource();
     const eventId = `ev_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
 
-    const body = JSON.stringify({
+    eventQueue.push({
       eventId,
       sessionId,
       visitorId,
@@ -138,22 +192,14 @@ export async function sendAnalyticsEvent(payload: TrackPayload): Promise<void> {
       occurredAt: new Date().toISOString(),
     });
 
-    // Use sendBeacon if available for non-blocking telemetry on unload
-    if (navigator.sendBeacon && (payload.eventName === "heartbeat" || payload.eventName === "page_exit")) {
-      const blob = new Blob([body], { type: "application/json" });
-      navigator.sendBeacon("/api/analytics/collect", blob);
+    if (payload.eventName === "page_exit" || eventQueue.length >= MAX_BATCH_SIZE) {
+      flushAnalyticsQueue(payload.eventName === "page_exit");
       return;
     }
 
-    // Standard non-blocking fetch
-    fetch("/api/analytics/collect", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body,
-      keepalive: true,
-    }).catch(() => {
-      // Gracefully handle offline or network hiccups without UI error
-    });
+    if (!flushTimer) {
+      flushTimer = setTimeout(() => flushAnalyticsQueue(false), BATCH_FLUSH_DELAY_MS);
+    }
   } catch {
     // Suppress telemetry failures to protect UX
   }

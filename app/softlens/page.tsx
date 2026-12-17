@@ -5,7 +5,7 @@ import SoftlensClient from "./SoftlensClient";
 import { SOFTLENS_SERIES_LIST, SoftlensSeries } from "@/lib/softlens";
 import { getSoftlens } from "@/lib/db/repository";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Katalog Softlens Resmi Kemenkes RI | Optik I See You",

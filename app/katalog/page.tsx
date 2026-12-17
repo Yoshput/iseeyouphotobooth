@@ -5,7 +5,7 @@ import { getFrames } from "@/lib/db/repository";
 import KatalogClient from "./KatalogClient";
 import Navbar from "@/components/ui/Navbar";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function KatalogPage() {
   let collections: CatalogCollection[] = CATALOG_COLLECTIONS;

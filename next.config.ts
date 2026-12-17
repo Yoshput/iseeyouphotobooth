@@ -145,7 +145,7 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
-        source: "/api/:path*",
+        source: "/api/(admin|analytics|marketplace)/:path*",
         headers: [
           {
             key: "Cache-Control",

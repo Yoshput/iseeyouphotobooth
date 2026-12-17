@@ -10,7 +10,7 @@ import ShareButtons from "@/components/blog/ShareButtons";
 import BlogMedia from "@/components/blog/BlogMedia";
 import { CS_WHATSAPP_NUMBER } from "@/lib/branches";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 // Generate static routes at build time
 export async function generateStaticParams() {

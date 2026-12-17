@@ -119,24 +119,31 @@ export default function AdminLiveChatClient({
       fetchSessions();
     }
 
-    const getIntervalMs = () =>
-      typeof document !== "undefined" && document.hidden ? 12000 : 1000;
+    let interval: ReturnType<typeof setInterval> | null = null;
+    const startPolling = () => {
+      if (interval) clearInterval(interval);
+      if (typeof document !== "undefined" && document.hidden) return;
+      // Poll every 5s only when tab is active & visible
+      interval = setInterval(() => fetchSessions(true), 5000);
+    };
 
-    let interval = setInterval(() => fetchSessions(true), getIntervalMs());
+    startPolling();
 
     const handleVisibilityOrFocus = () => {
-      clearInterval(interval);
       if (typeof document === "undefined" || !document.hidden) {
         fetchSessions(true);
+        startPolling();
+      } else if (interval) {
+        clearInterval(interval);
+        interval = null;
       }
-      interval = setInterval(() => fetchSessions(true), getIntervalMs());
     };
 
     document.addEventListener("visibilitychange", handleVisibilityOrFocus);
     window.addEventListener("focus", handleVisibilityOrFocus);
 
     return () => {
-      clearInterval(interval);
+      if (interval) clearInterval(interval);
       document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
       window.removeEventListener("focus", handleVisibilityOrFocus);
     };

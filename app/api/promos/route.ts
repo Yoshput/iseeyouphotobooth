@@ -3,7 +3,6 @@ import { getPublicPromos, getHomepagePromos } from "@/lib/db/repository";
 import { PromoCategory } from "@/lib/db/types";
 
 export const dynamic = "force-dynamic";
-export const revalidate = 0;
 
 export async function GET(req: Request) {
   try {
@@ -14,7 +13,7 @@ export async function GET(req: Request) {
     const limit = limitParam ? parseInt(limitParam, 10) : undefined;
 
     const headers = {
-      "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+      "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
     };
 
     if (isHomepage) {

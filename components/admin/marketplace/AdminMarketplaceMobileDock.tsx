@@ -32,11 +32,26 @@ export default function AdminMarketplaceMobileDock() {
       }
     };
 
-    fetchPending();
-    const interval = setInterval(fetchPending, 25000);
+    const pollIfVisible = () => {
+      if (typeof document !== "undefined" && document.hidden) return;
+      fetchPending();
+    };
+
+    pollIfVisible();
+    // Poll every 2 minutes only while tab is visible (saves Vercel Fluid CPU)
+    const interval = setInterval(pollIfVisible, 120000);
+
+    const handleVisibility = () => {
+      if (typeof document === "undefined" || !document.hidden) {
+        fetchPending();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
     return () => {
       isMounted = false;
       clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, []);
 

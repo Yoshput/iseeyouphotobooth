@@ -4,7 +4,7 @@ import PromoMicrositeHeader from "@/components/promo/PromoMicrositeHeader";
 import PromoMicrositeFooter from "@/components/promo/PromoMicrositeFooter";
 import PromoMicrositeClient from "@/components/promo/PromoMicrositeClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Promo & Undian Resmi | Optik I See You",

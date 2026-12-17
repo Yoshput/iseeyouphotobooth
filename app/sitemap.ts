@@ -3,7 +3,7 @@ import { BRANCHES } from "@/lib/branches";
 import { BLOG_POSTS } from "@/lib/blog";
 import { getBlogPosts } from "@/lib/db/repository";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 /**
  * app/sitemap.ts — Dynamic Sitemap for Optik I See You

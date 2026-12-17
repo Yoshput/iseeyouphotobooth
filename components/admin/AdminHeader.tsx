@@ -61,15 +61,28 @@ export default function AdminHeader({ onMenuClick, user }: AdminHeaderProps) {
   };
 
   useEffect(() => {
-    fetchPendingNotifications();
-    const interval = setInterval(fetchPendingNotifications, 25000);
+    const pollIfVisible = () => {
+      if (typeof document !== "undefined" && document.hidden) return;
+      fetchPendingNotifications();
+    };
 
-    const handleFocus = () => fetchPendingNotifications();
-    window.addEventListener("focus", handleFocus);
+    pollIfVisible();
+    // Poll every 2 minutes only while tab is visible (saves Vercel Fluid CPU)
+    const interval = setInterval(pollIfVisible, 120000);
+
+    const handleVisibilityOrFocus = () => {
+      if (typeof document === "undefined" || !document.hidden) {
+        fetchPendingNotifications();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityOrFocus);
+    window.addEventListener("focus", handleVisibilityOrFocus);
 
     return () => {
       clearInterval(interval);
-      window.removeEventListener("focus", handleFocus);
+      document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
+      window.removeEventListener("focus", handleVisibilityOrFocus);
     };
   }, []);
 

@@ -4,7 +4,7 @@ import { BLOG_POSTS, BlogCategory, BlogPost } from "@/lib/blog";
 import { getBlogPosts } from "@/lib/db/repository";
 import Navbar from "@/components/ui/Navbar";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 function getCategoryColor(category: BlogCategory) {
   switch (category) {
